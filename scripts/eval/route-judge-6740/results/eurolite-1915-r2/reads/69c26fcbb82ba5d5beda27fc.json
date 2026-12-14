@@ -1,0 +1,25 @@
+{
+ "page_id": "69c26fcbb82ba5d5beda27fc",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 15459,
+ "image_bytes": 186542,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>handwritten</script>\n<page-type>text</page-type>\n<columns>2</columns>\n<page-num>115</page-num>\n<warning>Handwritten French cursive</warning>\n\nR. Gabaon.\nD. Comment voyagent les M∴?\nR. De l'occ∴ à l'or∴ et sur toute la surface de la terre.\nD. Pourquoi?\nR. pour répandre la lumiere et pour rassembler ce qui est épars.\nD. Sur quoi travaillent les M∴?\nR. Sur la planche à tracer.\nD. où recoivent-ils leur récompense?\nR. Dans la chambre du milieu.\nD. Que signifient les 9 étoiles?\nR. Le nombre des M∴ Envoyés à la recherche du Corps d'hiram.\n\n<column-break/>\n\nD. Si un M∴ était perdu, où le trouveriez vous?\nR. entre l'équerre et le Compas.\nD. Quelles sont les véritables marques d'un M∴?\nR. La parole et les cinq points parfaits de la Maçon∴.\nD. Si un M∴ se trouve en danger de la vie, que doit-il faire?\nR. Le signe de detresse, en disant à moi, les enfants de la veuve.\nD. Comment se fait-il?\nR. (on le fait)\nD. Pourquoi dites-vous les enfants de la veuve?\nR. C'est que tous les M∴ se\n\n<vocab>Maçonnerie, Gabaon, Hiram, M∴ (Maçons), équerre, compas, chambre du milieu, planche à tracer</vocab>\n<<<END>>>",
+   "input_tokens": 5018,
+   "output_tokens": 405,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.001862,
+   "secs": 3.466,
+   "unwrap_problem": null
+  }
+ ]
+}

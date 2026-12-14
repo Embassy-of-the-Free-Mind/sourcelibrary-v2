@@ -1,0 +1,5 @@
+# Both Next processes of the app box (#1987). 2 x up to 4 GB; the rest of a box of 16 GB or more is the build (~4 GB heap),
+# Caddy and cloudflared. The cap keeps a leak from taking Caddy with it.
+[Slice]
+MemoryMax=10G
+CPUQuota=700%

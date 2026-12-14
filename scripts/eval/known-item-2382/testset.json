@@ -1,0 +1,1509 @@
+{
+ "_about": "Test set for the known-item lookup (#2382): the works the first Household Book quoted from outside sites. 44 the library holds with text, 34 the issue table lists as not held (negative control). same_work / not_the_work are book ids judged by one reader on 2026-12-13 from the catalogue record and, where the title was in doubt, the title page. An id in neither list has not been judged: the runner reports it as unjudged, never as a hit. also_known_as is hand-written (what a writer who knows the work would give). search_top_2026_12_13 is the first book GET /api/search?q=<author work> returned that day, with the same reader's judgement.",
+ "rows": [
+  {
+   "key": "quintilian-io-1-latinlibrary",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": true,
+   "author": "Quintilian",
+   "work": "Institutio oratoria",
+   "also_known_as": [
+    "Institutes of Oratory",
+    "The Education of an Orator"
+   ],
+   "locator": "Inst. I.1.4",
+   "quote": "Ante omnia ne sit vitiosus sermo nutricibus",
+   "same_work": [
+    "69af21ad7c27d4b637fedb65",
+    "69b222fd56715b0e32475df5"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "69b222fd56715b0e32475df5",
+    "title": "Quintilian, Institutes of Oratory",
+    "same_work": true
+   }
+  },
+  {
+   "key": "yanzhitui-c589-jiaxun",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": true,
+   "author": "顏之推",
+   "work": "顏氏家訓",
+   "also_known_as": [
+    "Family Instructions for the Yan Clan",
+    "Yanshi jiaxun"
+   ],
+   "locator": "卷第一, 教子第二 §1",
+   "quote": "無教而有愛，每不能然；飲食運爲，恣其所欲，宜誡翻獎，應訶反笑",
+   "same_work": [
+    "6a3cbe86ec254ff6cae0137a"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "6a3cbe86ec254ff6cae0137a",
+    "title": "Family Instructions for the Yan Clan, last juan (vol 2)",
+    "same_work": true
+   }
+  },
+  {
+   "key": "yuancai-1179-shifan",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": true,
+   "author": "袁采",
+   "work": "袁氏世範",
+   "also_known_as": [
+    "Precepts for Social Life",
+    "Yuanshi shifan"
+   ],
+   "locator": "卷之上 睦親, 養子長幼宜異",
+   "quote": "貧者養他人之子當于幼時。蓋貧者無田宅可養暮年，惟望其子反哺，不可不自其幼時衣食撫養以結其心",
+   "same_work": [
+    "6a3c6bf6c4e8626320db3a67"
+   ],
+   "not_the_work": [
+    "6a3cc2abaf74b230c6908548"
+   ],
+   "search_top_2026_12_13": {
+    "book_id": "6a3cc2abaf74b230c6908548",
+    "title": "Compilation for the Instruction of Children",
+    "same_work": false
+   }
+  },
+  {
+   "key": "jerome-1893-ep107-laeta",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": true,
+   "author": "Jerome",
+   "work": "Letters",
+   "also_known_as": [
+    "Epistolae",
+    "Epistulae"
+   ],
+   "locator": "Ep. 107.4",
+   "quote": "You must not scold her if she is slow to learn but must employ praise to excite her mind",
+   "same_work": [
+    "69af451ebdd4afb440d85f39"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "69af451ebdd4afb440d85f39",
+    "title": "Jerome: Letters, Part 1",
+    "same_work": true
+   }
+  },
+  {
+   "key": "seneca-de-ira-2-latinlibrary",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": true,
+   "author": "Seneca",
+   "work": "De ira",
+   "also_known_as": [
+    "On Anger"
+   ],
+   "locator": "De ira II.21.10",
+   "quote": "Non dubito quin citius patrem imitatus sit quam Platonem",
+   "same_work": [
+    "6a089ccf2b703903f58ea5de"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "6a089ccf2b703903f58ea5de",
+    "title": "Seneca: Moral Essays, Vol. I (De Providentia; De Ira; De Consolatione)",
+    "same_work": true
+   }
+  },
+  {
+   "key": "montaigne-1595-essais-ii8",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": true,
+   "author": "Montaigne",
+   "work": "Essais",
+   "also_known_as": [
+    "Essays"
+   ],
+   "locator": "Essais II.8",
+   "quote": "J’ay deu la pareille aux enfans que j’ay eu : Ils me meurent tous en nourrisse : mais Leonor, une seule fille qui est eschappée à cette infortune, a attaint six ans et plus",
+   "same_work": [
+    "69aea42bf7e8488296c57291"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "69aea42bf7e8488296c57291",
+    "title": "Essays",
+    "same_work": true
+   }
+  },
+  {
+   "key": "brant-1499-narrenschiff",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": true,
+   "author": "Brant",
+   "work": "Narrenschiff",
+   "also_known_as": [
+    "Ship of Fools",
+    "Stultifera navis"
+   ],
+   "locator": "ch. 6, fol. 10r",
+   "quote": "Die ruot der zuocht vertribt on schmertz Die narrheyt vß des kyndes hertz",
+   "same_work": [
+    "6ac5013b4ba7223afef9af17",
+    "6ac512bf4ba7223afe05fc8b"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "6ac5013b4ba7223afef9af17",
+    "title": "The Ship of Fools",
+    "same_work": true
+   }
+  },
+  {
+   "key": "plato-laws-jowett-perseus",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": true,
+   "author": "Plato",
+   "work": "Laws",
+   "also_known_as": [
+    "Leges",
+    "Νόμοι"
+   ],
+   "locator": "Laws VI 773b",
+   "quote": "τὸν γὰρ τῇ πόλει δεῖ συμφέροντα μνηστεύειν γάμον ἕκαστον, οὐ τὸν ἥδιστον αὑτῷ",
+   "same_work": [
+    "6993837c50654cbbe2916b24",
+    "69ad656c75811c30866e1810"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "6993837c50654cbbe2916b24",
+    "title": "Plato: Laws",
+    "same_work": true
+   }
+  },
+  {
+   "key": "wollstonecraft-1792-vindication",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": true,
+   "author": "Wollstonecraft",
+   "work": "Vindication of the Rights of Woman",
+   "also_known_as": [],
+   "locator": "ch. 4",
+   "quote": "Friendship is a serious affection; the most sublime of all affections, because it is founded on principle, and cemented by time",
+   "same_work": [
+    "69aea6f8971abe996d21ac13"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "69aea6f8971abe996d21ac13",
+    "title": "A Vindication of the Rights of Woman",
+    "same_work": true
+   }
+  },
+  {
+   "key": "aristotle-1908-ross-ethics",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": true,
+   "author": "Aristotle",
+   "work": "Nicomachean Ethics",
+   "also_known_as": [
+    "Ethica Nicomachea"
+   ],
+   "locator": "NE II.1, 1103a (Ross tr.)",
+   "quote": "we are adapted by nature to receive them, and are made perfect by habit",
+   "same_work": [
+    "69aea8291cbf28a363a4e4f6",
+    "69d14a981c2a66dc094b4402"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "69aea8291cbf28a363a4e4f6",
+    "title": "Nicomachean Ethics",
+    "same_work": true
+   }
+  },
+  {
+   "key": "quran-uthmani-text",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": true,
+   "author": null,
+   "work": "Quran",
+   "also_known_as": [
+    "Koran",
+    "Alcoran",
+    "القرآن"
+   ],
+   "locator": "Q 30:21",
+   "quote": "أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًۭا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةًۭ وَرَحْمَةً",
+   "same_work": [
+    "6970e35d9b09d309d780a25e",
+    "699246f2cc5d59af1430fe3f"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "6970e35d9b09d309d780a25e",
+    "title": "The Quran",
+    "same_work": true
+   }
+  },
+  {
+   "key": "musonius-1905-hense-reliquiae",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": true,
+   "author": "Musonius Rufus",
+   "work": "Reliquiae",
+   "also_known_as": [
+    "Discourses",
+    "Diatribes",
+    "Fragments"
+   ],
+   "locator": "Disc. XIIIA (Stob.), 'Τί κεφάλαιον γάμου', first sentence",
+   "quote": "Βίου καὶ γενέσεως παίδων κοινωνίαν κεφάλαιον εἶναι γάμου",
+   "same_work": [
+    "6a53d8127a080ca834a92a1f"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "6a53d8127a080ca834a92a1f",
+    "title": "The Remains of Gaius Musonius Rufus",
+    "same_work": true
+   }
+  },
+  {
+   "key": "an-suttacentral",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": true,
+   "author": null,
+   "work": "Anguttara Nikaya",
+   "also_known_as": [
+    "Aṅguttara Nikāya",
+    "Numerical Discourses"
+   ],
+   "locator": "AN 4.55, segment 3.1 (Pāli)",
+   "quote": "ubhova assu samasaddhā samasīlā samacāgā samapaññā",
+   "same_work": [
+    "69b99d0e6ed9e04909908946",
+    "6a09ff48fa20006dbaba8ee1"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "6a09ff48fa20006dbaba8ee1",
+    "title": "Anguttara Nikaya, Vol. 2 (Fours)",
+    "same_work": true
+   }
+  },
+  {
+   "key": "hegel-1821-grundlinien",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": true,
+   "author": "Hegel",
+   "work": "Grundlinien der Philosophie des Rechts",
+   "also_known_as": [
+    "Elements of the Philosophy of Right",
+    "Philosophy of Right"
+   ],
+   "locator": "§ 162 Anm.",
+   "quote": "worin der Entschluß zur Verehelichung den Anfang macht und die Neigung zur Folge hat, so daß bei der wirklichen Verheiratung nun beides vereinigt ist, kann selbst als der sittlichere Weg angesehen werden",
+   "same_work": [
+    "695435001479a63c1108a7ed",
+    "69ade6e8da45494f1aa6cb7b"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "69ade6e8da45494f1aa6cb7b",
+    "title": "Elements of the Philosophy of Right",
+    "same_work": true
+   }
+  },
+  {
+   "key": "nietzsche-1878-menschliches",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": true,
+   "author": "Nietzsche",
+   "work": "Menschliches, Allzumenschliches",
+   "also_known_as": [
+    "Human, All Too Human"
+   ],
+   "locator": "I § 406, Die Ehe als langes Gespräch",
+   "quote": "glaubst du, dich mit dieser Frau bis in's Alter hinein gut zu unterhalten? Alles Andere in der Ehe ist transitorisch, aber die meiste Zeit des Verkehrs gehört dem Gespräche an",
+   "same_work": [
+    "69aea4da1fd81490b8770880"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "69aea4da1fd81490b8770880",
+    "title": "Human, All Too Human",
+    "same_work": true
+   }
+  },
+  {
+   "key": "ptahhotep-1906-gunn",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": true,
+   "author": "Gunn",
+   "work": "Instruction of Ptah-hotep",
+   "also_known_as": [
+    "Maxims of Ptahhotep"
+   ],
+   "locator": "§21 (Gunn)",
+   "quote": "Gladden her heart during thy lifetime, for she is an estate profitable unto its lord. Be not harsh, for gentleness mastereth her more than strength.",
+   "same_work": [
+    "69af55a3ec9e6c278212d649"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "69af55a3ec9e6c278212d649",
+    "title": "The Instruction of Ptah-hotep and the Instruction of Kegemni",
+    "same_work": true
+   }
+  },
+  {
+   "key": "lucretius-drn-latinlibrary",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": true,
+   "author": "Lucretius",
+   "work": "De rerum natura",
+   "also_known_as": [
+    "On the Nature of Things"
+   ],
+   "locator": "DRN IV.1283",
+   "quote": "consuetudo concinnat amorem",
+   "same_work": [
+    "69af1fab9a8e5f8b4805922b",
+    "69afd0f6a05f2a637ad40751"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "69af1fab9a8e5f8b4805922b",
+    "title": "On the Nature of Things (De Rerum Natura)",
+    "same_work": true
+   }
+  },
+  {
+   "key": "alberti-1960-famiglia",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": true,
+   "author": "Alberti",
+   "work": "Della famiglia",
+   "also_known_as": [
+    "I libri della famiglia",
+    "On the Family"
+   ],
+   "locator": "Libro II, p. 90",
+   "quote": "se la benivolenza cresce per conversazione, con niuna persona manterrai più perpetua familiarità che colla moglie",
+   "same_work": [
+    "6af0d1b3fd19b93650362281"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "6af0d1b3fd19b93650362281",
+    "title": "On the Family",
+    "same_work": true
+   }
+  },
+  {
+   "key": "alberti-1960-famiglia-libro-primo",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": true,
+   "author": "Alberti",
+   "work": "Della famiglia",
+   "also_known_as": [
+    "I libri della famiglia",
+    "On the Family"
+   ],
+   "locator": "Libro I, 1960 ed. p. 44 (Lionardo)",
+   "quote": "stimo a uno padre diligente e desto non sarà questo molto difficile, conoscere a che essercizio e a che laude e’ figliuoli suoi sieno proclivi e disposti",
+   "same_work": [
+    "6af0d1b3fd19b93650362281"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "6af0d1b3fd19b93650362281",
+    "title": "On the Family",
+    "same_work": true
+   }
+  },
+  {
+   "key": "aristotle-ne-bywater-perseus",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": true,
+   "author": "Aristotle",
+   "work": "Ethica Nicomachea",
+   "also_known_as": [
+    "Nicomachean Ethics"
+   ],
+   "locator": "NE VIII.12, 1162a",
+   "quote": "εἴη δ᾽ ἂν καὶ δι᾽ ἀρετήν, εἰ ἐπιεικεῖς εἶεν",
+   "same_work": [
+    "69937727b0a84a5763962fe7",
+    "69d14a981c2a66dc094b4402"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "69937727b0a84a5763962fe7",
+    "title": "Nicomachean Ethics",
+    "same_work": true
+   }
+  },
+  {
+   "key": "aquinas-scg-corpus-thomisticum",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": true,
+   "author": "Thomas Aquinas",
+   "work": "Summa contra gentiles",
+   "also_known_as": [
+    "Summa against the Gentiles",
+    "On the Truth of the Catholic Faith"
+   ],
+   "locator": "SCG III.123 n. 6",
+   "quote": "Amicitia, quanto maior, tanto est firmior et diuturnior. Inter virum autem et uxorem maxima amicitia esse videtur",
+   "same_work": [
+    "69dbcc350f8c5edf20f479e1",
+    "69dbcc370f8c5edf20f47db9-p1"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "69dbcc370f8c5edf20f47db9-p1",
+    "title": "Summa contra Gentiles, or On the Truth of the Catholic Faith",
+    "same_work": true
+   }
+  },
+  {
+   "key": "aristotle-politics-ross-perseus",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": true,
+   "author": "Aristotle",
+   "work": "Politica",
+   "also_known_as": [
+    "Politics"
+   ],
+   "locator": "Pol. I.12, 1259a-b",
+   "quote": "γυναικὸς μὲν πολιτικῶς τέκνων δὲ βασιλικῶς",
+   "same_work": [
+    "6956954d8c9559f6c2db0d05",
+    "6991e1a8339ebc850994a802",
+    "69b220b356715b0e324732e1"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "69b220b356715b0e324732e1",
+    "title": "Works of Aristotle, Vol. 6, Aldine Edition: Nicomachean Ethics, Politi",
+    "same_work": true
+   }
+  },
+  {
+   "key": "poxy-1-91-nursing-receipt",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": true,
+   "author": "Grenfell",
+   "work": "Oxyrhynchus Papyri",
+   "also_known_as": [],
+   "locator": "reading p. 1",
+   "quote": "ἀργυρίου σεβαστοῦ νομίσματος δραχμὰς τετρακοσίας, οὔσας ὑπὲρ τροφείων καὶ ἐλαίου καὶ ἱματισμοῦ καὶ τῆς ἄλλης δαπάνης πάσης ἐτῶν δύο ὧν ἐτρόφευσεν ἡ δούλη μου Σαραπιὰς τὴν θυγατέρα σου Ἑλήνην",
+   "same_work": [
+    "69b823d4116050f3ce4b36a5",
+    "69cf7bb9878f40c5945f1eea"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "69cf7bb9878f40c5945f1eea",
+    "title": "The Oxyrhynchus Papyri, Part 5",
+    "same_work": true
+   }
+  },
+  {
+   "key": "poxy-4-744-hilarion",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": true,
+   "author": "Grenfell",
+   "work": "Oxyrhynchus Papyri",
+   "also_known_as": [],
+   "locator": "reading p. 1",
+   "quote": "ἐὰν ἦν ἄρσενον ἄφες, ἐὰν ἦν θήλεα ἔκβαλε",
+   "same_work": [
+    "69b823d4116050f3ce4b36a5",
+    "69cf7bb9878f40c5945f1eea"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "69cf7bb9878f40c5945f1eea",
+    "title": "The Oxyrhynchus Papyri, Part 5",
+    "same_work": true
+   }
+  },
+  {
+   "key": "plutarch-1914-perrin-cato-maior",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": true,
+   "author": "Plutarch",
+   "work": "Lives",
+   "also_known_as": [
+    "Parallel Lives",
+    "Vitae parallelae",
+    "Cato Maior"
+   ],
+   "locator": "Cato Maior 20.2-3 (Perrin tr.)",
+   "quote": "no business could be so urgent, unless it had a public character, as to prevent him from being present when his wife bathed and swaddled the babe. 3 For the mother nursed it herself",
+   "same_work": [
+    "6993898374305116d72d2060",
+    "69b21f2d4522d8c1db3bde77"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "6993898374305116d72d2060",
+    "title": "Plutarchi Vitae . Ploutarchou Bioi",
+    "same_work": true
+   }
+  },
+  {
+   "key": "hesiod-works-evelyn-white-1914",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": true,
+   "author": "Hesiod",
+   "work": "Works and Days",
+   "also_known_as": [
+    "Opera et dies",
+    "Ἔργα καὶ Ἡμέραι"
+   ],
+   "locator": "WD 699",
+   "quote": "ὥς κ᾽ ἤθεα κεδνὰ διδάξῃς",
+   "same_work": [
+    "69a5e5d31d73f9668388ee75",
+    "69b30116e5d6d64d8e19a7ba",
+    "69b3e5f7304c1c6b3950a907"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "69a5e5d31d73f9668388ee75",
+    "title": "Works and Days with the Commentary of Proclus",
+    "same_work": true
+   }
+  },
+  {
+   "key": "mishnah-sefaria-torat-emet",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": true,
+   "author": null,
+   "work": "Mishnah",
+   "also_known_as": [
+    "Mishna",
+    "משנה"
+   ],
+   "locator": "m. Gittin 9:10",
+   "quote": "אפלו הקדיחה תבשילו",
+   "same_work": [
+    "698255f0c8ae6303bcff9a97",
+    "69920befebe5b0fa6be5d569"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "698255f0c8ae6303bcff9a97",
+    "title": "Part of the Mishnah: Seeds",
+    "same_work": true
+   }
+  },
+  {
+   "key": "erasmus-1550-sherry-de-pueris",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": false,
+   "author": "Erasmus",
+   "work": "De pueris",
+   "also_known_as": [
+    "De pueris statim ac liberaliter instituendis",
+    "On the Education of Children"
+   ],
+   "locator": "Sherry (1550), Lycon's two spurs",
+   "quote": "Licon the philosopher hath shewed .ii. sharpe spurres to quicken vp chyldrens wyttes, shame, and prayse: shame is the feare of a iust reproch, prayse is the norysher of all verteous actes",
+   "same_work": [
+    "6adf061fbf12d2ef205636d9"
+   ],
+   "not_the_work": [
+    "69b6387a1c1c21a3738373af"
+   ],
+   "search_top_2026_12_13": {
+    "book_id": "69b6387a1c1c21a3738373af",
+    "title": "Des. Erasmi Roterodami de duplici copia verborum ac rerum commentarii ",
+    "same_work": false
+   }
+  },
+  {
+   "key": "montaigne-1595-essais-i26",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": false,
+   "author": "Montaigne",
+   "work": "Essais",
+   "also_known_as": [
+    "Essays"
+   ],
+   "locator": "Essais I.26 (Bordeaux copy)",
+   "quote": "je voudrois aussi qu’on fut soigneux de luy choisir un conducteur qui eust plustost la teste bien faicte que bien pleine, et qu’on y requit tous les deux, mais plus les meurs et l’entendement que la science",
+   "same_work": [
+    "69aea42bf7e8488296c57291"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "69aea42bf7e8488296c57291",
+    "title": "Essays",
+    "same_work": true
+   }
+  },
+  {
+   "key": "xenophon-dakyns-memorabilia",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": false,
+   "author": "Xenophon",
+   "work": "Memorabilia",
+   "also_known_as": [
+    "Recollections of Socrates",
+    "Ἀπομνημονεύματα"
+   ],
+   "locator": "Memorabilia II.2.5 (Dakyns tr.)",
+   "quote": "The woman, conceiving, bears her precious burthen with travail and pain, and at the risk of life itself--sharing with that within her womb the food on which she herself is fed",
+   "same_work": [
+    "6a08a3c48fae3d3f19b792aa"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "6a08a3c48fae3d3f19b792aa",
+    "title": "Symposium: Xenophon: Memorabilia, Oeconomicus, Symposium, Apology",
+    "same_work": true
+   }
+  },
+  {
+   "key": "aristotle-politics-jowett-1885",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": false,
+   "author": "Aristotle",
+   "work": "Politics",
+   "also_known_as": [
+    "Politica"
+   ],
+   "locator": "Pol. I.12 (Jowett)",
+   "quote": "The relation of the male to the female is of this kind, but there the inequality is permanent.",
+   "same_work": [
+    "6956954d8c9559f6c2db0d05",
+    "6991e1a8339ebc850994a802",
+    "69b220b356715b0e324732e1"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "69b220b356715b0e324732e1",
+    "title": "Works of Aristotle, Vol. 6, Aldine Edition: Nicomachean Ethics, Politi",
+    "same_work": true
+   }
+  },
+  {
+   "key": "aristotle-1885-jowett-politics",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": false,
+   "author": "Aristotle",
+   "work": "Politics",
+   "also_known_as": [
+    "Politica"
+   ],
+   "locator": "Politics VII.17, 1336a (Jowett tr.)",
+   "quote": "Those are wrong who in their laws attempt to check the loud crying and screaming of children, for these contribute towards their growth, and, in a manner, exercise their bodies",
+   "same_work": [
+    "6956954d8c9559f6c2db0d05",
+    "6991e1a8339ebc850994a802",
+    "69b220b356715b0e324732e1"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "69b220b356715b0e324732e1",
+    "title": "Works of Aristotle, Vol. 6, Aldine Edition: Nicomachean Ethics, Politi",
+    "same_work": true
+   }
+  },
+  {
+   "key": "therigatha-suttacentral",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": false,
+   "author": null,
+   "work": "Therigatha",
+   "also_known_as": [
+    "Therīgāthā",
+    "Psalms of the Sisters",
+    "Verses of the Elder Nuns"
+   ],
+   "locator": "Thig 15.1, verse 22 (Pāli)",
+   "quote": "Dāsīva upaṭṭhahantiṁ, Adūsikaṁ sīlasampannaṁ.",
+   "same_work": [],
+   "not_the_work": [
+    "69b99d401f30176bf4d36e47",
+    "69b99ec16ed9e0490990a6f2"
+   ],
+   "search_top_2026_12_13": {
+    "book_id": "69b99ec16ed9e0490990a6f2",
+    "title": "Paramatthadīpanī: Dhammapāla's Commentary on the Therīgāthā",
+    "same_work": false
+   },
+   "note": "Top book is catalogued \"Psalms of the Sisters\" but its title page is Psalms of the Brethren (Theragatha): a mis-titled record. The real Sisters volume is unpublished with no text."
+  },
+  {
+   "key": "decretales-gregorii-ix-lib-4",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": false,
+   "author": "Gregory IX",
+   "work": "Decretales",
+   "also_known_as": [
+    "Decretals",
+    "Liber Extra"
+   ],
+   "locator": "X 4.1.14",
+   "quote": "Matrimonium autem solo consensu contrahitur",
+   "same_work": [
+    "69b631d81c1c21a37380b2b9",
+    "69b6325d1c1c21a3738100a7"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "69b6325d1c1c21a3738100a7",
+    "title": "Decretals of Gregory IX",
+    "same_work": true
+   }
+  },
+  {
+   "key": "liji-zh-wikisource",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": false,
+   "author": null,
+   "work": "禮記",
+   "also_known_as": [
+    "Book of Rites",
+    "Liji",
+    "礼记"
+   ],
+   "locator": "Liji, Hunyi 昏義, opening",
+   "quote": "昏禮者，將合二姓之好，上以事宗廟，而下以繼後世也，故君子重之。",
+   "same_work": [
+    "6a3c6d6001fe4f593c1ba7a1",
+    "6a3c700f01fe4f593c1d0216",
+    "6a3cbbba87ee3d48c89d0ab2"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "6a3c700f01fe4f593c1d0216",
+    "title": "Collected Explanations on the Book of Rites, juan 6–7 (vol 4)",
+    "same_work": true
+   },
+   "note": "Every held 禮記 prints the text with a commentary (纂言, 注疏, 集說, 大全); each counts as the work, flagged with_commentary."
+  },
+  {
+   "key": "xiaojing-jinwen",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": false,
+   "author": null,
+   "work": "孝經",
+   "also_known_as": [
+    "Classic of Filial Piety",
+    "Xiaojing"
+   ],
+   "locator": "開宗明義章第一",
+   "quote": "夫孝，德之本也，教之所由生也。",
+   "same_work": [
+    "6a3c6ecc01fe4f593c1c6063"
+   ],
+   "not_the_work": [
+    "6a3cc107ec254ff6cae088f3"
+   ],
+   "search_top_2026_12_13": {
+    "book_id": "6a3cc107ec254ff6cae088f3",
+    "title": "Imperially Commissioned Compromises of the Book of Changes, juan 1–2 (",
+    "same_work": false
+   }
+  },
+  {
+   "key": "liqingzhao-jinshilu-houxu-wikisource",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": false,
+   "author": "李清照",
+   "work": "金石錄",
+   "also_known_as": [
+    "Jinshi lu",
+    "Records on Metal and Stone"
+   ],
+   "locator": "Jinshi lu houxu",
+   "quote": "每飯罷，坐歸來堂烹茶，指堆積書史，言某事在某書某卷第幾頁第幾行，以中否角勝負，為飲茶先後",
+   "same_work": [],
+   "not_the_work": [
+    "6a3c735c01fe4f593c1e7ba2"
+   ],
+   "search_top_2026_12_13": {
+    "book_id": "6a3c735c01fe4f593c1e7ba2",
+    "title": "Precious Box of the Stone Canal, juan 16 (vol 12)",
+    "same_work": false
+   },
+   "note": "金石錄 is catalogued under 趙明誠 and is not public; asked under 李清照 (author of its afterword) nothing is returned."
+  },
+  {
+   "key": "poxy-1-119-theon",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": false,
+   "author": "Grenfell",
+   "work": "Oxyrhynchus Papyri",
+   "also_known_as": [],
+   "locator": "reading p. 1",
+   "quote": "ἠ οὐ θέλις ἀπενέκκειν με- τὲ σοῦ εἰς Ἡλεξανδρίαν οὐ μὴ γράψω σε ἐ- πιστολὴν οὔτε λαλῶ σε οὔτε υἱγένω σε,",
+   "same_work": [
+    "69b823d4116050f3ce4b36a5",
+    "69cf7bb9878f40c5945f1eea"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "69cf7bb9878f40c5945f1eea",
+    "title": "The Oxyrhynchus Papyri, Part 5",
+    "same_work": true
+   }
+  },
+  {
+   "key": "marguerite-1559-heptameron",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": false,
+   "author": "Marguerite de Navarre",
+   "work": "Heptameron",
+   "also_known_as": [
+    "L'Heptaméron"
+   ],
+   "locator": "Nouvelle 40, discussion (Parlamente speaking)",
+   "quote": "pour une amour vertueuse & du consentement des parens",
+   "same_work": [
+    "69e3ff5bb142e5dd9d6afe2f"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "69e3ff5bb142e5dd9d6afe2f",
+    "title": "The Heptameron",
+    "same_work": true
+   }
+  },
+  {
+   "key": "rousseau-1762-emile",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": false,
+   "author": "Rousseau",
+   "work": "Emile",
+   "also_known_as": [
+    "Émile, ou De l'éducation",
+    "Emile, or On Education"
+   ],
+   "locator": "livre V, discours du père de Sophie",
+   "quote": "C'est aux époux à s'assortir. Le penchant mutuel doit être leur premier lien",
+   "same_work": [
+    "69aea413f7e8488296c56f0f"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "69aea413f7e8488296c56f0f",
+    "title": "Emile, or On Education",
+    "same_work": true
+   }
+  },
+  {
+   "key": "hammurabi-1903-johns",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": false,
+   "author": "Hammurabi",
+   "work": "Code of Hammurabi",
+   "also_known_as": [
+    "Laws of Hammurabi",
+    "Oldest Code of Laws in the World"
+   ],
+   "locator": "§128 (Johns)",
+   "quote": "If a man has married a wife and has not laid down her bonds, that woman is no wife.",
+   "same_work": [
+    "69920b8ce0a548a13d883c98"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "69920b8ce0a548a13d883c98",
+    "title": "The Code of Hammurabi",
+    "same_work": true
+   }
+  },
+  {
+   "key": "erasmus-1878-colloquies-bailey",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": false,
+   "author": "Erasmus",
+   "work": "Colloquies",
+   "also_known_as": [
+    "Colloquia",
+    "Colloquia familiaria"
+   ],
+   "locator": "The Uneasy Wife, Eulalia speaking; tr. N. Bailey",
+   "quote": "When his Mind is serene; when he's neither in a Passion, nor in the Hippo, nor in Liquor; then being in private, you may kindly advise him, but rather intreat him",
+   "same_work": [
+    "69b21c6c429e087c6f8646f6",
+    "69b637a31c1c21a3738330ae"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "69b637a31c1c21a3738330ae",
+    "title": "Formulae of Familiar Colloquies",
+    "same_work": true
+   }
+  },
+  {
+   "key": "montaigne-1595-essais",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": false,
+   "author": "Montaigne",
+   "work": "Essais",
+   "also_known_as": [
+    "Essays"
+   ],
+   "locator": "Essais III.5, Sur des vers de Virgile",
+   "quote": "Ung bon mariage, s’il en est, refuse la compaignie et conditions de l’amour. Il tache à representer celles de l’amitié.",
+   "same_work": [
+    "69aea42bf7e8488296c57291"
+   ],
+   "not_the_work": [],
+   "search_top_2026_12_13": {
+    "book_id": "69aea42bf7e8488296c57291",
+    "title": "Essays",
+    "same_work": true
+   }
+  },
+  {
+   "key": "pickthall-1930-glorious-koran",
+   "set": "held_with_text",
+   "finder_reached_2026_12_12": false,
+   "author": "Pickthall",
+   "work": "Meaning of the Glorious Koran",
+   "also_known_as": [
+    "Quran",
+    "Koran"
+   ],
+   "locator": "Q 30:21",
+   "quote": "He created for you helpmeets from yourselves that ye might find rest in them, and He ordained between you love and mercy",
+   "same_work": [],
+   "not_the_work": [
+    "6a3e761e28fae891bf27ca8c-p53"
+   ],
+   "search_top_2026_12_13": {
+    "book_id": "6a3e761e28fae891bf27ca8c-p53",
+    "title": "The Path, Vol-II No-3",
+    "same_work": false
+   },
+   "note": "Pickthall's translation is not held (other Quran translations are). The lookup says not held, which is true of the translation; the table counts the work."
+  },
+  {
+   "key": "ghazali-ihya-riyadat-al-nafs",
+   "set": "not_held",
+   "finder_reached_2026_12_12": false,
+   "author": "Ghazali",
+   "work": "Ihya ulum al-din",
+   "also_known_as": [],
+   "locator": "Book 22, riyāḍat al-ṣibyān",
+   "quote": "فلا يستعمل في حضانته وإرضاعه إلا امرأة متدينة تأكل الحلال، فإن اللبن الحاصل من الحرام لا بركة فيه",
+   "expect_verdict": "held_with_text",
+   "search_top_2026_12_13": {
+    "book_id": "69c1b7bf8522835be84491a8-p9",
+    "title": "Iḥyā’ `ulūm al-dīn, volume 1, by Abū Ḥāmid al-Ghazālī (d. 1111)"
+   },
+   "note": "Volume 1 of the Ihya is held with text; the quoted Book 22 is not in it. Right about the work, and the quoted line is correctly not found."
+  },
+  {
+   "key": "kant-1803-paedagogik",
+   "set": "not_held",
+   "finder_reached_2026_12_12": false,
+   "author": "Kant",
+   "work": "Über Pädagogik",
+   "also_known_as": [],
+   "locator": "Abhandlung, Von der physischen Erziehung",
+   "quote": "Es ist der Mutter und dem Kinde am zuträglichsten, wenn die Mutter selbst säuget. Doch finden auch hier im äußersten Falle, wegen kränklicher Umstände, Ausnahmen Statt.",
+   "expect_verdict": "not_held",
+   "search_top_2026_12_13": {
+    "book_id": "69aebd719f50e4af6e1da5ed",
+    "title": "Short Encyclopaedia of Philosophy"
+   }
+  },
+  {
+   "key": "ghazali-ihya-adab-al-nikah",
+   "set": "not_held",
+   "finder_reached_2026_12_12": false,
+   "author": "Ghazali",
+   "work": "Ihya ulum al-din",
+   "also_known_as": [],
+   "locator": "bāb 3, second duty",
+   "quote": "ليس حسن الخلق معها كف الأذى عنها، بل احتمال الأذى منها والحلم عند طيشها وغضبها",
+   "expect_verdict": "held_with_text",
+   "search_top_2026_12_13": {
+    "book_id": "69c1b7bf8522835be84491a8-p9",
+    "title": "Iḥyā’ `ulūm al-dīn, volume 1, by Abū Ḥāmid al-Ghazālī (d. 1111)"
+   },
+   "note": "As above: volume 1 held; Book 12 is not in it."
+  },
+  {
+   "key": "dionysius-1937-cary-roman-antiquities",
+   "set": "not_held",
+   "finder_reached_2026_12_12": false,
+   "author": "Dionysius of Halicarnassus",
+   "work": "Roman Antiquities",
+   "also_known_as": [],
+   "locator": "Ant. Rom. II.26.3 (Cary tr.)",
+   "quote": "they permitted fathers to turn their sons out of doors and to disinherit them, but nothing further",
+   "expect_verdict": "not_held",
+   "search_top_2026_12_13": {
+    "book_id": "69b1865ec4be2cdd0edc61f2-p316",
+    "title": "On the Greek Historians"
+   }
+  },
+  {
+   "key": "mill-1869-subjection",
+   "set": "not_held",
+   "finder_reached_2026_12_12": false,
+   "author": "John Stuart Mill",
+   "work": "The Subjection of Women",
+   "also_known_as": [],
+   "locator": "ch. IV",
+   "quote": "so that each can enjoy the luxury of looking up to the other, and can have alternately the pleasure of leading and of being led in the path of development",
+   "expect_verdict": "not_held",
+   "search_top_2026_12_13": {
+    "book_id": "69aea63c1fd81490b8771532",
+    "title": "On Liberty"
+   }
+  },
+  {
+   "key": "glikl-1910-denkwuerdigkeiten",
+   "set": "not_held",
+   "finder_reached_2026_12_12": false,
+   "author": "Glückel von Hameln",
+   "work": "Denkwürdigkeiten",
+   "also_known_as": [],
+   "locator": "reading p. 1",
+   "quote": "Meine lieben Kinder, ich habe dieses Buch zu schreiben ... angefangen nach dem Tode eures frommen Vaters um meine Seele ein wenig zu beruhigen",
+   "expect_verdict": "held_not_public",
+   "search_top_2026_12_13": {
+    "book_id": "697b0799083a1eb33f8e8112",
+    "title": "Eukleria, or Choosing the Better Part"
+   },
+   "note": "True: an unpublished scan of the Denkwürdigkeiten is held, no text. The table label was wrong."
+  },
+  {
+   "key": "heloise-epistola-prima",
+   "set": "not_held",
+   "finder_reached_2026_12_12": false,
+   "author": "Heloise",
+   "work": "Epistolae",
+   "also_known_as": [],
+   "locator": "Heloysae epistola ad Abelardum",
+   "quote": "Nec se minime venalem estimet esse que libentius ditiori quam pauperi nubit et plus in marito sua quam ipsum concupiscit",
+   "expect_verdict": "not_held",
+   "search_top_2026_12_13": {
+    "book_id": "6a51439216a38f8777102733",
+    "title": "Familiar Letters"
+   }
+  },
+  {
+   "key": "yisajudang-1800-taegyo-singi",
+   "set": "not_held",
+   "finder_reached_2026_12_12": false,
+   "author": "Yi Sajudang",
+   "work": "Taegyo singi",
+   "also_known_as": [],
+   "locator": "第一章",
+   "quote": "善毉者治於未病善斆者斆於未生故師敎十年未若母十月之育母育十月未若父一日之生",
+   "expect_verdict": "not_held",
+   "search_top_2026_12_13": {
+    "book_id": "6990673a249ce014347d36f6-p5",
+    "title": "One Hundred Aphorisms of Sage Uromarishi"
+   }
+  },
+  {
+   "key": "gaius-institutiones-1-latinlibrary",
+   "set": "not_held",
+   "finder_reached_2026_12_12": false,
+   "author": "Gaius",
+   "work": "Institutiones",
+   "also_known_as": [],
+   "locator": "Inst. I.55",
+   "quote": "Item in potestate nostra sunt liberi nostri, quos iustis nuptiis procreavimus. Quod ius proprium civium Romanorum est",
+   "expect_verdict": "held_not_public",
+   "search_top_2026_12_13": {
+    "book_id": "69b631401c1c21a373805f27",
+    "title": "[Iustiniani Institutiones]"
+   },
+   "note": "FALSE: the unpublished record is Justinian's Institutiones catalogued under the author Gaius. A catalogue error; counted, never shown."
+  },
+  {
+   "key": "mill-1851-statement-on-marriage",
+   "set": "not_held",
+   "finder_reached_2026_12_12": false,
+   "author": "John Stuart Mill",
+   "work": "Statement on Marriage",
+   "also_known_as": [],
+   "locator": "Letters, ed. Elliot (1910), vol. 1, pp. 158-159",
+   "quote": "it confers upon one of the parties to the contract, legal power and control over the person, property, and freedom of action of the other party",
+   "expect_verdict": "not_held",
+   "search_top_2026_12_13": {
+    "book_id": "69c1baa88522835be8459b6b",
+    "title": "Ketubah (Hebrew MS 45)"
+   }
+  },
+  {
+   "key": "spencer-1861-education",
+   "set": "not_held",
+   "finder_reached_2026_12_12": false,
+   "author": "Herbert Spencer",
+   "work": "Education: Intellectual, Moral, and Physical",
+   "also_known_as": [],
+   "locator": "ch. III, Moral Education",
+   "quote": "The labour of putting things in order is the true consequence of having put them in disorder.",
+   "expect_verdict": "not_held",
+   "search_top_2026_12_13": {
+    "book_id": "6adc12f0dc1f42f818f61df8",
+    "title": "Essays: Scientific, Political, and Speculative"
+   }
+  },
+  {
+   "key": "winslow-1894-diary",
+   "set": "not_held",
+   "finder_reached_2026_12_12": false,
+   "author": "Winslow",
+   "work": "Diary of Anna Green Winslow",
+   "also_known_as": [],
+   "locator": "reading p. 4",
+   "quote": "I am told my Papa has not mention'd me in this Letter, Out of sight, out of mind.",
+   "expect_verdict": "not_held",
+   "search_top_2026_12_13": {
+    "book_id": "6b08770fccdd59a8b2c97c14",
+    "title": "Familiar Letters of John Adams and His Wife Abigail Adams, During the "
+   }
+  },
+  {
+   "key": "chrysostom-1889-ephesians-hom21",
+   "set": "not_held",
+   "finder_reached_2026_12_12": false,
+   "author": "Chrysostom",
+   "work": "Homilies on Ephesians",
+   "also_known_as": [],
+   "locator": "Hom. 21 on Ephesians",
+   "quote": "Never say, this is the business of monks. Am I making a monk of him? No. There is no need he should become a monk. Why be so afraid of a thing so replete with so much advantage? Make him a Christian.",
+   "expect_verdict": "not_held",
+   "search_top_2026_12_13": {
+    "book_id": "69bfcdb78ab50eb88e8c838e",
+    "title": "Bodleian Library MS. Holkham gr. 34"
+   }
+  },
+  {
+   "key": "abutsu-1279-izayoi-nikki",
+   "set": "not_held",
+   "finder_reached_2026_12_12": false,
+   "author": "Abutsu",
+   "work": "Izayoi nikki",
+   "also_known_as": [],
+   "locator": "reading p. 1",
+   "quote": "惜しからぬ身ひとつは、やすく思ひすつれども、子を思ふ心のやみはなほ忍びかたく",
+   "expect_verdict": "not_held",
+   "search_top_2026_12_13": {
+    "book_id": "69dfede58d34461cbe7f4dde",
+    "title": "The Tale of Genji Illustrated, Vol. 3"
+   }
+  },
+  {
+   "key": "luther-1921-bente-large-catechism",
+   "set": "not_held",
+   "finder_reached_2026_12_12": false,
+   "author": "Luther",
+   "work": "Large Catechism",
+   "also_known_as": [],
+   "locator": "Large Catechism (1529), Fourth Commandment, Bente and Dau translation (1921)",
+   "quote": "all live on as though God gave us children for our pleasure or amusement",
+   "expect_verdict": "not_held",
+   "search_top_2026_12_13": {
+    "book_id": "697a3055d1756edbe38da50a-p463",
+    "title": "The Book of Concord"
+   }
+  },
+  {
+   "key": "dn31-singalovada-pali",
+   "set": "not_held",
+   "finder_reached_2026_12_12": false,
+   "author": null,
+   "work": "Sigalovada Sutta",
+   "also_known_as": [],
+   "locator": "DN 31, 28.4",
+   "quote": "Pāpā nivārenti, kalyāṇe nivesenti, sippaṁ sikkhāpenti, patirūpena dārena saṁyojenti, samaye dāyajjaṁ niyyādenti.",
+   "expect_verdict": "not_held",
+   "search_top_2026_12_13": {
+    "book_id": "69b99d043a4a443c39c00775",
+    "title": "The Connected Discourses of the Buddha, Part I"
+   }
+  },
+  {
+   "key": "zuozhuan-zh-wikisource",
+   "set": "not_held",
+   "finder_reached_2026_12_12": false,
+   "author": null,
+   "work": "左傳",
+   "also_known_as": [],
+   "locator": "Zuozhuan, Xi 33",
+   "quote": "敬，相待如賓",
+   "expect_verdict": "related_only",
+   "search_top_2026_12_13": {
+    "book_id": "6a3c6ebe01fe4f593c1c58c3",
+    "title": "Appended Notes to the Zuo Commentary, juan 1–3 (vol 1)"
+   },
+   "note": "Only works about the Zuozhuan are held; they are listed as related, not as the work."
+  },
+  {
+   "key": "christine-autres-balades-xxvi",
+   "set": "not_held",
+   "finder_reached_2026_12_12": false,
+   "author": "Christine de Pizan",
+   "work": "Autres balades",
+   "also_known_as": [],
+   "locator": "Autres balades XXVI, vv. 1-4",
+   "quote": "Doulce chose est que mariage, Je le puis bien par moy prouver, Voire a qui mary bon et sage A, comme Dieu m’a fait trouver.",
+   "expect_verdict": "not_held",
+   "search_top_2026_12_13": {
+    "book_id": "6ac507004ba7223afefd78f4-p37",
+    "title": "Ovid's Art of Love, Translated into French"
+   }
+  },
+  {
+   "key": "schlegel-1798-athenaeum-fragmente",
+   "set": "not_held",
+   "finder_reached_2026_12_12": false,
+   "author": "Schlegel",
+   "work": "Athenaeum",
+   "also_known_as": [],
+   "locator": "Fragment 34",
+   "quote": "Fast alle Ehen sind nur Konkubinate, Ehen an der linken Hand, oder vielmehr provisorische Versuche, und entfernte Annäherungen zu einer wirklichen Ehe",
+   "expect_verdict": "held_not_public",
+   "search_top_2026_12_13": {
+    "book_id": "69af48372a821385be0620a6-p63",
+    "title": "Introduction to Philosophy"
+   },
+   "note": "True of the journal: vol. 3 (1800) is held unpublished; the Fragmente are in vol. 1, which is not held."
+  },
+  {
+   "key": "key-1909-century-of-the-child",
+   "set": "not_held",
+   "finder_reached_2026_12_12": false,
+   "author": "Ellen Key",
+   "work": "The Century of the Child",
+   "also_known_as": [],
+   "locator": "ch. III, Education",
+   "quote": "Try to leave the child in peace; interfere directly as seldom as possible; keep away all crude and impure impressions; but give all your care and energy to see that personality, life itself, reality in its simplicity and in its nakedness, shall all be means of training the child.",
+   "expect_verdict": "not_held",
+   "search_top_2026_12_13": {
+    "book_id": "6ab233dd4ac37d55a213958d-p141",
+    "title": "The laws of health and prosperity and how to apply them;"
+   }
+  },
+  {
+   "key": "rilke-1904-brief-7",
+   "set": "not_held",
+   "finder_reached_2026_12_12": false,
+   "author": "Rilke",
+   "work": "Briefe an einen jungen Dichter",
+   "also_known_as": [],
+   "locator": "Brief vom 14. Mai 1904",
+   "quote": "daß zwei Einsamkeiten einander schützen, grenzen und grüßen",
+   "expect_verdict": "not_held",
+   "search_top_2026_12_13": {
+    "book_id": "69af48372a821385be0620a6-p8",
+    "title": "Introduction to Philosophy"
+   }
+  },
+  {
+   "key": "fleming-1934-journals",
+   "set": "not_held",
+   "finder_reached_2026_12_12": false,
+   "author": "Marjory Fleming",
+   "work": "Journals",
+   "also_known_as": [],
+   "locator": "reading p. 2",
+   "quote": "but alas, I owe Isabella 4 pence; for I am finned 2 pence whenever I bite my nails Isa is teaching me",
+   "expect_verdict": "not_held",
+   "search_top_2026_12_13": {
+    "book_id": "6a4a1f6afd99a02b936ff149-p443",
+    "title": "The Works of Thomas Jefferson (Federal Edition, Ford), Vol. 8"
+   }
+  },
+  {
+   "key": "dhuoda-1887-manuel",
+   "set": "not_held",
+   "finder_reached_2026_12_12": false,
+   "author": "Dhuoda",
+   "work": "Manuel",
+   "also_known_as": [],
+   "locator": "reading p. 1",
+   "quote": "a te elongatam conspiciens",
+   "expect_verdict": "held_not_public",
+   "search_top_2026_12_13": {
+    "book_id": "69f33489876dd827cbc4d064-p17",
+    "title": "De morbius et officys vivendi"
+   },
+   "note": "True: \"Le manuel de Dhuoda\" is held unpublished, no text. The table label was wrong."
+  },
+  {
+   "key": "chrysostom-npnf-hom20-ephesians",
+   "set": "not_held",
+   "finder_reached_2026_12_12": false,
+   "author": "Chrysostom",
+   "work": "Homilies on Ephesians",
+   "also_known_as": [],
+   "locator": "Hom. 20 on Ephesians (advice to the husband)",
+   "quote": "And above all banish this notion from her soul, of mine and yours",
+   "expect_verdict": "not_held",
+   "search_top_2026_12_13": {
+    "book_id": "69bfcdb78ab50eb88e8c838e",
+    "title": "Bodleian Library MS. Holkham gr. 34"
+   }
+  },
+  {
+   "key": "tirmidhi-jami-3895",
+   "set": "not_held",
+   "finder_reached_2026_12_12": false,
+   "author": "Tirmidhi",
+   "work": "Jami",
+   "also_known_as": [],
+   "locator": "Jāmiʿ al-Tirmidhī, no. 3895",
+   "quote": "خَيْرُكُمْ خَيْرُكُمْ لأَهْلِهِ وَأَنَا خَيْرُكُمْ لأَهْلِي",
+   "expect_verdict": "not_held",
+   "search_top_2026_12_13": {
+    "book_id": "6a2032f518654bf8e1903e92",
+    "title": "Kitab al-Shama'il"
+   }
+  },
+  {
+   "key": "menagier-de-paris-pichon",
+   "set": "not_held",
+   "finder_reached_2026_12_12": false,
+   "author": null,
+   "work": "Le Ménagier de Paris",
+   "also_known_as": [],
+   "locator": "Prologue",
+   "quote": "je ne vous voulsisse mie laidement corrigier devant la gent estrange ne devant nostre gent aussy, mais vous corrigasse chascune nuit ou de jour en jour en nostre chambre",
+   "expect_verdict": "not_held",
+   "search_top_2026_12_13": {
+    "book_id": "6ac511f64ba7223afe05b310",
+    "title": "The Cook"
+   }
+  },
+  {
+   "key": "fukuzawa-1899-shin-onna-daigaku",
+   "set": "not_held",
+   "finder_reached_2026_12_12": false,
+   "author": "Fukuzawa",
+   "work": "Shin onna daigaku",
+   "also_known_as": [],
+   "locator": "新女大学",
+   "quote": "父母は唯発案者にして決議者に非ず",
+   "expect_verdict": "not_held",
+   "search_top_2026_12_13": {
+    "book_id": "69907c965f855ec553e764bc-p514",
+    "title": "Things Japanese"
+   }
+  },
+  {
+   "key": "tan-1897-renxue",
+   "set": "not_held",
+   "finder_reached_2026_12_12": false,
+   "author": "譚嗣同",
+   "work": "仁學",
+   "also_known_as": [],
+   "locator": "仁學 三十八",
+   "quote": "五倫中於人生最無弊而有益，無纖毫之苦，有淡水之樂，其惟朋友乎",
+   "expect_verdict": "not_held",
+   "search_top_2026_12_13": {
+    "book_id": "6a3c6cf701fe4f593c1b6a2f",
+    "title": "Record of the Sprouts of Benevolence, juan 1–2 (vol 1)"
+   }
+  },
+  {
+   "key": "shenfu-fusheng-liuji-wikisource",
+   "set": "not_held",
+   "finder_reached_2026_12_12": false,
+   "author": "沈復",
+   "work": "浮生六記",
+   "also_known_as": [],
+   "locator": "Fusheng liuji, juan 1 閨房記樂",
+   "quote": "鴻案相莊廿有三年，年愈久而情愈密。",
+   "expect_verdict": "not_held",
+   "search_top_2026_12_13": {
+    "book_id": "69e7268ca409200ea79ef73b",
+    "title": "Strange Tales from a Chinese Studio, Vol. 1"
+   }
+  },
+  {
+   "key": "shen-yixiu-liyuji",
+   "set": "not_held",
+   "finder_reached_2026_12_12": false,
+   "author": "沈宜修",
+   "work": "鸝吹集",
+   "also_known_as": [],
+   "locator": "reading p. 1",
+   "quote": "萱草助人愁，空喚忘憂錯。",
+   "expect_verdict": "not_held",
+   "search_top_2026_12_13": {
+    "book_id": "6a3c685aaf3c49b59c5d84b9",
+    "title": "Great Records of Guancheng, juan 1 (vol 1)"
+   }
+  },
+  {
+   "key": "hyegyong-hanjungnok",
+   "set": "not_held",
+   "finder_reached_2026_12_12": false,
+   "author": "Hyegyong",
+   "work": "Hanjungnok",
+   "also_known_as": [],
+   "locator": "reading p. 32",
+   "quote": "사ᄅᆞᆷ마다 ᄉᆡᆼᄌᆞᄅᆞᆯ 깃거ᄒᆞᄃᆡ 우리집 졍니ᄂᆞᆫ ᄉᆡᆼ녀ᄒᆞ믈 요ᄒᆡᆼ이 너겨 합가의 깃브므로 일홈을 주시니",
+   "expect_verdict": "not_held",
+   "search_top_2026_12_13": {
+    "book_id": "6a08fd545271a4d704d309ba",
+    "title": "Memoirs of Crown Princess Hyegyong"
+   },
+   "note": "FALSE NEGATIVE without the English title: the Memoirs of Lady Hyegyong are held. The answer lists them under by_same_author; asked with also_known_as it is found."
+  },
+  {
+   "key": "rassundari-1876-amar-jiban",
+   "set": "not_held",
+   "finder_reached_2026_12_12": false,
+   "author": "Rassundari Devi",
+   "work": "Amar Jiban",
+   "also_known_as": [],
+   "locator": "reading p. 4",
+   "quote": "দে সামান্য বিপদ নহে, যাহার নাম পুভ্র-শোক | সেই শোকসিন্ধু মধ্যে যেন একঘার তরঙ্গে পড়িয়া পুনর্ববার ভাসিয়৷ উঠিতেছি,",
+   "expect_verdict": "not_held",
+   "search_top_2026_12_13": {
+    "book_id": "6a410d9e1a801ceb22163d96",
+    "title": "Bhaiṣajyaratnāvalī"
+   }
+  },
+  {
+   "key": "michitsuna-haha-kagero-nikki",
+   "set": "not_held",
+   "finder_reached_2026_12_12": false,
+   "author": "Michitsuna no haha",
+   "work": "Kagero nikki",
+   "also_known_as": [],
+   "locator": "reading p. 4",
+   "quote": "唯この一人ある人いかゞせむとばかり思ひつゞくるにぞ淚せきあへぬ",
+   "expect_verdict": "not_held",
+   "search_top_2026_12_13": {
+    "book_id": "69e014dc27a1381d255992e3-p6",
+    "title": "The Tale of Genji, Vol. 2"
+   }
+  },
+  {
+   "key": "fenelon-1687-education-filles",
+   "set": "not_held",
+   "finder_reached_2026_12_12": false,
+   "author": "Fenelon",
+   "work": "De l'education des filles",
+   "also_known_as": [],
+   "locator": null,
+   "quote": null,
+   "expect_verdict": "not_held",
+   "search_top_2026_12_13": {
+    "book_id": "69b51ed3c35d928cea4efbf0-p111",
+    "title": "Catalogue of an Amateur's Library"
+   }
+  }
+ ]
+}

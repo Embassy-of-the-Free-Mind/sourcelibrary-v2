@@ -297,6 +297,51 @@ describe('proxy() refuses blocked networks on every host', () => {
  * silently repointed a page-crawler at production. These pin both halves — the
  * library leaves, the operational probes stay.
  */
+/**
+ * The production-branch alias is production outside Cloudflare, and Vercel
+ * Deployment Protection does not cover it. Under the preview policy it served
+ * /api/pages/batch and /api/mcp to anonymous callers, including a browser
+ * string the edge blocks (#1470 round 4, 2026-12-08). It gets the bare alias's
+ * policy: the reader surface and the text doors leave for the canonical domain.
+ */
+describe('production-branch (release) alias', () => {
+  const RELEASE = 'https://sourcelibrary-v2-git-release-dereklomas-projects.vercel.app';
+
+  it.each(['/api/pages/batch', '/api/pages/abc123', '/api/mcp', '/api/search?q=x', '/book/some-slug/read', '/api/review/book-run'])(
+    '308s %s to sourcelibrary.org', async (path) => {
+      const res = await proxy(req(`${RELEASE}${path}`));
+      expect(res?.status).toBe(308);
+      expect(res?.headers.get('location')).toBe(`https://sourcelibrary.org${path}`);
+    });
+
+  it('keeps the health probe', async () => {
+    const res = await proxy(req(`${RELEASE}/api/health`));
+    expect(res?.status).not.toBe(308);
+  });
+
+  it.each([RELEASE, 'https://sourcelibrary-v2.vercel.app'])(
+    'a forged partner Origin does not pass /api/books/* through the embed-CORS branch on %s', async (host) => {
+      // The CORS branch passes /api/books on an allowlisted Origin, and it used to
+      // run BEFORE the alias redirect: Origin alone read book text off both hosts.
+      const prev = process.env.EMBED_ALLOWED_ORIGINS;
+      process.env.EMBED_ALLOWED_ORIGINS = 'partner.example.org';
+      try {
+        for (const p of ['/api/books/abc123/text', '/api/books/abc123/pages', '/api/books/abc123/download']) {
+          const res = await proxy(req(`${host}${p}`, { origin: 'https://partner.example.org', 'user-agent': 'Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0' }));
+          expect(res?.status, p).toBe(308);
+          expect(res?.headers.get('location'), p).toBe(`https://sourcelibrary.org${p}`);
+        }
+      } finally {
+        if (prev === undefined) delete process.env.EMBED_ALLOWED_ORIGINS; else process.env.EMBED_ALLOWED_ORIGINS = prev;
+      }
+    });
+
+  it('leaves other branch previews on the preview policy', async () => {
+    const res = await proxy(req('https://sourcelibrary-v2-git-some-feature-dereklomas-projects.vercel.app/collections/hermetica'));
+    expect(res?.status).not.toBe(308);
+  });
+});
+
 describe('bare Vercel production alias', () => {
   const DEPLOY_HOST = 'https://sourcelibrary-v2.vercel.app';
 

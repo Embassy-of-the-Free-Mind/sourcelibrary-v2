@@ -1,0 +1,25 @@
+{
+ "page_id": "6a9f3fc583c3b522416e61ba",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16408,
+ "image_bytes": 1899187,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Spanish</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>252</page-num>\n\n252\n\nlas hojas, y sí alguno le quedó algun pedazo de flecha en el cuerpo, ó tropezando se le quedó algun pedazo de astilla en el pie, alguna espina ó hueso, poniéndolo allí lo saca, y tambien sana las llagas ó cortaduras que se han apostemado; en toda parte se hace este árbol, en los llanos, en los tlapan-cos, y en los montes.\n\nHay otra yerba medicinal que se llama *toton-caxihuitl*, tiene las hojas redondas y muy verdes; no es parrada sino altilla: con las hojas y raíz molida se sanan las apostemas como diviesos é incordios, poniendo los polvos mezclados con agua, encima de la apostema, con esto algunas se abren, y otras se resuelven: hácese esta yerba en los montes.\n\nHay otra raíz medicinal que se llama *huey-patli*, son estas raíces redondas como turmas de tierra, están trabadas unas con otras, tienen las hojas redondas y puntiagudas, y no son de provecho. Estas raíces molidas y bebidas con agua, aprovechan á los que tienen estragada la digestion, y los niños que tienen cámaras, bebiendo un poco de ella con agua, sanan; hácese por los campos y páramos.\n\nHay otra yerba medicinal que se llama *yxia-iaoal*, es algo quemosa, tiene las hojas redondillas y verdes, la raíz negrestina, quita el demasiado calor bebida con agua, y purifica la orina: con las hojas de ésta yerba molidas, puestas sobre la cabeza á los niños, quítaseles la sarna de ella, y tambien las cámaras y el calor demasiado. Muélese la raíz con la hoja de la yerba *celoquiltic*, y es buena para los que tienen restriñida la cámara, y luego la hace: hállase en riscos y peñas.\n\nHay otra yerba medicinal, que se llama *eclo-quiltic*, tiene las ramas altas y delgadas: las hojas molidas y bebidas, ayudan á la digestion, y refrescan y provocan la orina; hácese en las montañas.\n\nHay otra muy medicinal que se llama *tocan-*\n\n<vocab>medicina, botánica, totoncaxihuitl, hueypatli, yxiaiaoal, celoquiltic, ecloquiltic, tocan</vocab>\n<<<END>>>",
+   "input_tokens": 5215,
+   "output_tokens": 607,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00221425,
+   "secs": 3.705,
+   "unwrap_problem": null
+  }
+ ]
+}

@@ -21,7 +21,7 @@ import { withMongo } from '../lib/mongo.mjs';
 import { computeReadingDepth, computeMemberReadingDepth } from '../lib/reading-depth.mjs';
 import { activePoolFingerprints, excludePoolFilter, poolWindowFilter } from '../lib/suspected-pool.mjs';
 import {
-  CRAWLER_UA, EXTERNAL_REF, LIKELY_HUMAN_METHOD, OWN_TOOL_UA, PHONE_UA, fingerprintSignals, isLikely, likelyHumanDailyChunked, likelyHumanTotal, median, mergeDaily,
+  CRAWLER_UA, DESKTOP_LINUX_UA, EXTERNAL_REF, LIKELY_HUMAN_METHOD, OWN_TOOL_UA, PHONE_UA, fingerprintSignals, isLikely, likelyHumanDailyChunked, likelyHumanTotal, median, mergeDaily,
 } from '../lib/likely-human.mjs';
 import { createSourceTally, UTM_SINCE } from '../lib/pageview-source.mjs';
 import { createStandardTally, bookResolver, KEY_EVENTS } from '../lib/standard-metrics.mjs';
@@ -89,7 +89,7 @@ function classifyPath(raw) {
 const READER_PAGE = {
   $or: [
     { userAgent: { $regex: PHONE_UA } },
-    { $and: [{ referrer: { $regex: EXTERNAL_REF } }, { userAgent: { $not: /X11; Linux/ } }] },
+    { $and: [{ referrer: { $regex: EXTERNAL_REF } }, { userAgent: { $not: new RegExp(DESKTOP_LINUX_UA) } }] },
   ],
 };
 const READER_PAGES_METHOD = 'reader-pageviews-v2';
@@ -255,7 +255,7 @@ await withMongo(async (db) => {
   const geoFrom = new Date(Math.max(+d30, +GEO_RELIABLE_FROM));
   const geo30 = await geoByCountry(geoFrom);
   const geo = {
-    windowDays: 30, since: geoFrom.toISOString(), method: 'likely-human-v1',
+    windowDays: 30, since: geoFrom.toISOString(), method: LIKELY_HUMAN_METHOD,
     countries: geo30,
   };
   // A day that started before the fix would mix edge and reader countries: skip it.

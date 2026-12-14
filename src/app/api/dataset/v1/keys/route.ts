@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/lib/auth';
-import { acceptApiTerms, generateApiKey, listApiKeys, revokeApiKey } from '@/lib/dataset/api-keys';
+import { acceptApiTerms, freeKeyRefusal, generateApiKey, listApiKeys, revokeApiKey } from '@/lib/dataset/api-keys';
 import { DatasetTier, DATASET_TIERS } from '@/lib/dataset/types';
 import { API_TERMS_URL, API_TERMS_VERSION, API_TERMS_DEADLINE, keyHasCurrentTerms } from '@/lib/api-terms-version';
 
@@ -54,14 +54,11 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Invalid tier' }, { status: 400 });
   }
 
-  // One active free key per account: the daily page cap is per key, so unlimited
-  // self-serve keys would be an uncapped bulk route around it.
-  const existing = await listApiKeys(session.user.id);
-  if (existing.some((k) => k.tier === 'explorer' && k.status === 'active')) {
-    return NextResponse.json(
-      { error: 'This account already has a free key. Revoke it to make a new one, or write to team@sourcelibrary.org if you need more.' },
-      { status: 409 },
-    );
+  // One active free key per account, and none while the account holds a suspended one.
+  const refusal = freeKeyRefusal(await listApiKeys(session.user.id));
+  if (refusal) {
+    const { status, ...body } = refusal;
+    return NextResponse.json(body, { status });
   }
 
   const { key, doc } = await generateApiKey(session.user.id, tier, name, { termsVersion: API_TERMS_VERSION });

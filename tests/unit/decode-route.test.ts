@@ -10,6 +10,8 @@ vi.mock('@/lib/rate-limit', () => ({
   checkRateLimitShared: (...a: unknown[]) => limiter(...(a as [])),
   getClientIp: () => '203.0.113.9',
 }));
+// Anonymous caller: the staff-only passage match (#2208) must not appear.
+vi.mock('@/lib/auth', () => ({ auth: async () => null, ROLE_LEVEL: { reader: 0, contributor: 1, editor: 2, admin: 3, superadmin: 4 } }));
 vi.mock('@/lib/mongodb', () => ({
   getReadDb: async () => ({
     collection: () => ({

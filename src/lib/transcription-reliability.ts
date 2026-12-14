@@ -112,11 +112,13 @@ export function transcriptionReliability(
   const corrected =
     page?.ocr?.model !== YIGDZIN_MODEL && (draftModel(page?.ocr) === YIGDZIN_MODEL || correctionPrompt);
   if (page?.ocr?.model === YIGDZIN_MODEL || corrected) {
+    // Where we hold no reference to measure against, there is nothing specific to say: a bare "accuracy unknown,
+    // check the scan" is a generic caveat, and those are cut from reading surfaces (Derek 2026-12-09, #2095).
+    if (!KANGYUR_TITLE.test(book?.title ?? '')) return null;
     // Measured 2026-09-30 and replicated 2026-10-01 (n = 100, no shared pages):
     // median syllable identity 0.947 against the Derge Kangyur e-text, chance
     // 0.25; about 5% of two-leaf pages drop the lower leaf's first line.
     // scripts/eval/experiments/2026-10-01-kangyur-ocr-accuracy-confirmatory-redraw-4523.md
-    const measured = KANGYUR_TITLE.test(book?.title ?? '');
     // The corrected wording rests on the whole-volume check of 960 Neyphug
     // rGyud Tsha leaves against Derge: mean identity 0.937 draft → 0.943
     // corrected (#6740, job tib-flash-correct-vol1-6740). The correction moves
@@ -127,19 +129,13 @@ export function transcriptionReliability(
         'that reading against the image. '
       : 'This transcription was made by machine, by BDRC’s Yigdzin, an OCR ' +
         'model built for Tibetan manuscripts. ';
-    const tail = 'The English is an AI translation made from it. Check the scan before quoting either.';
+    const tail = 'The English is translated from it. Check the scan before quoting either.';
     return {
       level: 'caution',
-      message: measured
-        ? made + 'It reads well but has not been checked by a person: on about ' +
-          'one page in twenty a line is dropped where two leaves meet. ' + tail
-        : made + 'We hold no typed edition of this text to measure it against, ' +
-          'so its accuracy here is unknown. ' + tail,
-      evidence: measured
-        ? 'Measured on 100 sampled Kangyur folios against the Derge edition: a ' +
-          'median 95% of syllables agree, where chance is 25%.'
-        : 'Where we can measure it, on Kangyur folios, a median 95% of syllables ' +
-          'agree with the Derge edition.',
+      message: made + 'It reads well but has not been checked by a person: on about ' +
+        'one page in twenty a line is dropped where two leaves meet. ' + tail,
+      evidence: 'Measured on 100 sampled Kangyur folios against the Derge edition: a ' +
+        'median 95% of syllables agree, where chance is 25%.',
     };
   }
   return {

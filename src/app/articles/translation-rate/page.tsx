@@ -7,13 +7,13 @@ export const metadata: Metadata = withArticleMeta('translation-rate', {
   title: 'How Many Renaissance Books Get Translated Each Year? - Articles - Source Library',
   description: 'We queried 23,700+ records from the UNESCO Index Translationum, Library of Congress, and 20+ other translation catalogs to measure the annual rate of new English translations of early modern texts. The answer is smaller than anyone guesses.',
   openGraph: {
-    images: [{ url: 'https://images.sourcelibrary.org/archived/69528b19ab34727b1f04f2fe/8.jpg', alt: 'Arts and Crafts frontispiece from the Book of Divine Consolation of Angela of Foligno, 1909' }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/69528b19ab34727b1f04f2fe/0008.jpg', alt: 'Arts and Crafts frontispiece from the Book of Divine Consolation of Angela of Foligno, 1909' }],
     title: 'How Many Renaissance Books Get Translated Each Year?',
     description: 'We queried 13,862 records from the UNESCO Index Translationum and 11 other translation catalogs. The answer is smaller than anyone guesses.',
   },
   twitter: {
     card: 'summary_large_image',
-    images: [{ url: 'https://images.sourcelibrary.org/archived/69528b19ab34727b1f04f2fe/8.jpg', alt: 'Arts and Crafts frontispiece from the Book of Divine Consolation of Angela of Foligno, 1909' }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/69528b19ab34727b1f04f2fe/0008.jpg', alt: 'Arts and Crafts frontispiece from the Book of Divine Consolation of Angela of Foligno, 1909' }],
   },
   alternates: {
     canonical: '/articles/translation-rate',
@@ -27,7 +27,7 @@ export default function TranslationRatePage() {
         <ContentHeader feature headerVariant="dark"
           title="How Many Renaissance Books Get Translated Each Year?"
           subtitle="We counted."
-          image="https://images.sourcelibrary.org/archived/69528b19ab34727b1f04f2fe/8.jpg"
+          image="https://images.sourcelibrary.org/pages/69528b19ab34727b1f04f2fe/0008.jpg"
           imageAlt="Arts and Crafts frontispiece from the Book of Divine Consolation of Angela of Foligno, 1909"
         >
           <p className="text-stone-400 text-sm mt-4">21 March 2026 &middot; 10 min read</p>
@@ -268,7 +268,7 @@ export default function TranslationRatePage() {
           </h2>
 
           <p className="text-secondary leading-relaxed mb-6 font-body">
-            Source Library has produced AI translations of approximately 3,800 books in its
+            Source Library has translated approximately 3,800 books in its
             first year of operation. Not all of these are Renaissance texts, and not all are
             first translations. But the order of magnitude is clear: in one year, one project,
             running AI translation on digitized scans, has produced roughly <strong>25&ndash;100

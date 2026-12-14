@@ -117,7 +117,8 @@ describe('/search/text', () => {
   it('says what kind of words each snippet is', async () => {
     const html = await (await call('archeus')).text();
     expect(html).toContain('AI description, not the author’s words');
-    expect(html).toContain('machine translation');
+    expect(html).toContain('Source Library translation');
+    expect(html).not.toMatch(/machine translation/i);
   });
 
   it('is not indexed or cached', async () => {

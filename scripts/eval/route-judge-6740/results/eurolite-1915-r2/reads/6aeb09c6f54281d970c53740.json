@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb09c6f54281d970c53740",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16198,
+ "image_bytes": 1497558,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Latin</language>\n<script>printed</script>\n<page-type>text</page-type>\n<header>qua niueris fidem sume</header>\n<sig>F</sig>\n\nNam causis legitimo iudicio non disceptatis, ad neces op-\npidanos rapiunt : & ad multa alia crudelitate sua abutun-\ntur. Accidit autem, vt in contraria scinderentur studia\nCleochares & Seleucus.\nIlle enim persistendum in bello, hic trucidatis Sinopen-\nsibus vniuersis vrbem Romanis, magnificæ remunerationis\npacto tradendam, censebat. Atqui neutra sententiarum\ncomprobata , quicquid possidebant nauibus onerarijs in-\ngestum ad Macharem filium Mithridatis, tum temporis in\nColchide agentem, dimittunt.\nSVB idem tempus Lucullus Romanorum imperator\nad vrbem accedens valido eam nixu oppugnat.\nCum Machares etiam amicitiæ & societatis foedus perle-\ngationem petit. Is igitur petitione benignè admissa:\nfœdus pro firmo se habiturum respondit , si nullos Sino-\npensium commeatu iuuet.\nTum is non solum imperata facit, sed etiam destinata\nMithridaticis ad Lucullum deferenda curauit.\nHæc vbi Cleocharis factio videt, spem omnem abijci-\nunt, magnisq; in naues opibus congestis , & vrbe ad dire-\nptionem militibus concessa ( sub noctem ista fiebant ) na-\nuigijs ad interiora Ponti , quæ à Sanegibus & Lazis inco-\nluntur, aufugiunt, cum reliquam à terga classem incendi-\nssent. Excitata igitur flamma , quid actum sit, Lucullus\nanimaduertit , scalasq; ad mœnia adhibere iussi milites\ntranscendunt. Fit primum cædes non modica, sed mi-\nsertus calamitatum Lucullus, ne sæuiatur vlterius interdi-\ncit: Ad hunc igitur modum etiam Sinope in Romano-\nrum arbitrium venit. Repugnabant etiamnum Amasea ;\nsed non multum intercessit spacij, cum etiam ipsa Romano-\nrum in fidem concessit.\n\nPOR-\n\n<vocab>Lucullus, Machares, Mithridates, Sinope, Amasea, Cleochares, Seleucus, Pontus, Saneges, Lazi, Romanorum</vocab>\n<<<END>>>",
+   "input_tokens": 5283,
+   "output_tokens": 630,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00226575,
+   "secs": 3.514,
+   "unwrap_problem": null
+  }
+ ]
+}

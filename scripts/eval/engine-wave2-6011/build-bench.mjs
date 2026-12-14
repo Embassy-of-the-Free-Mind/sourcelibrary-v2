@@ -9,6 +9,11 @@
  *   node scripts/eval/build-ocr-pareto.mjs --dump-sets=/root/engine-wave2-6011/sets.json
  *   node scripts/eval/engine-wave2-6011/build-bench.mjs --sets=/root/engine-wave2-6011/sets.json --root=/root/engine-wave2-6011
  *
+ * The sets.json that wave 2 and every later panel test was built from is kept beside this file (sets.json, copied
+ * from the main box on 2026-12-08, sha256 0934193f…f743bcc). selection.json stores the pages per engine, not per
+ * set, so this file is the only record of which page belongs to which panel. Re-running --dump-sets is not a
+ * substitute: it reads the charts as they stand now, and they have gained engines since (not re-run to compare).
+ *
  * Writes <root>/bench (every page any engine still needs, + the chart engines' outputs for those pages),
  * <root>/bench-gpu (only the pages the three GPU engines need; they share wave-1 coverage), <root>/todo-<engine>.txt
  * and results/engine-wave2-6011/selection.json. Read-only: no database, no network except re-exporting

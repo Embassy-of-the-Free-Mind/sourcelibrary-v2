@@ -39,6 +39,7 @@ import { toLanguageCodes } from '../lib/language-normalize.mjs';
 import { staleRoutes } from '../lib/stale-routes.mjs';
 import { parseTable, TABLE_PATH, OFF } from '../workers/lanes-crontab.mjs';
 import { AGY_FLASH_LOW, routeForModel } from '../lib/agy-bulk-model.mjs';
+import { enginesOrNull, routeStatus } from '../lib/engines.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const COLLECTION = 'ops_reports';
@@ -247,7 +248,10 @@ const COST_UNIT = { claude: 'pts', agy: 'agy calls' };
  * build.py's cost triple (index 1 is the median). in_use = production runs it (a cron lane, or the live route when no
  * lane serves the cell); decided = the route the router binds or picks.
  */
-export function routeRows(row, { production = [], decided = null } = {}) {
+/** The engine ids infrastructure/engines.json marks unavailable among a route's steps (#2182 step 2); [] without a table. */
+export const engineOff = (engines, route) => (engines && route ? routeStatus(engines, route).unavailable.map((e) => e.id) : []);
+
+export function routeRows(row, { production = [], decided = null, engines = null } = {}) {
   const inUse = new Set(production.length ? production : [row.live || row.current].filter(Boolean));
   return (row.routes || []).map((r) => {
     const d = r.defects;
@@ -260,6 +264,8 @@ export function routeRows(row, { production = [], decided = null } = {}) {
       // three significant figures, not three decimals: an Opus page is ~0.004 points and its interval would vanish
       cost: r.channel && Array.isArray(r.cost) ? { unit: COST_UNIT[r.channel] ?? r.channel, low: sig3(r.cost[0]), mid: sig3(r.cost[1]), high: sig3(r.cost[2]) } : null,
       in_use: inUse.has(r.id), decided: r.id === decided,
+      // the route's engine cannot run today (engines.json): shown, never hidden; its books wait, nothing reroutes them
+      engine_off: engineOff(engines, r.id),
     };
   });
 }
@@ -293,8 +299,11 @@ function newestOf(newest, cellId, decidedRoute) {
   };
 }
 
-/** The board, pure over its inputs (the test passes them). `builds` (newerBuilds) is optional: without it no newer-build rule runs. */
-export function routerBoard({ table, drift, lanes, today = new Date().toISOString().slice(0, 10), builds = null }) {
+/**
+ * The board, pure over its inputs (the test passes them). `builds` (newerBuilds) is optional: without it no newer-build rule
+ * runs. `engines` (infrastructure/engines.json, #2182) is optional: with it each cell and route carries `engine_off`.
+ */
+export function routerBoard({ table, drift, lanes, today = new Date().toISOString().slice(0, 10), builds = null, engines = null }) {
   const findings = checkBinding(table, lanes, { today }).map((f, i) => ({ ...f, box: lanes[i].box, schedule: lanes[i].schedule, comment: lanes[i].comment }));
   const status = Object.fromEntries(drift.cells.map((c) => [c.cell, c]));
   const cells = [];
@@ -310,12 +319,13 @@ export function routerBoard({ table, drift, lanes, today = new Date().toISOStrin
       status: isDecided ? status[row.id]?.status ?? 'unshipped' : 'undecided',
       decision: String(row.decision || '').split(' (')[0], decision_label: String(row.decision || '').slice(0, 300),
       route: route ?? row.route, table: row.table || table.name, decided_set: table.pointer?.cells?.[row.id]?.set || table.pointer?.set || null,
+      engine_off: engineOff(engines, route ?? row.route),
       evidence: routeEvidence(row, route ?? row.route),
       judge: jv ? { stratum: jv.stratum, valid: jv.self_preference_valid ?? null } : null,
       pages_waiting: row.pages_waiting ?? 0,
       lanes: mine.map((f) => ({ box: f.box.replace(/^infrastructure\//, ''), lane: f.lane, runs: f.runs, runs_kn: f.runs_kn, status: f.status, schedule: f.schedule, comment: f.comment, ...(f.waiver && { waiver_until: f.waiver.until }) })),
       production,
-      routes: routeRows(row, { production, decided: route ?? row.route }),
+      routes: routeRows(row, { production, decided: route ?? row.route, engines }),
       waivers,
       routing_row: (status[row.id]?.routing_row || []).length > 0,
       newest_build: newestOf(builds?.newest, row.id, route ?? row.route),
@@ -348,7 +358,7 @@ async function main() {
   let commit = null;
   try { commit = execFileSync('git', ['-C', ROOT, 'rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim(); } catch { /* not a checkout */ }
   const builds = newerBuilds(table.pointer?.set);
-  const doc = { ...routerBoard({ table, drift, lanes: cronLanes(crontabs), builds }), generated_at: new Date(), commit };
+  const doc = { ...routerBoard({ table, drift, lanes: cronLanes(crontabs), builds, engines: enginesOrNull().table }), generated_at: new Date(), commit };
   if (dry) { console.log(JSON.stringify(doc, null, 1)); return; }
   if (!process.env.MONGODB_URI) { console.error('MONGODB_URI not set — use node --env-file=…/.env.production.local'); process.exit(2); }
   const { MongoClient } = await import('mongodb');

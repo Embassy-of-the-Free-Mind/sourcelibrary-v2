@@ -219,12 +219,12 @@
   "plans": {
    "agy": {
     "list_usd_per_account_week": {
-     "mid": 2895,
-     "lo": 2266,
-     "hi": 3542,
+     "mid": 2057,
+     "lo": 1591,
+     "hi": 2496,
      "status": "provisional",
-     "date": "2026-12-02",
-     "source": "#1476 meter blocks (scripts/eval/gemini4-1476/results/scores.json meter_blocks, page read + translation, one root pool, 2026-12-01), each block's calls priced at list from tokens.jsonl and summed (model-prior.mjs --blocks): mid = the four arms pooled, $40.48 of list calls over 1.40 points = $2,895 (eight blocks; review note on #1560, 2026-12-02); per arm: Hydrogen Low $3,245 (0.13 points), Neon Low $2,266 (0.47), Carbon Low $2,472 (0.25), Neon Medium $3,542 (0.55); lo/hi = the lowest and highest arm. Every arm is under one point of a week, so this is PROVISIONAL; #1514's 24 h production read replaces it when it is posted (its 6 h interim, 2026-12-01 20:26Z, gives a flat 0.0744% of a week per 1M tokens, no list-dollar figure yet). #1557's table multiplied median calls and read about 3,000 / 2,200 / 2,300."
+     "date": "2026-12-07",
+     "source": "#1476 meter blocks (scripts/eval/gemini4-1476/results/scores.json meter_blocks, page read + translation, one root pool, 2026-12-01), each block's calls priced at list from tokens.jsonl and summed (model-prior.mjs --blocks): mid = the four arms pooled, $28.75 of list calls over 1.40 points = $2,057 (eight blocks; review note on #1560, 2026-12-02); per arm: Hydrogen Low $2,496 (0.13 points), Neon Low $1,591 (0.47), Carbon Low $2,447 (0.25), Neon Medium $2,173 (0.55); lo/hi = the lowest and highest arm. Refitted 2026-12-07 (#1924): agy's `output` already includes thinking, and until then each call was priced on output + thinking, which gave $40.48 and mid $2,895 (lo $2,266, hi $3,542). Every arm is under one point of a week, so this is PROVISIONAL; #1514's 24 h production read replaces it when it is posted (its 6 h interim, 2026-12-01 20:26Z, gives a flat 0.0744% of a week per 1M tokens, no list-dollar figure yet). #1557's table multiplied median calls and read about 3,000 / 2,200 / 2,300."
     }
    },
    "claude": {
@@ -256,7 +256,7 @@
        "thinking": 866,
        "items_per_call": 1,
        "n": 57,
-       "source": "scripts/eval/gemini4-1476/results/tokens.jsonl (#1476, 2026-12-01; one page or picture a call; mean tokens; thinking billed as output)"
+       "source": "scripts/eval/gemini4-1476/results/tokens.jsonl (#1476, 2026-12-01; one page or picture a call; mean tokens; `output` already includes thinking, #1924)"
       },
       "translation": {
        "input": 6670,
@@ -264,7 +264,7 @@
        "thinking": 1130,
        "items_per_call": 1,
        "n": 70,
-       "source": "scripts/eval/gemini4-1476/results/tokens.jsonl (#1476, 2026-12-01; one page or picture a call; mean tokens; thinking billed as output)"
+       "source": "scripts/eval/gemini4-1476/results/tokens.jsonl (#1476, 2026-12-01; one page or picture a call; mean tokens; `output` already includes thinking, #1924)"
       },
       "picture": {
        "input": 10096,
@@ -272,7 +272,7 @@
        "thinking": 569,
        "items_per_call": 1,
        "n": 90,
-       "source": "scripts/eval/gemini4-1476/results/tokens.jsonl (#1476, 2026-12-01; one page or picture a call; mean tokens; thinking billed as output)"
+       "source": "scripts/eval/gemini4-1476/results/tokens.jsonl (#1476, 2026-12-01; one page or picture a call; mean tokens; `output` already includes thinking, #1924)"
       }
      }
     },
@@ -286,7 +286,7 @@
        "n_calls": 133,
        "n_pages": 520,
        "date": "2026-12-02",
-       "source": "scripts/eval/route-judge-6740/results/haiku-cell-1548/calls-hydrogen.jsonl.gz (#1548, 2026-12-02 07:40-08:01Z): every stored Hydrogen Low call of the run, fresh reads of 4 consecutive scans a call through agy-guard (127 calls of 4 pages, 6 of 2; gated books and the top-up included, since the meter paid for them); the tokens of all 133 calls divided by the 520 pages they read; input includes cached input (2,268 a page), thinking billed as output, the tokens_per_call convention.",
+       "source": "scripts/eval/route-judge-6740/results/haiku-cell-1548/calls-hydrogen.jsonl.gz (#1548, 2026-12-02 07:40-08:01Z): every stored Hydrogen Low call of the run, fresh reads of 4 consecutive scans a call through agy-guard (127 calls of 4 pages, 6 of 2; gated books and the top-up included, since the meter paid for them); the tokens of all 133 calls divided by the 520 pages they read; input includes cached input (2,268 a page), `output` already includes thinking, #1924, the tokens_per_call convention.",
        "check": "#1514's production first read (ops_reports hydrogen-pf-1514:usage-bins:*, lane cli-ocr-first-read-7701, 2026-12-01 11:40-20:00Z, 9,482 calls): per call 11,644 input (6,900 of it cached), 1,566 output, 857 thinking, against #1548's 12,885 / 4,236 / 1,018. It writes 2.28 pages a call; the pages it READ a call are not recorded, so it gives no tokens per page read and is not used to price.",
        "production": {
         "scores": "scripts/eval/hydrogen-pf-1514/results/scores.json",

@@ -11,11 +11,11 @@ export const metadata: Metadata = withArticleMeta('philosophers-stone', {
   openGraph: {
     title: "What Is the Philosopher's Stone? Eight Answers from the Primary Sources",
     description: 'An allegorical emblem sequence, a universal salt, a red powder found in a bishop\'s tomb: eight primary sources, eight different answers.',
-    images: [{ url: 'https://images.sourcelibrary.org/uploads/69804b952c52aad359879321/69804ceaefc8a337f6e2717b.jpg', width: 1200, height: 630 }],
+    images: [{ url: 'https://sourcelibrary.org/api/image?url=https%3A%2F%2Fimages.sourcelibrary.org%2Fuploads%2F69804b952c52aad359879321%2F69804ceaefc8a337f6e2717b.jpg&w=1200&q=85', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
-    images: [{ url: 'https://images.sourcelibrary.org/uploads/69804b952c52aad359879321/69804ceaefc8a337f6e2717b.jpg' }],
+    images: [{ url: 'https://sourcelibrary.org/api/image?url=https%3A%2F%2Fimages.sourcelibrary.org%2Fuploads%2F69804b952c52aad359879321%2F69804ceaefc8a337f6e2717b.jpg&w=1200&q=85' }],
   },
   alternates: {
     canonical: '/articles/philosophers-stone',
@@ -29,7 +29,7 @@ export default function PhilosophersStonePage() {
         <ContentHeader feature headerVariant="dark"
           title="What Is the Philosopher's Stone? Eight Answers from the Primary Sources"
           subtitle="The most famous concept in alchemy means radically different things depending on which century, which tradition, and which text you pick up"
-          image="https://images.sourcelibrary.org/uploads/69804b952c52aad359879321/69804ceaefc8a337f6e2717b.jpg"
+          image="https://sourcelibrary.org/api/image?url=https%3A%2F%2Fimages.sourcelibrary.org%2Fuploads%2F69804b952c52aad359879321%2F69804ceaefc8a337f6e2717b.jpg&w=1920&q=85"
           imageAlt="Frontispiece engraving from Lambspringk's De Lapide Philosophico, 1625"
         >
           <p className="text-stone-400 text-sm mt-4">27 February 2026 &middot; 20 min read</p>

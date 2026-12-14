@@ -57,6 +57,8 @@ import { join } from 'path';
 import { readEnvFile } from '../lib/object-copy-helpers.mjs';
 // @ts-expect-error plain .mjs module
 import { detectWatermark, shouldShowVisibleLogo } from '../lib/provenance-mark.mjs';
+// @ts-expect-error plain .mjs module
+import { displayCandidates } from '../lib/master-to-display.mjs';
 import { getPageImageUrl } from '../../src/lib/page-image-url';
 import { getBookThumbnailUrl } from '../../src/lib/utils';
 
@@ -452,17 +454,7 @@ async function modeTraffic() {
 // ── stored ───────────────────────────────────────────────────────────────────
 const FENCED_URL = /https:\/\/images\.sourcelibrary\.org\/(?:(?:archived|archive|books|uploads|deepzoom)\/[^\s"'<>)\\]+|pages\/[^\s"'<>)\\]+-full\.jpe?g)/g;
 
-/** The display key that should stand in for a master key, or null when there is no rule for it. */
-export function displayCandidates(key: string): string[] {
-  let m = key.match(/^archived\/([^/]+)\/(\d+)\.jpe?g$/);
-  if (m) { const base = `pages/${m[1]}/${m[2].padStart(4, '0')}`; return [`${base}-marked.jpg`, `${base}.jpg`]; }
-  // a PDF/Kloss import's page image (books/<id>/pages/NNNN.jpg): its reader display key, when one was made
-  m = key.match(/^books\/([^/]+)\/pages\/(\d+)\.jpe?g$/);
-  if (m) { const base = `pages/${m[1]}/${m[2].padStart(4, '0')}`; return [`${base}-marked.jpg`, `${base}.jpg`]; }
-  m = key.match(/^(pages\/.+)-full\.jpe?g$/);
-  if (m) return [`${m[1]}-marked.jpg`, `${m[1]}.jpg`];
-  return [];
-}
+export { displayCandidates };
 
 /** Every string inside a document, with its dotted path. */
 function* strings(v: unknown, path = ''): Generator<[string, string]> {

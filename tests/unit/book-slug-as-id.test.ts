@@ -74,6 +74,8 @@ vi.mock('@/lib/auth', () => ({ auth: async () => null }));
 vi.mock('@/lib/auth-helpers', () => ({ isInnerCircle: async () => false, withAuth: (h: unknown) => h, withAdminAuth: (h: unknown) => h }));
 vi.mock('@/lib/api-budget', () => ({
   checkPageBudget: async () => ({ allowed: true, limit: -1, used: 0, remaining: 0, tier: 'anon' }),
+  anonFulltextCeilingReached: async () => false,
+  ANON_CEILING_MESSAGE: '',
   bulkBudgetExceededBody: () => ({}),
 }));
 vi.mock('@/lib/bot-reads', () => ({ logBotRead: () => {} }));

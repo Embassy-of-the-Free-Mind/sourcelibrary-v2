@@ -1,0 +1,25 @@
+{
+ "page_id": "69593349b91a6184ea9447fc",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 15038,
+ "image_bytes": 416046,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>printed</script>\n<page-type>toc</page-type>\n<page-num>1068</page-num>\n<header>TABLE MÉTHODIQUE DES MATIÈRES</header>\n\n->**Conclusion**<-\n\nCHAPITRE XXII. — La Science expérimentale et l'Occultisme contemporain. — L'Initiation et le Groupe indépendant d'études ésotériques. 987\n\nHistoire de la Tradition de 1750 à 1890 dans toutes ses branches. — Tableau résumé. 1032\n\n->**Appendice**<-\n\nGlossaire de la Science Occulte, par Papus et A. Chaboseau.... 1041\nTable alphabétique des matières. 1069\nTable alphabétique des auteurs cités. 1081\n\n<vocab>Table méthodique, Conclusion, Chapitre, Science expérimentale, Occultisme, Initiation, Groupe indépendant d'études ésotériques, Tradition, Appendice, Glossaire, Science Occulte, Papus, A. Chaboseau, Table alphabétique</vocab>\n<<<END>>>",
+   "input_tokens": 4865,
+   "output_tokens": 273,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00162575,
+   "secs": 3.65,
+   "unwrap_problem": null
+  }
+ ]
+}

@@ -82,7 +82,7 @@ const DATA = {
   judgeFabricationNew: pending,
 };
 
-const OG_IMAGE = `https://images.sourcelibrary.org/archived/${DATA.pilotId}/3.jpg`;
+const OG_IMAGE = `https://images.sourcelibrary.org/pages/${DATA.pilotId}/0003.jpg`;
 const OG_ALT = 'A folio of the Neyphug Kanjur, a seventeenth-century Bhutanese manuscript canon, photographed by the Endangered Archives Programme. Black dbu-can script on brown paper, red rubrics at the margin.';
 const DESCRIPTION = 'Our transcriptions of 180,000 pages of Bhutanese manuscripts were fluent, consistent, and largely invented. We replaced them with a specialist model, checked the result against the Derge canon, and withheld every page we could not verify.';
 
@@ -209,7 +209,7 @@ export default function TibetanReocrPage() {
         </p>
 
         <figure className="my-8">
-          <ArticleImage src={`https://images.sourcelibrary.org/archived/${DATA.pilotId}/3.jpg`} alt={OG_ALT} />
+          <ArticleImage src={`https://images.sourcelibrary.org/pages/${DATA.pilotId}/0003.jpg`} alt={OG_ALT} />
           <figcaption className="text-sm text-muted mt-3 leading-relaxed">
             Folio 3 of the {DATA.pilotTitle}. The manuscript is in dbu-can, the script the specialist models were built for. Photograph: Endangered Archives Programme, EAP310.
           </figcaption>

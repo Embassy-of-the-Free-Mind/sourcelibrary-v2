@@ -2,10 +2,12 @@
  * Per-image `loader` for the Next.js `<Image>` component, optimised for
  * book-cover grids.
  *
- * The Next.js Image optimiser still runs on top of whatever URL this
- * returns — it fetches the source from R2 and serves an AVIF/WebP at the
- * requested width. The only thing the loader controls is **which R2
- * source URL gets fetched**.
+ * A custom `loader` BYPASSES the Next.js optimiser: the browser fetches the URL
+ * this returns directly from R2 (or from `/api/image`). So whatever reaches here
+ * must already be browser-loadable. In particular a page-image MASTER
+ * (`archived/`, `books/`, `uploads/`) answers 403 to browsers once the master
+ * fence is on (#1464); `getBookThumbnailUrl()` routes those through `/api/image`
+ * before they get here, and this loader passes that URL through untouched.
  *
  * R2 stores three variants per cover:
  *   - `*-thumb.jpg`  ≈ 150px   (~10 KB)
@@ -81,6 +83,9 @@ export function bookCoverResponsiveLoader({
   // Only reached when `getBookCardUrl()` vouched for the variant — it must be
   // both present and not stale — so this branch never guesses a URL.
   if (src.endsWith('-card.avif')) return src;
+
+  // Already sized by the proxy (a fenced master, #1464): nothing to swap.
+  if (src.startsWith('/api/image')) return src;
 
   if (width > THUMB_WIDTH_THRESHOLD) return src;
   if (!src.includes(SOURCELIBRARY_HOST)) return src;

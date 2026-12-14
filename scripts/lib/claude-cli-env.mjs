@@ -16,6 +16,9 @@
 //   CLAUDE_CONFIG_DIR a box or job running under a second login (/root/.claude-milo, ~/.claude-team): without it the
 //                     child silently switches to the default account, and model-limits.mjs (which reads the same
 //                     variable) meters the wrong one.
+//   USER              macOS keeps the subscription login in the Keychain, which the CLI looks up by USER: without
+//                     it every call on a Mac answers "Not logged in" (2026-12-11, security@ laptop run; boxes keep
+//                     .credentials.json and never needed it). A user name, no secret.
 //   LANG              the locale of what the child prints back (page text in every script); search-one.sh passes it too.
 //   TMPDIR            job boxes point it at the scratch disk; without it the child writes temp files to /tmp on the
 //                     small shared root disk (#6223).
@@ -25,7 +28,7 @@
 //                     silently ignored and each call waits for a slot again (the 9-minute holds of #7835).
 //                     CLAUDE_PACE_AGENT is NOT here: it marks a job's main session, and a reader is not one.
 // Anything else a caller truly needs goes in `extra`, by name, in the call: e.g. { DISABLE_AUTOUPDATER: '1' }.
-export const CLAUDE_CHILD_ENV_ALLOW = Object.freeze(['PATH', 'HOME', 'CLAUDE_CONFIG_DIR', 'LANG', 'TMPDIR',
+export const CLAUDE_CHILD_ENV_ALLOW = Object.freeze(['PATH', 'HOME', 'USER', 'CLAUDE_CONFIG_DIR', 'LANG', 'TMPDIR',
   'CLAUDE_PACE_OFF', 'CLAUDE_PACE_DIR', 'CLAUDE_PACE_METER', 'PACE_MIN_SLOTS', 'PACE_MAX_SLOTS']);
 
 /** The env for a `claude -p` child: only the allowlisted names from `env`, plus `extra` (set explicitly by the caller). */

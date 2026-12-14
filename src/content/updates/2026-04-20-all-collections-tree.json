@@ -1,0 +1,10 @@
+{
+  "date": "2026-04-20",
+  "kind": "new",
+  "topic": "collections",
+  "highlight": true,
+  "title": "All collections on one page",
+  "text": "Every wing of the library with its sub-collections, each shown as an image card with its count of texts and artworks. A quick way to see how the whole library is organised.",
+  "href": "/collections/all",
+  "linkLabel": "See all collections"
+}

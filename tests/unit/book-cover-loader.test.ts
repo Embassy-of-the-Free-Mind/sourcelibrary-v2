@@ -87,3 +87,11 @@ describe('bookCoverResponsiveLoader', () => {
     });
   });
 });
+
+describe('bookCoverResponsiveLoader: proxied masters', () => {
+  it('passes a proxy URL through at any width', () => {
+    const src = '/api/image?url=https%3A%2F%2Fimages.sourcelibrary.org%2Fbooks%2Fb1%2Fpages%2F0000.jpg&w=400&q=75';
+    expect(bookCoverResponsiveLoader({ src, width: 150 })).toBe(src);
+    expect(bookCoverResponsiveLoader({ src, width: 640 })).toBe(src);
+  });
+});

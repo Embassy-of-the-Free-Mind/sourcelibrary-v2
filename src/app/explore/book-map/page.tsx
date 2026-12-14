@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
+import MapFeedbackButton from '@/components/feedback/MapFeedbackButton';
 
 // The Book Map: every readable book as one point, placed near the books about similar things (each
 // book's embedding of its title, author, summary and index, laid out with UMAP), grouped into named
@@ -39,6 +40,7 @@ export default function BookMapPage() {
       <link rel="stylesheet" href="/maps/poster.css" precedence="default" />
       <div id="bm" dangerouslySetInnerHTML={{ __html: MARKUP }} />
       <Script src="/book-map/engine.js" strategy="afterInteractive" />
+      <MapFeedbackButton />
       <Script src="/maps/poster.js" strategy="afterInteractive" />
     </>
   );

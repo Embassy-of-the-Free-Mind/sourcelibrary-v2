@@ -23,7 +23,7 @@ const items = [];
 let cursor = null;
 for (;;) {
   const url = `https://archive.org/services/search/v1/scrape?q=${encodeURIComponent('collection:universallibrary')}&fields=identifier,title,language&count=10000${cursor ? `&cursor=${cursor}` : ''}`;
-  const j = await (await fetchRetry(url, { headers: { 'User-Agent': 'SourceLibrary-WorksCatalog/1.0 (derek@sourcelibrary.org)' } })).json();
+  const j = await (await fetchRetry(url, { headers: { 'User-Agent': 'SourceLibrary-WorksCatalog/1.0 (+https://sourcelibrary.org)' } })).json();
   items.push(...(j.items || []));
   process.stderr.write(`scraped ${items.length}/${j.total}\n`);
   if (!j.cursor) break;

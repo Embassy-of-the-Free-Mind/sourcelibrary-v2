@@ -9,13 +9,13 @@ export const metadata: Metadata = withArticleMeta('cellulae', {
   description:
     'A word on page 32 of a medieval manuscript launched modern biology. The argument on page 33 helped criminalize rape victims for eight centuries. They were written by the same man.',
   openGraph: {
-    images: [{ url: 'https://images.sourcelibrary.org/archived/695677fdbe7c607c5f03b2d9/717.jpg', alt: 'Scientific plate from Philosophical Transactions of the Royal Society, 1694' }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/695677fdbe7c607c5f03b2d9/0717.jpg', alt: 'Scientific plate from Philosophical Transactions of the Royal Society, 1694' }],
     title: 'Cellulae: Biology, Law, and the Dangers of Careful Reasoning',
     description: 'A word on page 32 launched modern biology. The argument on page 33 helped criminalize rape victims for eight centuries. Written by the same man, in the same manuscript.',
   },
   twitter: {
     card: 'summary_large_image',
-    images: [{ url: 'https://images.sourcelibrary.org/archived/695677fdbe7c607c5f03b2d9/717.jpg', alt: 'Scientific plate from Philosophical Transactions of the Royal Society, 1694' }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/695677fdbe7c607c5f03b2d9/0717.jpg', alt: 'Scientific plate from Philosophical Transactions of the Royal Society, 1694' }],
   },
   alternates: {
     canonical: '/articles/cellulae',
@@ -29,7 +29,7 @@ export default function CellulaePage() {
         <ContentHeader feature headerVariant="dark"
           title="Cellulae"
           subtitle="What two pages of a medieval manuscript reveal about biology, law, and the dangers of careful reasoning"
-          image="https://images.sourcelibrary.org/archived/695677fdbe7c607c5f03b2d9/717.jpg"
+          image="https://images.sourcelibrary.org/pages/695677fdbe7c607c5f03b2d9/0717.jpg"
           imageAlt="Scientific plate from Philosophical Transactions of the Royal Society, 1694"
         >
           <p className="text-stone-400 text-sm mt-4">16 April 2026 &middot; 12 min read</p>
@@ -53,7 +53,7 @@ export default function CellulaePage() {
         <figure className="my-12">
           <Link href="/book/the-secret-of-secrets-manuscript-pseudo-aristotle/page/6952306aab34727b1f0446c5">
             <div className="max-w-lg mx-auto">
-              <ArticleImage src="https://images.sourcelibrary.org/archived/6952306aab34727b1f0446a5/32.jpg" alt="Page 32 of the Secretum Secretorum manuscript showing the cellulae passage in medieval Latin two-column format" sizes="(max-width: 768px) 100vw, 512px" />
+              <ArticleImage src="https://images.sourcelibrary.org/pages/6952306aab34727b1f0446a5/0032.jpg" alt="Page 32 of the Secretum Secretorum manuscript showing the cellulae passage in medieval Latin two-column format" sizes="(max-width: 768px) 100vw, 512px" />
             </div>
           </Link>
           <figcaption className="text-center text-sm text-muted mt-3 italic">
@@ -158,7 +158,7 @@ export default function CellulaePage() {
           <figure className="my-12">
             <Link href="/book/the-secret-of-secrets-manuscript-pseudo-aristotle/page/6952306aab34727b1f0446c6">
               <div className="max-w-lg mx-auto">
-                <ArticleImage src="https://images.sourcelibrary.org/archived/6952306aab34727b1f0446a5/33.jpg" alt="Page 33 of the manuscript showing the continuation of the reproductive dialogue including the rape argument and infertility discussion" sizes="(max-width: 768px) 100vw, 512px" />
+                <ArticleImage src="https://images.sourcelibrary.org/pages/6952306aab34727b1f0446a5/0033.jpg" alt="Page 33 of the manuscript showing the continuation of the reproductive dialogue including the rape argument and infertility discussion" sizes="(max-width: 768px) 100vw, 512px" />
               </div>
             </Link>
             <figcaption className="text-center text-sm text-muted mt-3 italic">
@@ -331,7 +331,7 @@ export default function CellulaePage() {
           <figure className="my-12">
             <Link href="/book/the-secret-of-secrets-manuscript-pseudo-aristotle/page/6952306aab34727b1f0446c7">
               <div className="max-w-lg mx-auto">
-                <ArticleImage src="https://images.sourcelibrary.org/archived/6952306aab34727b1f0446a5/34.jpg" alt="Page 34 of the manuscript containing William of Conches' passage on memory and anticipation as the defining features of human cognition" sizes="(max-width: 768px) 100vw, 512px" />
+                <ArticleImage src="https://images.sourcelibrary.org/pages/6952306aab34727b1f0446a5/0034.jpg" alt="Page 34 of the manuscript containing William of Conches' passage on memory and anticipation as the defining features of human cognition" sizes="(max-width: 768px) 100vw, 512px" />
               </div>
             </Link>
             <figcaption className="text-center text-sm text-muted mt-3 italic">

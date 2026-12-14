@@ -468,6 +468,16 @@ async function main() {
   } else {
     const breakdown = [...visitsBy.entries()].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k}=${n}`).join(', ');
     print(`- shortlink_visit events: ${totalVisits.toLocaleString()} total, ${humanVisits.toLocaleString()} human (${breakdown})`);
+    // A visit is logged before the reader-terms step (src/lib/shortlink-visit-log.ts), so "human" rows include
+    // browsers that never agreed and read nothing (a residential scraper, 2026-12-06/07). `had_terms` exists
+    // from 2026-12-09; older rows lack it and are not counted on either side.
+    const terms = await db.collection('analytics_events').aggregate([
+      { $match: { event: 'shortlink_visit', traffic_class: 'human', timestamp: { $gte: SINCE }, had_terms: { $exists: true } } },
+      { $group: { _id: '$had_terms', n: { $sum: 1 } } },
+    ]).toArray();
+    const held = terms.find((r) => r._id === true)?.n || 0;
+    const notHeld = terms.find((r) => r._id === false)?.n || 0;
+    if (held + notHeld > 0) print(`  - of human visits since had_terms was recorded: ${held.toLocaleString()} already held the terms cookie, ${notHeld.toLocaleString()} did not (a first visit, or a client that never agrees)`);
     const topLinks = await db.collection('analytics_events').aggregate([
       { $match: { event: 'shortlink_visit', traffic_class: 'human', timestamp: { $gte: SINCE } } },
       { $group: { _id: { book: '$book_id', page: '$page_number' }, n: { $sum: 1 } } },

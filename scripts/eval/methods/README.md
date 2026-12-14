@@ -54,6 +54,7 @@ method: a change to it is a new version.
 | Is a new English worse than the old, before it is written? | [retranslation-gate](retranslation-gate.md) | anything beyond the run it gates |
 | What is this book like to read, page by page and across its page breaks? | [paired-fifths-check](paired-fifths-check.md) | the corpus: books are checked one by one; 10 pages a book |
 | What did a volunteer's Claude find on a book's paired-fifths pages? | [volunteer-paired-check](volunteer-paired-check.md) | anything readers are told: an unknown model, kept for measurement only |
+| May this lane write this book? | [leftover-opus-check](leftover-opus-check.md) | the book: three pages, judged before the write |
 | May this running lane keep running? | [lane-spot-check](lane-spot-check.md) | the corpus: new output of one lane, on few pages |
 | Which pages hold a refusal, or the model's own reasoning? | [refusal-empty](refusal-empty.md), [reasoning-leak](reasoning-leak.md) | any other error: these are detectors |
 
@@ -75,6 +76,7 @@ model with a method effect may pool them, because it estimates that difference i
 | [reasoning-leak](reasoning-leak.md) | detector | no | every page record |
 | [retranslation-gate](retranslation-gate.md) | Opus reviewer, blind A/B | yes | 5 random + 2 extreme volumes of a run, 3 consecutive pages |
 | [hide-broken-text](hide-broken-text.md) | session acting on a check | inherits | the pages of the check that led to the hide |
+| [leftover-opus-check](leftover-opus-check.md) | Opus judge | yes | three pages a book, one from each third of what waits for English |
 | [lane-spot-check](lane-spot-check.md) | Opus judge | yes | random, up to one page per book, from a lane's latest writes |
 | [plate-reread-check](plate-reread-check.md) | Opus judge, blind | yes | picked: named map and plate pages re-read after a held Flash read |
 

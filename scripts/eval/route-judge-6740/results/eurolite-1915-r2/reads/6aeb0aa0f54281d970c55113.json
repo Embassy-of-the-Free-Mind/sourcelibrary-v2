@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb0aa0f54281d970c55113",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16847,
+ "image_bytes": 1070053,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>printed</script>\n<page-type>text</page-type>\n<header>L'AN M.D.LVIII. HISTOIRE DE TOVTES CHOSES</header>\n\n<margin>Ce pays a\neſté cõquis\ndifficile-\nment.</margin>\nAvssi deuons nous admirer, que en pluſieurs lieux du\nRoyaume de Mexique les habitans vſent d'vn langage, le-\nquel ſ'approche fort du Flamant, & principalement de ceux\nde Gand. Or ce n'a pas eſté ſans grandiffimes labeurs & pe-\nrils, que l'Empereur Charles ſ'empara de tous ces Royau-\nmes, attendu les belles & grandes citez qu'on y voit, les hau-\ntes mõtaignes, les roches inacceſſibles, les fondrieres & abyſ-\nmes eſpouuentables, les foreſtz tref-eſpeſſes, l'abondance des\nhommes, les monſtreux animaux tant par mer que par terre:\nmais non-obſtant tout cela Dieu a ſi bien aydé l'Empereur,\n& le ſoldat Eſpaignol ſ'eſt monſtré ſi vaillant en ceſte con-\nqueſte, q tout le païs a eſté reduict en l'obeïſſance des Roys\nCatholiques.\n\n<margin>Quarante\nvilles baſti\nes par l'Em\npereur au\nPeru.</margin>\nL'EMPEREVR a faict baſtir quarante villes neuues au\nſeul païs du Peru : & au Royaume de Mexique il a faict de\nnouueau edifier fort ſuperbement la ville de Mexique, en la-\nquelle nous auons dict qu'il y auoit ſix vingtz mille maiſons,\nà cauſe que ceſte cité auoit eſté toute bruſſée pour vne fedi-\ntion ſuruenuë, & partant elle eſt appellée le palais de Charles.\nPareillement (à fin qu'en paſſant ie die cecy) l'Empereur a\nfaict faire de beaux baſtimens en noſtre Europe, comme\nCharlemont, Philippople, Heſdinfert, qui ſont bonnes vil-\nles: & à Cambray, Gand, & au Trect il a faict conſtruire des\ncitadelles, & en pluſieurs autres lieux auſſi.\n\n<margin>140.mil-\nlions d'or\napportez\ndes terres\nneuues.</margin>\nL'AN 1555. le Lieutenant de l'Empereur és terres neuues\noffrit à l'Empereur Charles vingt & vn million de ducatz, ſil\nplaiſoit à ſa maieſté annuller certaine ordonnance qu'il auoit\nfaicte. Et puis apres vn autre Lieutenant a offert la meſme\nſomme de ducatz au Roy Philippe. On tient qu'on a appor-\nté en Eſpaigne plus de ſoixante & dix millions d'or: & encor\nautant de millions d'or des perles, & pierres precieuſes qu'on\na trouuées en ce monde nouueau: de maniere que ſi on con-\nfidere de pres la ſomme ſuſ-dicte, on la trouuera preſque in-\ncroyable : mais neantmoins la richeſſe de ces païs nous le\npeult perſuader. Auſſi à la verité les Roys Catholiques ont\ndeſpendu vne infinité d'or & d'argent l'eſpace de quarante\n\n<vocab>Mexique, Peru, Charles V, Philippe II, Espagne, Gand, conquête, ducats, terres neuves</vocab>\n<<<END>>>",
+   "input_tokens": 5432,
+   "output_tokens": 907,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.0027185,
+   "secs": 5.148,
+   "unwrap_problem": null
+  }
+ ]
+}

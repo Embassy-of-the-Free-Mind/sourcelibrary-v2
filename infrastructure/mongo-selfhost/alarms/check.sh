@@ -24,8 +24,15 @@ HOST=$(hostname -s)
 TEST=${ALARM_TEST:-}
 now=$(date +%s)
 
+# Wake or quiet (#1431, Derek 2026-12-11): only "the database is down" wakes the phone. These conditions (and their
+# all-clears, at low) go to the alarm topic as class database-down; every other one goes to the quiet topic, which
+# the morning digest reads. Needs the #1431 copy of /opt/sl-mongo/ntfy.sh; an older copy ignores NTFY_WAKE and sends
+# everything to the alarm topic, as before.
+WAKE_CONDS="mongod-down member-down listener-down"
 notify() { # notify <priority> <title> <body>
-  ntfy_send -s -m 20 -H "Title: $HOST: $2" -H "Priority: $1" -H "Tags: rotating_light" \
+  local n=${2% cleared} wake="" cl=""
+  case " $WAKE_CONDS " in *" $n "*) wake=database-down; [ "$n" != "$2" ] && cl=1 ;; esac
+  NTFY_WAKE=$wake NTFY_CLEARED=$cl ntfy_send -s -m 20 -H "Title: $HOST: $2" -H "Priority: $1" -H "Tags: rotating_light" \
     -d "$3 — owner: self-hosted MongoDB (v3 #346), runbook infrastructure/mongo-selfhost/README.md" >/dev/null || true; }
 # Planned work (README "Patching"): `echo $(( $(date +%s) + 900 )) > /var/lib/sl-alarms/quiet-until` on a box
 # holds back NEW pages from that box until then. 60 minutes at most: a later or unreadable value is ignored, so a
@@ -68,7 +75,14 @@ case "$set" in
 esac
 
 # follower and backups run on one box only (README); members skip those checks
-if [ -f /etc/systemd/system/sl-follower-apply.service ]; then
+# Watched only while a follower is ENABLED. Since the way back to Atlas ended (2026-12-08, reverse follower
+# stopped and disabled on Derek's yes) both are disabled on purpose; without this the check fell back to the
+# forward follower, off since the 2026-11-24 switch, and paged "follower not running" every 6 h. Any
+# follower alarm still firing is cleared once.
+if [ -f /etc/systemd/system/sl-follower-apply.service ] && ! systemctl -q is-enabled sl-reverse-apply 2>/dev/null \
+   && ! systemctl -q is-enabled sl-follower-apply 2>/dev/null; then
+  for c in follower-stopped follower-behind follower-gap; do cond "$c" 4 0 ""; done
+elif [ -f /etc/systemd/system/sl-follower-apply.service ]; then
 # follower: both halves running, heartbeats fresh, not behind, no gap, not stopped on an event
 # after cutover the reverse follower (our set -> Atlas) is the one enabled and watched instead (README, "Reverse follower")
 if [ "$(systemctl is-enabled sl-reverse-apply 2>/dev/null)" = enabled ]; then FD=/var/lib/sl-reverse; FU=sl-reverse; else FD=/var/lib/sl-follower; FU=sl-follower; fi

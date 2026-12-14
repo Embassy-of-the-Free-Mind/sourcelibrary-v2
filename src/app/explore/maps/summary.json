@@ -26,5 +26,12 @@
   "readable": 260,
   "absent": 29,
   "editions": 1353
+ },
+ "invention": {
+  "generated": "2026-12-09",
+  "works": 166,
+  "readable": 115,
+  "absent": 18,
+  "editions": 2277
  }
 }

@@ -379,7 +379,8 @@ describe('every family path can reach Next on a box (routes and Caddy)', () => {
   });
 
   it('every family route matches some family path (no route for nothing)', () => {
-    const familyRoutes = routes().filter((p) => !/^\/(?:(?:es|la|nl|zh)\/)?book\b|^\/_box\/|^\/api\//.test(p));
+    // The app box routes (#1987) are not family routes: tests/unit/web-origin-app.test.ts holds them.
+    const familyRoutes = routes().filter((p) => !/^\/(?:(?:es|la|nl|zh)\/)?book\b|^\/_box\/|^\/api\/|^\/_app\/|^\/(?:admin|platform|account|login|auth|oauth|welcome|favorites|reading-history|upload)\b/.test(p));
     for (const pat of familyRoutes) expect(FAMILY_PATHS.some(({ path }) => routeRe(pat).test(path)), pat).toBe(true);
   });
 

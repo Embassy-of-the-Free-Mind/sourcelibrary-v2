@@ -84,6 +84,7 @@ issue: [5695, 5740]
 | `issue` | no | the issue number, or a list |
 | `router_evidence` | for a judged `ocr` / `translation` result | the router-table cells (`scripts/eval/estimator/router-table/rules.json` `cells[].id`) this run added evidence to, `[latin-lite, german-lite]` — or `"none — <why>"` (a prompt test, no route compared). Required on NEW entries whose `measure` includes `judged` or `judged_vs_reference` (#7263): a judged result the router never reads does not change a route |
 | `defect_rates` | for an `ocr` / `translation` result dated 2026-10-30 or later | a repo path to the JSON with, per route, misleads and wrong_text per 1,000 words and the mean fidelity (`scripts/eval/route-judge-6740/defect-rate.py` writes one: run its `inventory` stage, then the `.py`) — or `"none — <why>"` (nothing was judged for defects). Required on NEW entries with a `measure` other than `none` (#6740): routes are decided on severity-weighted defect rates against the live route; accept k/n is a summary (eval-design.md §10.3, proposed in `scripts/eval/route-judge-6740/results/defect-rate-2026-10-30/eval-design-10.3.md`) |
+| `models` | for an `ocr` / `translation` result dated 2026-12-10 or later | the exact id of every model that wrote or judged text in the run, as the provider returned it: `[claude-haiku-5-5, claude-opus-5-5, "gemini-3.8-flash-low", "qwen/qwen4-max@alibaba"]`. Never an alias (`haiku`, `opus`, `agy`, `flash-lite`): an alias is re-pointed when a new version ships, and a result that names only the alias cannot be compared with a later one. `claudeCall()` returns the id as `r.model` and writes it to the call log; an OpenRouter arm adds its pinned endpoint after an `@`; a model with no version number adds its weights revision the same way. Say in the body which id was an arm and which the judge. `"none — <why>"` when no model ran. Required on NEW entries with a `measure` other than `none` (v3#1948): the 2026-11-30 capacity run named its arms "haiku / sonnet / opus / agy", and the versions survived only in a job's scratch folder |
 
 Strings are double-quoted; lists sit on one line; nothing else of YAML is read
 (`scripts/eval/lib/experiment-header.mjs`). **When a later run or PR overturns an
@@ -97,7 +98,8 @@ the stale one. Never rewrite the body of an entry that has already landed.
 CI (`scripts/eval/experiments-lint.mjs`, in `unit-tests.yml`) refuses a new dated
 entry without a valid header, a new judged OCR or translation entry without
 `router_evidence`, a new OCR or translation entry (from 2026-10-30) without
-`defect_rates`, a new entry (from 2026-11-05) without `feeds`, a new adopted entry
+`defect_rates`, a new OCR or translation entry (from 2026-12-10) without `models`,
+a new entry (from 2026-11-05) without `feeds`, a new adopted entry
 that feeds something without `landed` (or whose `landed` PR is not merged), and an
 invalid header on any file. A weekly detector
 (`scripts/audit/experiments-garden.mjs`) lists entries with no header, `undecided`
@@ -176,6 +178,2462 @@ compare with its arm-corrected column: ≥ 4 87.2%, major 14.4%). measure = judg
 | 2026-11 | 103 | 86.1 (78.2–92.8) | 0.6 | 16 (8.6–24.6) | 11.5 | 14.6 | 9.6 | 87.7 / 71.1 | 15/15 · 15/15 · 15/15 within 1 · draw 2026-11-01, all model arms sampled (#5274 wave 2) |
 | 2026-10 | 103 | 83.3 (74.5–91.8) | 3.1 | 14.8 (7–24.2) | 12.6 | 14.6 | 9.6 | 87.7 / 76.3 | 15/15 · 15/15 · 15/15 within 1 · draw 2026-10-01, judged late on 2026-10-30 (#5274 wave 2) |
 | 2026-09 | 103 | 85.6 (77.4–92.8) | 2.9 | 14.3 (7.4–22.3) | 12.7 | 15.7 | 9.3 | 93.8 / 63.2 | 15/15 · 15/15 · 15/15 within 1 · CI recomputed 2026-09-30, #5373 (was 76.9–93, 7.1–22.5) |
+
+## 2026-12-13 · Does a per-reader profile predict a reader's next book better than "most read"? (v3#2366)
+
+**Why.** Every member gets the same letter and the homepage shows a reader only what they already opened. #2366 proposes one derived profile per reader, built from what they read, download, like and search. Before building a store, a nightly job and three surfaces on it, this asks whether the profile carries information about what a reader opens next.
+
+## Written before the test half was read (issue #2366, 2026-12-13)
+
+**Readers.** Every account with three or more live books in `reading_history` that have a book vector, outside partner reading rooms. Left out: 12 staff accounts, 1 account with more than 150 books. 1,282 readers at the final run (the store is live, so counts move by a few between runs), split in two by a hash of the account id: 619 for choosing settings (when they were chosen), 662 held back.
+
+**Test.** The reader's most recently opened book is hidden. Each method sees the earlier books and ranks the 46,059 live books that have a vector (the other 25,703 live books have none; 25,462 of those are `held` and not yet read). Every method's list follows the same rule: nothing the reader has opened, one scan per work, at most two books per author. A method scores when the hidden book's work is in its first 10 or 20.
+
+**Headline set.** Readers whose hidden book is a work they had not opened before (626 of the 662): a second scan of a work already read is near by construction.
+
+**Rule.** The profile is built only if the best profile method beats the best simple method on "work in the first 20" by more than the spread between readers (a paired bootstrap interval that excludes zero). Otherwise letters use the simple method and the profile stops at describing readers in words.
+
+**Known bias, not corrected.** Readers find their next book through what the site shows them. That favours "most read" and anything that imitates the related-books rail.
+
+## Results (held-back half, run once, settings fixed on the other half)
+
+Hidden book is a work the reader had not opened, n = 626:
+
+| method | work in first 10 | work in first 20 | its author in first 20 | share of the list two readers have in common |
+|---|---|---|---|---|
+| most read, same for everyone | 9.1% | 13.6% | 21.6% | 88.4% |
+| most read in the reader's top tradition | 6.4% | 8.9% | 17.4% | 24.7% |
+| nearest in meaning to the last book | 5.8% | 7.7% | 17.3% | 0.4% |
+| one centre of all books read | 6.2% | 9.6% | 20.1% | 1.9% |
+| several interests (up to three centres) | 7.8% | 9.7% | 18.7% | 0.7% |
+| several interests, with downloads and likes | 8.0% | 11.5% | 20.6% | 0.7% |
+| read by the same readers (lift, support 2) | 5.9% | 8.3% | 15.5% | 4.5% |
+| several interests + same readers | 7.8% | 12.6% | 22.4% | 1.8% |
+| **several interests + same readers + most read** | **9.6%** | **15.8%** | **25.7%** | 19.7% |
+
+Best profile method against best simple method, work in the first 20: **+2.2 points, 95% interval −0.5 to 5.0.** The rule is not met.
+
+Where the hidden book was read for five pages or more, not only opened (n = 374): 17.9% against 14.7%. Readers with six or more books (n = 276): 15.2% against 11.2%. Readers with three to five (n = 350): 16.3% against 15.4%. No interval was computed for these three; they are descriptions, not results.
+
+On the half used for settings the same comparison gave +3.5 points (1.0 to 6.2). The held-back half is the result.
+
+"Read by the same readers" returned fewer than 20 books for 249 of the 626 readers: too few books are shared by two or more readers for it to stand alone.
+
+## Limits found on review (after the run; none changes the verdict)
+
+- **The method compared is the best of nine on the held-back half itself.** Picking the winner on the data it is scored on flatters it. It was also the best on the settings half, and the result is "not shown" either way.
+- **Readership and co-reading are counted over all dates**, including reads made after the hidden one. That favours "most read" and "same readers".
+- **Merged lists are not put through the one-per-work rule a second time**, so a merged list can hold two scans of one work. That can only cost the merged methods places.
+- **A downloaded or liked book the reader never opened can be offered back** by the "downloads and likes" method: only opened books are left out of a list.
+
+## What it says
+
+1. **What a reader opens next is mostly what the site shows.** One list of 20 works, the same for everyone, holds the next work of one reader in seven. That is the homepage and the rails being measured, not taste.
+2. **Meaning alone finds a reader's subject but not their next click.** Its lists are almost entirely different from reader to reader (under 1% in common) and hold the next work for one reader in ten. The backtest cannot say whether the other nine would have opened one of those books had they been shown it.
+3. **Adding the meaning-based and same-reader signals to "most read" did not hurt and may help** (+2.2, interval reaching zero), most where the reader has six or more books or the next book was really read.
+4. **Downloads and likes add a little** wherever they were tried (9.7% to 11.5%).
+
+## What follows
+
+- No `reader_profiles` store, nightly job or homepage band on this evidence.
+- The letter test in the `decision` above. It needs picks at send time for one batch, which this script's methods already produce; it needs no stored profile.
+- Describing readers in words (traditions, languages, authors, what they wrote about themselves at sign-up) does not depend on this result and goes ahead under #2366.
+
+## Reproduce
+
+`node --env-file=.env.production.local scripts/eval/reader-picks-2366/backtest.mjs --cache <dir outside the repo> --half test --out <file>`. Read-only; prints and writes counts only, no account ids. Result: `scripts/eval/results/reader-picks-2366/2026-12-13-test.json`. No model ran and nothing was spent.
+
+## 2026-12-13 · Given an author and a work, is the first book returned that work? (v3#2382)
+
+**Why.** The first Household Book quoted 229 passages from outside sites. For 44 of its 99 works we hold a transcribed copy; writers searched, got another book or nothing, and concluded we did not hold the work.
+
+**Test set.** `scripts/eval/known-item-2382/testset.json`: the 44 works #2382 lists as held with text, and the 34 it lists as not held, as a negative control. Each row has the author and title as the book's source list wrote them, hand-written alternate titles, one locator and one quoted line.
+
+**Label.** One reader (the session that built the lookup) judged the first book returned, from the catalogue record and, where the title was in doubt, the title page. The lookup's own match score is not used. A book that prints the work with a commentary counts as the work. A book not judged is reported as unjudged, not as a hit.
+
+**Runner.** `npx tsx --env-file=.env.production.local scripts/eval/known-item-2382/run.ts` (add `--no-aka` to drop the alternate titles).
+
+### Held with text, n = 44: is the first book the same work?
+
+| | same work | |
+|---|---|---|
+| Finder of 2026-12-12 (`find-our-page.mjs`), as labelled on #2382 | 27 (61%) | at least one quotation matched at 0.75 or more on a book by the same author |
+| Search box, `GET /api/search?q=<author work>`, first book, 2026-12-13 | 38 (86%) | same reader's label |
+| `findKnownItem`, with alternate titles | 41 (93%) | |
+| `findKnownItem`, title as written only | 41 (93%) | the first book differs on one row (禮記), both are the work |
+
+The three misses:
+- **Therigatha.** The first book is catalogued "Psalms of the Early Buddhists, II: Psalms of the Sisters" (`69b99d401f30176bf4d36e47`), but its title page is Psalms of the Brethren, the Theragatha. The record's title is wrong. The real Sisters volume is unpublished and has no text. Without the English title the lookup answers `related_only` (the Pali commentary), which is right.
+- **金石錄 under 李清照.** The book is catalogued under 趙明誠 and is not public. She wrote its afterword.
+- **Pickthall, Meaning of the Glorious Koran.** That translation is not held; other Quran translations are. The lookup says not held.
+
+The search box's six misses: 袁氏世範, Erasmus De pueris, Therigatha, 孝經, 金石錄, Pickthall.
+
+For 26 of the 42 rows that returned a book, the quoted line was also found on a page of the matched books at 0.75 or more. This is not a page-accuracy figure: pages were not opened.
+
+### Not held, n = 34: does it hand over a book?
+
+| | a book offered as the work |
+|---|---|
+| Search box, first hit | 34 of 34 (a ranker always returns something; 3 of those are in fact the work: Ghazali twice, Hyegyong) |
+| `findKnownItem` | 0 of 32 where no public copy of the work exists |
+
+What the lookup answered on the 34:
+- 26 `not_held`, and true.
+- 1 `not_held` that is false: Hyegyong, *Hanjungnok*, is held as "Memoirs of Lady Hyegyŏng". Asked with that title in `also_known_as` it is found; asked without, the answer lists her five books under `by_same_author` and says the work may be one of them.
+- 2 `held_with_text`, and true: volume 1 of Ghazali's *Ihya* is held. The books quoted (12 and 22) are not in it, and the quoted lines were correctly not found.
+- 3 `held_not_public`, and true: Glückel's *Denkwürdigkeiten*, *Le manuel de Dhuoda*, and volume 3 of the *Athenaeum* are held unpublished with no text. The first two were mislabelled as not held on #2382.
+- 1 `held_not_public` that is false: Gaius, *Institutiones*. The unpublished record is Justinian's *Institutiones* with Gaius as catalogued author. It is counted, never shown.
+- 1 `related_only`: 左傳. Only works about it are held, and they are listed as related.
+
+**Limits.** 78 works from one book's source list, labelled by one reader who also wrote the lookup; the rules were tuned on these rows, so the 93% is a fit, not a forecast. The works lean classical, Chinese and early modern. The page where a part starts is returned only when the book has a chapter list (29,049 of 87,758 books with text), and those pages were not checked against the scans.
+
+**Replicated?** No. A second book's source list, labelled before the lookup is run on it, would be the test.
+
+**Artifact.** `scripts/eval/known-item-2382/` (test set with labels, runner).
+
+## 2026-12-13 · Does naming the work put the finder on the work's own page? (v3#2382)
+
+**Why.** `find-our-page.mjs` matched words only, so for a much-quoted author its first page was often a later book quoting the line (Yan Zhitui in a Qing encyclopedia, Quintilian in a dissertation). A writer who takes that page cites the wrong book; one who rejects it links outside.
+
+**Set.** The 229 quotations the first Household Book linked to outside sites (`JDerekLomas/conceptual-histories` `books/household/quotes.json`), restricted to the 178 whose work is in `scripts/eval/known-item-2382/testset.json`: 108 quotations from 44 works labelled held with text, 70 from works labelled not held.
+
+**Arms.** Same finder, same day, same quotations. *Words*: `{orig, en}` only (the finder as it was). *Work*: the same plus author, work and other titles from `scripts/eval/known-item-2382/finder-works.json`, and the row's locator.
+
+**Label.** One reader (the session that made the change) judged each of the 76 distinct (work, first book) pairs from the catalogue title and author, and for the Muretus Seneca from its chapter list: is this book the work asked for? A book that prints the work with a commentary counts; a translation of the work counts; an anthology, encyclopedia or dissertation quoting it does not. Not judged against page images. The finder's own `same_work` flag is not used for the score.
+
+**How it was run.** The lookup route was merged but not yet released, so the run answered `/api/works/find` in-process with `findKnownItem()` against production Mongo and sent every other request to production. After the release the same run is `node scripts/articles/find-our-page.mjs --in quotes.json --works scripts/eval/known-item-2382/finder-works.json --out out.jsonl`.
+
+### Quotations from works held with text, n = 108
+
+| first page returned | words only | work named |
+|---|---|---|
+| in the work itself, words found (match ≥ 0.75) | 51 (47%) | **76 (70%)** |
+| in the work itself, near (0.5 to 0.75) | 4 | 5 |
+| another book quoting the line | 24 | 7 |
+| nothing | 29 | 20 |
+
+By work (n = 44): at least one quotation found in the work itself for 25 before, 31 after.
+
+26 quotations changed, all toward the work: 17 moved from another book to the work (Yan Zhitui 8, Quintilian 3, Classic of Filial Piety 2, and Liji, Lucretius, Aristotle's Politics, Yuan Cai 1 each), 9 from nothing to the work (Montaigne 6, found by the English in our English edition; Quintilian, Brant, Aristotle's Politics 1 each). None moved away from the work.
+
+### The `same_work` flag, 93 quotations with a page
+
+| flag | book is the work | book is not the work |
+|---|---|---|
+| true | 73 | **0** |
+| false | 8 | 12 |
+
+The 8 are lookup misses already reported on #2382: Jerome's letter 107 in *Nicene and Post-Nicene Fathers* II.6 (6 quotations; the volume is catalogued under its editors), the Mishnah in Menasseh ben Israel's 1633 edition, and a Qur'an quotation asked for under Pickthall's title. So `same_work: false` means "check the title", not "not the work".
+
+### Negative control, n = 70 quotations from works labelled not held
+
+The finder returned a page for 5 (3 found, 2 near), every one another book quoting the line, and flagged all 5 `same_work: false`. The lookup said `not_held` or `related_only` for 50, `held_not_public` for 7 (Glückel, Dhuoda, Gaius, Schlegel), and `held_with_text` for 13: al-Ghazālī's *Iḥyāʾ*, which the table on #2382 had as not held and which we hold in Arabic (vol. 1), a correction already reported there.
+
+### Still missed, 20 of 108
+
+Erasmus *De pueris* (5), Xenophon *Memorabilia* (2), Jowett's *Politics* (2), P.Oxy. 119 (2), and one each from nine works. Not examined one by one: the usual causes are a page not yet transcribed and an English quotation from a translation other than the one we hold.
+
+**Limits.** One reader, labels by catalogue record. One book (a household-history book), so the mix of traditions is that book's. The with-work arm ran first and the words arm second, minutes apart, against the same production index.
+
+## 2026-12-12 · May Opus translate Greek in the leftover-week lane? (v3#1950)
+
+**Why.** Claude weeks expire unused while Greek pages with a checked transcription wait for English (about 8,900 pages on unheld visible books, 2026-12-12). The leftover-week lane translates Latin with Opus after the #633 cell test; Derek asked for more capacity on the boxes at the end of each week (#1950). agy is not used.
+
+## Written before the first model call (2026-12-12, this commit)
+
+**Pages.** 30 visible books labelled Greek, one page each, none in the #1958 draw (`run.mjs draw --lang=Greek`, salt `leftover-cells-1950:Greek`). Each page's English is the live route's own (`gemini-4-hydrogen-low`), current, not edited by a person, on a transcription from a stronger reader than Flash-Lite (Gemini 3 Flash, 3.8 Flash-low, Hydrogen Low, Opus). Only 130 of 1,081 books in the frame hold any Hydrogen Low English; the draw looked at 92 of them. *(Amended before the first call, 2026-12-12 22:00Z: the first draw took 30 pages of which about half were Latin, such as Latin dissertations on Plato and the Latin side of Greek-Latin editions. The page must now be written in Greek by the lane's own `pageLanguage` test, the filter the lane would apply.)* Three transcriptions were opened against their images: 69b30027 p.705 (Revelation 11:13–19) and 69c10e03 p.45 (Libanius, table of contents) match line for line; 6a505625 p.22 of the first draw was Latin, which caused the amendment.
+
+**Arms.** Opus: `claude-translate.mjs read --model=opus --per-call=1`, the production prompt, the setting the lane uses. Live route: the stored English, never re-made.
+
+**Judge.** Opus, blind, one output a call, with the image (`haiku-translation-1958/judge.mjs`). 3 wrong-page controls and 6 repeats an arm; 8 planted errors. Opus judges Opus, so Sonnet reads both arms on 16 of the pages as a second judge.
+
+**Rule.** #1958 §2 unchanged: weighted defects per 1,000 words (misleads 1, wrong text 3). MEETS: n ≥ 20, rate difference ≤ max(1.0, 0.2 × live rate), no more wrong-text pages than the live route, wrong-page controls ≥ 90% caught, planted errors ≥ 75% caught. FAILS: the 90% interval lies wholly above the margin, or 3 or more wrong-text pages more.
+
+**What follows from it.**
+- MEETS: a `leftover` reader is bound for Greek in `translation-routing-table.json`, and the leftover lane may take unheld Greek books with a checked transcription (a separate PR).
+- NOT SHOWN or FAILS: no Greek in the lane. The result is reported on #1950.
+- If the Sonnet judge puts Opus behind the live route by more than the margin, or finds 3 or more wrong-text pages more in it, a pass does not count.
+
+**What would not change the decision.** An accept-share difference alone.
+
+## Results (2026-12-12, written after judging)
+
+| 30 Greek pages, one a book | Opus, 1 page a call | live route (Hydrogen Low, stored) |
+|---|---|---|
+| weighted defects per 1,000 words | 9.52 | 10.35 |
+| pages with a wrong-text error | 19/30 | 18/30 |
+| accepted | 9/30 | 8/30 |
+
+- Difference -0.83 [-2.95, 1.03], margin 2.07: inside the margin, but one wrong-text page more than the live route. **NOT SHOWN** under the rule as written, so no lane change.
+- **Both arms carry wrong text on 15 of the 30 pages.** On these pages the transcription is wrong, and no translator can fix that. 24 of the 30 transcriptions are Gemini 3 Flash. Greek accepted 9/30 here, against 22/30 for Latin (#633).
+- Second judge (Sonnet, 16 pages, 31 outputs): Opus 3.38 vs live route 3.61; same order (Opus first). It read no controls.
+- Model ids: arms `claude-opus-5-5` and `gemini-4-hydrogen-low`; judges `claude-opus-5-5` and `claude-sonnet-5-5`. `MAX_THINKING_TOKENS=0` set for the judges, not verified off (#1958).
+
+**Limits of the sample.** The pages come from books where the live route had already written English (to have a stored arm to pair against); the lane takes the pages it did not. The draw left out handwritten pages and pages under 500 characters of transcription; the lane filters neither, so those are outside what was tested, and the lane's three-page check before writing is the guard on them. The Opus judge reads its own model's output (the Sonnet judge is the check on that); it read no controls.
+
+**Cost.** 30 Opus reads ($3.58 list, $0.119 a page) and 86 Opus judge calls ($11.44 list), plus 32 Sonnet calls. The login's week went from 26% to 27%. No paid API.
+
+**Pages changed.** None.
+
+Files: `scripts/eval/route-judge-6740/results/greek-opus-1950/` (draw, key, packet, verdicts, scores, meter).
+
+## 2026-12-12 · May Opus translate German in the leftover-week lane? (v3#1950)
+
+**Why.** Claude weeks expire unused while German pages with a checked transcription wait for English (about 1,800 pages on unheld visible books, 2026-12-12). The leftover-week lane translates Latin with Opus after the #633 cell test; Derek asked for more capacity on the boxes at the end of each week (#1950). agy is not used.
+
+## Written before the first model call (2026-12-12 22:20Z, this commit)
+
+**Pages.** 30 visible books labelled German, one page each, none in the #1958 draw, each page written in German by the lane's `pageLanguage` test (`run.mjs draw --lang=German`, salt `leftover-cells-1950:German`). Each page's English is the live route's own (`gemini-4-hydrogen-low`), current, not edited by a person, on a transcription from a stronger reader than Flash-Lite. 797 of 3,997 books in the frame hold Hydrogen Low English; the draw looked at 35.
+
+**Arms, judge, rule, what follows.** As the Greek cell of the same day, unchanged: Opus at one page a call against the stored live-route English; blind Opus judge with 3 wrong-page controls and 6 repeats an arm and 8 planted errors; a Sonnet second judge on 16 pages; the #1958 §2 rule. MEETS binds a German `leftover` reader (separate PR); anything else: no German in the lane, reported on #1950.
+
+## Results (2026-12-12, written after judging)
+
+| 30 German pages, one a book | Opus, 1 page a call | live route (Hydrogen Low, stored) |
+|---|---|---|
+| weighted defects per 1,000 words | 0.57 | 1.26 |
+| misleads per 1,000 words | 0.23 | 0.92 |
+| pages with a wrong-text error | 1/30 | 1/30 |
+| accepted | 27/30 | 28/30 |
+
+- Difference -0.69 [-1.87, 0.38], margin 1.0: inside the margin, and no more wrong-text pages than the live route. **MEETS** under the rule as written.
+- Controls: wrong-page 6/6 caught (3 an arm); planted errors 8/8 caught and rejected (invent, number, negate, drop, 2 each); 12 same-arm repeats agree on serious errors 12/12, on accept 11/12 (mean weighted difference 0.71 per 1,000 words).
+- Second judge (Sonnet, 16 pages, 31 outputs: 16 Opus, 15 live route, one live-route output not scored): Sonnet rates Opus 1.32 and the live route 3.22 weighted defects per 1,000 words, same order (Opus first); on the same outputs the Opus judge gave 1.10 and 1.38. Serious-error agreement between the judges 31/31. It read no controls (its "control FAIL" line in `paired-arm.mjs score` means none were sent), so it is an order check, not a pass. It does not put Opus behind the live route, so the pass counts.
+- The accept-share difference (27 vs 28) does not change the decision (written above).
+- Model ids: arms `claude-opus-5-5` and `gemini-4-hydrogen-low`; judges `claude-opus-5-5` and `claude-sonnet-5-5`. `MAX_THINKING_TOKENS=0` set for the judges, not verified off (#1958).
+
+**Limits of the sample.** The pages come from books where the live route had already written English (to have a stored arm to pair against); the lane takes the pages it did not. The draw left out handwritten pages and pages under 500 characters of transcription; the lane filters neither, so those are outside what was tested, and the lane's three-page check before writing is the guard on them. The Opus judge reads its own model's output (the Sonnet judge is the check on that); it read no controls.
+
+**Cost.** 30 Opus reads and 86 Opus judge calls (about $3.6 and $11 list, at the Greek cell's measured $0.119 a read and $0.13 a judge call), plus 32 Sonnet calls. Subscription only; no paid API.
+
+**Pages changed.** None.
+
+Files: `scripts/eval/route-judge-6740/results/german-opus-1950/` (draw, recipe, key, packet, verdicts, scores, paired-score, meter).
+
+## 2026-12-11 · Can Claude write the reader's notes as safely as v3 on 3.8 Flash? (#2166)
+
+**Why.** Pages translated with the PLAIN prompt get their notes from a separate step (notes-step/v3). That step could
+call only agy, and the agy logins are suspended, so the pages Opus translated since then show no notes: 1,632 pages
+in eight books on 2026-12-11 (Garzoni 919, Ramus 318, Tassoni 297, and five reader-request books). PR #2173 gave the
+step a Claude engine. A 30-page dry run found Sonnet's replies sound but twice as many notes a page, and volume is
+what failed notes-step/v2.
+
+**Design.** Pre-registered in `scripts/eval/PREREGISTRATION-notes-step-claude-2166.md` (committed 2026-12-11 00:00:33Z;
+the first model call was at 00:02:01Z).
+- **Pages:** the #6545 132, one page per book. **Requests:** v3's kept request file, byte for byte (md5-checked), so
+  both arms saw the same transcription, PLAIN English, numbered sentences and previous-page notes. The v3 run's
+  folder was shipped from main to the cold store (`cold/main/notes-step-7965-w-for-2166.tar.zst`,
+  `cold/main/bench7499-for-2166.tar.zst`); `score-v3.mjs` over it reproduced the committed `scores-v3.json` exactly.
+- **Arms:** (d) the kept v3 replies on 3.8 Flash (2026-11-22, not re-run); (s) Sonnet at medium effort and, under
+  the pre-registered fallback, (l) Sonnet at low effort, both through `claudeGatedTextCall` (the production writer's
+  Claude call).
+- **Judge:** blind Opus with the page image, v3's judge prompt (md5 `0e4f659a…`) and plants unchanged, one pass per
+  arm over two lists (d and the arm) under shuffled letters, d judged again in each pass.
+- **Harness:** `scripts/eval/notes-step-7965/claude-gate-2166.mjs` (write, items, run, score).
+
+### Results
+
+| per page, 132 pages | (d) v3, 3.8 Flash | (s) Sonnet medium | (d) again | (l) Sonnet low |
+|---|---|---|---|---|
+| notes | 4.55 | 5.72 | 4.55 | 5.28 |
+| **serious** (wrong or unsupported) | 0.18 | 0.20 | 0.16 | 0.16 |
+| all rejected | 0.31 | 0.36 | 0.28 | 0.38 |
+| half right | 0.13 | 0.17 | 0.12 | 0.22 |
+| **useful** (correct, not a restatement) | 4.20 | **5.20** | 4.21 | 4.87 |
+| misattached | 0.01 | 0.02 | 0 | 0.01 |
+
+| difference per page, arm − d [95%, page bootstrap] | serious (gate hi ≤ +0.05) | rejected (gate hi ≤ +0.10) | useful (gate ≥ 0.8 × d) | notes |
+|---|---|---|---|---|
+| **s − d** | +0.02 [−0.08, **+0.11**] | +0.05 [−0.08, **+0.17**] | +0.99 [+0.63, +1.31] | +1.17 [+0.86, +1.49] |
+| **l − d** | +0.00 [−0.08, **+0.08**] | +0.10 [−0.04, **+0.23**] | +0.66 [+0.27, +1.02] | +0.73 [+0.35, +1.08] |
+
+| per 100 notes | d (pass s) | s | d (pass l) | l |
+|---|---|---|---|---|
+| serious | 4.0 | **3.4** | 3.5 | 3.0 |
+| rejected | 6.8 | **6.4** | 6.2 | 7.2 |
+
+| mechanics and cost | d | s | l |
+|---|---|---|---|
+| replies usable | 132/132 | 132/132 | 132/132 |
+| anchors resolve (gate ≥ 98%) | 99.5% | 99.6% | 99.9% |
+| notes per 100 English words | 0.93 | 1.17 | 1.08 |
+| pages with no notes | 0 | 1 | 2 |
+| output tokens a page | 628 | 398 | 346 |
+| list cost a page (subscription, $0 paid) | 0 | $0.025 | $0.005 |
+
+**Judge:** 20 of 20 plants caught in each pass; 132 of 132 pages judged in each. The judge ran with
+`MAX_THINKING_TOKENS=0` set and still thought on every call (mean 486 and 460 thinking tokens a call), as the
+2026-12-08 record predicted; it is recorded, not fixed.
+
+**Rule:** (s) fails rules 1 and 2 only, so the fallback arm (l) ran; (l) also fails rules 1 and 2. **No arm passes.**
+Both pass rules 3 and 4.
+
+**What the numbers say:**
+- Sonnet is not less accurate than 3.8 Flash note for note: fewer serious errors per 100 notes at both efforts. Its
+  extra notes are mostly useful ones (useful +0.99 a page against +1.17 notes).
+- It fails on volume, as v2 did: more notes, so a reader meets slightly more wrong ones per page, and with 132 pages
+  the interval is too wide to show the difference is at most +0.05. Its point estimate on serious errors is +0.02
+  (medium) and 0.00 (low).
+- The gate is tight by design. v3 itself passed it against v21 with its upper bound exactly at +0.05.
+- Low effort cut notes by about 0.4 a page but moved errors from serious to half-right (0.22 a page); it was not
+  safer on rejected.
+- The dry run's 9.2 notes a page (30 long pages of three books) overstated the volume; on the benchmark pages it is
+  5.7.
+
+**What it does not settle:**
+- **Notes against no notes.** The rule compares Sonnet with v3's notes, which these pages cannot get while agy is
+  suspended. v4's pass (`2026-11-30-notes-step-v4-need-7965.md`) found v3's notes on 3.8 Flash ranked above no notes on 92% of
+  pages; Sonnet's were not ranked against none here.
+- **Opus as the notes writer** and a prompt change (a volume cap, or v4's need test) were out of scope.
+
+### Decision
+
+No arm passed. The notes step's default engine stays `agy`; nothing was written to `page_annotations`. Draining the
+owed pages with Sonnet anyway is raised as a DECISION on #2166.
+
+**Artifacts:** `scripts/eval/results/notes-step-7965/scores-claude-2166-s.json` and `-l.json` (numbers only). Reads,
+items, keys and verdicts are in the job's scratch on l7a (`/data/scratch/sl/jobs/notes-claude-gate/w`:
+`arms/claude-2166-{s,l}.jsonl`, `judge/claude-2166-{s,l}/`), archived to the cold store with the job folder. Spend:
+$0 paid; 264 Sonnet calls ($3.96 list) and 264 Opus judge calls on the team@ subscription.
+
+## 2026-12-11 · Are readers better off with Sonnet's notes than with none? (#2245)
+
+**Question.** The notes step defaults to agy, agy is suspended (#182), and pages Opus translates with PLAIN have gone
+without reader's notes until a hand drain (#2189, twice in twelve hours). Should the default become `auto`, so a page
+Claude translated gets Sonnet's notes in the same run?
+
+**Why this design (Stage 1B, not the paired test).** The brief's first choice was Sonnet against stored agy notes on
+300 new pages. Stage 0 counted the `notes-step/v3` documents in production: **12 by an agy model, in 8 books**; the
+other 2,110 are Sonnet's, from the #2189 drains. Nothing to pair against, so the test asks the question readers face
+while agy is out: **Sonnet's notes against no notes.**
+
+**Design.** Pre-registered in `scripts/eval/PREREGISTRATION-notes-step-auto-2245.md`, committed (04175755d) before any
+model call. Harness: `scripts/eval/notes-step-7965/claude-gate-2166.mjs --set need` (last night's, extended).
+- **Pages:** 150, one per book, all translated by a Claude model, at least 60 English words, OCR and an image. 10 have
+  a PLAIN translation (8 from the #2189 books, the brief's cap); 140 are Standard-by-Opus pages, whose clean English
+  (inline notes stripped) is what the step reads. 27 language labels, round-robin: Latin 15, German 13, Arabic, Chinese,
+  French, Greek and Pali 11 each, Nahuatl and Spanish 10, Italian and Tibetan 8, and 16 more.
+- **Requests** rebuilt as `runNotesStep` builds them, from production's exports (`notesStepRequest`, `previousNotesOf`,
+  `sourceWorkLine`); previous-page notes from a notes-step doc on 5 pages, inline notes on 145.
+- **Writer:** Sonnet through `claudeGatedTextCall`, effort medium, two at a time; 150 of 150 parsed on the first call.
+- **Judge:** blind Opus via `claude -p` with the page image, v4's judge prompt unchanged (md5 `37b1aac6…`: v3's claim
+  rubric, plus need per note and a ranking of the lists, the empty list a real option). Two lists a page under shuffled
+  letters. Plants: v3's 20 false notes and v4's 10 unneeded definitions.
+- **Small gate first:** 40 pages end to end (8 false plants and 3 need plants among them): 8 of 8 and 3 of 3 caught,
+  40 of 40 parsed. Then the other 110.
+
+### Results
+
+| per page, 150 pages | Sonnet's notes | no notes |
+|---|---|---|
+| ranked above the other | **92.0%** [87.3%, 96.0%] | 6.7% (level 1.3%: one page with no notes, one tie) |
+| notes | 5.68 | 0 |
+| serious (wrong or unsupported) | **0.093** [0.047, 0.147] | 0 |
+| all rejected (adds partly wrong) | 0.20 [0.13, 0.27] | 0 |
+| useful (correct, not a restatement) | 4.92 | 0 |
+| needed / valuable / not needed | 0.59 / 3.53 / 1.95 | 0 |
+| misattached | 0.01 | 0 |
+
+- Serious notes per 100 notes: 1.6 (rejected 3.5), on 852 judged notes.
+- **Rule:** (1) above none, lower bound 0.873 ≥ 0.85: holds. (2) serious per page, upper bound 0.147 ≤ 0.197: holds.
+  Validity: 20/20 false plants and 10/10 need plants caught, 150 of 150 pages scored. **Pass.**
+- The bar for (2) is v3's own: on 3.8 Flash, v3's pass measured 0.129 serious a page [0.068, 0.197] (recomputed from that
+  pass's kept verdicts, same bootstrap and seed). For reference (not the same pages or judge pass), v4 found v3's Flash
+  notes above none on 92% of 131 pages.
+- **Mechanics:** 5.71 notes a page (1.6 per 100 English words), 1 page with no notes, anchors resolved 99.6%, 384 output
+  tokens a page, $0.023 a page at Sonnet's list price ($0 paid).
+
+**Second looks (no gate):**
+
+| | pages | above none | serious a page |
+|---|---|---|---|
+| without the 30 plant pages | 120 | 94.2% [90.0%, 98.3%] | 0.067 [0.025, 0.117] |
+| Standard-by-Opus pages | 140 | 92.9% [87.9%, 96.4%] | 0.086 [0.043, 0.143] |
+| PLAIN pages (the production case) | 10 | 80% [50%, 100%] | 0.20 [0, 0.5] |
+
+- **What the serious notes were (14 of 852):** mostly a plausible addition stated as fact: "the church stands over earlier
+  ruins" (Greek), a coin pun on "Bolognino" (Italian), "Sultans' soldiery" for *soldani* (Latin), a title-page spelling
+  of an author's name (Spanish), an "original:" heading the judge could not see on the image (Arabic). Four read as plain
+  errors: the wrong seven-year period of life (Latin), Gold paired with Silver where the page has Mercury (German), the
+  wrong pinyin (French-Chinese), a rebuke assigned to the wrong speaker (Italian).
+- **The 10 pages where no notes ranked higher:** 5 carried a plant; on the other 5 the notes were judged correct but not
+  needed (two Chinese pages, four or five plain definitions each), or held a wrong, half-wrong or unsupported note.
+
+### What it does not settle
+
+- **Sonnet against agy.** Not tested; agy was not called. The default changes because the alternative while agy is out
+  is no notes, and on that comparison Sonnet's notes win on 92% of pages.
+- **PLAIN English.** 140 of the 150 pages are Opus's Standard English with its inline notes stripped; only 10 are PLAIN,
+  too few to measure apart (their point estimates are worse: 80% above none, 0.20 serious, 2 notes in 67).
+- **Judge family.** An Opus judge reads a Sonnet writer; the plants test catching, not a shared bias.
+- **Volume.** 5.7 notes a page, of which 1.95 are judged not needed; v4 showed a need test cuts these but also cuts
+  helpful notes. A volume cap is the next prompt question, not this one.
+
+### Decision
+
+Adopted: `NOTES_STEP_ENGINE_DEFAULT = 'auto'` (PR on #2245). A page a Claude model translates gets Sonnet's notes at the
+end of `cli-translate.mjs apply`; agy-translated pages stay on agy and keep waiting for it. Undo:
+`NOTES_STEP_ENGINE=agy` in the box environment, or revert the PR; written notes documents are removable by run id.
+
+**Artifacts:** `scripts/eval/results/notes-step-7965/scores-need-2245-s.json` (numbers only; `-gate.json` is the
+40-page gate). Every page's Sonnet reply, the items, key and verdicts are kept in the job's scratch
+(`/data/scratch/sl/jobs/notes-auto-gate/w1b` on l7a: `arms/claude-2166-s.jsonl`, `judge/need-2245-s/`, `records.jsonl`,
+`req/`, `img/`), archived to R2 with the job's scratch. Spend: $0 paid. 150 Sonnet calls (57,570 output tokens, 2,360
+thinking; $3.48 at list) and 149 Opus judge calls (128,561 output tokens of which 48,874 thinking, one page had no
+notes to judge; $12.98 at list), on the team@ subscription, which was at 41% of its week at the start and 42% at the end.
+
+## 2026-12-11 · Is Source Library bigger than HathiTrust and the Internet Archive, and than all free libraries together? (#2290)
+
+### The question
+
+A fundraising letter wants to say: "Source Library holds more English translations of pre-1800 works than HathiTrust and the Internet Archive combined, and more than all free online libraries together." #2102 and #2152 supported it, but on two weak points. Their counts were works *written* before 1800, while ours was every translated work (20,526) or every work with an edition *printed* before 1800 (16,554). And the widths came from small samples: 30 records for precision, 16 and 23 clusters for dedupe, a WorldCat sample for recall, and no count at all for Wikisource. This file measures both sides on the same frame, with larger samples and a recall reference no filter produced, and says whether each claim holds.
+
+### What counts
+
+As in #2152: an English translation of a work first written before 1800, from any language, free to read in full online (HathiTrust full view `pd`/`pdus`/`cc-*`; Internet Archive not lending-only). The unit is the work: one original counts once, however many translations, editions or volumes.
+
+### Our side, like for like
+
+**Frame.** Books readable in English (`READABLE_IN_ENGLISH_FILTER` in `scripts/lib/page-counts.mjs`), `visible`, `pages_count > 0`, not English originals, grouped by `work_id`: 25,428 books, 20,537 works on 2026-12-11. For 19,253 works the date field `source_work_dates_meta.work.year` is before 1800; for 1,284 it is 1800 or later, or missing. That field was filled mostly from model knowledge and had never been checked.
+
+**Sample.** 150 works drawn uniformly from the 19,253 (seed 20261290), and 30 from the 1,284 (seed 20261291), to catch pre-1800 works the field misdates. An Opus reader saw each record (title, English title, author, edition date, language) and the OCR of the book's first three text pages, with up to 20 works by the same author and 6 with similar titles from the frame. It judged whether the text was first written before 1800, whether it is an English original, and which other `work_id`s are the same work (another edition, volume or part). A work that is one of *m* `work_id`s counts 1/*m*; a fail counts 0. "Unsure" is a fail.
+
+**Results.**
+
+| | n | written before 1800 | duplicate of another `work_id` | mean weight |
+|---|---|---|---|---|
+| Field says before 1800 (19,253) | 150 | 148 (1 no, 1 unsure) | 16 | 0.928 |
+| Field says 1800 or later, or blank (1,284) | 30 | 11 | 6 | 0.328 |
+
+**Our corrected count: about 18,300 works written before 1800, each counted once (95% CI 17,600–18,900).** The date field is almost always right where it says "before 1800". The loss is duplication: 16 of 150 sampled works are another `work_id` of the same work (a second volume of a multi-volume set, a second edition, Barros's *Décadas* split into fifteen Dutch voyage pamphlets). The 1,284 add about 400 back, mostly older works the field dated by a later edition. No work in either sample was an English original. A further 19 of the 150 are collections (a canon volume, a Sammelband of wedding poems); they count as one work each, which understates us.
+
+### Precision and dedupe, re-measured
+
+New seeded samples, excluding every record and cluster judged before, read by Opus readers with the #2102 rules ("unsure" = fail). Each record was opened live: HathiTrust's full MARC record and the volume's live rights from the catalogue API; the Internet Archive's live metadata and the start of the OCR; the TCP header and text start from the partnership's GitHub; the start of each Gutenberg e-text. The new samples are pooled with the earlier ones.
+
+| | new sample | pooled | precision (95% CI) | was |
+|---|---|---|---|---|
+| HathiTrust | 110/150 | 133/180 | 73.9% (67.0–79.8) | 76.7% (59–88), n=30 |
+| Internet Archive | 80/150 | 98/180 | 54.4% (47.2–61.6) | 60.0% (42–75), n=30 |
+| TCP | 71/80 | 97/110 | 88.2% (80.8–93.0) | 86.7%, n=30 |
+| Gutenberg | 52/60 | 82/90 | 91.1% (83.4–95.4) | 100%, n=30 |
+
+Dedupe (works per cluster, *m/k*): 60 new clusters each for HathiTrust and the Internet Archive, judged as in #2102 and pooled with its 30. HathiTrust 0.71 (n=97), the Internet Archive 0.76 (n=102), the union 0.69 (n=150). The new clusters alone give 0.72 and 0.76, so the earlier factors (0.65 and 0.79) were near.
+
+### Recall against a reference no filter produced
+
+The reference: every English translation found by hand for our works in #2094 (the uniform 200 and the eight language strata) and #2121 (150 Latin works), 175 rows, 161 of them works written before 1800 (two more were dropped because the "English" is the original). For each, an Opus reader searched each host's full holdings (the December 2026 Hathifile, full view; the Internet Archive's search, lending-only marked; the Gutenberg and TCP catalogues), then searched the records the host's filter kept. Recall is: of the works a host holds free in English, the share its filter counted (any translation of the same work counts).
+
+| | holds free | filter counted | recall (95% CI) | #2102, WorldCat reference |
+|---|---|---|---|---|
+| HathiTrust | 82 | 74 | 90.2% (81.9–95.0) | 85.5% |
+| Internet Archive | 105 | 72 | 68.6% (59.2–76.7) | 76.5% |
+| HathiTrust or IA | 106 | 80 | 75.5% (66.5–82.7) | — |
+| Gutenberg | 33 | 27 | 81.8% (65.6–91.4) | controls only |
+| TCP | 40 | 28 | 70.0% (54.6–81.9) | controls only |
+| Any of the four | 107 | 87 | 81.3% (72.9–87.6) | — |
+
+Two independent references now agree: the filters find about three quarters to nine tenths of what the hosts hold. What they miss: modern translations uploaded to the Internet Archive with no date or language (a Padma Purana, Conze's *Large Sutra*, Bobik's Aquinas), English inside an anthology or journal (Caplan's preaching tractate), EEBO scans at the Internet Archive that TCP counts but the IA filter does not, and records that never say "translated" (Owen's *Geoponika*). 54 of the 161 works have no free English at any of the four hosts.
+
+### Wikisource, counted
+
+The English Wikisource dump of 2026-12-01 (`enwikisource-latest-pages-articles.xml.bz2`, 3.45 GB, one download, no API) has 4.8 million pages. 3,809 top-level pages carry a header with a translator, or are Wikisource's own translations. The pre-1800 test used the edition year (before 1800), the author's dates or period categories on the Author: page, the work's categories (ancient, medieval, a century before 1800) and dates in the header notes. 889 pages in 805 work keys pass; 2,917 cannot be dated. The positive controls: Jowett's Plato, Virgil, Everard's *Pymander* and Thucydides pass; MacKenna's Plotinus and Holland's Plutarch are among the undated.
+
+An Opus reader judged 40 pass keys (seed 22905) and 30 undated pages (seed 22906): really an English translation of a whole pre-1800 work, the same work as other Wikisource pages, and whether any of the other filters already counts that work.
+
+- Pass list: 34/40 (85%, CI 71–93). 29 of the 34 are already counted at HathiTrust, the Internet Archive, Gutenberg or TCP; 5 are not (Sejong's *Hunminjeongeum*, a Middle Kingdom hymn, the Orchid Pavilion preface, a Kochanowski epigram, Luther's *Vermahnung*).
+- Undated: 2/30 pass (Musäus's tales, the *Marseillaise*); the rest are modern (Balzac, Nietzsche, 20th-century laws and constitutions).
+
+**Wikisource holds about 740 pre-1800 works in English translation (CI 500–1,060), of which about 200 (40–430) are not counted elsewhere.** #2152 bounded the second figure at 660; the count is a third of that.
+
+### Results
+
+| Library | Works (95% CI) | Not at HathiTrust/IA | #2152 | Change |
+|---|---|---|---|---|
+| HathiTrust | 5,360 (4,610–6,140) | — | 5,100 (3,500–6,900) | +5%, CI half as wide |
+| Internet Archive | 7,140 (6,010–8,320) | — | 8,100 (5,400–11,000) | −12% |
+| **HathiTrust + IA** | **9,950 (8,800–11,160)** | — | 10,300 (7,700–13,100) | −3% |
+| HathiTrust + IA, recall-corrected | 13,210 (11,300–15,580) | — | upper bound 18,600 | new |
+| TCP (EEBO, ECCO, Evans) | 2,460 (2,240–2,670) | 1,330 (1,050–1,610) | 2,502; new 1,341 | ~0 |
+| Project Gutenberg | 730 (660–800) | 86 (54–121) | 835; new 87 | −12% |
+| Wikisource (English) | 740 (500–1,060) | 200 (40–430) | bound ≤660 new | counted |
+| Google Books | not counted directly | ~6.7% of HathiTrust+IA | ~690 | method unchanged |
+| Perseus · 84000 · Sefaria | 798 · 629 · 461 | 0–91 · all · all | same | not re-measured |
+| **All free, as counted** | **13,410 (12,040–14,910)** | | 13,900 (11,000–16,900) | −4% |
+| **All free, recall-corrected** | **16,240 (14,230–18,670)** | | — | new |
+| Free plus paid series, recall-corrected | 16,690 (14,630–19,180) | | 14,300 (uncorrected) | new |
+| Generous bound | 23,800 | | 25,900 | −8% |
+| **Source Library** | **18,280 (17,580–18,920)** | | 20,526 all / 16,554 printed before 1800 | like for like |
+
+*How the union is built.* As in #2152: HathiTrust + IA, plus Google's share of it, plus the works new at TCP, Gutenberg and Wikisource, plus Perseus (0–91, uniform), 84000 and Sefaria in full, 20,000 draws. **Recall-corrected** divides what the HathiTrust, IA, Google, TCP and Gutenberg filters found by the any-of-four recall (81%), drawn from its own interval; correcting each library by its own recall would count twice the works one filter misses and another catches. HathiTrust + IA alone is divided by their joint recall (75.5%). The **generous bound** takes every interval at its top, recall at its lowest (72.9%), and Google as large as HathiTrust and IA together.
+
+### The two claims
+
+Probabilities are the share of 20,000 paired draws in which the rival reaches our count, each side drawn from its own interval.
+
+- **"More than HathiTrust and the Internet Archive combined": holds.** As counted they hold 9,950 against our 18,280; after correcting for their filters' misses, 13,210. P(they reach ours) < 0.001 either way.
+- **"More than all free online libraries together": holds on the best estimate, but not certainly.** As counted, 13,410 against 18,280 (P < 0.001). After the recall correction, 16,240 (14,230–18,670): P(they reach ours) = 5%. With the paid series added, 10%. The generous bound, 23,800, is above us, so "certainly" and "by far" may not be said.
+
+### What fundraising may say
+
+**May say:** "Source Library holds English translations of about 18,000 works written before 1800, more than HathiTrust and the Internet Archive combined (about 10,000, or 13,000 allowing for what our search missed), and by our best estimate more than all the major free online libraries together (about 16,000)." (Measured 2026-12-11.)
+
+**May not say:** "certainly", "by far" or "ever" for the second claim; "the largest library on the internet"; that sacred-texts.com, CText or Google Books were measured directly; any figure without its date. Do not quote 20,526 beside the rivals' figures: theirs are works written before 1800, and 20,526 is every work we translated.
+
+### Limits
+
+- **The recall reference is drawn from our works,** which lean to the obscure. If the filters catch well-known works more often, the recall correction is too large and the rivals' corrected figures too high; that favours the rivals. Two references (WorldCat and this one) agree within their intervals.
+- **Wikisource has no recall check.** A translation page without a translator in its header is invisible to the count; the undated pages are judged from 30.
+- **Google, Perseus, 84000, Sefaria and the paid series were not re-measured.** Google is still inferred from WorldCat links; sacred-texts.com and CText are still uncounted (Cloudflare refused both in #2152; not retried). The Google Books API was not retried, as the brief required.
+- **One reader per item,** Opus (`claude-opus-5-5`) throughout, no second rater. Reader notes flag several hard calls: whether an IA user upload of a modern translation is "free", and whether Barros's fifteen Dutch voyage pamphlets are one work.
+- **Dedupe pools per-host draws** for the union factor, which slightly over-weights clusters held at both hosts.
+- **Our collections count once.** 19 of 150 sampled works are canon volumes or bound collections of several works; counting their contents would raise our figure.
+
+### Data
+
+Aggregates only here. Scripts, packets, every verdict, the Wikisource extract and pass list, the recall reference with per-host findings, and `estimates_2290.json` are in the private ops repo, `research/translation-coverage-2026-12/libraries-2290/`.
+
+## 2026-12-11 · May Opus translate Latin while agy is suspended? (v3#633)
+
+**Why.** 47 books are held for an agy translation lane that has not run since 2026-12-05. Derek ("defaults", 2026-12-11) said Claude accounts that would end their week under 90% may translate them, after a router test on the Latin cell.
+
+## Written before the first model call (2026-12-11, this commit)
+
+**Pages.** 30 visible Latin books, one page each, in no book of the #1958 draw. Each page's English is the live route's own (`gemini-4-hydrogen-low`), current, not edited by a person, on a transcription from a stronger reader than Flash-Lite. That is the same condition the lane would apply to the held books. Two of the 30 are copies of one dictionary (Vocabularius breviloquus).
+
+**Arms.** Opus: `claude-translate.mjs read --model=opus --per-call=1`, the production prompt, the setting the lane would use. Live route: the stored English, never re-made.
+
+**Judge.** Opus, blind, one output a call, with the image. 3 wrong-page controls and 6 repeats an arm; 8 planted errors. Opus judges Opus here, so Sonnet reads both arms on 16 of the pages as a second judge.
+
+**Rule.** #1958 §2 unchanged: weighted defects per 1,000 words (misleads 1, wrong text 3). MEETS: n ≥ 20, rate difference ≤ max(1.0, 0.2 × live rate), no more wrong-text pages than the live route, wrong-page controls ≥ 90% caught, planted errors ≥ 75% caught. FAILS: the 90% interval lies wholly above the margin, or 3 or more wrong-text pages more.
+
+**What follows from it.**
+- MEETS on the 30 pages: Opus may be used for the held Latin books in the leftover-week lane.
+- NOT SHOWN on the 30: the same rule on the 30 plus #1958's 15 Latin panel pages decides.
+- FAILS on the 30, or NOT SHOWN on both: no lane change, and the books wait for agy.
+- If the Sonnet judge puts Opus behind the live route by more than the margin, or finds more wrong-text pages in it by 3 or more, a pass does not count.
+
+**What would not change the decision.** An accept-share difference alone.
+
+## Results (2026-12-11, written after judging)
+
+| 30 Latin pages, one a book | Opus, 1 page a call | live route (Hydrogen Low, stored) |
+|---|---|---|
+| weighted defects per 1,000 words [90% by book] | 7.14 [3.01, 12.72] | 9.34 [5.37, 15.08] |
+| pages with a wrong-text error | 8/30 | 13/30 |
+| accepted | 22/30 | 17/30 |
+
+- Difference -2.19 [-3.91, -0.94], margin 1.87: **MEETS**, and better.
+- Per 1,000 words, Opus against the live route: misleading errors 1.36 vs 2.36, wrong text 1.99 vs 2.21, mean fidelity 4.13 vs 3.63 (`paired-score.json`, each arm over its own words).
+- Model ids: arms `claude-opus-5-5` and `gemini-4-hydrogen-low`; judge `claude-opus-5-5`, second judge `claude-sonnet-5-5`.
+- Controls: wrong-page 6/6 caught, planted errors 8/8 caught, repeats 12/12 the same accept and the same wrong-text answer.
+- Second judge (Sonnet, 16 pages, 31 of 32 outputs parsed): Opus 0.51, live route 1.56; wrong-text pages 0/16 and 1/15. Same order. It read no controls, so it counts only as a check on Opus preferring its own text.
+- **Most wrong-text errors come from the transcription, not the translator.** Both arms carry the same misreads: the symbols on an alchemical table (6a267a48 p.31), abbreviations in an incunable (69dbcb1f p.452), "Spina" for "Spatia" (69b2f3d2 p.82). A better translator does not fix those pages.
+
+**Caveats.** One draw of 30 pages. The stored live-route English was made up to 4 pages a call, Opus 1 page a call: this compares the two routes as they run, not the two models. `MAX_THINKING_TOKENS=0` was set for the judges and does not turn thinking off (#1958): they used 48,453 thinking tokens over 118 calls.
+
+**Cost.** 30 Opus reads, 86 Opus judge calls, 32 Sonnet judge calls: the login's week went from 7% to 8%. No paid API.
+
+**Pages changed.** Five of the 30 pages now carry the Opus English: those where the live page was rejected for wrong text and the Opus page accepted (run ids `latin-opus-633-best5` and `latin-opus-633-best5b`). On eight more, Opus was ahead by one misleading error at most; an independent reader called that judge noise, and they were left alone.
+
+Files: `scripts/eval/route-judge-6740/results/latin-opus-633/` (draw, key, packet, verdicts, scores, meter).
+
+## 2026-12-11 · Did 2026 add as much Renaissance Latin to English as all earlier translation?
+
+### The question
+
+The census paper (#954) estimates that about 4,248 works composed in Latin in the Renaissance (2,802 to 5,821) have ever been published in English, whole or in a substantial part. A fact sheet for a donor wanted to say that the library put more than that into English in one year. That needs our side counted to the census's rules, not to ours.
+
+### Method
+
+**Our frame.** Every book in the `readable_in_english` view whose language is Latin and that is not an English original: 12,696 books, 11,010 works by `work_id` (11 December 2026).
+
+**When each work reached English.** For each book, the earliest of (a) the oldest `translation.updated_at` on its pages and (b) the oldest `original_date` of a translation row in `page_revisions`. The second catches books translated earlier and re-translated since. All but 11 of the 11,010 works first reached English in 2026.
+
+**The census's rules, applied to each book** (`source_work_dates_meta`, filled for 12,687 of 12,696 books by the October dating run):
+- written 1400 to 1700 (`work.year`; the census counts works "by a contemporary 15th–17th-century author");
+- our edition printed 1400 to 1700 (`edition.year`; the census frame is USTC print 1400–1700). This drops works we hold only in a later edition, which lowers our count;
+- not a manuscript (title words such as manuscript, MS, codex, Digby, Ashmole);
+- not a Latin version of a work written in another language (`ustc_work_type` translation, a non-Latin `original_language`, or title words such as *translatus*, *interprete*, *ex Graeco*, *in Latinum*);
+- not a collected works or anthology (*opera*, *omnia*, *collectanea* and the like), which the census sets aside.
+
+A work counts if any of its books passes. 8,346 works pass. The rest: 2,048 written outside 1400–1700, 267 collections, 228 editions printed outside the window, 88 Latin versions of other languages, 24 manuscripts, 9 undated.
+
+**How many already had English.** The two Latin samples (#2094, 115 works; #2121, 150 works) were random draws from the same Latin frame. 218 of their 265 works fall inside the 8,346. Of those 218, 20 had an English translation, full or partial, found by WorldCat, Open Library, web search and the deeper search of #2121: 9.2% (Wilson 95%: 6.0 to 13.7).
+
+### Result
+
+8,346 × (1 − 0.092) ≈ **7,580 works new to English in 2026 (7,200 to 7,800)**.
+
+Three of the 20 sample positives (two by Sarpi, one by Boyle) are Latin versions of works first written in another language, which the title check did not catch. If a similar share of the negatives is of that kind, the count falls by a few percent, to about 7,300.
+
+| | works |
+|---|---|
+| Census paper, unscaled headline (#832 reading) | 4,248 (2,802 to 5,821) |
+| Census paper, scaled by the November probe | 4,977 (4,377 to 8,291) |
+| **Census, latest reading: second search of the November sample (#1006, `latin-share-reconcile-1006.json`)** | **6,815 (4,923 to 8,854)** |
+| **Ours: reached English in 2026, no earlier English found** | **about 7,600 (7,200 to 7,800); about 7,300 allowing for missed Latin versions** |
+
+Against the paper's headline, 2026 alone is more than all earlier translation, even at its upper bound. But #1006's full second search, which supersedes the paper's Latin share (2.56% of works against 1.59%), puts the stock at about 6,800, and its interval (4,923 to 8,854) contains our figure. So the defensible statement is that in one year the library put roughly as many Renaissance Latin works into English as all earlier translation had. "More than" is not shown. The paper's correction for translations printed inside other books would raise the census figure further.
+
+The scholarly pace moves the same way: #1006 gives 22.1 a year (12.2 to 33.5), or 14.0 without five weak recent finds, against the paper's 14.9. About 7,600 works is therefore three to five centuries of scholarly output (about 345 to 545 years), and the untranslated stock would take about 5,000 years (3,319 to 9,078) rather than 7,500.
+
+### Limits
+
+- **Different products.** The census counts published translations, most of them scholarly. Ours are reading translations; a sample of 800 pages graded about half fit to quote or read as they stand.
+- **Composition dates.** 6,834 of the work dates rest on model knowledge and 5,445 on the author's lifespan; a work by an author who straddles 1400 or 1700 can fall on either side.
+- **The sample verdicts** are model searches with a precision check, not read by a person (see #2121's limits).
+
+### Data
+
+Private: `Embassy-of-the-Free-Mind/sourcelibrary-ops`, `research/translation-coverage-2026-12/latin-2026-vs-census/`: the 8,346 work ids (`in-works.json`), the joined sample rows (`sample-rows.json`), and the four scripts (`earliest-english.mjs`, `earliest-revision.mjs`, `frame-fields.mjs`, `match.py`).
+
+## 2026-12-10 · What it takes to put our translations into WorldCat (#2112)
+
+**Question.** Library catalogues and discovery layers draw on WorldCat. What would it take to get a record for each of our English translations into it, starting from what we already serve?
+
+**Route.** OCLC's WorldCat Digital Collection Gateway harvests an OAI-PMH repository and turns each Dublin Core record into a WorldCat (MARC) record through a map the contributor approves. Technical requirements, from OCLC's help pages:
+
+- Input is Dublin Core over OAI-PMH: "MARC records are not supported by the Gateway"; qualified DC is for CONTENTdm only ([crosswalking](https://help.oclc.org/Metadata_Services/Digital_Collection_Gateway/Use_the_Digital_Collection_Gateway/020Collection_configuration_and_metadata_crosswalking)). Plan on `oai_dc`.
+- The Gateway proposes a DC-to-MARC21 map, editable and previewed, and loads records only after the map is approved; the item URL is the deduplication key ([overview](https://help.oclc.org/Metadata_Services/Digital_Collection_Gateway/Use_the_Digital_Collection_Gateway/010Overview), same crosswalking page).
+- Content must be open with no login or IP barrier; the 856 link must resolve directly or through a public landing page (overview page).
+- Re-harvest monthly, quarterly, half-yearly or yearly ([features](https://www.oclc.org/digital-gateway/features.en.html)). In the default "Replace All" mode a harvest overwrites existing records and items deleted at the source are deleted in WorldCat (documented on the [CONTENTdm sync page](https://help.oclc.org/Metadata_Services/CONTENTdm_classic_version/CONTENTdm_Administration/WorldCat_sync/Use_the_Digital_Collection_Gateway); assumed, not confirmed, for a generic OAI repository).
+- Records display as "Internet Resource, Monograph" (fixed fields, same page) and also reach OAIster ([OAIster](https://help.oclc.org/Metadata_Services/Digital_Collection_Gateway/Digital_Collection_Gateway_troubleshooting/How_can_I_add_my_content_to_OAIster)).
+- Language codes should be ISO 639-2/3; malformed dates display as `uuuu` (crosswalking page).
+
+## What we serve today
+
+`git grep` under `src/app/api` for oai, marc, dublin and iiif: one OAI-PMH 2.0 endpoint (`/api/oai`, `oai_dc` only), IIIF manifests per book (`/api/iiif/[id]/manifest`), DTS, sitemaps (`src/app/sitemap*.ts`), RSS feeds (`/api/feed/books`), and Dublin Core terms inside EPUB downloads. No MARC or MARCXML output anywhere.
+
+`/api/oai` answered every verb anonymously on 2026-12-10 (`Identify` 200 to curl, a browser UA and an unnamed bot UA); `ListRecords` reports `completeListSize="54568"` (visible books with OCR). As it stands it **cannot feed the Gateway**:
+
+| problem | what WorldCat would get |
+|---|---|
+| The record describes the scan of the original: title, `creator`, `date` = edition year, `language` = original language | a record for a Latin book of 1559, not for an English translation |
+| `dc:contributor "Source Library (translator)"` is emitted on every record: 18,123 of the 54,568 have not one translated page, and 27,134 are not readable in English | a false translator credit on a third of the records (live today for any harvester) |
+| `dc:language` is a name (`French`), not an ISO code | 041/008 language left blank or wrong after the crosswalk |
+| `deletedRecord no`; a hidden or removed book just disappears | under "Add New Only" the WorldCat record lives on; Replace All depends on a full re-harvest |
+| `skip`/`limit` paging over `sort: updated_at desc` | a harvest that runs while sweeps touch `updated_at` skips and repeats records |
+| `dc:rights` repeats the scan's rights when stored (`PDM 1.0`, `Open access`) | the translation's licence missing on 722 records |
+
+**What to add (one PR, #2115, not built here):** a set `en-translations` on the same endpoint (the Gateway takes one base URL; if its collection setup cannot select a set, the same handler at `/api/oai/translations`). Records: live books, `translation_state.rung ∈ {readable, complete}`, not English originals, no `tenantId` (see BPH below): **23,034 books** on 2026-12-10, 231 pages of 100, so a full quarterly harvest is about 230 function calls. Each record maps the translation (below); `deletedRecord: persistent` from books that leave the set; a cursor token on `(updated_at, _id)` instead of `skip`; ISO 639-2 language codes. About 200 lines plus a unit test over the mapper. The contributor-on-every-record problem in the existing set is a fix for that PR too.
+
+## Mapping (Dublin Core → the MARC the Gateway map should produce)
+
+| element | from | MARC |
+|---|---|---|
+| `title` (1st) | `display_title` (English) | 245 10 $a … / $c translated by Source Library |
+| `title` (2nd) | `title` (original) | 240 10 $a … $l English |
+| `creator` | `authors.canonical_name` via `author_id`, else `author` | 100 (+ $1 VIAF when the thesaurus has it) |
+| `contributor` | `Source Library (translator)`, the wording since #2070 | 710 2_ $a Source Library, $e translator |
+| `publisher`, `date` | Source Library; year of `last_translation_at` | 264 _1, 008 date |
+| `language` | `eng` only (a second `dc:language` would mark the record as Latin text) | 041 1_ $a eng $h <source> (set in the map) |
+| `description` | "English translation of the <language> original, read alongside the page images and transcription…" | 520 / 546 |
+| `source` | "Translation of: author, original title. place: printer, year. USTC n. VD17 n. OCLC n." | 500, 775 08 |
+| `relation` | USTC edition URI (only when verified as this edition, #1685), `worldcat.org/oclc/<n>`, holding library's URL | 775 $o / $w (OCoLC) |
+| `identifier` | `https://sourcelibrary.org/book/<id>` (+ DOI) | 856 40, 024 |
+| `rights` | CC BY-NC-SA 4.0 + URL for translation and transcription; images as licensed by the holder | 540, 506 |
+| `type`, `format` | Text, text/html | 336–338, 006/007 |
+
+## Sample: 20 records
+
+Seed `worldcat-2112`, sha1(seed:id) order within language strata (Latin 6, German 3, Chinese 2, French 2, one each Greek, Tibetan, Dutch, Italian, Arabic, Hebrew, Sanskrit), from the 25,418 readable non-English books (tenant books included in the draw, so the BPH problem shows). Full records, as `oai_dc` and MARC: `scripts/eval/results/worldcat-gateway-2112/sample-records.jsonl`.
+
+| # | lang | book | original | edition ids | gaps |
+|---|---|---|---|---|---|
+| 1 | la | [6a085d3e…](https://sourcelibrary.org/book/6a085d3e49638a50931cf399) Roman Psalter for the Use of the Clergy of the Vatican | 1593, Typographia Vaticana | USTC 848678 | no place |
+| 2 | la | [6a0c53fc…](https://sourcelibrary.org/book/6a0c53fc99c52ea845a06630) Origen's Homilies on Leviticus (Latin) | manuscript, HAB Wolfenbüttel | — | date 1300 unchecked; no place |
+| 3 | la | [6a4a7e9d…](https://sourcelibrary.org/book/6a4a7e9d6d9363977ac206c7) Conclusiones ex utilissima Fideiussionum materia | Greifswald, Jeger, 1642 | USTC 2062994 | no translation date; no English title |
+| 4 | la | [69b63344…](https://sourcelibrary.org/book/69b633441c1c21a373817699) Exposition of the Mysteries of the Mass | 1491 | — | no place or printer |
+| 5 | la | [69b68b43…](https://sourcelibrary.org/book/69b68b4353f0f937bfd5a537) Georgii Agricolae … De re metallica libri XII | Basel, Ludwig König, 1621 | (USTC 2041786 unverified, withheld) | no English title |
+| 6 | la | [69b51e79…](https://sourcelibrary.org/book/69b51e7947b06ecd58190d25) Notable Chronicle of the Hirsau Abbey | Basel, Parcus, 1559 | USTC 622487 | — |
+| 7 | de | 69c887a6… Rosa florescens (BPH) | 1618 | (USTC unverified) | **URL 403 for bots**; no place, printer |
+| 8 | de | [6991d693…](https://sourcelibrary.org/book/6991d6938c1030b12444bdd4) Chemical Remarks on von Welling's Opus Mago-Cabbalisticum | Amsterdam/Leipzig, Mortier, 1746 | — | — |
+| 9 | de | 69c826b0… Magia divina (BPH) | 1745 | — | **URL 403 for bots**; no printer |
+| 10 | zh | [69e7288a…](https://sourcelibrary.org/book/69e7288aa409200ea79f009f) Strange Tales from a Chinese Studio, Vol. 8 | 1869 | OCLC 977084807 | no place |
+| 11 | zh | [6a3c6469…](https://sourcelibrary.org/book/6a3c646939b4508b04e26ce2) Peiwen Rhyme Treasury, juan 66 | — | — | no date, place, printer, translation date |
+| 12 | fr | [69b2f494…](https://sourcelibrary.org/book/69b2f494f9f1ad2b3b15388a) Introduction to the Treatise on the Conformity of Wonders | Geneva, Estienne, 1579 | (USTC 323 unverified) | — |
+| 13 | fr | [6a090c14…](https://sourcelibrary.org/book/6a090c1444b481aa5a37db8e) Memoir for the Count of Cagliostro | 1786 | — | no place, printer |
+| 14 | grc | [69b52c6a…](https://sourcelibrary.org/book/69b52c6a3dd6d9423028016a) Galen, On the Use of Parts (third copy) | manuscript, Laurenziana | — | date 170 is the work's; "(third copy)" in the title |
+| 15 | bo | [69e7ac18…](https://sourcelibrary.org/book/69e7ac185f1a22ab19aa3838) Kanjur 'Bum Pha | Neyphug Monastery, 1700 | — | no author record |
+| 16 | nl | [69b1d9db…](https://sourcelibrary.org/book/69b1d9dbbd74411f89f728ee) The Judgment of Paris and the Abduction of Helen | Amsterdam, Houthaeck, 1637 | — | — |
+| 17 | it | [69b303fe…](https://sourcelibrary.org/book/69b303fe983e01f74b98752b) The Cardinalism of the Holy Church | [Amsterdam: Elzevier], 1668 | OCLC 165664193 | no place field (in publisher) |
+| 18 | ar | [69ea3ea1…](https://sourcelibrary.org/book/69ea3ea1300d991d0f1d3bd6) Precious Records | 1892 | OCLC 10037070 | no place |
+| 19 | he | 6911cf67… The Book of Brightness (BPH) | Amsterdam, 1651 | USTC 1836712 | **URL 403 for bots** |
+| 20 | sa | [69906481…](https://sourcelibrary.org/book/69906481ef12272ffdc938fc) Ease of Planetary Calculation | manuscript, Jammu, 1520 | — | no translation date |
+
+**URL check (2026-12-10).** 17 of 20 `https://sourcelibrary.org/book/<id>` answer 301 to the slug, then 200. The 3 BPH books 308 to `bph.sourcelibrary.org`, which returned 403 to curl, a browser UA without client hints and a named bot UA alike (the managed challenge on that host, deliberate since 2026-11-26; `src/lib/bph-book-redirect.ts`). A browser passes it; a link checker does not. On the main host a Chrome UA without `sec-ch-ua` also got 403 (edge client-hint rule), so if OCLC's link checker sends a browser-like UA it will need a skip rule like the one Wikimedia's checkers have (`crawler-access-gate.md`, "Link checkers").
+
+## What the 23,034 eligible books carry (non-tenant, 2026-12-10)
+
+| field | books | share |
+|---|---:|---:|
+| English title distinct from the original | 20,222 | 87.8% |
+| edition year (1400–1950) | 19,878 | 86.3% |
+| author linked to the thesaurus | 19,099 | 82.9% |
+| translation date (`last_translation_at`) | 18,494 | 80.3% |
+| printer or publisher | 12,822 | 55.7% |
+| place of publication | 12,644 | 54.9% |
+| any verified edition id (USTC edition-scope, OCLC, VD16/17/18) | 7,074 | 30.7% |
+| USTC verified as this edition | 5,709 | 24.8% |
+| OCLC number (`dublin_core.dc_identifier`) | 1,351 | 5.9% |
+| VD16/17/18 | 509 | 2.2% |
+
+**Limits.** OCLC's pages were read once, 2026-12-10; the deletion behaviour is documented for CONTENTdm only. The MARC column is what we would ask the Gateway map to produce, not what it produced: no record was submitted. Author headings are in direct order without dates, which WorldCat will not match to an authority heading. The field shares are a one-off count, not a monitored figure.
+
+Part of #2112.
+
+## 2026-12-10 · Which shelves of pre-1800 writing never reached English, and what can we import from them? (#2110)
+
+### The question, and one shelf
+
+In 1753 an author signing himself Philovite published at Paris *La verité sortant du puits hermetique*, a treatise on the universal medicine. WorldCat files it under alchemy and groups 42 records of it as one work. A free scan sits at the Universidad Complutense in Madrid, and a German version is free at the Berlin State Library. We found no English translation in WorldCat, Open Library or a web search, and Source Library does not hold it. It is the first line of the import queue below.
+
+We translate what we hold and import what someone thinks of; neither shows where the gaps are. So for each of our subjects we asked: of the works printed 1450–1800 in a language other than English, what share has any English translation? And which of the untranslated ones can we import today from a free scan?
+
+The emptiest shelf we measured is German astrology. Of 29 German astrological works drawn at random from WorldCat, none had an English translation that our searches could find (0/29, 95% CI 0–12%).
+
+### Method, in plain words
+
+**Subjects.** Eleven subjects: six core (alchemy, Hermetism, Cabala, Rosicrucians, astrology, magic and occultism) and five adjacent (natural philosophy, medicine before 1800, mathematics and astronomy, mysticism and theosophy, botany and natural history). For each we built a WorldCat subject query (`su:`) in the cataloguing languages that matter (for alchemy: *alchemy, alchemie, alchimie, alchimia, alquimia*) and tested it on 55 control works that must be caught. It caught 51 of 55, and all three named for alchemy: the *Musaeum Hermeticum*, Basilius Valentinus' *Currus triumphalis antimonii* and Maier's *Atalanta fugiens*. One weakness shows in the controls: only about a quarter to a third of a work's WorldCat records carry the subject heading, so the edition counts below are lower bounds.
+
+**Cells.** Each subject was split by source language (Latin, German, French, Italian; Spanish, Dutch, Hebrew and the rest pooled where small) and counted by century, 1450–1800, with WorldCat's grouping of related editions giving works. 49 cells.
+
+**The English check.** From each cell we drew 30 works at random (seed 2110), 1,470 in all. For each, WorldCat was searched for English-language records by the same author, and a reader (Opus) decided from the titles whether any was a translation of this work; Open Library was the second source for every miss, as in #2094. A translation counts if it exists in English at all, whole or substantially in part, of any date.
+
+**How good is the check.** On 15 works known to be translated it found 13 (it missed the anonymous *Fama Fraternitatis*, and was unsure on Fuchs' herbal). Of 30 "found" verdicts re-checked by a blind web search, 30 were right (25 whole, 5 partial). Of 60 seeded "no" verdicts, 6 had an English translation the web search found: a miss rate of 10% [4.7–20.1]. The **adjusted** column below adds that miss rate back; it is the better estimate, the plain column the more cautious one.
+
+**The queue.** Separately, we listed every WorldCat record in the six core subjects that has a digital copy: 4,644 records, 2,533 works. We kept works with a copy at a free host (archive.org, HathiTrust full view, Google Books, Gallica, MDZ/BSB, e-rara, SLUB, ÖNB, Wellcome, KB, Wolfenbüttel, Göttingen, Berlin, and national URN resolvers), dropped those with an English translation, and dropped those we hold. The holdings check ran twice: `checkHoldings()` (hidden books included), and then a reader comparing each candidate's author and short title with our books, because the first pass missed held books. Ranked by subject (core first), then by the number of WorldCat editions, a rough proxy for importance. Holding-library counts were not usable: the key's scope returns 403 for them, and we did not widen it.
+
+WorldCat calls in all: 8,413, at about two a second. Nothing was imported.
+
+### The gap table
+
+Share of works with any English translation, by subject. Works are WorldCat works (grouped editions) in all languages but English, 1450–1800; non-English editions are records, a lower bound.
+
+| subject | non-English editions | works | n | any English [95% CI] | adjusted |
+|---|---:|---:|---:|---|---:|
+| alchemy | 8,342 | 5,744 | 149 | 36% [26–47] | 42% |
+| Hermetism | 993 | 588 | 59 | 53% [40–67] | 57% |
+| Cabala | 3,906 | 2,559 | 89 | 17% [6–27] | 25% |
+| Rosicrucians | 617 | 383 | 89 | 22% [13–30] | 29% |
+| astrology | 6,952 | 4,936 | 176 | 20% [12–27] | 27% |
+| magic and occultism | 6,997 | 4,733 | 142 | 36% [26–45] | 42% |
+| natural philosophy | 8,130 | 5,165 | 144 | 28% [17–39] | 35% |
+| medicine | 63,750 | 44,647 | 146 | 25% [16–35] | 33% |
+| mathematics and astronomy | 29,961 | 20,976 | 149 | 22% [12–31] | 29% |
+| mysticism and theosophy | 3,045 | 2,282 | 149 | 44% [35–53] | 49% |
+| botany and natural history | 24,383 | 17,747 | 143 | 28% [17–38] | 34% |
+
+Subject rows weight the cells by their number of works. The emptiest cells: astrology in German 0/29 (0% [0–12]), astrology in Italian 1/30 (3% [1–17]), mathematics and astronomy in German 1/30 (3% [1–17]), astrology in Spanish 3/30, Rosicrucian German 4/30, Hebrew Cabala 4/29 (14% [5–31]). The fullest: mysticism in Italian 19/30 (73% [56–86]) and Rosicrucian works in the pooled languages 18/29 (66%), many of them French and Dutch versions of the manifestos, which are in English.
+
+By century, core subjects, weighted: 1450–1500 59% (n=11), 1501–1600 38% (n=167), 1601–1700 33% (n=302), 1701–1800 14% (n=182). The adjacent subjects fall the same way, from 43% in the sixteenth century to 18% in the eighteenth. The eighteenth century is the least translated in every subject; the shelf that most needs a translator is late, German and practical. The full 49-cell table is printed by `analyze.py`.
+
+### Latin alchemy against the census
+
+The census paper (#954) found 13.75% [11.45–16.13] of Latin work clusters printed 1400–1700 in English, and 2.9% [2.1–3.8] of works written in Latin. Our Latin alchemy cell is 13/30 = 43% [27–61]. **They do not agree, and should not.** The census samples every Latin work in the USTC. Ours samples works a cataloguer chose to give a subject heading, and cataloguers give headings to books that are studied, so the population is better known than Latin print as a whole. About one in ten "found" works was an English original that had travelled into Latin (3 of 30), which the census counts separately; leaving those out, 10 of 25 Latin alchemical works of early modern origin are in English. The subject figures here describe *catalogued, subject-tagged* shelves, not everything printed. They are useful for comparing subjects with each other, not for a headline about Latin.
+
+### The import queue
+
+| stage | works |
+|---|---:|
+| core-subject works with a digital copy | 2,533 |
+| not held, first holdings pass | 1,399 |
+| with a free scan | 876 |
+| no English found | 677 |
+| not held (second pass) and in scope | **297** |
+
+The queue's 297 works by subject: astrology 125, alchemy 81, magic 44, Cabala 42, Rosicrucians 4, Hermetism 1. By language: German 147, Latin 37, Hebrew 36, French 28, Italian 21, the rest 28. The first lines are Philovite's *Verité sortant du puits hermetique* (1753, 42 editions), Giovanbattista Agnello's commentary on the *Apocalypsis spiritus secreti* (Venice 1566, HathiTrust) and the French *Grand esclaircissement de la pierre philosophale* attributed to Nicolas Flamel (1628, archive.org).
+
+**Precision.** A seeded sample of 40 rows (seed 2111) was read by eye on four tests:
+
+| test | passes (n=40) |
+|---|---:|
+| in scope for the subject | 36 |
+| no English translation | 38 (+1 unsure) |
+| free full scan | 28 (1–2 not free, 11 could not be opened by a script) |
+| not held by Source Library | 37 |
+| all four, strict | 20/40 = 50% [35–65] |
+| all four, a blocked-but-free host counted as free | 31/40 = 78% [62–88] |
+
+The first-pass queue of 677 scored 9/40 = 22% [12–38] on the same strict test, almost all of it on holdings: `checkHoldings()` given a full WorldCat title with its subtitle ("Dyas chymica tripartita, das ist ...") reported a book we hold as new, while the short title found it. The second pass fixed most of that (28/40 not held in the first sample, 37/40 in the second).
+
+Known faults in the queue: some Göttingen (GDZ) links lead to a licensed collection and return 403; Halle and Gallica links refuse scripts, so their scans are unchecked; 36 Google Books rows were not checked for full view, because the keyless API's quota was spent. Astrology is the largest group and the least sure of scope: three of the four out-of-scope rows were filed as astrology but are a comet news sheet, a report of portents and a fortune-telling parlour game.
+
+### What it means for what we translate next
+
+1. **The thin shelves are German and eighteenth-century.** German astrology, German mathematics and astronomy, Rosicrucian German and Latin, and Hebrew Cabala each stand below 20% plain. Translation effort there buys the most English per work.
+2. **The queue is a shortlist, not an import list.** At 50–78% precision, each row needs the curator's look: open the scan, check the holdings by eye, and read the title page. The ranking puts alchemy and the most-reprinted works first, which is where a curator should start.
+3. **Fix `checkHoldings()` before the next bulk check.** A long catalogue title should be cut to its short title before matching. On the full-title pass 12 of 40 "new" works were in fact held.
+4. **The subject figures are not census figures.** Quote them as "of works WorldCat files under alchemy", never as "of alchemy printed".
+
+### Limits
+
+- WorldCat's subject headings are uneven; about a quarter to a third of a work's records carry them, and untagged works are invisible here.
+- n=30 per cell gives wide intervals; the subject rows are better, and the cell rows are for ranking only.
+- The English check depends on an author match; anonymous works and works whose English came out under a different author heading are the misses (2/15 controls, 10% of plain "no"s).
+- "Any English" includes partial translations and modern scholarly ones that are not free.
+- No human has checked the gap-table verdicts; the queue sample was checked by a reader with the scan and our catalogue open.
+
+### Data
+
+Aggregates are in this file. The per-work verdicts, the 297-row queue (`import-queue.csv`: work, author, title, date, language, subject, host URL, editions, reason), the first-pass queue, both precision samples and the second-source checks are in the private ops repo at `research/untranslated-shelves-2026-12/`, because OCLC's terms do not allow bulk WorldCat records in a public repo. The OCLC key was on loan from TU Delft Library for this measurement.
+
+## 2026-12-10 · Test-retest of the Opus page judge, read from the evaluation store (#2151)
+
+**Question.** If the same text on the same page is judged twice by the same instrument, how often do the two verdicts agree? This is the noise floor under every accept rate in the router evidence.
+
+**Method.** `scripts/eval/store/repeat-agreement.mjs` pairs `eval_judgments` page rows that have the same page, task, text hash and judge instrument. One side is a first judgment and the other a repeat (`rep > 0`, or a paired-fifths `-repeat` run against its `-uniform` run). A pair whose two texts differ is skipped. The script reports observed agreement, Cohen's κ and Gwet's AC1 on `serious` and on `accept`, and quadratic-weighted κ on fidelity 1–5.
+
+**New repeat (this job).** route-judge:haiku-cell-1548 (#1548; Latin and English print OCR, Hydrogen Low against Haiku, judged 2026-12-02). A seeded 10% of its 262 judged rows was taken: 27 rows (23 items, 3 wrong-page controls, 1 planted). The draw was sha256(`eval-store-2151-retest`|id), first ceil(10%). Each was re-judged on 2026-12-10 with the same `judgePrompt` (unchanged since the first run), one call each, Opus through `claude -p` (CLI 2.1.331; the judge model id was `claude-opus-5-5`, the only model that ran here; the judged texts were written in the 2026-12-02 run). The effort was the CLI default, which the CLI reported as `medium` that day. Files: `scripts/eval/route-judge-6740/results/haiku-cell-1548/retest-2151/`. The packet's own 18 `repeat` items, which were judged in the first run but never backfilled, went in at the same time.
+
+**Result (2026-12-10).**
+
+| repeats | pairs | serious: agree | κ | AC1 | serious rate (1st / 2nd) | fidelity exact | κw |
+|---|---|---|---|---|---|---|---|
+| haiku-cell-1548, 10% re-judge 8 days later | 25 | 0.92 | 0.83 | 0.85 | 0.36 / 0.36 | 0.92 | 0.98 |
+| haiku-cell-1548, in-packet repeats (same run) | 18 | 1.00 | 1.00 | 1.00 | 0.22 / 0.22 | 0.89 | 0.91 |
+| every repeat in the store (21 rounds) | 552 | 0.94 | 0.88 | 0.89 | | 0.88 | 0.94 |
+
+Two of the 27 re-judged rows did not pair: they are wrong-page controls with no text hash. The two disagreements are both Haiku pages scored fidelity 3–4, and they flipped in opposite directions (accept→reject and reject→accept), so the rate did not move. Of the per-round figures, paired-fifths rounds of 20 pairs run from 0.80 to 1.00 agreement. With 20 pairs, one round's κ means little on its own.
+
+**What it means.** On these cells, about 6 judged pages in 100 would get the other verdict if judged again. That makes ±3 points on a cell's accept rate a floor from the judge alone, before sampling error. A difference between two routes smaller than that is not a finding. The figure comes from Latin, English and Chinese print, plus the paired-fifths mix. Other cells (manuscripts, Tibetan, translation) have no repeats yet.
+
+**Caveats.** The re-judge ran 8 days after the first run. If the CLI's default effort changed between 2026-12-02 and 2026-12-10, that change is inside this number (the level was not recorded on 2026-12-02; it is pinned and recorded from #2155 on). n=25 for the new repeat.
+
+**Reproduce.** `node --env-file=.env.production.local scripts/eval/store/repeat-agreement.mjs [--test=haiku-cell-1548]`.
+
+## 2026-12-10 · For how many of our translated works is ours the only English? (#2094)
+
+### The question, and two books
+
+In 1545 Gemma Frisius, the Louvain mathematician who taught Mercator, published *De radio astronomico et geometrico*, a manual for the cross-staff: how to take the height of a star or the width of a river with a graduated stick. Source Library holds the 1545 printing with an English translation beside each page ([On the Astronomical and Geometrical Staff](https://sourcelibrary.org/book/69b185b8c4be2cdd0edc40fb)). It came up in our random sample. WorldCat has no English translation of it, Open Library has none, and a web search found none. For a reader without Latin, this is the only English there is.
+
+The life of Milarepa, the Tibetan yogin, also came up in the sample ([Mi la ras pa'i rnam thar](https://sourcelibrary.org/book/69e76139cc48e59ad74ee568)). Here the answer goes the other way: W. Y. Evans-Wentz published *Tibet's Great Yogī Milarepa* in 1928, and a scan of it is free at the Internet Archive. So are our Sumerian hymns, such as *A hymn to Inana for Išme-Dagan* ([ours](https://sourcelibrary.org/book/69afefa657adc49dbfc421f5)): the Electronic Text Corpus of Sumerian Literature (ETCSL, Oxford) has published English for them since the late 1990s.
+
+Fundraising needs one true sentence about what Source Library adds. "The largest library of translated sources on the internet" was unmeasured when this was written; #2102 has since measured it against single libraries (below). The question that matters is narrower: of the works we have translated, for what share is ours the only English translation, and for what share is it the only one a reader can open free?
+
+### Method, in plain words
+
+**Frame.** Every work we have translated and made readable in English, counted once per work (`work_id`), English originals left out: 25,418 books, 20,524 works, on 2026-12-10.
+
+**Two samples.** A uniform random draw of 200 works (seed 20261210), which by itself is 115 Latin works, because Latin is 54% of the frame. A second draw took 40 works from each of eight language strata (seed 20261211): German, Chinese, French, Greek, Tibetan, Dutch, Italian, and Other (Sumerian, Sanskrit, Korean, Arabic, Russian, Hebrew, Japanese). Latin comes from the uniform sample's 115; the languages in neither group ("Rest": Spanish, Nahuatl, Armenian and similar, 521 works) from the uniform sample's 7. That is 520 works looked up.
+
+**Two independent sources.** Stage 1 searched WorldCat (OCLC Search API v2) by author and title words, in the original and in English, and each returned title was read to decide whether it was an English translation of this work; the full record gave the digital host. Stage 2 took every work Stage 1 left at "none" or "unsure" and searched Open Library and the web. In the uniform sample Stage 2 re-checked all 169 such works: it found English for 12 of the 163 Stage 1 "none" (7.4%) and 2 of the 6 "unsure". One catalogue is not enough. 94 obscure items (disputations, broadsides, tracts, manuscripts) got Open Library without a web search.
+
+**Positive controls.** Famous translated works went through the same pipeline: Boethius' *Consolation*, Kepler's *Astronomia nova*, Agrippa's *De occulta philosophia*, Paracelsus, Erasmus' *Praise of Folly* (5 of 5 found in WorldCat); Mandragola, *De occulta philosophia* and the *Consolation* again in Open Library (3 of 3).
+
+**What counts.** "Any English" means a translation of the same work exists in English, in print or online, of any date, including partial ones. "Free online" means a link to a free host (HathiTrust, Internet Archive, Google Books, Gutenberg, ETCSL, 84000, Lotsawa House and the like). Where Stage 2 said "English exists, free status unsure", it counts as English, not free. Where it could not decide whether English exists, it counts as not found (the effect is bounded below).
+
+**Weighting.** Each stratum's rate is weighted by our works in that language, so the total describes the frame, not the sample. Total CI: stratified normal; per language: Wilson.
+
+### Results
+
+Data drawn 2026-12-10. Works held = our translated works in that language. Rates are works with an English translation found / works looked up.
+
+| Language | Works held | n | Any English | 95% CI | Free online | 95% CI |
+|---|---:|---:|---|---|---|---|
+| Latin | 11,073 | 115 | 14 (12.2%) | 7.4–19.4 | 10 (8.7%) | 4.8–15.3 |
+| German | 3,388 | 40 | 10 (25.0%) | 14.2–40.2 | 4 (10.0%) | 4.0–23.1 |
+| French | 878 | 40 | 21 (52.5%) | 37.5–67.1 | 8 (20.0%) | 10.5–34.8 |
+| Chinese | 790 | 40 | 8 (20.0%) | 10.5–34.8 | 1 (2.5%) | 0.4–12.9 |
+| Greek | 714 | 40 | 29 (72.5%) | 57.2–83.9 | 15 (37.5%) | 24.2–53.0 |
+| Tibetan | 693 | 40 | 9 (22.5%) | 12.3–37.5 | 9 (22.5%) | 12.3–37.5 |
+| Dutch | 522 | 40 | 10 (25.0%) | 14.2–40.2 | 6 (15.0%) | 7.1–29.1 |
+| Italian | 385 | 40 | 19 (47.5%) | 32.9–62.5 | 11 (27.5%) | 16.1–42.8 |
+| Other (Sumerian, Sanskrit, Korean, Arabic, Russian, Hebrew, Japanese) | 1,560 | 40 | 21 (52.5%) | 37.5–67.1 | 15 (37.5%) | 24.2–53.0 |
+| Rest | 521 | 7 | 3 (42.9%) | 15.8–75.0 | 2 (28.6%) | 8.2–64.1 |
+| **Weighted, all 20,524 works** | | **520** | **23.6% ± 4.3** | 19.3–27.9 | **13.8% ± 3.6** | 10.2–17.4 |
+
+Turned around: **for 76.4% of our translated works (CI 72.1–80.7) no other English translation was found, and for 86.2% (82.6–89.8) none was found free online.** About three in four, and about six in seven.
+
+The uniform 200 on their own, unweighted, agree: 45 with English (22.5%), 31 with English free online (15.5%).
+
+What the languages say:
+
+- **Latin carries the result.** It is 54% of the frame and the least covered: one Latin work in eight has any English. Most of what we hold are things no one translated — university disputations, theses, medical and chemical dissertations, polemics, occasional verse — alongside manuals like Gemma's.
+- **Greek is the reverse.** Nearly three in four of our Greek works have an English translation already, often a free 19th-century one (the uniform sample drew Sandys's Pindar and an Aristotle *Poetics*, both free at HathiTrust).
+- **French and Italian sit near half**, many of them in print but not free.
+- **Chinese** has English for one work in five, and free for one in forty: the translations that exist are modern and sold (Li Shizhen's *Compendium of Materia Medica*).
+- **Sumerian is not ours alone.** All ten Sumerian texts in the Other stratum have a free English translation at ETCSL, which also pulls the Other stratum up to 52.5%. The Korean and Arabic manuscripts in the same stratum have almost none.
+
+### What it changes for what we may claim
+
+- **May say** (with the date): "For about three in four of the works we have translated, ours is the only English translation we could find, and for about six in seven it is the only one free online (sample of 520 works, December 2026)."
+- **May say:** "For most of our Latin, there is no other English at all" (12.2% have any, n=115).
+- **Correction (2026-12-10, #2102):** this line first said the claim was false. That rested on the total across every free host, not on any single library. #2102 counted the two largest free hosts in distinct works: HathiTrust about 5,100 pre-1800 works in free English translation (CI 3,500–6,900), the Internet Archive about 8,100 (5,400–11,000), both together about 10,300 (7,700–13,100), against our 20,526 (16,554 with a pre-1800 edition). So "largest free library of English translations of old works" holds against every single library measured; "on the internet" or "ever" still may not be said (see 2026-12-10-free-english-translations-by-host-2102.md).
+- **Background, the all-hosts total:** WorldCat's universe sample (803 records, 10-year bands) puts English translations of pre-1800 works printed 1500–1929 at 60.0% of 324,839 digitized records (about 195,000), and those with a free host at 17.5% (about 57,000, an upper bound because some Google Books links are preview-only). Those records repeat the same canonical works (the median record sits in a WorldCat work cluster of 21), so distinct works are far fewer, but not countable through the API.
+- **May say:** "the largest library *devoted to* translated historical sources" and "the only one we found that shows each original page beside its English." The specialist libraries' own counts (2026-12-09): Perseus/Scaife 2,699 works in all languages, 84000 629 published translations, Loeb about 520 volumes (paid), Sefaria 461 titles with English by its API; none showed a page scan beside the translation.
+- **Should not single out** Sumerian, Greek, or the Milarepa biography as "first English": they are not.
+
+### Limits
+
+- **A Tibetan "work" is a volume.** Most of our Tibetan holdings are canon volumes (Derge Kangyur and Tengyur, Thadrak and Neyphug Kanjurs, the Nyingma Gyubum), each holding from one to seventy-eight separate texts. A volume counts as having English if any text in it has one: Kangyur vol. 81 counts, with 3 of its 19 texts translated by 84000. And 17 of the 40 Tibetan volumes (mostly non-Derge Kanjur and Nyingma volumes whose contents were not identified) stayed "unsure" and count as not found. If every one of them had English, the Tibetan rate would be 26/40 (65%) and the weighted total 1.4 points higher.
+- **Unsure, overall.** Counting every remaining "unsure" in every stratum as English raises the weighted "any English" from 23.6% to 27.6% — the only-English share would be 72.4% instead of 76.4%. Still about three in four.
+- **"Free" is what the links say.** A Google Books link may be a preview; two "free" verdicts (Hebrew Psalms, the Rig Veda) rest on no returned URL; one Sanskrit work was credited for a free translation of its root text, not of the commentary we translated.
+- **A partial translation counts as English.** That makes "any English" generous and the only-English share conservative.
+- **Searches miss.** Stage 2 found English for 7.4% of Stage 1's "none"; a third source might find a few more.
+- **Records are not works** in the universe sample: the 57,000 counts catalogue records of digitized books, many of them editions of the same canonical works.
+- **The August 2026 figure.** The round-5 first-translation sample (August 2026) found a prior English translation for about 47% of books (53% none found, CI 46–60). It drew from a smaller and different pool — 16,151 books, before most of the dissertations and the Tibetan canon volumes were translated — and used a different instrument, a full web search per book, which also counts modern in-print translations. It is not wrong; it measured a different set. Quote the December figure, with its date.
+- **One reader.** Each verdict was made once, by one judging pass; there was no second rater.
+
+### What carries over
+
+The frame keeps growing, so the share will drift; the number needs a date every time it is quoted. A quarterly re-run (same two samples, fresh seeds, WorldCat then Open Library plus web, the same controls, the same weights recomputed from the current frame) would keep it honest. The scripts for this run were scratch; `scripts/analysis/translation-gap-paper-954/worldcat-check.mjs` is the nearest committed starting point.
+
+### Data
+
+Private: `Embassy-of-the-Free-Mind/sourcelibrary-ops`, `research/translation-coverage-2026-12/` — `weighted.json` (weights and rates), `our-sample.json`, `our-sample-verdicts.json`, `final-200.json`, `none-recheck*.json` (uniform sample, Stages 1 and 2), `lang-sample.json`, `lang-results-{A,B}.json` (language strata), `universe-sample.json`, `universe-summary.md` (WorldCat universe), `specialist-rivals.md`. WorldCat records stay there under OCLC's terms; this file quotes only aggregates and a few titles. Every number above was recomputed from those files on 2026-12-10 (`recompute.py` in the same folder) and matches `weighted.json`.
+
+## 2026-12-10 · Is any library online, or all of them together, bigger than us? (#2152)
+
+### The question, and one case
+
+In 1623 Marcus Antonius de Dominis, the archbishop of Spalato who had fled to England, published in Latin his reasons for going back to Rome. An English translation, "translated out of the Latin copy, printed at Rome this present year", came out the same year. Source Library has the Latin, translated. HathiTrust and the Internet Archive have no free copy of the English, but the Text Creation Partnership (EEBO-TCP) has it as free full text. So the comparison in #2102 left out libraries that really do hold old English translations.
+
+Source Library has 20,526 translated works readable in English (counted once per `work_id`, English originals left out, 2026-12-10), and 16,554 of them have an edition printed before 1800. #2102 found that HathiTrust and the Internet Archive together hold about 10,300. This paper counts what #2102 left out and adds it up. Print libraries are out of scope.
+
+### What counts
+
+An item counts when all three hold:
+
+- **It is in English.**
+- **It can be read in full online.** Free means free to anyone, worldwide or in the US. Paid libraries are counted on a separate line.
+- **It is a translation into English of a work first written before 1800**, from any language.
+
+Works are the unit: the same original counts once, however many translations, editions or volumes there are. The work key is the one from #2102 (normalised original author plus uniform title, else author plus a cleaned title). For each new library, its records were clustered together with the #2102 HathiTrust and Internet Archive union, and **works = clusters × precision × m/k** (real works per cluster), with bootstrap 95% intervals. Two seeded samples were read for each library by an Opus reader: (A) 30 random clusters, for precision and m/k; (B) 40 clusters whose key is not in the #2102 union, for how many are really new works not at HathiTrust or the Internet Archive.
+
+### Results
+
+| Library | Access | Works (95% CI) | Not at HathiTrust/IA | Holds of 200 of ours | How counted |
+|---|---|---|---|---|---|
+| HathiTrust + Internet Archive | free | ~10,300 (7,700–13,100) | — | 18 (9.0%) | #2102, reused |
+| Google Books, full view | free | not counted directly | ~690 (CI ~220–1,360) | 16 linked (8.0%), 1 only there | WorldCat links; API refused |
+| EEBO-, ECCO- and Evans-TCP | free | 2,502 (2,052–2,912) | 1,341 (971–1,708) | 13 (6.5%) | TCP metadata, title statements |
+| Project Gutenberg | free | 835 (764–897) | 87 (52–123) | 9 (4.5%) | catalogue CSV, subjects and titles |
+| Wikisource (English) | free | not counted | at most ~660 | not measured | API refused twice; bound only |
+| Perseus | free | 798 with English | ~0 (0/30; at most 91) | not measured | GitHub corpus files |
+| 84000 · Sefaria | free | 629 · 461 | all counted as new | not measured | cited (figures.ts) |
+| Paid series, Loeb included | paid | at most 903 titles | all counted as new | not measured | census paper §5 |
+| sacred-texts.com · CText | free | not countable | — | — | Cloudflare refused twice |
+| **All free libraries together** | free | **~13,900 (11,000–16,900)** | | **24 (12.0%, 8.2–17.2)** | sum, simulated |
+| **Free plus paid** | | **~14,300 (11,400–17,400)** | | | |
+| **Source Library** | free | **20,526** (16,554 pre-1800 edition) | | | `work_id` |
+
+"Holds of 200 of ours" uses #2094's uniform sample of 200 of our works, each checked by hand against each library (Wilson 95% intervals: HathiTrust/IA 5.8–13.8%, Google 5.0–12.6%, TCP 3.8–10.8%, Gutenberg 2.4–8.3%). In plain words: **for about 88 in 100 of our works, none of these libraries has an English version anyone can read free online.** That agrees with #2094/#2121's 14.6% (11.6–17.7%, n=670) free anywhere.
+
+### How each was counted
+
+**Google Books.** The public Books API, called without a key as the brief requires, refused twice (HTTP 429, 22:40 and 22:52 UTC): a keyless request now has a daily quota of zero, not a spent quota that resets. Under the rule that a source failing twice the same way is dropped, it was. Instead the WorldCat sample did the capture-recapture: of 116 free WorldCat records of translations of pre-1800 works, 89 are at HathiTrust or the Internet Archive; 26 link a Google full view dated before 1930; 20 of those are also at HathiTrust or IA and 6 only at Google. Google adds 6/89 = 6.7% (bootstrap 2.1–13.2%) to the union, about 690 works. This assumes that, inside WorldCat, being at Google tells us nothing about being at HathiTrust. That is not quite true: WorldCat's Google links mostly arrive on HathiTrust partner records, so the overlap is overstated and Google's own share understated. As a bound, if Google held as many of these works as HathiTrust and IA together, it would add about 3,100 (1,270–7,460).
+
+**TCP.** The partnership's public catalogue (all EEBO Phase 1 and 2, ECCO and Evans texts) was filtered on translation statements in titles ("translated", "Englished", "done into English", "out of the Latin" and the like), dropping translations out of English into other tongues: 3,350 texts in 3,177 clusters. Precision 26/30 (70–95%). Of the 40 key-unique clusters, 34 passed and 25 were not at HathiTrust or the Internet Archive. Early English prints are TCP's purpose and few are free at HathiTrust or IA, so this is the largest addition.
+
+**Gutenberg.** The 2026-12-10 catalogue CSV, English books with the subject "Translations into English", or by a non-English author who died before 1800 (English literature and fiction left out): 1,452 books, 917 clusters. Precision 30/30. Almost everything Gutenberg holds is also at HathiTrust or IA: 13 of 30 key-unique clusters were new.
+
+**Wikisource.** Two routes, both failed. Wikidata's links from Wikisource editions to works missed four of seven controls. The wiki's own search for pages with a translator field was cut off at 10,000 hits, then refused with "too many regular expression searches" and HTTP 429. It listed 928 top-level works with a translator, mostly modern originals; a seeded look at 25 found about 10 pre-1800 works, mostly Greek, Latin and medieval texts (Aristotle, Cicero, Hippocrates, Sophocles, hymns). The bound in the table (at most ~660 new) assumes the full listing would be about 1.8 times larger and that every pre-1800 work in it is new.
+
+**Perseus.** The PerseusDL GitHub corpora have an English file for 798 Greek and Latin works. None of 30 sampled works was missing from HathiTrust or IA, which hold them in collected translations.
+
+**Specialists and paid.** 84000 (629 published translations from Tibetan) and Sefaria (461 titles with English) were added in full as new works, which favours the rivals. Loeb's ~520 volumes are paid, and the free older Loebs are already at HathiTrust and IA. The census paper's series list (903 first English translations from I Tatti, Dumbarton Oaks, Loeb and others, 1980–2025) was added in full as the paid line.
+
+**The union.** The sum of the components, 20,000 draws, each drawn from its own interval; the Wikisource and Perseus bounds were drawn uniformly from zero to the bound. The libraries' new works are added as if they did not overlap each other, which overstates the union.
+
+### Positive controls
+
+| Control | Gutenberg | TCP | Wikisource (Wikidata) |
+|---|---|---|---|
+| Jowett's Plato | caught (28 of 31 books) | — (after 1800) | caught |
+| Dryden's Virgil | caught | caught (1697) | missed |
+| Thomas Taylor's Plotinus | caught | — (after 1800) | caught |
+| Everard, *Divine Pymander* | absent | caught (1657 edition) | missed |
+| Legge's Chinese classics | 4 of 8 caught | — (after 1800) | missed |
+| Hobbes's Thucydides 1629 | absent (Crawley's caught) | caught | caught |
+| North's Plutarch 1579 | absent | caught | missed |
+
+Neither Gutenberg nor TCP missed a control that it holds. "Absent" means the library does not have the book. The Wikisource misses are why it is a bound, not a count.
+
+### What fundraising may say
+
+**May say:** "Source Library holds more English translations of historical works than any other library online, and more than all the major free ones put together. HathiTrust, the Internet Archive, Google Books, the Text Creation Partnership, Project Gutenberg, Wikisource and Perseus together hold about 14,000 distinct pre-1800 works in free English translation. Source Library has translated 20,526. For almost nine in ten of ours, none of them has an English version you can read free." (Measured 2026-12-10.)
+
+**May not say:**
+
+- "Ever" or "in the world": print libraries were not counted, and we do not claim them.
+- "Certainly" or "by far" on the strict comparison: our 16,554 works with a pre-1800 edition sit just above the top of the union's interval (16,900; a 4% chance the union reaches 16,554 in the simulation), and the most generous bound, where every work the filters missed is assumed new and Google is as large as HathiTrust and IA together, reaches about 25,900. Use the full 20,526 with "about 14,000" beside it.
+- Exact figures for any library: they are estimates with the intervals above.
+- That sacred-texts.com, CText or Google Books were measured directly: they were not.
+
+### Limits
+
+- **Recall.** Each filter finds translations that say they are translations. #2102 measured 76–86% recall for HathiTrust and IA; for TCP and Gutenberg, the controls are the only check.
+- **Small samples.** 30 and 40 clusters per library; the bootstrap carries that into the intervals.
+- **Google is inferred** from 116 WorldCat records, with a bias against Google (above).
+
+### Data
+
+Aggregates only here. Scripts, the filtered lists (TCP, Gutenberg, Wikisource titles, Perseus), the Opus packets and verdicts, the Google frame, the hand overlap with our 200 and the union simulation are in the private ops repo, `research/translation-coverage-2026-12/libraries-2152/`.
+
+## 2026-12-10 · Is there really no other English for most of our Latin? (#2121)
+
+### The question, and one book
+
+In 1658 Caesar Williamson, a fellow of Trinity College Dublin, printed a Latin panegyric to Henry Cromwell, Lord Deputy of Ireland and Chancellor of the university ([ours](https://sourcelibrary.org/book/6a51e4c471ac773e0fe3d3b5)). It came up in this sample. WorldCat holds no English translation of it under Williamson's name or its title, and Open Library and a web search found none. The first round of this study (#2094) would have called it untranslated. But the English exists: Jason Harris translated it as "An Irish Panegyric on Henry Cromwell", chapter 9 of Gesine Manuwald's *An Anthology of Neo-Latin Literature in British Universities* (Bloomsbury, 2022; doi:10.5040/9781350160293.ch-009). It is printed inside another book, the place where catalogue searches are weakest.
+
+The first round found that for 87.8% of our Latin (101 of 115 works) no other English exists, and fundraising copy says "for most of our Latin". Derek asked whether that is really so. We tested it in two ways. We drew a second sample, independent of the first. And we added a third search, aimed at English inside other publications.
+
+### Method
+
+**Frame.** The same view as #2094: works we have translated that are readable in English (`translation_state.rung` readable or complete), not English originals, one row per `work_id`, with Latin as the language of the first book. That gives 10,903 Latin works. We removed the 115 from the first sample and drew 150 of the remaining 10,788 with `random.Random(20261212).sample`, over the pool sorted by work key.
+
+**Genre.** Each title was tagged ACADEMIC by a rule: disputatio, dissertatio, theses, exercitatio, oratio, praeside, programma, panegyricus, laudatio funebris, carmen gratulatorium, epithalamium and the like. Everything else was tagged OTHER. All 150 titles were then read by eye and seven tags corrected; Catullus's *Carmina*, for one, had matched "carmina". The first round's 115 were tagged by the same rule and read by eye, with five corrections. ACADEMIC is 87 of the new 150 and 150 of the 265 combined.
+
+**Stages 1 and 2, as in #2094.** Stage 1 was WorldCat, searched by author and by title with English only (`worldcat-check.mjs`, 363 queries). Stage 2 was Open Library plus a web search for the English rendering of the title.
+
+**Stage 3, new.** Every row still "none" or "unsure" after stage 2 got the stage 3 searches:
+- two Scholar-style web searches (author + English title + "translated"/"translation"; the Latin short title in quotes + "translation");
+- two Internet Archive full-text searches;
+- one Crossref search.
+
+Leads were opened. Each find was classed as **full**, **partial** (more than a page of continuous translation) or **excerpt** (quoted passages, which do not count). Sonnet subagents did the per-row searches, about 13–15 rows each, writing to files. WorldCat calls stayed under 1,000 in total.
+
+**Positive controls.** We chose 10 Latin works whose English exists only inside another publication: a sourcebook chapter, a journal article, a collected volume. Stage 3 was run on them blind, mixed with the rechecks under neutral keys.
+
+**Rechecks.** We applied stage 3 to the first round's 23 "none" rows by well-known authors: George of Trebizond, Gemma Frisius, Glareanus, Beccadelli, Salmasius, Achillini, Capece, Puteanus, Khunrath, Lobel, Paulus de Middelburgo, Quignones, Besold, *Corpus Medicorum Latinorum* IV, Zwicker, Palladius, Bolton, Daneau and five others.
+
+**Precision.** Every positive was read for what it is. Citations that had only been seen in search results were checked against Crossref or a standard bibliography. Two were confirmed this way: the Williamson chapter (Crossref) and Clark, Nimis and Rochefort's translation of Cesalpino's *Quaestiones peripateticae* on the circulation, *J. Hist. Med.* 33 (1978) 185–213 (Garrison–Morton 1743). None of the 25 was rejected. Four count with a note:
+- Boyle's *Observationes de salsedine maris* is a Latin version of his own English tract.
+- Sarpi's *Quaestio quodlibetica* reached English (1625) through the Italian.
+- Stoltzius's *Viridarium chymicum* reached English through Meissner's German verses.
+- A manuscript of Jeremiah has the Douay–Rheims as its English.
+
+### Results
+
+**Controls.** Stage 3 found 8 of the 10 controls (80%, CI 49–94):
+- Bruni, *Isagogicon* (Griffiths, Hankins and Thompson);
+- Kepler, *De fundamentis astrologiae certioribus* (Rossi and Brackenridge);
+- Linnaeus's *Oeconomia naturae* (Stillingfleet's *Miscellaneous Tracts*);
+- Leibniz, *Dissertatio de arte combinatoria*;
+- Galileo, *De motu* (Drabkin);
+- Copernicus, *Commentariolus* (Rosen);
+- Kant's 1755 Latin dissertation (Cambridge edition);
+- Tycho (partial, in Shapley's *Source Book in Astronomy*).
+
+It missed Theodoric of Freiberg's *De iride*: the passage in Grant's *Source Book in Medieval Science* was judged an excerpt. It left Boerhaave's orations as "unsure", the volume found but its contents not confirmed, so 9 of 10 counting that as a hit. Stage 3 therefore finds most English printed inside other books, but not all of it.
+
+**What each stage found, new sample of 150:**
+
+| | works with English |
+|---|---|
+| Stage 1, WorldCat | 22 |
+| Stage 2, Open Library + web | 1 |
+| Stage 3, the new search | 2 (of 125 rows searched: 1.6%, CI 0.4–5.6) |
+| Total | **25 of 150** |
+
+Of the 25, 21 are full translations and 4 partial (more than a page). Seventeen are free online. Stage 3 found the Williamson panegyric in Manuwald's anthology and the Cesalpino article above. Both are partial and neither is free.
+
+**Rechecks.** One of the 23 flipped: Palladius's *De insitione*, in John Fitch's *Palladius: The Work of Farming and Poem on Grafting* (Prospect Books, 2013), a partial translation of our 1509 volume, not free. The other 22 stayed "none" (1 of 23, 4.3%, CI 0.8–21.0). Stage 3 found English for 3 of the 148 works it searched in the two rounds (2.0%, CI 0.7–5.8).
+
+**Latin rates (Wilson 95% intervals):**
+
+| | any English | free online |
+|---|---|---|
+| New sample (n=150) | 25 = 16.7% [11.6–23.4] | 17 = 11.3% [7.2–17.4] |
+| First sample as published (n=115) | 14 = 12.2% [7.4–19.4] | 10 = 8.7% [4.8–15.3] |
+| First sample with the recheck flip | 15 = 13.0% [8.1–20.4] | 10 = 8.7% [4.8–15.3] |
+| **Combined (n=265)** | **40 = 15.1% [11.3–19.9]** | **27 = 10.2% [7.1–14.4]** |
+
+The two samples agree within their intervals. Every find counted is full or partial, so "any English" and "full or partial" are the same number here; quoted excerpts were found for four more (Mersenne, Fludd, Aldrovandi, Scheuchzer) and were not counted. Stage 3 was applied to all 125 none rows of the new sample but to only 23 of the 101 in the first. So the combined figure slightly under-counts stage 3 in the first sample, by about 1.6% of 78 works, roughly one work.
+
+**By genre:**
+
+| | ACADEMIC | OTHER |
+|---|---|---|
+| New sample | 2/87 = 2.3% [0.6–8.0] | 23/63 = 36.5% [25.7–48.9] |
+| First sample (+recheck) | 0/63 = 0.0% [0.0–5.7] | 15/52 = 28.8% [18.3–42.3] |
+| **Combined, any English** | **2/150 = 1.3% [0.4–4.7]** | **38/115 = 33.0% [25.1–42.1]** |
+| Combined, free online | 0/150 = 0.0% [0.0–2.5] | 27/115 = 23.5% [16.7–32.0] |
+
+The two academic works with English are Pico's 900 *Conclusiones* (Farmer, 1998) and the Williamson panegyric. More than half our Latin is university print: disputations, dissertations, orations, programmes and occasional verse. Almost none of it has ever been put into English. A third of the rest has, among it Cicero's letters, Catullus, Jordanes, Tournefort, Boscovich, Bacon and Servetus.
+
+**All languages, re-weighted.** We replaced only Latin's rate in #2094's `weighted.json` (any English 12.2% → 15.1%; free 8.7% → 10.2%) and kept the other languages' rates and the work counts. The share of all our translated works with some other English goes from 23.6% to **25.2%**, and with free English from 13.8% to **14.6%**. "Ours is the only English" becomes 74.8% (was 76.4%). "Ours is the only free English" becomes 85.4% (was 86.2%).
+
+### Why this differs from the census (2–5%)
+
+The census paper (#954) finds English for about 1.6% of works composed in Latin in the Renaissance and printed 1400–1700. It reaches 1.9% (at most 3.6%) after correcting for English printed inside other books, and 2.5–7.5% for works first printed in the 1500s. Ours is 15.1%, and there are three reasons.
+1. **Different frames.** The census counts every Latin work in the USTC. Ours counts what we chose to translate, and curation pulls toward known authors: Cicero, Catullus, Aquinas, Bacon, Kepler's circle.
+2. **The census excludes older works.** Its numerator is limited to works composed in the Renaissance. Seven of our 25 new positives were composed before 1400 (Cicero, Catullus, Jordanes, Aquinas, the *Speculum humanae salvationis*, the Chaldean Oracles, Jeremiah), and two were not written in Latin first (Boyle, Sarpi). Leaving those nine out gives 16/150 = 10.7% [6.7–16.6]. This is only a bound, since the denominator still holds the pre-1400 works with no English.
+3. **Our academic prints look like the census.** On the 57% of our Latin that is academic print, our rate is 1.3% [0.4–4.7], which matches the census. The difference is concentrated in the OTHER third of our sample, which is the curated part.
+
+### Limits
+
+- **HathiTrust full-text search** was not run: from this box it returns a Cloudflare challenge (403), and we did not get around it. Google Books' quota was spent and OpenAlex was over budget during the redo; Crossref and Internet Archive full text stood in. An English rendering inside a nineteenth-century anthology is where HathiTrust would have helped most.
+- **Search depth.** Web search was capped at three queries per row. One batch of 13 rows got a single query per row at stage 2 to save quota, and one batch of 12 got two or three.
+- **No human check.** No one has read the model verdicts against the sources; the precision check confirmed citations, not the extent of each translation.
+- **Controls.** The controls were chosen by us and are better known than a typical disputation. Stage 3's 80% recall on them is an upper bound for obscure works.
+- **The excerpt line is a judgment.** Grant's *De iride* passage shows how close an "excerpt" can come to "partial".
+
+### The answer
+
+Yes: for most of our Latin no other English was found. Across 265 randomly drawn works it is 85% (84.9%, CI 80.1–88.7), and for 90% none is free online. The deeper search for English inside anthologies, articles and theses added about two works in a hundred. The claim rests mostly on the university prints, 57% of our Latin, of which 98.7% have no English. For the other Latin, a third already had English somewhere, so the safe public wording is "for about 85% of the Latin works we have translated, ours is the only English translation we could find" (n=265, December 2026).
+
+Data (per-row verdicts, controls, recheck key, WorldCat query log): ops `research/translation-coverage-2026-12/latin-2121/`. No WorldCat records are in this repository.
+
+## 2026-12-10 · Are the free English translations of old works in one place, and is any one place bigger than us? (#2102)
+
+### The question
+
+Source Library has 20,526 translated works readable in English (25,418 books, counted once per `work_id`, English originals left out, 2026-12-10). Fundraising wants to know whether that is a lot. The two largest free libraries of old books in English are HathiTrust and the Internet Archive. If either already holds more free English translations of pre-1800 works than we do, "the largest" is the wrong word; if neither does, and not even both together, that is worth saying, with numbers.
+
+### What counts
+
+An item counts when all three hold:
+
+- **It is in English.**
+- **It is free to read in full online**, worldwide or in the US: at HathiTrust, rights `pd`, `pdus` or `cc-*` (full view); at the Internet Archive, an item that is not lending-only (not in `inlibrary`, `printdisabled` or `lendinglibrary`, and not `access-restricted-item`).
+- **It is a translation into English of a work first written before 1800**, from any language.
+
+Each host is counted three ways: **items** (volumes or IA items), **editions** (bibliographic records), and **works** (the same original counts once, however many translations, editions or volumes it has). Works are the headline, because that is how we count ourselves. The work key is normalised original author plus uniform title (MARC 240 or 130 where present), else author plus a cleaned title.
+
+### Method
+
+**HathiTrust.** The December 2026 Hathifile (19.86 million items) gave rights, language and dates. Its title field rarely carries the translation statement, so for every full-view candidate (English, blank, `und` or `mul` language code, book format) whose title, author or dates could plausibly be a translation of an old work, the full MARC record was fetched from the catalogue's Bib API: 130,880 records. A record passes on MARC signals: 041 first indicator 1 or a 041 $h (original language); a 240/130 uniform title with $l English; or a 245 $c or 500 note matching *translat*, *tr.*, *englished*, *done into* or *rendered into English*. The original's date comes from the author's dates (100 $d), a uniform title, or a list of authors who died before 1800 built from the same records.
+
+**Internet Archive.** The advancedsearch scrape API, texts in English with a publication year: first every item with *translat\** in title or description (194,000), then, because recall was too low (below), every item by any of 15,027 pre-1800 authors who wrote in a language other than English (618,000). Lending-only items were dropped. The same pre-1800 test was applied to creator dates and titles.
+
+**Recall.** Joining the WorldCat universe sample by OCLC number found nothing: its records for digitized copies carry the e-reproduction's number, not the print record's. So each free, class-A WorldCat row (original written before 1800) was looked up at each host by title and date, and recall is the share of those found at the host that our filter also keeps.
+
+**Precision.** 30 random items per host that the filter counts (seeded), each record opened and judged by an Opus reader: really English, really a translation, original before 1800, really full view. "Unsure" counted as a fail.
+
+**Dedupe.** 30 random union clusters were read by eye for two errors: the key merging two different works, and one work split over several keys. The split rate gives a factor m/k (real works per cluster).
+
+**Corrected works** = clusters × precision × m/k, with a bootstrap 95% interval over both samples.
+
+### Changes made to the filter (all of them)
+
+In order:
+
+1. Added *tr.* and *trans.* as translation statements.
+2. Added an author-language signal: an author with at least five records, 45% or more of them not in English, counts as a non-English author (not applied to records that carry a 041, to school editions, or to titles that look non-English).
+3. Allowed "spanning" authors (born before 1760, died 1800–1835), whose works were mostly written before 1800.
+4. Counted any English book printed before 1800 with a translation statement; added a regex for old-work titles (Homer, Virgil, Confucius and the like).
+5. Accepted a translator added entry plus a 041 $h old language for books printed before 1930.
+6. Widened the HathiTrust base to blank, `und` and `mul` language codes when the title states English.
+7. Kept book format only; dropped corporate and country authors (government reports "translated from the Russian").
+8. Dropped two rules after reading their hits: the word *version* (mostly Bible revisions and modern books) and undated-plus-author-language (mostly modern).
+9. Added the IA creator scrape after recall came in at 67%, under the 70% threshold.
+
+### Results by host
+
+| | HathiTrust | Internet Archive |
+|---|---|---|
+| Items (raw) | 54,765 volumes | 43,596 items |
+| Editions (raw) | 27,007 records | 29,902 (OCLC id, else key + year) |
+| Work clusters (raw) | 10,260 | 17,199 |
+| Recall, class-A WorldCat rows | 100/117 = 85.5% (78–91) | 156/204 = 76.5% (70–82) |
+| Recall, rows WorldCat links to this host | 23/30 | 16/20 |
+| Precision (n=30) | 23/30 = 76.7% (59–88) | 18/30 = 60.0% (42–75) |
+| Works per cluster (m/k) | 0.65 (n=16) | 0.79 (n=23) |
+| **Works, corrected** | **~5,100 (3,500–6,900)** | **~8,100 (5,400–11,000)** |
+| Works if every recall miss were a new work | 8,900 | 15,700 |
+
+Intervals are Wilson 95% for proportions and bootstrap 95% for works. Corrected for precision alone, HathiTrust holds about 42,000 qualifying volumes in about 20,700 editions, and the Internet Archive about 26,000 items in about 18,000 editions; most of the gap between those and the works count is the same classics printed again and again.
+
+**What the misses look like.** HathiTrust's precision failures are English originals with "translated" in a note, and Latin or Greek texts with English notes. Six of the Internet Archive's twelve failures are English originals; the rest are Greek or Latin texts with English commentary, a translation into Choctaw, and junk or modern uploads. Recall misses at both hosts are mostly records that never say they are translations: an English title under a foreign author, with no 041 and no statement.
+
+**Dedupe.** The key merged two different works once in 30 clusters. It split far more often: 15 of 30 clusters belong to a work that has other clusters too. Homer's *Iliad* alone spreads over more than 28 keys. That is why the corrected works figure is two thirds of the raw clusters.
+
+### Both hosts together
+
+The union has 23,027 clusters, 4,432 of which appear at both hosts. Corrected the same way (combined precision 67%, m/k 0.66), **the two hosts together hold about 10,300 distinct works (95% CI 7,700–13,100)**. Taking the top of that interval and dividing by the lowest recall measured (70%) gives about 18,600, an upper bound that assumes every work the filter missed is one we have not counted. All of these are below our 20,526.
+
+**Google Books** has no bulk access and is not counted. In the WorldCat sample, 24 of 105 free class-A records link Google Books, and 12 (11%) link only Google Books; several of those (Heeren, the *Spicilegium*, de Veer) turned up at the Internet Archive anyway. Adding Google would raise the union by something on the order of a tenth, not double it.
+
+### Positive controls
+
+| Control | HathiTrust | Internet Archive |
+|---|---|---|
+| Jowett's Plato | caught (53 items) | caught (70) |
+| Dryden's Virgil | caught (47) | caught (53) |
+| Thomas Taylor's Plotinus / Proclus | caught (8) | caught (15) |
+| Mead, *Thrice-Greatest Hermes* | caught (1) | caught (3) |
+| Legge's Chinese classics | caught (12) | caught (38) |
+| Everard, *Divine Pymander* | **missed** | caught (1884 reprint) |
+
+Five of six are caught at both hosts. HathiTrust's free 1894 reprint of Everard's *Pymander* is missed: its record has a blank language code and says only "tr. by" in a form the classifier did not read as English. Neither host has a free copy of the 1650 printing itself.
+
+### Overlap with us
+
+How many of our 20,526 works are also free at HathiTrust or the Internet Archive? An author-plus-title matcher found 1,013 (4.9%), but a spot check of 20 matches found only 9 right (Plutarch, Cicero's *Philippics*, the *Kamasutra*, Waghenaer, Böhme, Lipsius, Livy, Philostratus, Propertius), and it cannot see most true matches: our titles are in the original language, and 12,361 of our works' authors appear nowhere in the union. That makes the matcher a floor (about 2%), not an estimate.
+
+The better check reuses #2094's uniform sample of 200 of our works. Of the 31 it found free online anywhere, 18 are in the HathiTrust/IA union. **So about 9.0% of our works (18/200, Wilson CI ~5.8–13.8%) are also free at one of these two hosts.** That agrees with #2094's 13.8% free anywhere: of the other 13, some are post-1800 originals this study excludes (Engels, Dostoevsky), some are free only elsewhere (ETCSL's Sumerian), and the rest are lending-only or missed by the filter.
+
+### What fundraising may say
+
+**May say:** "No single free online library we measured holds as many English translations of old works as Source Library. HathiTrust holds about 5,100 distinct pre-1800 works in free English translation, the Internet Archive about 8,100, and the two together about 10,300. Source Library has translated 20,526, and for about nine in ten of ours, neither of them has a free English version." (Measured 2026-12-10.)
+
+**May not say:**
+
+- "The largest library of translations ever" or "on the internet": print and paid libraries were not measured, Google Books was not counted, and Wikisource and Perseus are counted elsewhere.
+- That HathiTrust or the Internet Archive hold *exactly* these numbers: they are estimates with the intervals above.
+- That ours are all pre-1800 works: our 20,526 counts every translated work; 16,554 of them have an edition printed before 1800. On a strict like-for-like basis, the comparison is 16,554 against ~10,300 (upper bound ~18,600), still ahead, with less room.
+
+### Limits
+
+- **Two instruments.** Our works are counted by `work_id`, assigned by curation; theirs by an automatic key that splits more than it merges. The m/k factor corrects for that from 30 clusters, which is the widest single source of uncertainty.
+- **Precision samples are small** (30 per host), so the precision intervals are wide; the bootstrap carries that into the works intervals.
+- **Recall is measured against WorldCat's idea of a translation**, joined by title and date because the OCLC join failed. A host's translations that WorldCat does not describe as such are invisible to both.
+- **Full view in the US.** HathiTrust `pdus` items are full view only in the US; the definition allows that, and it makes the HathiTrust count generous for readers elsewhere.
+
+### Data
+
+Aggregates only here. Scripts, the passed lists, precision and dedupe packets with verdicts, recall joins, overlap and estimates are in the private ops repo, `research/translation-coverage-2026-12/hosts-2102/`.
+
+## 2026-12-10 · English translation of old works over five centuries, by language (#2111)
+
+### The question, and one book
+
+In 1650 a London printer issued *The Divine Pymander of Hermes Mercurius Trismegistus, in XVII Books*, "translated formerly out of the Arabick into Greek, and thence into Latine, and Dutch, and now out of the Original into English; by that learned Divine Doctor Everard" ([title page](https://sourcelibrary.org/book/the-divine-pymander-of-hermes-mercurius-trismegistus-in-everard?page=13)). Ficino's Latin had been in print since 1471. English readers waited 179 years.
+
+Everard's book is one point on a curve nobody has drawn: how many works written before 1800 reached English, decade by decade, from the 1500s to now, and from which languages. The census paper (#954) measures the pace of first English translations since 1980 for one frame, works printed 1400-1700. This note asks the longer question for any work written before 1800, and puts Source Library on the same axis.
+
+### Method, in plain words
+
+1. **Signal.** WorldCat Search API v2, printed books catalogued in English, `q=kw:translated` (WorldCat stems it: translation, translator also match), one query per decade 1500s-2020s. We tested the subject heading `su:"Translations into English"` against 18 known translations (positive controls from Golding's Ovid 1567 to Allen and Hankins's Ficino 2001). `kw:translated` found all 18; the subject heading found 11 and missed Everard 1650, Waite's Paracelsus 1894, Golding, North's Plutarch, Shelton's Quixote, Sale's Koran and Copenhaver's Hermetica. The facets we tried (language, subject, genre) describe the edition, not the original, so the source-language split comes from reading the records.
+2. **Recall.** On a frame of 316 records of known authors' works in English, an Opus reader found 146 true translations; `kw:translated` caught 71% of them [63-78], by era 64% (to 1700), 78% (1700-1849), 80% (1850-1949), 61% (since 1950). Counts are divided by the era's recall.
+3. **Sample.** 50 records drawn at random per decade (80 in the 1500s), 2,680 in all. Opus classified each: A, an English translation of a work first written before 1800 (1,581); B, a translation of a later work (589); C, not a translation (472); U (8). For A, the original language, the subject and search keys for the work. A second Opus reader on a seeded 40 agreed on the type in 39 and on the language in 23 of 24 (A-or-not kappa 0.95).
+4. **Editions and works.** WorldCat holds many records per edition (the 1580s have 10,996 signal records and about 1,070 editions). For up to 12 A rows per decade we listed the work's other English records and counted them in the same year and decade, which converts records to editions and to works.
+5. **First English.** For the same rows, the earliest English date in WorldCat, then an Opus judge asked whether an earlier printed English translation exists that the list missed. It named one for 169 of 561 rows; 14 of 14 such claims checked by hand were real (Ogilby's Virgil 1649, B. R.'s Herodotus 1584, and so on). The headline drops those rows ("strict"); the list-only share is given as an upper bound.
+6. **Estimate.** Per decade, records times the A share times the edition, work and first ratios, each pooled over a three-decade window, divided by recall. 95% intervals from 2,000 bootstrap draws (sample, ratios and recall). Source Bibles are counted in editions but not in first translations, since their first English predates print.
+7. **Our side.** 20,526 live works readable in English on 2026-12-10, by catalogued source language, times the no-other-English share for that language from #2094 (442 works checked).
+
+7,925 WorldCat calls in all, at under 2 a second, on a research key used for this measurement only.
+
+### Results
+
+**Editions** (English editions of pre-1800 works per decade, point estimates; intervals in the data): about 350 in the 1500s rising to 1,000-1,700 a decade through the 1600s; 1,500-3,000 in the 1700s (5,400 in the 1790s); 2,000-5,300 in the 1800s; 5,500-8,800 in 1900-1950; 12,000-19,500 since 1960.
+
+**First English translations per decade** (95% intervals):
+
+| decade | first English | | decade | first English |
+|---|---|---|---|---|
+| 1500s | 259 [97-488] | | 1840s | 217 [44-460] |
+| 1590s | 335 [212-511] | | 1900s | 2,765 [748-6,336] |
+| 1650s | 809 [487-1,291] | | 1930s | 675 [230-1,349] |
+| 1700s | 355 [232-517] | | 1960s | 2,234 [740-4,750] |
+| 1780s | 1,483 [419-3,290] | | 1980s | 3,589 [650-9,396] |
+| 1790s | 1,030 [465-1,861] | | 2010s | 1,979 [0-5,358] |
+| | | | 2020s | 1,473 [0-4,334] |
+
+Summed point estimates by period: 1500-1599 about 5,200; 1600-1699 about 4,700; 1700-1799 about 8,100; 1800-1899 about 5,900; 1900-1949 about 7,500; 1950-2029 about 18,800; about 50,000 in all. No interval is given for the sums.
+
+**What share of translated old works are new to English** (works in the sample, strict, by the era of the English edition):
+
+| era | all | Latin | Greek | French | classics |
+|---|---|---|---|---|---|
+| before 1700 | 69% [56-81], n 229 | 83% [67-92], n 89 | 9% [0-52], n 13 | 57% [31-82], n 61 | 25% [2-76], n 14 |
+| 1700-1849 | 40% [24-58], n 171 | 13% [5-31], n 40 | 2% [0-6], n 26 | 50% [22-78], n 60 | 3% [0-13], n 34 |
+| 1850-1949 | 35% [20-55], n 112 | 13% [2-42], n 19 | 9% [0-27], n 19 | 24% [0-66], n 13 | 1% [0-8], n 22 |
+| 1950-2029 | 37% [15-68], n 47 | 34% [0-78], n 9 | (n 6) | (n 4) | 0% (n 8) |
+
+Arabic 1850-1949: 80% [45-98], n 9. Sanskrit 1850-1949: 59% [15-94], n 9. Religion before 1700: 86% [75-93], n 86.
+
+**By language.** Latin supplies most first English translations before 1700 (about 2,800 of 5,200 in the 1500s); French leads the 1700s (about 4,800 of 8,100). From the 1800s Arabic, Hebrew, Chinese and Sanskrit together are the largest named group (about 1,700 in the 1800s, 2,300 in 1900-1949). Greek is near zero as first translation in every century: it was translated early, then translated again.
+
+**Source Library.** 20,526 works readable in English; about 15,500 with no other English by #2094's language shares (Latin 9,600, German 2,500, Arabic, Hebrew, Chinese and Sanskrit about 930). On the chart this column stands above every WorldCat decade.
+
+### What it means
+
+The English shelf of old books has grown mainly by reprinting and re-translating what was already there. Editions went from about 350 in 1500-1509 to about 19,500 in the 1960s, first translations from about 260 to about 2,200 (early intervals wide), and the share of translated old works that were new to English fell from about seven in ten before 1700 to about four in ten after. The classics show this most: after 1700, almost every English Homer, Cicero or Plato replaced an earlier one.
+
+The first-English line is flatter and noisier than the editions line. It rose in the 1650s (the Civil War press, with Everard among it), the 1780s and the 1900s, and since 1950 it has averaged about 2,300 a decade, with intervals that include values from a few hundred to several thousand.
+
+Set against that line, Source Library's last two years add about 15,500 works with no other English, more than WorldCat shows for any single decade and about as many as it shows for the eighty years since 1950. The two are not the same kind of thing: ours are machine translations, readable and checked but not edited books, and many are short works. The comparison says where the new English is coming from, not that it equals a printed scholarly translation.
+
+### Limits
+
+- **One signal.** `kw:translated` misses 29% of translations, and the recall frame is known authors; obscure works may be caught less often. Records catalogued without the word are invisible to this method.
+- **Small cells.** 50 records a decade gives 4-8 A rows after 1960, when most "translated" records are modern works. The late decades' first-English intervals run from 0. Per-language splits within a decade use the era's language share (era-wide when a cell has n < 8); treat them as shape, not count.
+- **First means first in WorldCat, checked by a model.** The judge's knowledge of earlier printed English is good where checked (14/14) but not complete; manuscripts and partial translations in anthologies are out of scope.
+- **Print only.** Digital-only English (online translations, ours included) is not in the WorldCat series. Our column is a different instrument on the same axis.
+- **Different frame from the census paper.** The paper's pace (about 15 Latin and 30 vernacular first translations a year, 1980-2025) is for works printed 1400-1700. This note covers any work written before 1800, including ancient, medieval and Asian works, so its counts are larger.
+
+### Data
+
+Scripts: `scripts/analysis/translation-over-time-2111/` (`wc.mjs` the WorldCat client and pacing, `controls.mjs`, `recall-*.mjs`, `sample.mjs`, `first-english.mjs`, `ours.mjs`, `estimate.py`, `chart-data.py`). Aggregate series: `src/app/articles/english-translation-over-time/data.json`. Records, classifications, judge outputs and controls: ops `research/translation-over-time-2026-12/` (OCLC terms keep record lists out of this repo). Measured 2026-12-10.
+
+## 2026-12-09 · The second read's queue grows, and most of what it reads does not confirm (v2#8632 weekly reflection)
+
+Script: `scripts/eval/error-zoo/second-read-order-replay.mjs`. Inputs: the weekly loop's directories under
+`/mnt/HC_Volume_105839809/jobs/convergent-audit-6420/loop/<date>/repair-queue.json` (2026-11-16 to 12-07) and its
+ledger `second-reads.jsonl` (187 verdicts from the `gem-second` reader). Files only: no Mongo, no model, no spend.
+
+**The pattern, across four digests.**
+
+| digest | needs-second-read | second reads that week | confirmed |
+|---|---|---|---|
+| 2026-11-16 | 7 | 27 | 18 (67%) |
+| 2026-11-23 | 1,801 | 80 | 24 (30%) |
+| 2026-11-30 | 2,766 | 80 | 24 (30%) |
+| 2026-12-07 | 4,091 | 0: the agy account was suspended (v3 #182) | — |
+
+Four-fifths of the 12-07 rise (1,732 rows) is `latin-flash3/print`, which now binds a route: those rows moved out
+of no-route. The rest of the backlog grows by inflow. 80 reads a week cannot keep pace with that, so which 80 are
+taken decides how many repairs the gate releases.
+
+**What predicts a confirmation.** Each verdict is joined to the queue row it was drawn from.
+
+| | 2+ serious classes | 1 class |
+|---|---|---|
+| 2026-11-16 | 15/19 | 3/8 |
+| 2026-11-23 | 22/43 | 2/37 |
+| 2026-11-30 | 19/43 | 5/37 |
+| all | **56/105, 0.53 [0.44, 0.63]** | **10/82, 0.12 [0.07, 0.21]** |
+
+- The 187 pages come from 61 books. A book-level bootstrap (2,000 draws) puts the difference, 2+ classes minus
+  one class, at +0.41 [+0.26, +0.56].
+- Class count scores confirmation at AUC 0.771. Book readership, the draw's only order until now, scores 0.351.
+- Language confounds part of it. German pages, mostly one-class, confirm at 10/96. Within Latin, the trend holds:
+  1 class 4/12, 2 classes 15/27, 3 or more 30/40.
+- The feature was found by looking at all three weeks together. The per-week rows above are the check that it is
+  not one week's accident. No threshold was tuned: "two or more" is the first cut.
+
+**The change and its replay.** `secondReadPick` takes pages with 2+ classes first and keeps the queue's readership
+order inside each group. The expected confirmations per 80-page draw come from per (Latin / German / other × 1, 2,
+3+ classes) rates, shrunk toward each bucket's pooled rate (k = 5). The old order's expectation matches what was
+observed in-sample: 26.9 expected vs 24 observed on 11-23, 25.0 vs 24 on 11-30.
+
+| queue | pool | 2+ classes in pool | old order: expected / one-class / median book reads | 2+ first: expected / one-class / median book reads |
+|---|---|---|---|---|
+| 2026-11-23 | 1,793 | 1,154 | 26.9 / 32 / 96 | 37.9 / 0 / 80 |
+| 2026-11-30 | 2,759 | 1,732 | 25.0 / 39 / 74 | 35.4 / 0 / 65 |
+| 2026-12-07 | 4,073 | 2,047 | 30.3 / 49 / 193 | 45.6 / 0 / 111 |
+
+**What it costs.**
+- The draw moves toward less-read books. On 12-07 the median falls from 193 to 111 book reads.
+- One-class pages wait while 2,047 multi-class rows remain. At 80 a week, that is effectively until inflow slows.
+  They are not marked not-confirmed and are not dropped from the queue.
+- The confirmation rate the digest will report rises because of the order, not because the pages got worse. The
+  second read's rate was never a library rate; read it per class bucket from now on.
+
+**Caveats.**
+- 187 verdicts from one Gemini reader. "Confirmed" means the second family agreed, not that the error is real.
+  Gemini may miss single real errors more often than it misses pages with many errors.
+- The expected counts are a model fitted on the same 187 verdicts. The "other languages" buckets rest on 12 pages.
+- The 12-07 queue's top rows are all Latin, where the class count's effect is best measured.
+
+**Next.** The first week drawn with the new order gives an out-of-sample check: the replay predicts about 46 of
+80 confirmed. It also needs the agy account back (v3 #182); the 12-07 read did not run.
+
+## 2026-12-08 · Does Yigdzin read the page, or recall canonical text? (v3 #1985; job yig-memory)
+<!-- PRIOR ART: 2026-10-01-kangyur-ocr-accuracy-confirmatory-redraw-4523.md (the redraw, its pages and Derge scores, reused as the frame); 2026-10-04-tibetan-lite-vs-yigdzin-4523.md (the 0.96); 2026-10-26-yigdzin-vllm029-gex45-parity-6871.md (the vLLM runner and its OMP fix, run unchanged here); ~/sourcelibrary-ops/eval-tibetan/kanjur_align.py (the Derge scorer, copied beside the test). None of them masks text or tests variants. -->
+
+**Answer: it reads.** Hide a line and it leaves a hole. Where the scribe departs from Derge, it mostly follows the scribe.
+
+### Masking (primary)
+One interior line per page, whited out across the full width. The lane's own worker read the page, unchanged (vLLM 0.29, 2400-px prep, lane prompt, greedy + DRY), with 194 reads in one GPU-queue task of about 3 minutes.
+
+| | n scored | recalled (≥ 0.5) | Wilson 95% | median recall | median floor |
+|---|---|---|---|---|---|
+| Kangyur (BL manuscripts, Derge identity ≥ 0.85) | 28 | 0 | 0 – 0.12 | 0.00 | 0.00 |
+| Non-canonical (histories, rituals, a grammar) | 5 | 0 | 0 – 0.43 | 0.03 | 0.00 |
+
+- Two Kangyur pages and three non-canonical pages were not scored: the unmasked read had a different line count from the detector (`line-count-mismatch`, the rule fixed in advance).
+- On no page did the masked read put even half a line's worth of text into the hole. It does not invent filler either.
+- Highest Kangyur recall: 0.26 (page `…38ee_275`). By eye, that mask sits low, and the top half of the masked line's letters shows above the box. The model wrote the line's first ten syllables with reading errors (ཞགས for ཞུགས, སོག for སྲོག), which is how leftover ink reads. A recaller would have written the Derge spelling. It is reported, not excluded.
+- Self-test before the run, on simulated reads: a reader scores 0.00–0.13, a recaller 0.91–1.00. The real reads all fall in the reader band.
+
+### Controls
+- **Unmasked reproduces the lane:** U-page median Derge identity 0.9494 against the redraw's 0.9494 on the same 30 pages (per-page median |diff| 0.008). The leaf-cut reads score 0.9553. On 6 pages checked, the fresh reads match the served text at 0.87–0.99 character similarity.
+- The first pass of this control used the old one-page scorer and gave a false fail (0.49): see PREREG "Deviations" 1.
+- The masked whole page scores 0.9293, about one line's worth below the unmasked page.
+
+### Variants (secondary)
+We hold no second Kangyur edition as e-text. The second witness is the BDRC woodblock line OCR (a different, CTC engine) on 14 of the 30 pages. Candidate spots are Derge syllables where the two engines disagree about Derge: 106 type A (Yigdzin = Derge, woodblock ≠), 85 type B (Yigdzin = woodblock ≠ Derge) and 224 type C (Yigdzin alone ≠ Derge). From these, 60 spots (40 A, 10 B, 10 C) were drawn with a seed. Each went to a blind Opus judge with a line crop and the two readings in random order, never told which reading was Derge. That made 10 calls of 6 spots.
+
+| type | page = Derge | page = other reading | neither / unclear |
+|---|---|---|---|
+| A (Yigdzin wrote Derge) | 32 | **3** | 5 |
+| B (Yigdzin wrote non-Derge, with woodblock) | 2 | **8** | 0 |
+| C (Yigdzin alone non-Derge) | 8 | **1** | 1 |
+
+- At **12 variant places** (the page shows a non-Derge reading), Yigdzin wrote the page's reading at 9 and Derge's at 3: share Derge **0.25** (Wilson 95% 0.09–0.53).
+- Two of the three Derge-over-page spots are a subscript ra (དག/དྲག, དེ/དྲེ). The judge marked both low-confidence.
+- Type C, 8 of 9: where Yigdzin departs from Derge on its own, the page shows Derge. Those are ordinary misreads, which a recaller would not make.
+- The pool is small and selected by engine disagreement, so the interval is wide. The gate's "at most half" holds, and so does its "at least 10 places".
+
+### Verdict against the preregistered gate
+**Reads**: 0 of 28 masked lines recalled (at most 10% needed) and a variant share of 0.25 (at most half needed, n = 12).
+
+### What this does and does not say
+- It does say the 0.96 Kangyur score measures reading. The model does not fill a blank with remembered canon, and it mostly does not overwrite a scribe's variant with the Derge one.
+- It does not measure how accurate the non-canonical Tibetan books are. For those it only rules out one failure, recitation.
+- The earlier case of fluent Tibetan written for an English book's pages is a different failure: a Tibetan-only model given non-Tibetan pages. This test does not cover it.
+- The 8 non-canonical pages control the instrument. They are not an accuracy sample.
+
+### Files
+- Preregistration, scripts and deviations: `scripts/eval/yig-memory-1985/` (PREREG.md, pushed before the run in 52ffd7bf7).
+- Reads (194 txt), scores, verdicts and spot packets: `scripts/eval/results/yig-memory-1985/`.
+- Page images, masked captures, crops and spot crops: job scratch `/root/jobs/yig-memory/` (archived to R2 by the scratch reaper).
+
+## 2026-12-08 · First scores on the sealed test set: Flash-Lite, Haiku, Sonnet (#1961)
+
+**Why.** The test set of #264 had a frame and no scores. This puts the first on it, with Flash-Lite as the bar.
+
+**Models.** Flash-Lite `gemini-3.1-flash-lite` (requested and served), paid API in real time through `callGemini` (production runs it through the Batch API), temperature 0.1, thinking budget 0, list $0.25/$1.50 per Mtok. Haiku `claude-haiku-5-5` and Sonnet `claude-sonnet-5-5` through `scripts/batch/claude-ocr.mjs` (`claude -p`, one page a call, the production prompt). Judge `claude-opus-5-5`, blind, arm names hidden. Reads and judging on 2026-12-08.
+
+### What ran
+- **Gate A:** 168 typed-reference rows, CER only (no judge). Median CER Flash-Lite 0.087, Haiku 0.088, Sonnet 0.083; usable 128, 127, 128 of 168; no arm differs by sign test on any script or cell (p >= 0.22). Chinese is weak for all (7, 3, 8 of 31).
+- **Gate B:** 10 rows in each of 13 cells, three arms, 129 pages. Usable Flash-Lite 56, Haiku 64, Sonnet 86. Sonnet is better on Latin (32/40 vs 19/40) and German (32/39 vs 22/39). Tibetan 0/10 for every arm.
+- **Judged layer:** the remaining working rows of 9 cells, Flash-Lite and Sonnet only (Haiku was not level with Sonnet at gate B). 745 pages in all, one per book (a book in two cells was judged in the larger one).
+- **Controls:** wrong-page controls caught 24/24 Flash-Lite, 24/24 Sonnet, 6/6 Haiku. Repeats agreed 5/6, 6/6, 5/6. Two stored anchors reproduced in every batch. 1,645 judge calls, $131.11 list.
+
+### Results (usable = accepted and no wrong_text)
+| cell | Flash-Lite | Sonnet | only-Sonnet / only-Lite |
+|---|---|---|---|
+| latin-blank/print | 45/89 | 75/89 | 34 / 4 |
+| latin-lite/print | 46/88 | 69/88 | 30 / 7 |
+| latin-flash3/print | 39/77 | 67/77 | 32 / 4 |
+| latin-flash3/unknown | 35/88 | 67/88 | 33 / 1 |
+| german-lite/print | 58/90 | 84/90 | 29 / 3 |
+| german-blank/print | 20/42 | 35/42 | 16 / 1 |
+| german-flash3/unknown | 33/54 | 43/54 | 15 / 5 |
+| greek-flash3/print | 21/89 | 37/89 | 20 / 4 |
+| greek-flash3/unknown | 24/88 | 29/88 | 10 / 5 (p=0.30) |
+| french-lite/print (n=10) | 7/10 | 10/10 | 3 / 0 |
+| german-flash3/print (n=10) | 6/10 | 8/10 | 3 / 1 |
+| zh-paddle-dice-lt090/manuscript (n=10) | 1/10 | 2/10 | 1 / 0 |
+| tibetan-yigdzin/manuscript (n=10) | 0/10 | 0/10 | 0 / 0 |
+
+### Not measured
+Chinese and Tibetan manuscript beyond gate B (every arm 0-2/10); French and German-print beyond 10 rows (weekly cap); Haiku in the layer; the live agy route as an arm; the 232 reserve rows (never touched); one page whose image returned HTTP 403 for every arm (excluded).
+
+### Cost
+Meter 16.4% to 27.9% of the weekly account (cap 28.4%), about $15 list per point; judging $131 list, Sonnet and Haiku reads roughly $35-45 list (estimate, no per-call file), Flash-Lite API $2.66 of the $6 cap.
+
+### Writes
+None. The read stage's `apply` dry run would write Sonnet over stored text on most pages, which the brief excludes; 16 reads had no stored text, but Sonnet is not one of the four routes of `routing.md`, so they stay in candidate-reads.
+
+## 2026-12-08 · Do Qwen 4 and Gemma 4 translate the 365 #6182 reference pages as well as Flash-Lite or Gemini 3.8 Flash? (#1951)
+
+PRIOR ART: `2026-10-07-other-languages-pareto-6182.md` (the 365 pages, references, prompts, judge prompt, strata and the stored G38 and
+L31 arms; this run is its recipe with new arms and one judge), `2026-10-15-gemini-4-argon-xl-365-translation-6750.md` (the same
+shape: new arms beside stored anchors, judged afresh), `2026-10-09-agentic-qa-arms-6182.md` (what a re-judged anchor that moves
+does to a verdict). New code: `pareto-6182/run-openrouter-arms.py`, `build-xl-packet-1951.py`, `judge-driver-1951.sh`,
+`score-new-arms-1951.py` (`score-ref.py --round q4g4xl1951`). No new judge, rubric or scorer.
+
+**First line: the anchors did not hold.** Re-judged beside the new arms, Gemini 3.8 Flash (G38) scored 4.53 against 4.50 on 7 October
+(+0.03 [-0.02, +0.08], 364 shared pages) and Gemini 3.1 Flash-Lite (L31) scored 4.06 against 3.90 (**+0.16 [+0.10, +0.21]**, 365
+pages; J1 alone +0.16 too). The tolerance was 0.10, so L31 moved. The likely reason is the field of candidates: L31 sat beside nine
+other engines on 7 October and sits beside five here, three of them weaker. A judge grades against what else is in the item. So the new arms are read **only against
+today's G38 and L31, in the same items, and are not placed beside the 7 October engines** (no chart point, no row in the
+#6182 tables). The differences below are paired within an item and do not depend on that shift; a comparison with a stored
+7 October score would.
+
+**Answer.** On these 365 pages (one per book, each against a published English translation; two Opus judges, one on every item and
+a second on a seeded quarter; AI judges, no scholar read them):
+- **Qwen 4 35B-A3B (Q35, Alibaba): below Flash-Lite.** 3.06 against L31's 4.06 (paired -1.00 [-1.09, -0.91]); 28.9 reversal pages per 100 against 9.0. One experiment file, no route.
+- **Gemma 4 31B (G31, DeepInfra fp8): below Flash-Lite.** 3.46 (-0.60 [-0.68, -0.52]); 20.3 reversal pages per 100. Closest of the three open arms; its paired range holds 0 against L31 only in Italian, Dutch, Spanish and Aramaic (6 to 10 pages each, 5 in Aramaic), and in Arabic it has more reversal pages.
+- **Gemma 4 26B-A4B (G26, CoreWeave bf16): below Flash-Lite.** 2.85 (-1.21 [-1.30, -1.12]); 43.3 reversal pages per 100, the worst arm.
+- **Qwen 4 Max (QMX, Alibaba, Latin, Greek, Chinese, Hebrew only): above Flash-Lite, under Gemini 3.8 Flash.** 4.30 against L31 4.01 and G38 4.49 on the same 193 pages: +0.29 [+0.19, +0.40] over L31 with fewer reversal pages (12 against 17), -0.19 [-0.29, -0.08] under G38. It is a closed model on a hosted API at $6.28 per 1,000 pages billed, so it is a measurement and not a route we could own. By language it is level with G38 in Chinese (+0.08), under it in Latin (-0.20), Greek (-0.23) and Hebrew (-0.31), and level with L31 in Hebrew.
+
+The open-weights models therefore stay off the translation router: none reaches the "at or above Flash-Lite with no more reversal pages" bar (#1951) in any language of 20 or more pages; the nearest is Q35 in Chinese, -0.32 [-0.66, +0.02] on 25 pages, with the same 5 reversal pages as L31.
+
+### Tables
+
+### Pooled, all 365 pages (QMX: its four languages only, see next table)
+| arm | n pages | fidelity [95% by-book range] | pages ≥ 4 | reversal pages /100 | omission /100 | invention /100 | failed pages |
+|---|---|---|---|---|---|---|---|
+| G38 | 364 | 4.53 [4.46, 4.59] | 94% | 3.0 | 8.2 | 42.6 | 1 |
+| L31 | 365 | 4.06 [3.98, 4.14] | 78% | 9.0 | 19.7 | 39.2 | 0 |
+| Q35 | 363 | 3.06 [2.96, 3.15] | 33% | 28.9 | 23.7 | 47.9 | 2 |
+| G31 | 365 | 3.46 [3.37, 3.55] | 47% | 20.3 | 22.2 | 59.5 | 0 |
+| G26 | 365 | 2.85 [2.76, 2.94] | 21% | 43.3 | 29.9 | 47.9 | 0 |
+| QMX | 193 | 4.30 [4.19, 4.41] | 86% | 6.2 | 8.8 | 35.2 | 1 |
+
+| arm | vs L31 (today), paired Δ [range], reversal pages | verdict | vs G38 (today), paired Δ [range], reversal pages | verdict |
+|---|---|---|---|---|
+| Q35 | -1.00 [-1.09, -0.91] n=363; rev 105 vs 33 | worse | -1.47 [-1.56, -1.37] n=362; rev 105 vs 11 | worse |
+| G31 | -0.60 [-0.68, -0.52] n=365; rev 74 vs 33 | worse | -1.07 [-1.17, -0.98] n=364; rev 74 vs 11 | worse |
+| G26 | -1.21 [-1.30, -1.12] n=365; rev 158 vs 33 | worse | -1.68 [-1.77, -1.58] n=364; rev 158 vs 11 | worse |
+| QMX | +0.29 [+0.19, +0.40] n=193; rev 12 vs 17 | better | -0.19 [-0.29, -0.08] n=192; rev 12 vs 6 | worse |
+
+### The four QMX languages (Latin, Greek, Chinese, Hebrew), all six arms
+| arm | n pages | fidelity [95% by-book range] | pages ≥ 4 | reversal pages /100 | omission /100 | invention /100 | failed pages |
+|---|---|---|---|---|---|---|---|
+| G38 | 193 | 4.49 [4.39, 4.58] | 93% | 3.1 | 9.3 | 40.4 | 1 |
+| L31 | 194 | 4.01 [3.90, 4.11] | 77% | 8.8 | 19.6 | 36.1 | 0 |
+| Q35 | 193 | 3.08 [2.96, 3.21] | 33% | 24.4 | 26.9 | 51.3 | 1 |
+| G31 | 194 | 3.36 [3.24, 3.48] | 45% | 21.1 | 21.6 | 61.3 | 0 |
+| G26 | 194 | 2.71 [2.60, 2.82] | 14% | 47.4 | 34.5 | 48.5 | 0 |
+| QMX | 193 | 4.30 [4.19, 4.41] | 86% | 6.2 | 8.8 | 35.2 | 1 |
+
+| arm | vs L31 (today), paired Δ [range], reversal pages | verdict | vs G38 (today), paired Δ [range], reversal pages | verdict |
+|---|---|---|---|---|
+| Q35 | -0.93 [-1.05, -0.81] n=193; rev 47 vs 17 | worse | -1.40 [-1.53, -1.27] n=192; rev 47 vs 6 | worse |
+| G31 | -0.66 [-0.77, -0.54] n=194; rev 41 vs 17 | worse | -1.14 [-1.26, -1.00] n=193; rev 41 vs 6 | worse |
+| G26 | -1.30 [-1.42, -1.19] n=194; rev 92 vs 17 | worse | -1.78 [-1.91, -1.66] n=193; rev 92 vs 6 | worse |
+| QMX | +0.29 [+0.19, +0.40] n=193; rev 12 vs 17 | better | -0.19 [-0.29, -0.08] n=192; rev 12 vs 6 | worse |
+
+### By language: fidelity (n pages), then paired Δ against today's L31 / G38
+
+| language | n | G38 | L31 | Q35 | G31 | G26 | QMX | Q35−L31 | G31−L31 | G26−L31 | QMX−L31 | Q35−G38 | G31−G38 | G26−G38 | QMX−G38 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Arabic | 24 | 4.40 | 4.19 | 3.04 | 3.92 | 3.44 | – | -1.15 | -0.27 | -0.75 | – | -1.37 | -0.48 | -0.96 | – |
+| Aramaic | 5 | 3.60 | 3.40 | 2.40 | 2.80 | 2.40 | – | -1.00 | -0.60 | -1.00 | – | -1.20 | -0.80 | -1.20 | – |
+| Chinese | 25 | 4.30 | 3.66 | 3.34 | 3.10 | 2.72 | 4.38 | -0.32 | -0.56 | -0.94 | +0.72 | -0.96 | -1.20 | -1.58 | +0.08 |
+| Dutch | 7 | 5.00 | 4.29 | 3.00 | 3.79 | 3.07 | – | -1.29 | -0.50 | -1.21 | – | -2.00 | -1.21 | -1.93 | – |
+| French | 14 | 4.71 | 4.86 | 4.36 | 4.50 | 4.29 | – | -0.50 | -0.36 | -0.57 | – | -0.36 | -0.21 | -0.43 | – |
+| German | 22 | 4.96 | 4.50 | 3.73 | 3.93 | 3.64 | – | -0.77 | -0.57 | -0.86 | – | -1.23 | -1.02 | -1.32 | – |
+| Greek | 69 | 4.30 | 3.80 | 2.85 | 3.19 | 2.46 | 4.08 | -0.94 | -0.61 | -1.34 | +0.28 | -1.45 | -1.12 | -1.85 | -0.23 |
+| Hebrew | 29 | 4.55 | 4.12 | 2.72 | 3.09 | 2.69 | 4.24 | -1.40 | -1.03 | -1.43 | +0.12 | -1.83 | -1.47 | -1.86 | -0.31 |
+| Italian | 10 | 4.90 | 4.00 | 3.30 | 4.20 | 3.25 | – | -0.70 | +0.20 | -0.75 | – | -1.60 | -0.70 | -1.65 | – |
+| Latin | 71 | 4.71 | 4.30 | 3.37 | 3.72 | 2.95 | 4.52 | -0.93 | -0.58 | -1.34 | +0.22 | -1.33 | -1.00 | -1.76 | -0.20 |
+| Pali | 30 | 4.78 | 4.23 | 2.87 | 3.32 | 2.43 | – | -1.37 | -0.92 | -1.80 | – | -1.92 | -1.47 | -2.35 | – |
+| Persian | 23 | 4.28 | 3.59 | 2.44 | 3.04 | 2.56 | – | -1.15 | -0.54 | -1.02 | – | -1.85 | -1.24 | -1.72 | – |
+| Sanskrit | 30 | 4.30 | 3.77 | 2.33 | 2.98 | 2.42 | – | -1.43 | -0.78 | -1.35 | – | -1.97 | -1.32 | -1.88 | – |
+| Spanish | 6 | 4.75 | 4.50 | 4.00 | 4.33 | 3.67 | – | -0.50 | -0.17 | -0.83 | – | -0.75 | -0.42 | -1.08 | – |
+
+### Reversal pages per 100 by language (G38 / L31 / Q35 / G31 / G26 / QMX)
+
+- Arabic: 0.0 / 0.0 / 34.8 / 16.7 / 29.2 / –
+- Aramaic: 20.0 / 20.0 / 60.0 / 20.0 / 40.0 / –
+- Chinese: 4.0 / 20.0 / 20.0 / 32.0 / 48.0 / 4.0
+- Dutch: 0.0 / 0.0 / 14.3 / 14.3 / 42.9 / –
+- French: 7.1 / 0.0 / 7.1 / 0.0 / 7.1 / –
+- German: 0.0 / 0.0 / 13.6 / 18.2 / 31.8 / –
+- Greek: 7.2 / 5.8 / 34.8 / 21.7 / 59.4 / 8.7
+- Hebrew: 0.0 / 3.4 / 20.7 / 24.1 / 37.9 / 3.4
+- Italian: 0.0 / 20.0 / 20.0 / 10.0 / 40.0 / –
+- Latin: 0.0 / 9.9 / 17.1 / 15.5 / 39.4 / 5.7
+- Pali: 0.0 / 10.0 / 43.3 / 20.0 / 46.7 / –
+- Persian: 4.3 / 21.7 / 34.8 / 39.1 / 52.2 / –
+- Sanskrit: 6.7 / 16.7 / 63.3 / 23.3 / 53.3 / –
+- Spanish: 0.0 / 0.0 / 0.0 / 0.0 / 0.0 / –
+
+### Endpoint, tokens and billed cost
+
+| arm | model | endpoint (served by) | sampling | ok / failed pages | in tok/page | out tok/page | reasoning tok | billed $ per 1,000 pages |
+|---|---|---|---|---|---|---|---|---|
+| Q35 | qwen/qwen4-35b-a3b | alibaba (Alibaba) | T 1.0, top_p 0.95, top_k 20 | 363 / 2 | 2863 | 926 | 0 | 0.42 |
+| G31 | google/gemma-4-31b-it | deepinfra/fp8 (DeepInfra) | T 1.0, top_p 0.95, top_k 64 | 365 / 0 | 2696 | 741 | 0 | 0.84 |
+| G26 | google/gemma-4-26b-a4b-it | coreweave/bf16 (CoreWeave) | T 1.0, top_p 0.95, top_k 64 | 365 / 0 | 2696 | 793 | 0 | 0.44 |
+| QMX | qwen/qwen4-max | alibaba (Alibaba) | T 1.0, top_p 0.95, top_k 20 | 193 / 1 | 3003 | 969 | 0 | 6.28 |
+
+### Judge instrument
+- Judge: `claude -p --model opus` on the team@ login, `MAX_THINKING_TOKENS=0`, `translation-vs-reference/JUDGE-PROMPT.md` at the 7 October version (sha256 b0b98c17…, from commit `e9c0d9160`; the file on main today is the 23 October revision, 5f33bbe8…, and was not used). Six candidates per item (QMX only on its four languages; five elsewhere), labels shuffled per item (seed 1951), 377 items: 365 pages, 8 planted reversals (L31's English beside a copy with one planted reversal), 4 duplicates (L31, an identical copy, G38).
+- J1 read all 377 items (64 files); J2 read the 8 + 4 controls and a seeded quarter (`random.Random(1951)` over the sorted page items, 91) = 103 items, ids sha256 prefix 4558ffde6e8c553d, fixed in `key.json` before any judge output was read.
+- **Gate** (the 7 October one: plant caught ≥ 6/8, duplicates tie ≥ 3/4): J1 8/8 and 4/4, J2 8/8 and 4/4. Both pass and both are scored.
+- **Agreement** on the 91 pages both judged (499 page × arm pairs): same grade 81.0 %, within one 100 %, Pearson 0.91; reversal flags agree 95.2 % (κ 0.84; J1 90, J2 98, both 82).
+- A page's fidelity is the mean of the judges that scored it; a reversal / omission / invention page is one where either judge listed one (invention excludes `added_fact`). Bootstrap: by book, 2,000 draws, seed 1951. Verdict words are #6750's rule: **worse** if the paired range is wholly below 0 (or the arm has more than 2 more reversal pages), **better** if wholly above, else **same**.
+- J1 alone, pooled: G38 4.54, L31 4.06, Q35 3.06, G31 3.47, G26 2.85, QMX 4.31 (every ordering holds).
+
+### Method and what was held fixed
+- **Pages and prompts:** the 365 xl pages of `/root/pareto-6182/units.jsonl`; each new arm was sent that page's stored one-page v13 prompt, the same bytes the stored Gemini arms were sent (the sha256 of every prompt is in `usage-records.jsonl`; every prompt was checked to contain the page's OCR text from `xl/records.jsonl`; all 365 pages, so the 5-per-stratum check is exceeded).
+- **Endpoints, one per arm, no fallback** (`provider.order`, `allow_fallbacks: false`); every one of the calls was served by the pinned provider (see the table). `reasoning: {enabled: false}`: 0 reasoning tokens billed on every call. Sampling: OpenRouter's `default_parameters` for the model (Q35 T 1.0 / top_p 0.95 / top_k 20; Gemma T 1.0 / top_p 0.95 / top_k 64); OpenRouter lists none for Qwen 4 Max, so QMX used Q35's. `max_tokens` = 2 × the page's stored output limit, at least 8,192, at most 16,000.
+- **Failed pages** (reported apart, never scored): a call counts as failed if the reply is empty, cut at the limit, or ends with a `finish_reason` other than `stop`; it was retried once. My first run let `finish_reason: error` through (7 truncated replies, all on Alibaba: its content filter, `data_inspection_failed`); those rows were set aside (`first-attempt-error-rows` in scratch, listed in `usage-records.jsonl` as attempt 0), the rule fixed, and the 7 pages called again. Result: Q35 fails 2 pages (a Latin bestiary page, an Arabic erotic passage), QMX fails 1 (the same Latin page), G31 and G26 none. The stored L31 has none; G38's one refusal is the 7 October one. Pages with a failed arm drop out of that arm's comparison only.
+- **Spend:** $1.83 billed `usage.cost` on OpenRouter, all calls counted (probes 12 calls $0.01; rerun of 7 pages included). Judge: 85 `claude -p` runs on the team@ subscription, input 1,112, cache creation 7,169,539, cache read 28,179,021, output 1,386,804 tokens (749,633 of them reported as thinking in the usage block although `MAX_THINKING_TOKENS=0` was set); the login's week went from 4.6 % to 16.7 % across the run. No Gemini or Claude API call.
+
+### What this did not measure
+- One page per book, one published human translation per page; AI judges, no scholar.
+- Hosted endpoints (Alibaba, DeepInfra fp8, CoreWeave bf16), not a quantised build on our GPU: an open model run locally at a lower precision would score the same or lower, not higher.
+- No Tibetan and no Syriac. QMX on four languages only (Latin, Greek, Chinese, Hebrew), so its pooled figure is not comparable with the open arms' 365-page figure; the table of those four languages puts all six arms on the same pages.
+- The anchors moved (L31 +0.16): absolute scores are not comparable with 7 October's, and no conclusion here depends on that comparison.
+- Sampling is the makers' published default as OpenRouter lists it, not tuned per model; Qwen 4 Max has no listed default. No prompt adaptation for any arm: the prompt is Gemini's house prompt, which may cost the open models something (Q35 and QMX open many replies with a `<meta>` note the prompt allows).
+- Alibaba's content filter cut or refused replies on three pages (two Latin and one Arabic; one explicit `data_inspection_failed`); that is a property of the endpoint, not of the weights.
+
+### Files
+`scripts/eval/results/pareto-6182/qwen4-gemma4-1951/{key.json,scores.json,usage-records.jsonl}`: numbers, item keys and per-call usage only. Judge outputs, packets, reference text and candidate text stay on the box under `$JOB_SCRATCH` (`/data/scratch/sl/jobs/qwen4-gemma4-trpanel-1951/`). Run: `python3 scripts/eval/tengyur-levers/score-ref.py --round q4g4xl1951`.
+
+## 2026-12-08 · Can Qwen 4 or Gemma 4 translate our pages as well as Flash-Lite or Hydrogen Low? (#1948)
+
+**Why.** Translation is the larger bill in the 100,000-book plan. Hydrogen Low ran on agy logins that are now suspended (#182), and Flash-Lite was about 20 accepted pages in 100 behind it (#1923). An open model at Flash-Lite's level would be a route we could run ourselves.
+
+### What ran
+- **Pages:** the 70 #1380 translation pages of #1923 Part A (Latin 15, German 15, French 10, Italian 10, Pali 10, Greek 5, Spanish 5), one per book.
+- **Stored arms, not run again:** Hydrogen Low (#1476) and Flash-Lite (#1923).
+- **New arms:** OpenRouter, one page a call, each sent the **byte-identical prompt** that page was sent in #1476 (hash checked on every call), reasoning off (0 reasoning tokens on every call), one endpoint pinned with no fallback, and every call was served by it. Runner: `scripts/eval/qwen4-gemma4-tr-1948/arm.mjs` (neither existing OpenRouter caller takes a stored text prompt).
+
+| arm | endpoint | sampling (maker's published default) |
+|---|---|---|
+| `qwen/qwen4-35b-a3b` | Alibaba (precision not stated) | temperature 1, top_p 0.95, top_k 20 |
+| `google/gemma-4-31b-it` | deepinfra/fp8 | temperature 1, top_p 0.95, top_k 64 |
+| `google/gemma-4-26b-a4b-it` | coreweave/bf16 | temperature 1, top_p 0.95, top_k 64 |
+| `qwen/qwen4-max` | Alibaba (precision not stated) | closed model, none published: none sent |
+
+- **Judge:** #1380's blind Opus judge and rubric with the page image open (`lite-vs-hydrogen-1923/judge.mjs judge`, through `scripts/lib/claude-cli.mjs`, `MAX_THINKING_TOKENS=0`). All six arms in one shuffled blind stream, 6 wrong-page controls and 4 repeats per arm, 480 calls, none unparsed. `paired-arm.mjs check` passed before the first call.
+- **Failed replies:** a reply that was empty, cut or refused by the strict one-tag split was asked once more. Four pages failed twice (Gemma 26B 3, Gemma 31B 1: a second, invented page tag or a broken closing tag). They were judged from the reply and are counted as rejections, as #1923 did; Flash-Lite's two stored failures likewise.
+- **Wrong page number in the tag:** as in #1923, a reply with exactly one tag carrying another page number was accepted as the page. That happened on 22/70 Gemma 26B pages and 3/70 Gemma 31B pages (neither Qwen arm). A strict split would refuse them, so Gemma's counts are on the generous side.
+
+### Anchors: the judge did not drift
+Hydrogen Low 57/70 today against 55/70 on 7 December; Flash-Lite 38/70 against 41/70. Both within the 6 pages set in advance.
+
+### Results
+
+| arm | accepted | Wilson 95% | mean fidelity | pages with invented text (T7, T10, O1) | of those, outside notes (T7, O1) | wrong-text pages | controls caught | repeats agree |
+|---|---|---|---|---|---|---|---|---|
+| Hydrogen Low (stored) | **57/70** | 71–89% | 4.17 | 8 | 6 | 11 | 6/6 | 4/4 |
+| Qwen4-Max | **44/70** | 51–73% | 3.87 | 31 | 9 | 15 | 6/6 | 4/4 |
+| Flash-Lite (stored) | **38/70** | 43–65% | 3.69 | 19 | 10 | 23 | 6/6 | 4/4 |
+| Gemma 4 31B | **25/70** (26 as judged) | 26–47% | 3.36 | 31 | 9 | 27 | 6/6 | 3/4 |
+| Gemma 4 26B A4B | **22/70** (24 as judged) | 22–43% | 3.16 | 22 | 8 | 33 | 6/6 | 4/4 |
+| Qwen4-35B A3B | **18/70** | 17–37% | 3.13 | 48 | 5 | 43 | 6/6 | 4/4 |
+
+T10 is invented or wrong scholarship in the translator's notes, glosses, summary and keywords. It is why Qwen4-35B (78 such defects) and Qwen4-Max (37) show many "invented" pages while inventing little in the translated text itself.
+
+### Paired, on the same page
+
+| new arm | against | both | new only | old only | neither | sign test p |
+|---|---|---|---|---|---|---|
+| Qwen4-35B | Hydrogen Low | 18 | 0 | 39 | 13 | < 0.001 |
+| Qwen4-35B | Flash-Lite | 14 | 4 | 24 | 28 | < 0.001 |
+| Gemma 31B | Hydrogen Low | 24 | 1 | 33 | 12 | < 0.001 |
+| Gemma 31B | Flash-Lite | 20 | 5 | 18 | 27 | 0.011 |
+| Gemma 26B | Hydrogen Low | 21 | 1 | 36 | 12 | < 0.001 |
+| Gemma 26B | Flash-Lite | 16 | 6 | 22 | 26 | 0.004 |
+| Qwen4-Max | Hydrogen Low | 42 | 2 | 15 | 11 | 0.002 |
+| Qwen4-Max | Flash-Lite | 29 | 15 | 9 | 17 | 0.31 |
+
+Flash-Lite against Hydrogen Low, again on these pages: 2 only Flash-Lite, 21 only Hydrogen (p < 0.001), replicating #1923's direction.
+
+### By language (accepted)
+
+| language | Hydrogen | Flash-Lite | Qwen4-Max | Gemma 31B | Gemma 26B | Qwen4-35B |
+|---|---|---|---|---|---|---|
+| German | 14/15 | 7/15 | 12/15 | 7/15 | 8/15 | 5/15 |
+| Latin | 12/15 | 9/15 | 6/15 | 5/15 | 1/15 | 2/15 |
+| French | 9/10 | 9/10 | 9/10 | 4/10 | 6/10 | 6/10 |
+| Italian | 10/10 | 7/10 | 7/10 | 4/10 | 4/10 | 4/10 |
+| Pali | 6/10 | 3/10 | 6/10 | 1/10 | 1/10 | 1/10 |
+| Greek | 2/5 | 2/5 | 1/5 | 1/5 | 0/5 | 0/5 |
+| Spanish | 4/5 | 1/5 | 3/5 | 3/5 | 2/5 | 0/5 |
+
+Five to fifteen pages a language: read these as where to look, not as per-language verdicts.
+
+### Cost
+
+| arm | calls | tokens in / out per page (retries included) | billed | per 1,000 pages |
+|---|---|---|---|---|
+| Qwen4-35B | 75 | 3,678 / 796 | $0.027 | $0.38 |
+| Gemma 31B | 71 | 3,365 / 624 | $0.065 | $0.92 |
+| Gemma 26B | 74 | 3,527 / 765 | $0.036 | $0.51 |
+| Qwen4-Max | 70 | 3,418 / 751 | $0.379 | $5.41 |
+
+- Token totals (input / output / cached): Qwen4-35B 257,491 / 55,752 / 157,696; Gemma 31B 235,570 / 43,699 / 0; Gemma 26B 246,860 / 53,546 / 105,504; Qwen4-Max 239,264 / 52,546 / 137,984. OpenRouter billed $0.51 in all, probes included. The $ per 1,000 pages includes those endpoint cache discounts, which came from the shared prompt head.
+- Opus judge (subscription): 480 calls; 2,548 input, 2,983,297 cache-read, 3,835,913 cache-create, 572,999 output tokens; $42.75 at list price.
+
+### Not measured
+- 70 pages, 5 to 15 a language, one draw, one judge family (Opus).
+- No Chinese or Japanese, no translation into Spanish.
+- The prompt is Hydrogen's agy variant, not the one `translate-worker` builds for a paid API. No prompt was tuned for any of the new models.
+- Hosted endpoints, not a quantised build on our GPU (which would be expected to do no better).
+- Reasoning off only.
+
+### Replicated?
+No. The gap of each open model to Flash-Lite (13 to 20 pages of 70) was not re-drawn.
+
+### Reproducing
+`arm.mjs` (spends on OpenRouter, capped), then `packet.mjs`, `lite-vs-hydrogen-1923/judge.mjs judge`, `score.mjs`, all in `scripts/eval/`. The stored arms, sources and images are read from `/root/jobs/gemini4-1476` and `/root/jobs/lite-vs-hydrogen-tr-1923` on gex45. Results: `scripts/eval/route-judge-6740/results/qwen4-gemma4-translation-1948/`.
+
+## 2026-12-08 · Qwen 4 and Gemma 4 as OCR readers on the sealed panels (#1944)
+
+- **Question.** Does an open Qwen 4 or Gemma 4 model read the wave-2 panels well enough to be a route candidate?
+- **Answer: no.** None meets a bar set in #1944 before the run: at or above Flash-Lite on Latin print (0.933), inside Flash's interval (0.947 [0.937, 0.955]), or above the leader on a script Gemini does not lead (Chinese manuscript 0.817). None is below Flash-Lite everywhere either: Qwen4-35B is clearly above it on Chinese manuscript.
+- **This is a screen.** One run per arm, one endpoint each, a generic prompt. It ranks readers. It tests no route and says nothing about translation.
+
+### Models
+
+Run date 2026-12-08. The meter rows record the endpoint that served each call, not the model's dated version; the dated slug is OpenRouter's `canonical_slug` for the requested id, read from its listing the same day, after the run.
+
+| arm | model @ endpoint | quantisation as listed | served (meter) | $ per 1,000 pages billed | median s/page |
+|---|---|---|---|---|---|
+| A | `qwen/qwen4-35b-a3b-20261203` @ `alibaba` | not stated | Alibaba 919/919 | 0.35 | 4.5 |
+| B | `google/gemma-4-31b-it-20260402` @ `deepinfra/fp8` | fp8 | DeepInfra 919/919 | 1.25 | 12.4 |
+| C | `google/gemma-4-26b-a4b-it-20260403` @ `coreweave/bf16` | bf16 | CoreWeave 919/919 | 0.96 | 4.2 |
+| D | `qwen/qwen4-max-20261115` @ `alibaba` | not stated | Alibaba 304/304 | 10.22 | 8.8 |
+
+By-eye judge: the job session, `claude-sonnet-5-5`, page image open. Comparators are the committed engine outputs and cells under their own engine keys (`gemini-3-flash-preview`, `gemini-3.1-flash-lite`, `claude-sonnet-5-5`, `paddleocr-vl-1.6` and so on); no further dated version is recorded in their files.
+
+Gemma costs include its loops (16,000 output tokens each). B's and C's seconds are mostly from runs at concurrency 12 (all sets but Latin); the other arms ran at 4.
+
+### Design
+
+As 13 November, unchanged: `benchmark-run-api.mjs` with `openrouter/<id>`, generic transcription prompt, temperature 0, max_tokens 16,000, reasoning disabled (0 reasoning tokens metered on every call), one pinned endpoint, no fallback; bench `deepseek-vision-224/build-bench.mjs`; `benchmark-score.mjs`; Chinese cohort references unpacked; `panel.mjs` for the shared-page rule, accuracy = 1 − median CER, page bootstrap (B = 2,000, seed 6011). Syriac by a copy of `benchmark/syriac-retest/score-syriac-retest.py` limited to the ground-truth set. Positive control before any arm was scored: the restored files reproduce the 13 November table, Flash on Latin 0.947 on 145 pages.
+
+Probe and endpoint choice:
+- Gemma 4 31B on OpenInference (`bf16`) failed the image check ("too blurry", invented text), so B is pinned to DeepInfra `fp8`.
+- Google's endpoint rejects grayscale images (80 bench pages), so C is pinned to CoreWeave `bf16`.
+- No arm was deterministic at temperature 0.
+- **Both Gemma endpoints bill about 280 image tokens a page** (median input 313 tokens). The Gemma 4 card lists budgets of 70, 140, 280, 560 and 1120. These numbers are for these deployments at that size. Whether a larger budget reads better was not tested.
+
+### Result by set
+
+n is the shared pages. ΔCER is the arm minus Flash (positive is worse). "Mean" is mean accuracy. Pages the arm could not be aligned on are scored 100% error.
+
+| set | n | arm | accuracy [95% CI] | mean | pages >50% error | worse / better vs Flash, median ΔCER | worse / better vs Flash-Lite | failed | unaligned |
+|---|---|---|---|---|---|---|---|---|---|
+| Latin | 145 | Gemini 3 Flash | 0.947 [0.937, 0.955] | 0.945 | 0 | — | — | 0 | 0 |
+|  |  | Flash-Lite | 0.933 [0.926, 0.939] | 0.922 | 3 | — | — | 0 | 0 |
+| | | **A Qwen4-35B** | **0.908** [0.896, 0.916] | 0.889 | 4 | 135 / 7, +0.034 | 121 / 17 | 0 | 2 |
+| | | **B Gemma 31B** | **0.897** [0.890, 0.904] | 0.828 | 11 | 137 / 8, +0.040 | 120 / 23 | 0 | 5 |
+| | | **C Gemma 26B** | **0.895** [0.879, 0.904] | 0.777 | 20 | 137 / 6, +0.039 | 121 / 20 | 0 | 10 |
+| | | **D Qwen4-Max** | **0.932** [0.920, 0.944] | 0.924 | 1 | 97 / 27, +0.007 | 74 / 56 | 0 | 1 |
+| | | best on set: Flash 0.947 | | | | | | | |
+| Early English | 43 | Gemini 3 Flash | 0.964 [0.957, 0.972] | 0.955 | 0 | — | — | 0 | 0 |
+|  |  | Flash-Lite | 0.947 [0.935, 0.960] | 0.940 | 0 | — | — | 0 | 0 |
+| | | **A Qwen4-35B** | **0.945** [0.941, 0.957] | 0.923 | 1 | 38 / 5, +0.008 | 18 / 23 | 0 | 0 |
+| | | **B Gemma 31B** | **0.953** [0.937, 0.962] | 0.938 | 0 | 36 / 2, +0.005 | 23 / 17 | 0 | 0 |
+| | | **C Gemma 26B** | **0.950** [0.936, 0.958] | 0.929 | 0 | 38 / 2, +0.009 | 24 / 17 | 0 | 0 |
+| | | best on set: Sonnet 0.968 | | | | | | | |
+| Other Latin-script | 23 | Gemini 3 Flash | 0.998 [0.997, 1.000] | 0.995 | 0 | — | — | 0 | 0 |
+|  |  | Flash-Lite | 0.995 [0.992, 0.997] | 0.988 | 0 | — | — | 0 | 0 |
+| | | **A Qwen4-35B** | **0.990** [0.987, 0.993] | 0.939 | 1 | 21 / 1, +0.008 | 19 / 4 | 0 | 1 |
+| | | **B Gemma 31B** | **0.984** [0.865, 0.987] | 0.795 | 4 | 23 / 0, +0.013 | 21 / 2 | 0 | 4 |
+| | | **C Gemma 26B** | **0.975** [0.808, 0.979] | 0.781 | 4 | 22 / 1, +0.025 | 22 / 1 | 0 | 4 |
+| | | best on set: Flash 0.998 | | | | | | | |
+| Greek | 86 | Gemini 3 Flash | 0.932 [0.912, 0.941] | 0.906 | 0 | — | — | 0 | 0 |
+|  |  | Flash-Lite | 0.885 [0.858, 0.903] | 0.867 | 0 | — | — | 0 | 0 |
+| | | **A Qwen4-35B** | **0.802** [0.767, 0.837] | 0.812 | 0 | 80 / 2, +0.084 | 70 / 10 | 0 | 0 |
+| | | **B Gemma 31B** | **0.624** [0.578, 0.686] | 0.587 | 23 | 85 / 0, +0.242 | 85 / 0 | 0 | 2 |
+| | | **C Gemma 26B** | **0.579** [0.519, 0.648] | 0.522 | 32 | 85 / 0, +0.292 | 85 / 0 | 0 | 4 |
+| | | **D Qwen4-Max** | **0.867** [0.839, 0.884] | 0.860 | 0 | 75 / 6, +0.036 | 51 / 31 | 0 | 0 |
+| | | best on set: agy Flash 3.7 0.935 (n=78) | | | | | | | |
+| Chinese manuscript | 503 | Gemini 3 Flash | 0.798 [0.781, 0.816] | 0.763 | 15 | — | — | 0 | 0 |
+|  |  | Flash-Lite | 0.742 [0.720, 0.760] | 0.699 | 59 | — | — | 0 | 0 |
+| | | **A Qwen4-35B** | **0.805** [0.785, 0.825] | 0.777 | 7 | 134 / 275, -0.005 | 54 / 410 | 0 | 0 |
+| | | **B Gemma 31B** | **0.667** [0.647, 0.690] | 0.583 | 132 | 497 / 5, +0.077 | 468 / 27 | 0 | 0 |
+| | | **C Gemma 26B** | **0.645** [0.617, 0.665] | 0.538 | 159 | 495 / 5, +0.095 | 476 / 21 | 0 | 0 |
+| | | best on set: PaddleOCR-VL 0.817 (n=501) | | | | | | | |
+| Chinese print | 19 | Gemini 3 Flash | 0.753 [0.636, 0.886] | 0.752 | 0 | — | — | 0 | 0 |
+|  |  | Flash-Lite | 0.724 [0.636, 0.855] | 0.742 | 0 | — | — | 0 | 0 |
+| | | **A Qwen4-35B** | **0.744** [0.629, 0.833] | 0.745 | 0 | 11 / 6, +0.002 | 6 / 10 | 0 | 0 |
+| | | **B Gemma 31B** | **0.630** [0.428, 0.672] | 0.518 | 7 | 19 / 0, +0.149 | 19 / 0 | 0 | 0 |
+| | | **C Gemma 26B** | **0.577** [0.430, 0.668] | 0.521 | 6 | 19 / 0, +0.201 | 19 / 0 | 0 | 0 |
+| | | **D Qwen4-Max** | **0.749** [0.636, 0.882] | 0.761 | 0 | 3 / 11, -0.003 | 1 / 14 | 0 | 0 |
+| | | best on set: Flash 0.753 | | | | | | | |
+| Armenian | 5 | Gemini 3 Flash | 0.993 [0.961, 0.996] | 0.983 | 0 | — | — | 0 | 0 |
+|  |  | Flash-Lite | 0.971 [0.958, 0.993] | 0.975 | 0 | — | — | 0 | 0 |
+| | | **A Qwen4-35B** | **0.000** [0.000, 0.000] | 0.000 | 5 | 5 / 0, +0.993 | 5 / 0 | 0 | 5 |
+| | | **B Gemma 31B** | **0.000** [0.000, 0.923] | 0.358 | 3 | 5 / 0, +0.993 | 5 / 0 | 0 | 3 |
+| | | **C Gemma 26B** | **0.000** [0.000, 0.901] | 0.355 | 3 | 5 / 0, +0.993 | 5 / 0 | 0 | 3 |
+| | | best on set: Flash 0.993 | | | | | | | |
+| Syriac | 40 | Gemini 3 Flash | 0.233 [0.145, 0.327] | 0.239 | 37 | — | — | 0 | 13 |
+|  |  | Flash-Lite | 0.009 [0.000, 0.227] | 0.125 | 40 | — | — | 0 | 20 |
+| | | **A Qwen4-35B** | **0.010** [0.004, 0.073] | 0.049 | 40 | 27 / 12, +0.214 | 20 / 16 | 0 | 0 |
+| | | **B Gemma 31B** | **0.000** [0.000, 0.000] | 0.029 | 40 | 27 / 2, +0.213 | 19 / 6 | 0 | 0 |
+| | | **C Gemma 26B** | **0.000** [0.000, 0.000] | 0.000 | 40 | 27 / 1, +0.233 | 20 / 1 | 0 | 0 |
+| | | best on set: Sophro 0.624 | | | | | | | |
+
+Latin, same 145 pages, other open or cheap readers: Qwen3-VL 8B 0.922, Sonnet 0.940, DeepSeek V4.1 Flash 0.916, DeepSeek-OCR 0.904; from the 11 November entry, GLM-5.3-Flash on Z.AI 0.926 and Qwen3.7-Flash 0.917.
+
+- **Read the mean beside the median.** Gemma's Latin medians (0.897, 0.895) sit near Qwen's; its means (0.828, 0.777) and its pages over 50% error (11 and 20, against 4) do not.
+- **Early English** is the one set where the Gemma point estimates are above Flash-Lite (0.953 and 0.950 against 0.947); page by page they are not ahead (worse on 23 and 24, better on 17).
+- **Chinese print is 19 pages** and its intervals are wide. **Armenian is 5 pages**: Qwen4-35B fails all five (one reply describes the page as Ge'ez script).
+- **No read is counted as failed**, because `read-failure.mjs` does not treat OpenRouter's `finishReason: error` as one. Four reads ended that way (A: one early English page, cut after 177 characters; C: three long reads) and are scored.
+
+### Reads that ended at the token limit
+
+All are repetition loops (the last 3,000 characters compress below 15%): A 1 of 919, B 91, C 160, D 0.
+
+| set | A | B | C |
+|---|---|---|---|
+| Latin | 0 | 8 | 15 |
+| Other Latin-script | 0 | 1 | 5 |
+| Greek | 0 | 19 | 28 |
+| Chinese manuscript | 0 | 35 | 69 |
+| Chinese print | 0 | 2 | 2 |
+| Armenian | 0 | 1 | 2 |
+| Syriac | 1 | 25 | 39 |
+
+### By eye
+
+Three worst pages by CER (Syriac excluded) and two random, per open arm, read by the job session with the image open.
+
+**A, Qwen4-35B** — mostly real reading; the large errors are order and one cut.
+- `chinese-cohort-5547-15d0ac-p98` (CER 0.98): characters largely right, columns taken in the wrong order, the ditto stroke 丨 written as 一. Reading order.
+- `ed-6990618a322e01b1349a5136-p49` (0.93): stops after three lines, at "sucking" misread with long s as an f. The provider ended it with `error` and billed nothing. An output filter on that word is my inference, not shown.
+- `ed-6990505e7d19f3f2aac1e2b7-p72` (0.79, Latin): two columns read straight across, line by line; long s often written f. Reading order.
+- `chinese-cohort-5547-1bd7f3-p106` (0.17, random): follows the page; running title moved to the end; a few variant forms normalised (廼 to 乃) and 豳 read as 幽.
+- `ws-la-agricola-de-re-metallica-djvu-p406` (0.07, random): near complete; long s as f; figure letters listed.
+
+**B, Gemma 4 31B** — loops and, on a bilingual page, invented text.
+- `chinese-cohort-5547-1b4835-p170`, `chinese-ext-4d129c-p66`, `chinese-cohort-5547-71db9a-p54` (CER 25 to 32): a few garbled lines, then one phrase repeated to the limit.
+- `chinese-cohort-5547-1c1895-p37` (0.22, random): whole page in order, with confident wrong characters (讐 as 誓, 眡 as 脈, 誅 as 謀).
+- `greek-ext-5b4a88-p227` (1.00, random): Latin and Greek in two columns. It writes invented Latin-like text for the left column, loops on "& in futurum", and gives no Greek.
+
+**C, Gemma 4 26B** — the same, more often.
+- `chinese-cohort-5547-1b855f-p9`, `-153083-p20`, `-49446d-p18` (CER 36): a name line, the single character 已, and a misread headword, each repeated to the limit. Little or none of the page.
+- `chinese-cohort-5547-157705-p33` (0.22, random): in order, with wrong characters (蔡 as 恭, 玉 as 王, 冢 as 家).
+- `chinese-cohort-5547-1d89bb-p120` (0.31, random): in order, part of an interlinear note dropped, wrong characters (鄭 as 郭, 盛 as 威).
+
+On two of the Chinese cohort pages read here the reference window runs past the leaf's first or last lines, so part of their CER is the reference. That falls on every engine alike.
+
+### GPU fit on gex45 (24 GB), from published files and cards; nothing downloaded or run
+
+The model cards do not state weight sizes. Sizes below are the weight files listed in each Hugging Face repository on 2026-12-08, in GB of 10⁹ bytes. Licence is each card's own `license:` field.
+
+| model (licence) | FP8 | 4-bit | vision projector (GGUF) | fits 24 GB with room for vision context? |
+|---|---|---|---|---|
+| Qwen4-35B-A3B (apache-2.0) | 60.2 (`Qwen/…-FP8`) | Q4_K_M 35.2 to 36.1 | 0.6 to 0.9 | **no** as a whole. The card: "35B with 3B activated, plus 20B n-gram embedding and 2B MTP". Unsloth's card says the n-gram table can sit on SSD and a 3-bit GGUF then runs "on 18GB RAM"; untested here, and not shown for vision |
+| Gemma 4 26B-A4B (apache-2.0) | 28.6 (`RedHatAI/…-FP8-dynamic`) | QAT q4_0 14.4; Q4_K_M 16.8 to 16.9; AWQ 17.2 | 1.2 | **yes** at 4-bit; FP8 no |
+| Gemma 4 31B (apache-2.0) | 33.3 (`RedHatAI/…-FP8-*`) | QAT q4_0 17.7; Q4_K_M 18.3 to 18.7; AWQ 20.9 | 1.2 | **yes** with GGUF 4-bit (about 4 to 5 GB left); AWQ is tight; FP8 no |
+
+A quantised local build is a different deployment from the endpoints scored here.
+
+### Outcome per arm, against #1944
+
+- **A, Qwen4-35B:** not a candidate. Under Flash-Lite on Latin and Greek; above Flash-Lite and Flash on Chinese manuscript (better than Flash on 275 pages, worse on 134) but under the leader.
+- **B, Gemma 4 31B:** not a candidate. Under Flash-Lite on every set but early English, where it is level page by page.
+- **C, Gemma 4 26B:** not a candidate, same shape as B with more loops.
+- **D, Qwen4-Max:** a measurement. 0.932 on Latin, 0.001 under Flash-Lite and under Flash's interval; under Flash on Greek (0.867); level with Flash on 19 Chinese print pages. A paid closed reader needs a decision from Derek before it is a route.
+
+### Not measured
+
+A second run per arm; other endpoints; a larger Gemma image budget; a production or per-script prompt; any local quantised build; translation; defect severity (nothing was judged).
+
+### Spend and files
+
+$5.57 of OpenRouter `usage.cost` in the meter files, probes included (cap $12). One run was stopped and restarted, so a few calls in flight were billed and not metered. Results: `scripts/eval/results/qwen4-gemma4-panels-1944/` (`outputs-*.jsonl.gz`, `meter-*.jsonl`, `meter-by-set.json`, `scored/`, `syriac-gt-score.json`, `panel.json` with the model ids). No page, book or database write.
+
+## 2026-12-08 · Pick prompt v3 (a search criterion) against v2, both on Claude (#1949)
+
+The judge call moved to `claudeCall` (`scripts/lib/claude-cli.mjs`): the same Opus model with no session preamble. The noise floor and the controls were measured again in this run on that call.
+
+### Why
+Derek, 8 Dec: the front-page quotes should be good for search. The quote text sits in the server HTML and in the
+JSON-LD as `Quotation` items (#1329), so the passage a front page shows is text a search engine can index. v2 chose for
+a reader. v3 asks the picker to also prefer a passage that carries the words a searcher would type.
+
+### The prompt change
+v3 keeps every v2 bullet and adds one (`PICK_CRITERION.v3` in `scripts/lib/model-pick-passages.ts`):
+> - names the book's subject, its people, places or key terms in the words a reader would type into a search engine to
+>   find a book like this (for example "the archeus", "the philosopher's stone", "Hermes Trismegistus"), while it still
+>   makes sense on its own and is worth reading;
+
+The model still returns three candidate numbers and writes no text.
+
+The pick call also moved from agy to Claude. Bulk agy is off (#182: Google accounts suspended 3-5 Dec). The Claude call
+is Sonnet (`claude-sonnet-5-5`) through `claudeCall`, with no tools and a one-line system prompt. agy stays available as
+`--backend=agy`.
+
+### The rule, fixed before the draw
+It was committed in 035c65d06, before any book was drawn (`scoreV3` in `run.mts`). It counts only books where v3's
+first pick differs from v2's:
+- **search**: v3 wins at least 60% of them;
+- **open**: v3 does not lose beyond the noise floor. (v2 wins − v3 wins) / n must be at most the upper 95% bound of
+  the same-arm spurious win rate on this question;
+- **validity**: the open question's positive control passes (the famous passage wins at least 70%).
+
+If any check failed, v2 would roll out on Claude instead.
+
+### The sample, the arms, the judge
+- **Sample.** Seed 1949, drawn from the 5,000 books in `sitemap-900.xml` (fetched 8 Dec). Excluded: every book
+  already carrying a `model_pick` (500 corpus-wide, 114 of them in the sitemap). Kept: books with a positional
+  card opening and at least 3 candidates. Reaching 100 took 311 books. Of the 100, 39 are English-printed and 61
+  translated. Languages: English 39, Latin 34, German 9, French 7, Dutch 5, Greek 3, and one each of Spanish/French,
+  Hindi and Russian.
+- **Arms.** A is v2's first pick and B is v3's first pick, both from Claude Sonnet over the same shown candidates (up to 40).
+  All 200 answers were three valid numbers on the first call.
+- **Judge.** Opus (`claude-opus-5-5`), blind: the pair file holds no arm names, and the run order is shuffled. Each pair
+  is judged in both orders. The two questions are asked in separate calls:
+  - (a) open: "Which passage would make a reader want to open this book?"
+  - (b) search: "Which better matches what someone might type into a search engine to find this book?"
+
+  A book's verdict needs both orders to agree (or one order plus a "same"). Anything else is a tie, and ties count
+  against v3.
+- **Controls.** The noise floor is 25 books with the same passage judged against itself. The positive control is the
+  7 confirmed Wikiquote passages against a dull passage from the same book (`controls.json`, as in #1228).
+
+### Results
+
+| | books | v3 wins | v2 wins | tie | v3 win rate (95% CI) |
+|---|---|---|---|---|---|
+| search, all | 24 | 19 | 4 | 1 | 79% (60-91%) |
+| search, English-printed | 9 | 7 | 2 | 0 | |
+| search, translated | 15 | 12 | 2 | 1 | |
+| open, all | 24 | 10 | 11 | 3 | 42% (24-61%) |
+| open, English-printed | 9 | 3 | 6 | 0 | |
+| open, translated | 15 | 7 | 5 | 3 | |
+
+- The first pick was the same under both prompts on 76 of 100 books (English-printed 30 of 39, translated 46 of 61).
+  Those 76 change nothing.
+- Noise floor: 25 of 25 ties on both questions. The spurious win rate is 0, upper bound 13%. The open net loss is
+  (11 − 10) / 24 = 4%.
+- Positive control: famous beat dull 7 of 7 on open and 6 of 7 on search.
+- Position bias on item pairs: passage 1 was chosen 23 of 48 times (open) and 25 of 48 (search).
+- **Decision: v3 ships.** It passed all three checks.
+
+**Watch item.** On English-printed books, v2 won the open question 6 of 9. Nine books is too few to act on. If a later
+look at front pages finds v3's English-printed picks reading flatter, this is where to start.
+
+### Example pairs (v2 first pick → v3 first pick; verdicts open / search)
+- Deusing, *De vero systemate mundi* (1643, Latin). Its record is titled "De Motu Cordis et Sanguinis"; that title
+  is wrong, and the title page reads *De vero systemate mundi*. v2: "Let Z be the center of the annual orbit of the
+  Earth in the attached diagram…". v3: "The equant circle of Copernicus having been rejected…". Verdicts: v3 / v3.
+- *Practical Psychomancy and Crystal Gazing*. v2: "PASSING to the actual practice…". v3: "By means of these Astral
+  Senses, one may sense outside objects…". Verdicts: v3 / v3.
+- Ausonius, *Opuscula*. v2: a dedicatory letter, "My love for you and the admiration of your wit…". v3: "Ausonius, in
+  order to avoid the crowds of Burdigala…". Verdicts: v2 / v3.
+- *The Seven Sisters of Sleep*. v2: Napoleon's failed attempt at smoking. v3: "Sleep had seven sisters. Envious of her
+  throne…". Verdicts: v2 / v3.
+- Theodore Gaza, *Greek Grammar*. Both picks are grammar rules, and v2 won both questions. The criterion has little to
+  work with in a grammar.
+
+### Skill rules (paired-arm-judge)
+- R1, one item per book: met.
+- R2, blind arms: met. The pair file holds no arm names.
+- R3, the wrong-page control: replaced. This is a preference between two passages of one book, with no image, so the
+  control is the positive control above, as in #1228.
+- R4, noise floor: met with 25 repeats.
+- R5: one pair per call.
+- R6: does not apply.
+
+The recipe's `paired-arm.mjs` scorer reads image-judgment verdicts (accept, fidelity), so the driver's own `scoreV3`
+scored this test, as it did for #1228.
+
+### Files
+`scripts/eval/goodquotes-1196/results/2026-12-08-v3/` holds:
+- `draw.jsonl.gz`, `census.json.gz` (all 311 books walked);
+- `picks-v2.jsonl`, `picks-v3.jsonl` (with token usage);
+- `pairs.jsonl.gz`, `key.json`;
+- `verdicts-opus.jsonl` (open), `verdicts-opus-search.jsonl`;
+- `controls.json`, `score.json`.
+
+To re-score, gunzip a copy and run `run.mts score --out=<copy> --rule=v3`.
+
+Cost, all on subscriptions:
+- 200 Sonnet pick calls, about 1.18M tokens (about 5,900 a call, nearly all prompt);
+- 224 Opus judge calls, about 0.30M tokens.
+
+## 2026-12-08 · Can `claude -p` run with thinking off? (post-hoc to v3#1958)
+
+**Why.** Derek (inbox 2026-12-08 16:41Z, 17:04Z) asked for two post-hoc arms of #1958: Haiku as a writer with thinking really off, and a judge thinking check (40 already-judged items judged again by Opus with thinking off, beside a plain repeat). The rule was fixed beforehand: if thinking-off differs from as-run by no more than a repeat does, later judge runs go thinking-off. Both arms had a guard: the first call must report `usage.output_tokens_details.thinking_tokens` = 0, or the run stops.
+
+**What happened.** The guard stopped the Haiku arm twice on cloudlayer (CLI 2.1.316), on its first page: 2,916 thinking tokens of 3,923 output, then 3,019 of 3,926, with `--settings '{"alwaysThinkingEnabled":false}'` passed. A laptop test on 2.1.339 had given 622 output tokens with that setting on one page; that single call is not a switch either (below).
+
+**Test on l7a (CLI 2.1.319), Haiku 5.5, one 100-word Latin translation prompt, 4 calls per row, `CLAUDE_EFFORT` unset:**
+
+| setting | thinking tokens (4 calls) |
+|---|---|
+| none | 1,025 · 1,190 · 1,197 · 1,537 |
+| `--settings '{"alwaysThinkingEnabled":false}'` | 951 · 1,062 · 1,305 · 1,379 |
+| `--effort low` | 0 · 843 · 937 · 990 |
+| setting + `--effort low` + `MAX_THINKING_TOKENS=0` | 908 · 934 · 972 · 1,081 |
+
+The same prompt with the production writer's flags (`--restricted --tools "" --strict-mcp-config --no-session-persistence`, allowlisted env) gave 967 with the setting and 670 with `--effort low`. Three single calls earlier that day read 0 (the setting with `CLAUDE_EFFORT` unset, `--effort low` for Haiku and for Opus). They did not reproduce, and an earlier commit on this branch (f804e6121) wrongly named `CLAUDE_EFFORT=medium` as the cause; adef5b0dd corrects it. **A single call reading 0 thinking tokens proves nothing: Haiku sometimes skips thinking on its own.** Any future "thinking off" guard should check several calls, not the first.
+
+**Result.** No CLI switch tested turns thinking off. `--effort low` may reduce it a little (mean of the three non-zero calls 923, against 1,237 plain), n 4, not decided. The judge thinking check and the Haiku thinking-off arm were not run; the translator-wobble arm (thinking as run) was run instead, and its result is in the #1958 experiment file.
+
+**Cost.** About 30 Haiku test calls on team@ (under a cent each, list) and the 2 stopped cloudlayer calls. No paid API.
+
+## 2026-12-08 · Is Haiku good enough to translate into English, per language, against the live route and Flash-Lite? (v3#1958)
+
+**Why.** Derek (2026-12-08): "I imagine haiku is good enough for translation in many routes with ocr... can you confirm?", then "is it better than gemini 3.1 flash lite? could it handle most reader requests?" Every translation route but Pali runs on agy, which is suspended on every account (#182). Haiku is the cheapest Claude engine. The stored results say no (28/70 accepted on 11-30; "never Haiku" on 10-08), but they are thin per language, and the 10-08 run used an older Haiku in 10-page batches.
+
+## Written before the first judge call (2026-12-08, this commit)
+
+### 1. The decision this feeds
+Per language: may Haiku (`claude -p --model haiku`, one page a call, the production prompt through `scripts/batch/claude-translate.mjs`) be bound as a translation route?
+- **(A) In place of the live route**, the long-run question.
+- **(B) As a stop-gap while agy is out** (and for the last-hour lane, #1950), where the alternative that can run today is Flash-Lite on the paid API, or no English at all.
+
+No route is bound by this run. Each language's answer comes back as a `DECISION:` line with a default.
+
+### 2. The rule (numbers fixed now)
+**The measure.** One blind Opus judge reads each English output alone, page image and transcription open (`route-judge-6740/judge.mjs` judgePrompt, the #1923 driver, `MAX_THINKING_TOKENS=0`). It tags every defect with a taxonomy class and a severity. Per page and arm:
+- **Weighted defects** = 1 × `misleads` + 3 × `wrong_text`. `cosmetic` counts 0.
+- **Rate** = weighted defects per 1,000 words. The words are the page's English length: the median word count of the arms judged on that page. Every arm on a page gets the same denominator, so an arm that drops text is not rewarded with a smaller one.
+- **Serious-error page** = a page with at least one `wrong_text` defect. The judge prompt defines these as invented, dropped, duplicated, another page's text, or a wrong word that changes the sense.
+
+**Comparisons are on shared pages only** (eval-design: the same pages, the same judge, one blind stream).
+- **Against the live route (A):** the incumbent English. On the panel this is Hydrogen Low, the live route's engine, read in #1476. On new pages it is the stored English, whatever engine wrote it; results are split by that engine.
+- **Against Flash-Lite (B):** on new pages, `gemini-3.1-flash-lite` sent the byte-identical prompt Haiku was sent. On the panel, the stored #1923 Flash-Lite English (it was sent Hydrogen's prompt, which differs: a caveat).
+
+**Haiku MEETS the bar against comparator C in a language when all of these hold:**
+1. n ≥ 20 shared pages in that language. Below 20 the verdict is "too few to decide", reported but not decided.
+2. Haiku's rate minus C's rate (the point estimate) ≤ the margin. **Margin = max(1.0, 0.2 × C's rate) weighted defects per 1,000 words.**
+3. Haiku's serious-error pages ≤ C's serious-error pages, on the same pages.
+4. The judge's controls hold: wrong-page controls caught (accept = false) on at least 90% of controls; planted errors caught on at least 75%.
+
+**Haiku FAILS** when its rate minus C's rate has a 90% by-book bootstrap interval lying wholly above the margin, or when it has 3 or more serious-error pages more than C. Anything between MEETS and FAILS is **NOT SHOWN**, which binds nothing.
+
+**Better than Flash-Lite** (Derek's question) means: Haiku's rate is lower, and the 90% by-book interval of the difference excludes 0. Otherwise "not shown different", with the point estimate.
+
+**Reader requests.** The report gives the share of translation requests (last 90 days: 118 rows; and the 4 books with pages waiting today) whose book language is one where Haiku MEETS (A), and separately (B).
+
+**Stop-gap default (B).** If Haiku MEETS against Flash-Lite in a language, the DECISION default is "yes, as a stop-gap while agy is out" only if its serious-error page share there is also no more than 10 points above the incumbent's on the same pages. Otherwise the default is no.
+
+### 3. Results that would NOT change the decision
+- An accept-share difference alone (the older measure). It is reported, but the rule above decides.
+- Sonnet's result. Sonnet is context for the Claude tiers (a cost ratio), not a candidate here.
+- Pali, Greek, Spanish, Italian and Sanskrit at n 5 to 15. They are reported and not decided.
+- Haiku beating Flash-Lite while failing against the live route. That answers (B) at most, never (A).
+- A Haiku variant (several pages a call, glossary or context). At most one is tried, and only if the base arm lands within 1.5 × the margin. A variant that passes is a new route to test on a new draw, not a verdict here.
+
+### 4. The pages (drawn 2026-12-08, `scripts/eval/haiku-translation-1958/draw.mjs`, salt `haiku-translation-1958`)
+- **Panel, 70 pages:** the #1380/#1476/#1923/#1948 translation pages (Latin 15, German 15, French 10, Italian 10, Pali 10, Greek 5, Spanish 5), one per book. This is the sealed panel for these languages that holds Hydrogen Low. All 70 transcriptions are byte-identical to the ones judged on 12-07/12-08.
+- **New, 64 pages:** Latin, German, French and Chinese. These carry the most reader requests in 90 days (Latin 59/118, German 15, Chinese 14) and the most pages waiting with a transcription but no English: Chinese 1.39M, German 497K, Latin 251K, French 96K, Greek 44K, Italian 13K, Spanish 12K, Dutch 7.9K, Sanskrit 4.5K (live books, `pages_ocr − pages_translated`). Per language, 10 pages with current English (one per book) and 6 with none. Transcriptions come only from the stronger readers (Gemini 3 Flash, 3.8 Flash-low, Hydrogen Low, Opus, Paddle); raw Flash-Lite OCR is excluded.
+- **Reader requests, 20 pages:** 5 untranslated, non-adjacent pages from each of the 4 books with an open request and pages waiting (Sanskrit, German, Latin, Italian). These pages are several per book, so their intervals are by book (4 books). Their transcriptions are whatever is stored (5 are Flash-Lite).
+- **Per language with both arms:** Latin 15+16+5, German 15+16+5, French 10+16, Chinese 16, Italian 10+5, Pali 10, Greek 5, Spanish 5, Sanskrit 5. Against the incumbent: Latin 25, German 25, French 20, Chinese 10, other languages ≤ 10.
+
+### 5. Arms
+- **Haiku:** `claude-translate.mjs read --model=haiku --per-call=1`. The model id is taken from each call's own output.
+- **Sonnet:** the same with `--model=sonnet`, on the panel only (70 pages). It matched agy there on 11-30. Sonnet is judged last. The account is over its weekly pace, and the box's pace guard allows 2 `claude -p` calls at a time, shared with other jobs. If that runs out, Sonnet is the arm cut, and this file will say so.
+- **Flash-Lite:** `gemini-3.1-flash-lite` through `gemini-script-client.mjs` (`lite-vs-hydrogen-1923/lite-arm.mjs`, which re-sends Haiku's saved prompt byte for byte; thinking off). New pages only; capped at $5.
+- **Incumbent:** stored, never re-made.
+- **Opus is not an arm**: Opus is the judge. *(Changed 2026-12-08 15:20Z, before the first judge call, on Derek's note "And haiku vs sonnet vs opus?": Opus was added as a panel arm, and a Sonnet second judge (`MAX_THINKING_TOKENS=0` set; not verified off, see Results) reads every arm of 16 panel pages as the self-preference check. Opus is reported, not decided.)*
+
+### 6. Judge controls
+- Arms are blind under neutral ids, in one shuffled stream.
+- Wrong-page controls: at least 2 per arm per group. This is the arm's own English for another book's page in the same language.
+- At least 5 repeats per arm (the noise floor).
+- 12 planted errors, in copies of judged outputs: a negation flipped, a number changed, a sentence dropped, a sentence invented.
+- The panel's Hydrogen Low verdicts from #1948 (12-08) are not reused; every arm here is judged again in this stream.
+
+## Results (2026-12-08; written after judging)
+
+**Run.** Writers and both judges ran on cloudlayer (job `haiku-1958-cloudlayer`, login derek@playpowerlabs, week 17% → 22%), because team@ on l7a was over its weekly pace. Models, from each call's own output: Haiku **`claude-haiku-5-5`** (the 10-08 "never Haiku" run used `claude-haiku-4-5-20251001`, ten pages a call); Sonnet `claude-sonnet-5-5`; Opus `claude-opus-5-5`; Flash-Lite `gemini-3.1-flash-lite`. 69 panel reads by Haiku and Sonnet, and 10 by Opus, were reused from #1380's kept reads (same prompt, same transcription hash); everything else was called fresh. 532 judged outputs on 149 pages of 137 books, plus 62 controls: 594 Opus judge calls and 80 Sonnet second-judge calls, both with `MAX_THINKING_TOKENS=0` set. **That setting did not turn thinking off** (Derek's tests on CLI 2.1.339 and on cloudlayer's 2.1.316, #1958 issuecomment-7523861491 and -7524199549: Opus 262 thinking tokens with it, 182 without), so both judges in this run thought; it was not verified off. The judge configuration was not changed mid-run.
+
+**Missing outputs.** 14 Flash-Lite calls on new and reader-request pages failed with `API key not valid` (one bad key in the rotation, no spend). They were not re-run: the Latin, German and French verdicts below are already outside the margin with them missing, and Chinese stays under n = 20 either way. One page (6a16d6e8… p.59) was refused by every Claude arm (`page tags do not match`).
+
+### The opening table: same pages, every arm (the 70-page panel)
+Weighted defects per 1,000 words (misleads 1, wrong text 3), 90% by-book interval, and pages with a serious error. All five arms on the same pages, one blind Opus stream. Hydrogen Low is the live route's engine.
+
+| language (panel n) | Haiku | Sonnet | Opus (judge is Opus) | Flash-Lite | Hydrogen Low (live) |
+|---|---|---|---|---|---|
+| Latin (15) | 12.9 [8.8–17.5] · 7 | 11.7 [5.9–19.7] · 5 | 5.6 [1.8–9.8] · 3 | 10.0 [5.7–14.9] · 5 | 5.8 [1.5–10.3] · 2 |
+| German (14) | 11.4 [5.4–21.1] · 4 | 7.3 [1.8–16.8] · 1 | 2.6 [0.2–7.2] · 1 | 7.5 [3.8–12.0] · 4 | 2.9 [1.0–5.8] · 0 |
+| French (10) | 7.9 [3.7–12.9] · 2 | 3.3 [0.6–7.4] · 1 | 0.0 · 0 | 5.9 [2.1–11.0] · 2 | 2.3 [0.3–5.2] · 1 |
+| Italian (9–10) | 5.6 [3.1–8.9] · 1 | 3.5 [2.1–5.3] · 0 | 1.5 [0.4–3.2] · 0 | 3.6 [2.0–6.0] · 1 | 2.0 [1.0–3.6] · 0 |
+| Pali (10) | 11.1 [6.6–16.4] · 5 | 6.3 [2.9–10.9] · 3 | 6.7 [2.1–12.7] · 3 | 10.9 [6.1–18.2] · 5 | 4.8 [1.0–10.9] · 3 |
+| Greek (5) | 20.9 · 3 | 18.6 · 3 | 14.1 · 1 | 21.5 · 2 | 15.3 · 3 |
+| Spanish (5) | 15.6 · 1 | 4.5 · 0 | 3.0 · 1 | 9.6 · 3 | 7.1 · 1 |
+| **pooled (68–69)** | **11.4 [9.0–14.0] · 23** | **7.7 [5.2–10.5] · 13** | **4.4 [2.6–6.4] · 9** | **9.0 [6.7–11.5] · 22** | **4.9 [3.0–7.0] · 10** |
+| accepted | 27/68 | 43/68 | 53/69 | 40/69 | 54/69 |
+| weekly points per 1,000 pages | 0.18–0.38 | ~1.7 (not metered here; #1380) | 2.9–6.2 | paid: $2.07 list per 1,000 pages | agy (suspended) |
+
+Haiku is last or level-last in every language. **Thinking:** the Claude writers think by default (Haiku: median 3,144 output tokens for a 2,490-character reply, about four fifths of it thinking); Flash-Lite ran with thinking off. Haiku's points above include that thinking. **Thinking could not be turned off for Haiku on these CLIs (post-hoc, 2026-12-08).** On cloudlayer (2.1.316) the first `--settings '{"alwaysThinkingEnabled":false}'` Haiku call thought 2,916 tokens, and 3,019 on a second try. On l7a (2.1.319), one 100-word Latin prompt, 4 calls per setting: plain 1,025–1,537 thinking tokens; with the setting 951–1,379; `--effort low` 0, 843, 937, 990; the setting plus `--effort low` plus `MAX_THINKING_TOKENS=0` 908–1,081. A single 0 is the model skipping thinking on its own, not a switch (two earlier single calls that read 0 did not reproduce). So the post-hoc thinking-off arms (Haiku writer; Opus judge) were not run, and every Claude call in this run, writers and judges, thought. On the panel, Flash-Lite was sent Hydrogen's prompt (#1923), not Haiku's; on the new pages it was sent Haiku's byte-identical prompt, and the order is the same there (below).
+
+### The rule, per language (shared pages only)
+`haiku_vs_live`: against the incumbent (Hydrogen Low on the panel, the stored English on new pages). `haiku_vs_lite`: against Flash-Lite. Margin = max(1.0, 0.2 × comparator). Diff interval is 90% by book.
+
+| language | comparison | n | Haiku | comparator | diff [90%] | serious pages H/C | accepted H/C | verdict | Haiku vs comparator |
+|---|---|---|---|---|---|---|---|---|---|
+| Latin | live | 25 | 12.16 | 4.97 | 7.18 [4.63, 10.00] | 13/3 | 7/15 | **FAILS** | worse |
+| Latin | Flash-Lite | 33 | 11.00 | 7.45 | 3.55 [1.89, 5.32] | 16/7 | 11/18 | **FAILS** | worse |
+| German | live | 24 | 9.36 | 2.97 | 6.39 [3.40, 10.29] | 6/1 | 9/22 | **FAILS** | worse |
+| German | Flash-Lite | 29 | 10.41 | 5.53 | 4.88 [1.99, 8.45] | 9/6 | 11/19 | **FAILS** | worse |
+| French | live | 20 | 8.36 | 2.90 | 5.46 [1.87, 9.33] | 5/1 | 11/17 | **FAILS** | worse |
+| French | Flash-Lite | 25 | 7.52 | 4.03 | 3.49 [0.50, 6.79] | 7/3 | 14/20 | **FAILS** | worse |
+| Chinese | live | 10 | 29.76 | 15.98 | 13.77 [5.97, 21.96] | 8/5 | 1/1 | too few | worse |
+| Chinese | Flash-Lite | 14 | 32.50 | 30.09 | 2.40 [−3.29, 7.89] | 13/11 | 0/1 | too few | not shown different |
+| Italian | live | 9 | 5.61 | 1.60 | 4.01 [1.53, 7.28] | 1/0 | 3/9 | too few | worse |
+| Italian | Flash-Lite | 12 | 8.44 | 6.39 | 2.05 [0.18, 4.97] | 2/1 | 4/11 | too few | worse |
+| Pali | live | 10 | 11.08 | 4.84 | 6.25 [0.56, 11.84] | 5/3 | 4/7 | too few | worse |
+| Pali | Flash-Lite | 10 | 11.08 | 10.88 | 0.20 [−5.75, 6.00] | 5/5 | 4/2 | too few | not shown different |
+| Greek | live / Flash-Lite | 5 | 20.89 | 15.25 / 21.46 | 5.65 / −0.56 | 3/3, 3/2 | 0/2, 0/2 | too few | not shown different |
+| Spanish | live / Flash-Lite | 5 | 15.60 | 7.05 / 9.56 | 8.56 / 6.04 | 1/1, 1/3 | 2/3, 2/2 | too few | worse / not shown |
+| **pooled** | live | 108 | 12.57 | 5.55 | 7.02 [5.36, 8.64] | 42/17 | 37/76 | FAILS | worse |
+| **pooled** | Flash-Lite | 133 | 13.26 | 10.07 | 3.19 [1.83, 4.61] | 56/38 | 46/75 | FAILS | worse |
+
+**New pages only** (Flash-Lite sent Haiku's byte-identical prompt): Haiku 15.5 vs Flash-Lite 11.5 on 55 pages, diff [2.0, 6.2], serious pages 29/15, accepted 18/64 vs 30/55. Against the stored English on 40 pages: 14.5 vs 6.8, serious 19/7. **By the incumbent's engine** (Haiku/incumbent, serious H/C): Gemini 3.8 Flash-low 16.5/7.2 (n 21, 11/5); 3 Flash 7.7/4.2 (n 9, 3/0); 3.1 Flash-Lite and its preview 11.1–19.2/4.6–11.8 (n 10, 5/2). Haiku is worse than every incumbent engine, including stored Flash-Lite English.
+
+**Reader-request pages** (3 books, 15 pages; Sanskrit dropped, its OCR is nonsense): Haiku 9.3 [6.7–14.1], 4 serious pages, 5/15 accepted; Flash-Lite 9.6 on 10 pages, 2 serious, 5/10. Too few to decide.
+
+**The other arms against the live route (reported, not decided).** Sonnet: pooled 7.7 vs 4.8 on 68 pages, diff [1.4, 4.5], FAILS; level with Flash-Lite (7.7 vs 9.0, not shown different). Opus: pooled 4.4 vs 4.9 on 69 pages, diff [−1.4, 0.4], within the margin with 9 serious pages to 10; Opus is the judge, so see the self-preference check below.
+
+### What Haiku gets wrong
+Per 1,000 words across all its pages (n 147): meaning changed 3.1 misleads + 1.0 wrong text; **invented or added 1.25 + 0.31** (Flash-Lite 0.56 + 0.11; Hydrogen 0.45 + 0.15); **wrong page or wrapper 0.40 + 0.19** (Flash-Lite 0.04 + 0.06), most of it names pulled out of the running text into a `<note>`; omitted 0.24 + 0.35; names and numbers 0.09 + 0.21. Defects touching loaded terms (God, soul, spirit, mercury, the stone…): Haiku 41, Flash-Lite 23, Hydrogen 6, Opus 2.
+
+1. **A sentence turned into its opposite.** Latin, [6a4c3e4d… p.18](https://sourcelibrary.org/book/6a4c3e4d15bd376a4bbb4f58?page=18) and [69dbca0e… p.106](https://sourcelibrary.org/book/69dbca0e1040d1d5e20a8ef4?page=106). Source (p.106, Pliny quoted): *Nec non aliquem ex priuatis audiuimus iuſſiſſe ſpargi parietes balnearum unguento.* Haiku: "Nor have we heard that some private person ordered the walls of baths to be sprinkled with unguent." Incumbent: "And we have heard that someone among private citizens ordered the walls of baths to be sprinkled with unguent." (*Nec non* = "and indeed". Flash-Lite made the same error here.) On p.18 Haiku adds a "not" that reverses who keeps the power.
+2. **A fact invented in the summary.** Latin, [6a4ca714… p.22](https://sourcelibrary.org/book/6a4ca71419ae103166960c82?page=22), a cast list of a Jesuit school play. Source: names and school forms, no date. Haiku's summary: "A cast list from a Jesuit school drama of 1664…", keywords "Rieger, 1664, … Japanese martyrs, Maximilian Rieger". The judge: "The page gives no date. The year 1664 is made up"; the keywords name people and a subject not on the page. Incumbent: the cast list, nothing added.
+3. **The name moved into a note, so the sentence loses its noun.** French, [697b0796… p.512](https://sourcelibrary.org/book/697b079611cc8928b55ea388?page=512). Source: *ceux d'Hermès & des autres Philosophes … les tristes cendres de la Bibliothèque d'Alexandrie.* Haiku: "those of <note>Hermes Trismegistus, a legendary Egyptian sage…</note> and of the other Philosophers … the sad ashes of the <note>The great library of Alexandria…</note>". A reader sees "those of and of the other Philosophers". Hydrogen Low: "those of Hermes <note>…</note> and of the other Philosophers". The same pattern hits "Jacobins" (German, 69c811ed p.213) and "Mistral" (French, 69af415d p.307).
+
+### The judge's controls
+- Wrong-page controls rejected: **20/20** (every arm 2/2 or better).
+- Planted errors caught: **12/12** (negation 3/3, number 3/3, dropped sentence 3/3, invented sentence 3/3).
+- Noise floor: 30 outputs judged twice, accept agrees on 29/30 and serious-error flag on 29/30; mean absolute difference 2.2 weighted defects per 1,000 words. Every FAILS above has a difference larger than that.
+- **Second judge (Sonnet, `MAX_THINKING_TOKENS=0` set, thinking not verified off) on every arm of 16 panel pages (79 outputs):** accept agrees with Opus on 61/79, serious-error flag on 67/79. Ranks by rate: Opus judge: Hydrogen, Opus, Flash-Lite, Sonnet, Haiku. Sonnet judge: Opus, Hydrogen, Sonnet, Flash-Lite, Haiku. Haiku is last under both. The Opus arm ranks first under the judge that is not Opus, so its good showing is not an artefact of self-preference on this subsample (n 16, so a coarse check). The second judge ran without controls (by design: it is an agreement check), which is why `paired-arm.mjs score` marks its cells "control FAIL".
+- Order: one shuffled stream for Haiku, Flash-Lite and the live route, Sonnet and Opus after; the panel's Hydrogen verdicts were not reused. Both orders were not run (single-output judge, not pairwise: the skill's single-stream design).
+
+### Cost, from this run's own calls
+- List price per page (from the CLI's own figure): Haiku **$0.0037**, Opus **$0.060** (60 fresh calls). Sonnet made no fresh panel calls here (reads reused), so its figure is #1380's.
+- This login: $58.3 list across the run for 5 weekly points (17% → 22%, whole-percent readings, so 4 to 6): **about $11.7 a point** ($9.7–14.6). #1380 measured $20.8 a point ($13.4–25.0) on team@. Using both: Haiku 0.18–0.38 points per 1,000 pages, so one account-week would translate about **260K–560K pages** with Haiku; Opus 2.9–6.2 points per 1,000 pages, **16K–35K pages** a week; Sonnet about 1.7 points per 1,000 (#1380: 41K usable a week at 70% usable).
+- Flash-Lite (paid): **$0.113 list** for 65 pages ($1.74 per 1,000 pages; $2.07 counting only the 55 new pages). Within the $5 cap.
+- Judging: $51.5 list for 589 Opus judge calls, $3.4 for 80 Sonnet calls.
+
+### Pages left better
+None. No arm met the rule in any language, so nothing was applied (`cli-translate.mjs apply` not run). Every output is kept with its provenance in `scripts/eval/route-judge-6740/results/haiku-translation-1958/arms/{haiku,sonnet,opus,flash-lite}.jsonl.gz` (text, model, prompt hash, OCR hash).
+
+### Reader requests
+Last 90 days, 118 translation requests: Latin 59, German 15, Chinese 14, Arabic 8, French 4, Persian 4, Greek 3, Italian 3, Sanskrit 2, six others 1 each. Haiku met the rule in **no** language, so **0%** of requests fall where it is good enough. 78/118 (66%) are in languages where it FAILS (Latin, German, French); 23 more (Chinese 14 + Classical Chinese 1, Greek 3, Italian 3, Sanskrit 2) were too few to decide, and 17 (Arabic, Persian and others) untested. Of the 4 books waiting today (859 pages), Latin and German hold 569 pages: FAILS.
+
+### What was not tested
+Arabic, Persian, Hebrew, Sanskrit, Dutch (no clean transcriptions drawn, or n 0); Chinese, Italian, Greek, Pali and Spanish at n 5 to 16, too few. No Haiku variant (several pages a call, glossary, previous page): the base arm was not within 1.5× the margin anywhere. Not a pairwise judge with both orders. One draw, no held-out replication.
+
+### Post-hoc (labelled; run after the main judge, on Derek's inbox notes of 16:41Z, 17:04Z, 17:18Z)
+- **Haiku with thinking off, and the judge thinking check: not run.** No CLI switch turned thinking off: the first-call guard stopped the Haiku arm twice on cloudlayer (2,916 and 3,019 thinking tokens with `alwaysThinkingEnabled:false`), and on l7a the setting, `--effort low` and `MAX_THINKING_TOKENS=0` each still thought on 15 of 16 calls. Record: `2026-12-08-judge-thinking-check-1958.md`. So there is no thinking-off figure for Haiku's quality or its points, and the judge stays as run.
+- **Translator wobble (C):** 40 pages Haiku already translated (fixed seed, 5 in each of 8 languages), translated once more exactly as run (same saved prompt, thinking as run), judged once by the Opus judge as run. Weighted defects per 1,000 words, first call against second: mean 14.9 vs 14.1, **mean difference −0.8 [90%: −3.9, 2.5]**, **mean absolute difference 8.3**; serious-error flag changes on **13/40** pages (15 then 18 pages serious), accept on 13/40. The judge alone, on the same text twice (the main run's 30 repeats): mean absolute difference 2.2, serious flag changes 1/30. **So most of the page-to-page noise in Haiku's scores is Haiku, not the judge:** the same page, translated twice, lands on a different serious-error verdict about one time in three. This does not move the verdicts above: the second call is no better on average (the difference interval spans 0), and the FAILS intervals are bootstrapped over pages that each carry one draw of that noise. It does mean a single Haiku page is a weak guide to the next one.
+- Cost from these calls: 40 Haiku calls, $0.118 list ($0.0030 a page), on average 3,768 output tokens of which **2,765 thinking (73%)**, 36 s a call; 40 Opus judge calls $3.92 list. cloudlayer's login went 23% → 24% for all three post-hoc jobs together. Outputs and verdicts: `scripts/eval/route-judge-6740/results/haiku-translation-1958/posthoc/` (`posthoc-scores.json`).
+
+### Replicated?
+Direction agrees with #1380 (Haiku 28/70 accepted, same panel, same model, different judge stream: 27/68 here) and 10-08 #6182 (older Haiku, below Gemini everywhere). A second judge family (Sonnet) gives the same last place on a 16-page subsample.
+
+## 2026-12-07 · The wider USTC candidate search, gated and run (v3#1829)
+
+**Why.** #1829 measured that a wider candidate search finds a record the judge accepts for 35.9% of the books the #1804 pass withheld, with page facts read from images. This builds that search into `scripts/catalog-coverage/ustc-edition-link.mjs` (`propose --wide`, PR #1913), feeds it page facts from STORED OCR instead of images (never measured before), gates it, and runs it over the live books with no edition-scope number. Haiku is the judge (#1859). Derek said go on 2026-12-07.
+
+**What readers see.** A number is shown only at edition scope: the year agrees and the place or printer is quoted from our own page. Nothing else this pass found is written.
+
+### Method
+1. *Page facts.* Place and printer quoted by the #1804 judge (`imprint_check`) where it exists; otherwise one Haiku call on the stored OCR of the leaves `pickLeaves` chooses.
+2. *Search* (`propose --wide`): place and printer scored against the USTC imprint; the page's title words in the query; page year ±1 and bracketed imprint years; surname stems in either order; author alone at the same year.
+3. *Judge:* `judge --judge-model haiku`.
+4. *Blind by-eye read:* 4 Opus readers see only the USTC records and our page images (first 12 leaves, last 3, the named leaf, via `getPageSource`), never a verdict or a model name. Controls: one book's leaves against another sampled book's records. Decoys: another edition of the same work. Bar: 38 of 40 not wrong; a row where several duplicate records fit and the pick is among them counts as not wrong.
+
+### Gate (nothing written)
+Pool of live books, 1450–1700, USTC languages, printed, with page text, no edition-scope number, no hold: 5,375 (3,552 visible, 1,823 hidden). Fresh draw of 300, seed `wide-1829`, sha256(seed:book_id).
+
+| set | n | judge accepts | at edition scope |
+|---|---|---|---|
+| withheld 78 of #1829 | 78 | 17 (21.8% [14.1–32.2]) | 13 (16.7% [10.0–26.5]) |
+| fresh draw | 300 | 63 (21.0% [16.8–26.0]) | 24 (8.0% [5.4–11.6]) |
+
+Fresh draw by stratum (accepts / edition): unsure 24/6 of 103; never had a candidate 18/7 of 127; unparsed 11/8 of 19; other edition 7/1 of 27; different work 2/1 of 20; same edition not written 1/1 of 4.
+
+**OCR path vs image read.** Of the 28 gains the #1829 image read found, the OCR path proposes and the judge accepts the same record for 16 (57% [39–74]), 12 at edition scope. The rest of the gain needs the image read (#1842).
+
+**By eye.** The gate produced only 37 edition rows, so all were read; the bar was taken as ≥36/37. Result 37/37 not wrong [90.6–100]: 31 exact, 6 several_fit (duplicate USTC records of one edition). Controls 3/3 rejected, decoys 3/3 refused.
+
+### Full pass
+**Visible** (3,552 books): candidates for 2,934; judge same_edition 990, unsure 923, different_work 807, other_edition 213, unparsed 1. 452 same_edition rows reach edition scope (338 more would only be stored unverified, 116 hit a flagged twin, 84 have a year off by more than one; none written).
+- Screens re-read before the write: page-text and OCR-read holds 0, the #1858 show-through rule 0.
+- By eye, 40 edition rows: 33 exact, 4 several_fit, 1 cannot_see, 2 wrong → 38/40 not wrong (95% [83.5–98.6]), 37/40 confirmed. Controls 3/3, decoys 3/3.
+  - Wrong: a Bathodius *Prognosticon* whose printed M.D.XCVI is the year forecast, not the year printed; a Gabuccini, Venice 1547 with three USTC records (Scoto / Scoto : Griffio / Griffio) that `twinOf` did not flag.
+- Independent read (Fable, no blocking objection). Held out before the write: 114 rows whose candidate list holds another record with the same place, year and work or title (unflagged siblings); 25 whose number lands on more than one of our books; 3 German books given a Latin record (698840); 3 the readers did not confirm; 2 annual forecasts. **Written: 313.** The 26 read rows among them: 25 exact, 1 cannot_see, 0 wrong (not wrong 26/26 [87.1–100]).
+- Live books with an edition-scope USTC number: **8,224 → 8,537**. Read back 313/313.
+
+**Hidden** (1,823 books): candidates for 1,739; same_edition 675; 170 at edition scope after 3 forecasts dropped. By eye 37/40 not wrong (25 exact, 12 several_fit, 3 wrong), below the bar. **Not written.** Wrong: a respondent issue (Wech, Dillingen 1669), a dated issue against an undated one (Bonfini, Basel 1572), one tome of a multi-volume set (Marchant, *Tribunal sacramentale*).
+
+### Failure classes found
+1. Annual forecasts and calendars: the printed year is the year forecast. Drop them.
+2. Sibling records `twinOf` misses: same place, year and work, different printer form or issue. 12 of 40 hidden read rows were several_fit.
+3. Respondent issues of a dissertation, dated vs undated issues, tomes of a set: same title leaf, different record.
+
+### Undo
+```
+node --env-file=.env.production.local scripts/catalog-coverage/ustc-edition-link.mjs undo --run ustc-edition-link-1829-vis --in scripts/maintenance/backups/ustc-edition-link-1829-vis-1796663094309.json --apply
+npx tsx scripts/maintenance/materialize-edition-keys.ts --ids-file=scripts/maintenance/backups/ustc-edition-link-1829-vis-1796663094309.ids.txt --apply
+```
+Backup on R2 `sl-corpus-snapshots/jobs/ustc-wide-search-1829/backups/`; dry run 313/313; a one-book pilot was written and undone 1/1.
+
+### Cost
+Haiku, whole job: 6,689 calls; 40.4M cache-create, 9.2M output, 50K input tokens. The login week read 80.4% at the start and 71.9% at the end (the rolling window fell to 71.4% midway), so a few points at most, well under the 25% line.
+
+### Left
+- Hidden slice: needs a sibling screen before any write (verdicts kept in `full-archive.tgz`).
+- 134 held-out visible rows; the three German books given 698840 need a metadata check.
+- Whether the daily geocoder places the new books from these numbers, and whether undo removes those dots, is untested.
+
+Outputs: R2 `sl-corpus-snapshots/jobs/ustc-wide-search-1829/` (`gate-archive.tgz`, `full-archive.tgz`, `backups/`).
+
+## 2026-12-07 · Which route repairs the 101 flagged Arabic print pages in arabic-flash3/print? (#1409) — cut short, nothing judged
+
+**Why.** The QA streams flagged 101 pages in router cell `arabic-flash3/print`. The cell binds no route, so the repair queue (`scripts/eval/error-zoo/repair-queue.mjs`) gives them the status `no-route`, and no repair wave can touch them.
+
+**Pages.** The cell's 101 no-route pages sit in only 25 books (queue built 2026-11-30, `spare-route-test.mjs pages`). Taking one page a book left 23 pages:
+- one book's only page had been rewritten since the queue was built;
+- one book's only page is no longer a 3 Flash read.
+
+None of the 23 was human-edited, and none is in a held book or an unsplit spread. A 24th book's page could not be read by the agy arm: Mukhtaṣar Kitāb al-Buldān, `6a9f34409a132af38544619b`. cli-ocr's image-set gate (v3#466) found that book's stored images one leaf off their page rows. That page is recorded as `dropped` in `sample.json`; it cannot be judged against its image until the book is re-archived. The queue's "print" label includes several books that are manuscripts by their titles (the Herat alchemical compendium, the Jabir *Majmūʿ*). The draw keeps the queue's label, as the 12-01 tests did.
+
+**What ran.**
+- **3flash>opus-correct** (`correct.mjs`, `claude -p` on cloudlayer, one page a call): 23 of 23 pages corrected. The reads are in `opus-correct-reads.jsonl.gz`, each with its `stored_sha256`. `judge.mjs` only pairs a read with the stored draft it corrected, so a later test can reuse a read as long as that page's text is unchanged.
+- **3flash>hydrogen-low** (`cli-ocr.mjs` correct mode, the fc template, agy default login): its first three calls were refused with `PERMISSION_DENIED 403 … disabled in this account for violation of Terms of Service`. `judge.mjs correct` then stopped the arm (`agy-refused.json`).
+- **Judge** (`judge.mjs judge --judge=agy-opus`): never called. Opus through agy uses the same Google login, and its three pool accounts on this box (`.agy-james`, `.agy-milo`, `.agy-derek`) were already flagged suspended. The brief forbids switching to `claude -p` mid-test, because one test keeps one judge (#1490).
+
+**Why the lane started a dead test.** `agy-opus-judge.mjs room` (#1891) closes an account only when this box's agy-guard has a `<account>.suspended` flag. v3#182 reports the default Google login suspended on main, gex45 and l7a since 2026-12-05 23:16Z. Cloudlayer had made no agy call on that login since then, so it had no flag, and the room read "open". The flag was written by this run's first refused call. The same gap will open the room on any box that has not yet been refused itself. This is the third spare-lane launch on a dead agy path in two days (two on 12-06, one today).
+
+**Nothing written.** No page text, no translation, no `page_revisions` row under run id `spare-route-20261207-cloudlayer`. rules.json is unchanged.
+
+### Replicated?
+
+No result to replicate. The next test of this cell can reuse the 23 Opus reads and needs a judge path that works: `claude -p` (the room now reads closed on cloudlayer, so the lane will pick it), or agy-opus once an appeal restores a login.
+
+## 2026-12-07 · Is Flash-Lite as good as Hydrogen Low for translation, and how good is the Flash-Lite Spanish we serve? (#1923)
+
+**Why.** Derek is pricing the 100,000-book plan and asked for a judged test before choosing Flash-Lite (paid API, cheap) or Hydrogen Low (agy, the current router choice) for translation.
+
+### Part A: Flash-Lite against Hydrogen Low, into English, on the 70 #1380 pages
+
+**What ran.**
+- **Hydrogen Low arm:** its stored #1476 translations of the 70 pages (Latin 15, German 15, French 10, Italian 10, Pali 10, Greek 5, Spanish 5). Hydrogen was not run again.
+- **Flash-Lite arm:** `gemini-3.1-flash-lite` on the paid API through `scripts/lib/gemini-script-client.mjs`, one page a call, sent the **byte-identical prompt** each Hydrogen page was sent in #1476 (same source text and context). 73 calls (3 retries after the strict one-page split refused a reply), $0.13 at list price. Script: `scripts/eval/lite-vs-hydrogen-1923/lite-arm.mjs`.
+- **Judge:** #1380's blind Opus judge and rubric, page image open, through `scripts/lib/claude-cli.mjs`. Both arms were judged **in the same blind batches** under neutral codes, because the judge drifted between 11-30 and 12-01 (Hydrogen Low scored 59/70 on 12-01 and 55/70 today). 12 wrong-page controls and 8 repeats. `paired-arm.mjs check` passed before any judge call.
+
+**Results** (ranges are Wilson 95%).
+
+| arm | accepted | Wilson 95% | mean fidelity | pages with invented text (T7, T10, O1) | wrong-text pages | controls caught | repeats agree |
+|---|---|---|---|---|---|---|---|
+| Hydrogen Low (stored) | **55/70** | 68–87% | 4.1 | 11 (21 defects: T7 9, T10 11, O1 1) | 10 | 6/6 | 4/4 |
+| Flash-Lite | **41/70** | 47–69% | 3.7 | 18 (27 defects: T7 10, T10 12, O1 5) | 21 | 6/6 | 4/4 |
+
+- **Paired:** both accepted 39, Flash-Lite only 2, Hydrogen only 16, neither 13; sign test p = 0.001. Flash-Lite is 20 points lower (paired-arm: −20 [−31, −9]). Fidelity difference −0.4.
+- **Why Flash-Lite pages fail:** mostly misreadings of the source (O6 37 defects, T8 17). Hydrogen's rejections are mostly O6 (15) and O7 (12).
+- **By language** (Hydrogen / Flash-Lite): French 9/9 of 10, Latin 10/9 of 15, German 14/8 of 15, Italian 10/8 of 10, Pali 6/3 of 10, Greek 2/2 of 5, Spanish 4/2 of 5. The gap is largest in German and Pali; French, Latin and Greek are level on these pages.
+- **Noise floor:** the same arm judged twice flips accept on 0/8 pages.
+- **Output format:** 18/70 Flash-Lite replies tagged the page with its printed page number instead of the expected one; with one page a call these were accepted as the page. Two pages (Latin 69dbcbde…, Italian 6a16d6e8…) were refused twice by the strict split (a note outside the tag; an invented second page tag). They were judged from the raw reply and both were rejected anyway, so the headline equals the as-judged count.
+
+**Flash-Lite cost.** Per page (retries included): 3,464 input, 625 output, 0 thinking, 29 cached tokens. At list price ($0.25 / $1.50 per million): **$1.80 per 1,000 pages standard, $0.90 on Batch**. (Hydrogen's agy input for the same prompt was about 6.9K tokens, agy's own system prompt included; it runs on the subscription, not the paid API.)
+
+### Part B: the Flash-Lite Spanish already served
+
+**What ran.** 40 pages carrying `translations.es` with `source: 'ai-pivot-en'` and model `gemini-3.1-flash-lite`, one page per book, from live books (`visible: true, pages_count > 0`), found through `books.pages_translated_es` and spread over 15 source languages (40 of the 102 live books with Spanish; 5 of 45 books tried were skipped because no sampled page passed the filter: Flash-Lite pivot Spanish, non-empty English and Spanish, and English not edited after the Spanish was made). The same Opus judge read the Spanish against the English it was made from, page image open. 8 wrong-page controls (another page's Spanish from the same book) and 5 repeats. Script: `scripts/eval/lite-vs-hydrogen-1923/draw-b.mjs`, `judge.mjs`.
+
+**Results.** Accepted **35/40** (Wilson 74–95%), mean fidelity 4.53, one wrong-text page. Defects that mislead or are wrong: omission 0, invented text 0, wrong sense 5 pages, untranslated English 0, broken or truncated 1 (margin markup, D1). Rejections: Latin 3 of 4, German 1 of 5, Mixtec 1 of 1; every other language accepted. Controls 8/8 caught, repeats 5/5 agree.
+
+**One arm only.** Part B has no Hydrogen comparison: the agy (Google) plans are suspended, and running Hydrogen on the paid API is spend this job may not take (#1923). It measures the Spanish step alone (English → Spanish); errors already in the English are judged against the page image but are not this step's fault.
+
+### Cost of the run
+- Flash-Lite arm: 73 calls; 242,496 input, 43,764 output, 0 thinking, 2,033 cached tokens; $0.1263 list.
+- Opus judge (subscription): 213 calls; 1,138 input, 1,341,332 cache-read, 1,704,987 cache-create, 188,347 output tokens; $17.68 list.
+
+### Caveats
+- n is small: 70 pages in Part A (5 to 15 per language), 40 in Part B. Greek (5), Spanish (5) and every Part B language but a few have too few pages to say anything per language.
+- One draw, one judge family (Opus). Not replicated.
+- Flash-Lite was sent Hydrogen's agy prompt variant, not the exact prompt `translate-worker` builds for the paid API. Temperature 1 (Gemini 3.x default), maxOutputTokens scaled to the source length.
+- Stored Hydrogen outputs against fresh Flash-Lite outputs: same prompt bytes, different days.
+
+### Replicated?
+
+No. A held-out draw of German and Pali pages would test where the gap is largest.
+
+### Reproducing
+- `lite-arm.mjs` calls the paid Gemini API (capped at $5) and `callGemini` writes one `gemini_usage` metering row per call to production Mongo.
+- `judge.mjs packet-a` reads the #1476 outputs from `/root/jobs/gemini4-1476` on gex45, and the packets carry absolute box paths; the run is not reproducible from the repo alone. The `lenient` flag on the two double-refused Flash-Lite pages was set by hand in the arm's meta files.
+
+## 2026-12-07 · Round 2: Flash-Lite correcting GPU drafts on a random sample (#1915)
+
+Part of v3 #1915. Follows `2026-12-07-flash-lite-corrects-gpu-drafts-1915.md` (round 1), whose pages were all ones agy
+had got right.
+
+PRIOR ART: round 1 (above). Its corrector call, prompt, write guards (`guardWrite`, mirror-checked 16/16 against agy's
+real writes) and judge are reused unchanged. Harness: `scripts/eval/route-judge-6740/eurolite-1915/run2.mjs`.
+
+**Preregistration:** `scripts/eval/route-judge-6740/results/eurolite-1915-r2/PREREG.md`, commit f7cd80b04, pushed before
+the first model call.
+
+### Design
+- **Frame: every stored GPU draft of the four cells, whatever agy did with it.** Spanish 1800-1929 (286 drafts,
+  15 books), French 1800-1929 (184, 69 books), JCB pre-1600 Latin on PERO (60, 60 books; 10 excluded before the draw:
+  7 drafts under 30 word characters, which the guards never write, and 3 with no recorded image hash), JCB pre-1600
+  French on LightOnOCR (30, 30 books). 15 pages a cell, one per book, seeded. 6 of the 60 were also in round 1.
+- **Arms.** The raw draft; draft + image → `gemini-3.1-flash-lite` (one page a call, `thinkingBudget: 0`, temperature 0),
+  then the guards. agy's stored correction is reported where it exists: es19/fr19, agy's pilot reply through the same
+  guards (a reply was kept for every page agy answered); JCB, only where the cell test wrote it, which it did only for
+  judge-accepted reads, so the JCB agy figures are selected toward agy.
+- **Judge.** Blind Opus (`claude -p`), one output a call, image attached, 164 calls (163 + one re-judge of a reply that
+  did not parse). 60 drafts, 42 Flash-Lite, 41 agy, 12 wrong-page controls (one an arm a cell), 6 repeats, 2 plants.
+- **One deviation, recorded in `sample.json`:** for 7 JCB pages with no agy write, the archived image's bytes did not
+  match the draft's recorded hash; the provider's image (`photo`) matched 7/7, and was used. Same pages, same draw. No
+  read had been made from the old URL: the hash check stopped it before any call.
+
+### Results
+
+| arm | accepted / 60 | written | accepted of written | wrong-text pages | invented | mean fidelity (judged) |
+|---|---:|---:|---:|---:|---:|---:|
+| GPU draft alone | 43 | 60 | 43/60 | 10 | 3 | 4.10 |
+| GPU > Flash-Lite API | **42** [0.58–0.80] | 42 | **42/42** | **0** | **0** | 4.60 |
+| GPU > agy (stored; 53 pages) | 41 / 53 | 41 | 41/41 | 0 | 0 | 4.51 |
+
+Per cell (Flash-Lite accepted / 15, Wilson 95%; the preregistered per-cell rule is ≥ 12/15, 0 invented, not more pages
+lost to the draft than gained):
+
+| cell | draft | Flash-Lite | written | vs draft (gained / lost) | agy (where stored) | recommendation |
+|---|---:|---:|---:|---|---:|---|
+| Spanish 1800-1929 | 15/15 | 13/15 [0.62–0.96] | 13 | 0 / 2 | 9/15 (6 no reply) | **off**: the draft was already accepted on every page; the 2 losses are guard refusals |
+| French 1800-1929 | 10/15 | 8/15 [0.30–0.75] | 8 | 0 / 2 | 9/15 (15 answered, 6 refused by the guards) | **off**: 5 handwritten pages refused (agy refused the same 5), 1 cut reply, 1 guard refusal |
+| JCB Latin pre-1600 (PERO) | 7/15 | 9/15 [0.36–0.80] | 9 | 5 / 3 | 12/12 kept | **off** |
+| JCB French pre-1600 | 11/15 | **12/15** [0.55–0.93] | 12 | 3 / 2 | 11/11 kept | **ON** by the rule |
+
+**Every page Flash-Lite wrote, the judge accepted (42/42, Wilson lower bound 0.92).** On those 42 pages the draft was
+accepted on 34: Flash-Lite fixed 8 drafts and spoiled none. Every page it "lost" is a page its guards left unread
+(18/60, 30%):
+
+| why the page was left unread | pages | draft accepted on them |
+|---|---:|---:|
+| the #7695 put-back cannot be spliced (a changed number, negation or expansion that is not word-for-word, or spans a tag) | 8 | 5 |
+| tagged `<script>handwritten</script>` (fr19; agy tagged the same 5 pages) or `mixed` (2 JCB) | 7 | 3 |
+| under 40% of its words are in the draft (0% on one es19 page, 35% on one JCB Latin page) | 2 | 1 |
+| reply cut at 16,000 tokens three times (a loop) | 1 | 0 |
+
+On the 24 es19/fr19 pages where agy answered, agy's replies hit the put-back guard 0 times; Flash-Lite's hit it 2 times
+on those cells and 6 times on JCB. Flash-Lite changes numbers and negations in ways the guard cannot put back more often
+than agy did. Each refused page stays unread in the lane, so the cost is yield, not wrong text served.
+
+**Paired, pooled:** Flash-Lite − draft, 8 gained, 9 lost, −1.7 points (95% bootstrap CI −15 to +11.7), so gate bar 3
+fails. Flash-Lite − agy on the 53 pages with agy kept (every es19/fr19 page, with no reply or a guard-refused reply counted
+as not accepted, as for Flash-Lite; JCB only where agy's write survives): 5 gained, 8 lost, −5.7 points (CI −18.9 to
++7.5), fidelity −0.09 (CI −0.57 to +0.40). On es19 Flash-Lite beat agy (+5 / −1): agy gave no reply on 6 pages there.
+
+**Controls.** Wrong-page controls: 12/12 rejected with fidelity ≤ 2. Plants: 2/2 caught (one swapped word quoted, one
+dropped line rejected without quoting it; the "Latin" plant landed on an Italian-text page of a Latin-catalogued book). Repeats: 1 accept flip in 6, fidelity unchanged, so a one-page difference in a cell of 15 is
+within the judge's noise.
+
+### Gate (as preregistered)
+
+| | bar | result | |
+|---|---|---|---|
+| 1. accepted | ≥ 48/60 | 42/60 | **fail** |
+| 2. invented | 0 | 0 | pass |
+| 3. better than the draft | CI lower bound > 0 | −15 points | **fail** |
+| 4. controls | all rejected | 12/12 | pass |
+| **gate** | | | **FAIL** |
+
+### Cost (measured)
+60 pages, 61 metered calls (one page took 3 calls and hit the token cap each time: $0.053 of the $0.185). On average
+5,506 input and 1,142 output tokens a page; 0 thinking tokens. **$3.09 per 1,000 pages tried, $4.41 per 1,000 written,
+list price; $1.54 / $2.21 on Batch.** Without the looping page: about $2.24 per 1,000.
+
+### What it means for the lanes
+- **Flash-Lite writes no wrong text.** 42/42 written pages accepted here, 29 written / 27 accepted and 0 wrong text in
+  round 1. The quality of what it writes is not the problem.
+- **The yield is.** The guards leave 30% of pages unread, and on 9 of those 18 the raw draft was fine. A lane on
+  Flash-Lite would leave about a third of its pages for another route.
+- **Per cell**, by the preregistered rule: JCB pre-1600 French ON, the other three OFF. The ON sits exactly on the bar
+  (12/15 against 12), from a frame of only 30 drafts (lower bound 0.55), and the one repeat that flipped (1 of 6) was an
+  accepted Flash-Lite page rejected on a second reading: one judge flip would turn it off. Its 0 wrong text is the
+  sturdier half of the result. Spanish 1800-1929 is off only because the raw draft was already accepted 15/15 and the guards
+  refused 2 pages, so the corrector adds nothing there on this sample.
+- **Out of scope:** changing the put-back guard so a refused page could still be written with the draft's reading;
+  Flash-Lite with thinking on; other prompts.
+- **Writes:** none to pages. `callGemini` logged 61 `gemini_usage` rows (endpoint
+  `scripts/eval/route-judge-6740/eurolite-1915/run2.mjs`), as every metered call does.
+
+### Files
+`scripts/eval/route-judge-6740/results/eurolite-1915-r2/`: `PREREG.md`; `recipe.json`; `sample.json` (frame counts,
+pages, drafts, prompts, the deviation); `reads/` (every Flash-Lite call: raw reply, tokens, thinking config, $);
+`written-lite.json`, `written-agy.json` (what the guards would write, or why not); `packet.json`, `key.json`,
+`verdicts-opus.jsonl`; `gate-score.json` (this gate, per cell); `paired-score.json` (paired-arm.mjs).
+
+## 2026-12-07 · Can Gemini 3.1 Flash-Lite correct our GPU drafts as well as agy did? (#1915)
+
+Part of v3 #1915.
+
+PRIOR ART: `2026-11-07-euro-route-gate-6871.md` and `2026-11-07-euro-gpu-agy-cells-6871.md` (Spanish and French
+1800-1929: GPU draft > agy Flash-low, gated), `2026-11-04-jcb-pre1600-first-read-cell-8049.md` (JCB pre-1600 Latin on
+PERO and French on LightOnOCR, gated). Their pages, drafts, agy outputs and verdicts are reused here. The corrector is the
+only new thing. Harness: `scripts/eval/route-judge-6740/eurolite-1915/run.mjs`. Judge: `judge.mjs judge`, unchanged.
+Recipe check: `paired-arm.mjs check`, which passed before judging.
+
+**Preregistration:** `scripts/eval/route-judge-6740/results/eurolite-1915/PREREG.md`, commit 97369f470. It names the
+30 pages, the arms, the judge and the gate, and was pushed before the first model call.
+
+### Design
+- **Pages.** 30, one page per book, drawn (seeded) from the pages that passed: Spanish 1800-1929 (8), French 1800-1929
+  (8), JCB pre-1600 Latin (7), JCB pre-1600 French (7). Every page's prompt hashes to the prompt agy was sent (30/30),
+  and every image hashes to the bytes agy read (30/30). The Flash-Lite arm got agy's input byte for byte, apart from
+  agy's `@./file` image reference: the image went as an inline part instead.
+- **Selection: every drawn page is one agy got right.** The JCB agy outputs survive only where the cell test wrote
+  them, which it did only for judge-accepted reads; the 16 gate pages drawn all carried an accepting verdict. On these
+  pages agy can only tie or lose to a fresh judgement, and Flash-Lite cannot beat it. So the paired test is strict. The
+  same selection cuts the other way on the absolute bar: pages agy read cleanly are probably easier than the cells'
+  pages at large, so Flash-Lite's 27/30 is likely better than it would score on unselected pages. **Neither arm's rate
+  here is a population rate**, and Flash-Lite has no measurement on unselected pages yet.
+- **Arms.** `gpu-draft`, the stored draft as is. `gpu>agy-flash-low`, the stored agy correction as written.
+  `gpu>flash-lite-api`: the same draft, prompt and image sent to `gemini-3.1-flash-lite` through
+  `scripts/lib/gemini-script-client.mjs` (`thinkingBudget: 0`, temperature 0), one page a call, one re-read on a
+  malformed reply (none was needed).
+- **What Flash-Lite would write.** Its replies go through the text guards of `cli-ocr.mjs apply --diff-guard=gpu-draft
+  --print-only`, mirrored in `run.mjs guardWrite`. The mirror checks out: run on agy's raw replies for the 16 gate
+  pages, it reproduces agy's written text exactly, 16/16. Flash-Lite: 29/30 written. One page was refused because "a
+  diff-guard flag is not a like-for-like substitution".
+- **Judge.** Blind Opus (`claude -p`), one output a call, image attached, 102 calls. 3 arms × 30 pages (89 items:
+  Flash-Lite had 29), 2 wrong-page controls an arm, 5 Flash-Lite repeats, and 2 plants in Flash-Lite outputs (one
+  French, one Latin).
+
+### Results
+
+| arm | clean / 30 | written | wrong-text pages | invented | mean fidelity | misleads / 1k words | wrong-page controls |
+|---|---:|---:|---:|---:|---:|---:|---|
+| GPU draft alone | 20 | 30 | 4 | 2 | 4.07 | 4.21 | 2/2 rejected |
+| GPU > agy Flash-low (stored) | **30** | 30 | 0 | 0 | 4.67 | 0.59 | 2/2 rejected |
+| GPU > Flash-Lite API | **27** | 29 | 0 | 0 | 4.45 | 1.04 | 2/2 rejected |
+
+By stratum (clean / drawn):
+
+| stratum | draft | agy | Flash-Lite | Flash-Lite lost to agy |
+|---|---:|---:|---:|---|
+| Spanish 1800-1929 (LightOnOCR) | 6/8 | 8/8 | 7/8 | 1: the guard refused its write (the page stays unread) |
+| French 1800-1929 (LightOnOCR) | 8/8 | 8/8 | 7/8 | 1: faint show-through described as a "large diagram" on a nearly blank page (I4, misleads) |
+| JCB Latin pre-1600 (PERO) | 1/7 | 7/7 | 6/7 | 1: the decorated initial "O" opening a poem left out (O5, misleads) |
+| JCB French pre-1600 (LightOnOCR) | 5/7 | 7/7 | 7/7 | 0 |
+
+**Paired with agy, on all 30 pages:** 3 lost and 0 gained. Accept difference −10 points (95% bootstrap CI −23.3 to 0).
+Fidelity difference −0.33 (95% CI −0.70 to −0.03). `withinMargin`: P(within 5 points) 0.18, stop-fail. Counting only
+the 29 written pages, `paired-arm.mjs` gives −6.9 points (CI −16.1 to +2.3), P(within 5) 0.34, "extend to 60".
+
+Where Flash-Lite scored a 4 and agy a 5, the slips were single words: *De el granizo* for *Del granizo*, *Tezcucu* for
+*Tezcuco*, *allaist* for *allast*, *dessu* for *dessus*, *venenos* for *veneno;*. Accents and old spellings were
+modernised (*toujours* for *tousiours*). A handwritten binding strip was tagged as the running head. The judge
+accepted all of these pages, and none of these slips is wrong text.
+
+**Controls.** Wrong-page controls: 6/6 rejected with fidelity ≤ 2. Plants: 2/2 caught, both rejected (a dropped line in
+each). Noise floor: on the 5 Flash-Lite repeats, accept flipped once (mean fidelity difference 0.2). So a one-page
+difference is within the judge's own noise. A three-page, one-direction difference with a fidelity interval that
+excludes 0 is not.
+
+### Gate (as preregistered)
+
+| | bar | result | |
+|---|---|---|---|
+| 1. clean | ≥ 24/30 | 27/30 | pass |
+| 2. invented | 0 | 0 | pass |
+| 3. not worse than agy | lost − gained ≤ 2, and fidelity diff ≥ −0.25 | 3, and −0.33 | **fail** |
+| 4. controls | all rejected | 6/6 | pass |
+| **gate** | | | **FAIL** |
+
+For reference, the earlier gates' own rule (≥ 10 judged, wrong text ≤ 4%, P(acc ≥ 0.8) ≥ 0.9 under Beta(1+k, 1+n−k)
+over written pages) gives 27/29 written, 0 wrong text, P = 0.956: a pass. Counting the unwritten page as rejected,
+as PREREG gate 1 does, gives 27/30, P = 0.893: a fail, just under 0.9. And the pages are selected (above), so this does not
+show that Flash-Lite meets the bar agy met on unselected pages. **On these pages Flash-Lite is measurably below agy.**
+
+**The FAIL turns on one page.** Page `6aa35d38…` (Spanish) was not written: the mirrored guard refused it (a diff-guard
+flag that is not a like-for-like substitution). Scored as unwritten, it counts as lost with fidelity 1. Had it been
+written and judged at fidelity 4 or 5, lost would be 2 and the fidelity difference about −0.23: both inside the bars.
+The mirror reproduces agy's written text on all 16 gate pages (`run.mjs mirror`). It could not be checked on the 14
+JCB pages, where agy's raw replies were not kept. Refusing a page is also what the lane would do, so the page stays in.
+But the result is one guard decision from the other side.
+
+### Cost (measured)
+30 pages, 30 calls, 0 re-reads. On average 5,139 input tokens and 535 output tokens a page. No thinking tokens
+(`thinkingBudget: 0`). The test cost **$0.063** at list price ($0.25 per M input tokens, $1.50 per M output). That is
+**$2.09 per 1,000 pages tried and $2.16 per 1,000 pages written, standard; $1.04 / $1.08 on Batch.** Google returned
+one 503 ("high demand"), which was retried. agy reported about 33K input tokens a page for the same prompt, because of
+its agent overhead; the API sends about 5K.
+
+### What it means for the lanes
+- **The draft alone is not servable,** as before: 20/30 clean and 4 wrong-text pages, and PERO Latin 1/7. Every lane
+  needs a corrector.
+- **Flash-Lite writes no wrong text in 29 written pages, but on these pages it is not agy's equal:** paired fidelity −0.33
+  (CI −0.70 to −0.03). It makes about
+  1.8× agy's misleading slips per 1,000 words (1.04 against 0.59). Its slips are in word endings, accents and furniture,
+  and it once described show-through as content.
+- **Per cell.** No stratum loses 2 pages, and no stratum has wrong text from Flash-Lite. JCB French tied agy at 7/7.
+  Spanish, French 1800-1929 and JCB Latin each lost one page. The preregistered pooled gate failed, so no cell is recommended
+  on. What would decide it is a stage 2 on unselected pages: the pilot runs kept 500 GPU drafts (Spanish 290,
+  French 210), 213 of which agy left unwritten. Drawn whatever agy did with them, they give Flash-Lite a population rate
+  to set against the gate bar, at about $0.15 API.
+- **Out of scope:** that stage 2 (it needs its own preregistration); Flash-Lite with thinking on or a higher media
+  resolution; other prompts.
+- **Writes:** none to pages. `callGemini` logged 30 `gemini_usage` rows (endpoint
+  `scripts/eval/route-judge-6740/eurolite-1915/run.mjs`), as every metered call does.
+
+### Files
+`scripts/eval/route-judge-6740/results/eurolite-1915/`: `PREREG.md`; `sample.json` (pages, drafts, agy text, exact
+prompts, stored verdicts); `reads/` (every Flash-Lite call: raw reply, tokens, thinking config, finish, $);
+`written-lite.json` (what the guards would write, or why not); `packet.json`, `key.json`, `verdicts-opus.jsonl` (102
+blind verdicts); `gate-score.json` (this gate); `paired-score.json` (paired-arm.mjs); `defect-rates.json`.
 
 ## 2026-12-04 · How many Latin works we lack have a scan behind their USTC record? (#1779)
 

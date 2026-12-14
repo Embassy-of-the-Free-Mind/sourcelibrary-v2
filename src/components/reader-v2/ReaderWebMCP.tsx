@@ -2,6 +2,8 @@
 
 import { useWebMCPTools } from '@/hooks/useWebMCPTools';
 import { textResult, type WebMCPTool } from '@/lib/webmcp';
+import { buildCitation, translationWrittenAt } from '@/lib/citation';
+import { citableOrigin } from '@/lib/citable-link';
 import { stripEditorialWrappers } from '@/lib/strip-editorial-wrappers';
 import { emptySearchNotes, emptySearchNoteText, type BookTextState } from '@/lib/book-search-empty';
 import type { useReaderV2 } from './useReaderV2';
@@ -94,17 +96,15 @@ export default function ReaderWebMCP({ r }: { r: ReaderState }) {
           // Built from the canonical /book/<slug>/page/<id> shape, not
           // window.location — the reader can be mounted on an /embed/… or
           // /es/… or design-preview path, none of which is the citable URL.
-          const url = `${window.location.origin}/book/${r.bookPath}/page/${r.currentPageId}`;
-          const line = [
-            book.author,
-            `"${book.display_title || book.title}"`,
-            book.published ? `(${book.published})` : null,
-            `p. ${currentPage.page_number}`,
-            `Source Library, ${url}`,
-          ]
-            .filter(Boolean)
-            .join(', ');
-          return textResult(`${line}\n\nCitable URL: ${url}`);
+          const url = `${citableOrigin()}/book/${r.bookPath}/page/${r.currentPageId}`;
+          const citation = buildCitation({
+            book,
+            page: currentPage,
+            transcription: !currentPage.translation?.data && !(currentPage as { gated?: boolean }).gated,
+            translatedAt: translationWrittenAt(currentPage),
+            baseUrl: citableOrigin(),
+          });
+          return textResult(`${citation.footnote}\n\nCitable URL: ${url}`);
         },
       },
       {

@@ -11,7 +11,8 @@
  *   - which pages were read: pages_read, page numbers;
  *   - who read them, and how: reader { kind: model | human | detector, model | role, image_opened: true | false |
  *     'unrecorded', via?, pool? } — a model's verdict must never read as a person's, nor a text-only read as an image
- *     read; `via` (claude-p | agy) and `pool` (the agy account) say how a model was reached (v3 #553);
+ *     read; `via` (claude-p | agy) and `pool` (the agy account) say how a model was reached (v3 #553). `model` is the
+ *     id that answered, `model_requested` the one asked for; `model_source` says when `model` is not from an answer (#1965);
  *     `calls` is the number of judge calls the row cost, failed attempts included (v3 #604; absent on rows before it);
  *   - the verdict: show | caveat | fix;
  *   - where the evidence is: evidence_path (repo-relative, `ops:<path>` for the private ops repo, or `box:<host>:<path>`
@@ -115,7 +116,7 @@ export function buildBookCheck(input = {}, { methodsDir = METHODS_DIR } = {}) {
     if (!nonEmpty(reader.model) && !nonEmpty(reader.role)) p.push('reader.model or reader.role');
     if (![true, false, 'unrecorded'].includes(reader.image_opened)) p.push("reader.image_opened (true | false | 'unrecorded')");
     // v3 #553: how a model reader was reached (`via`: claude-p | agy) and on which account (`pool`), when recorded.
-    for (const k of ['via', 'pool']) if (reader[k] !== undefined && !nonEmpty(reader[k])) p.push(`reader.${k}, when given, is a non-empty string`);
+    for (const k of ['via', 'pool', 'model_requested', 'model_source']) if (reader[k] !== undefined && !nonEmpty(reader[k])) p.push(`reader.${k}, when given, is a non-empty string`);
     // v3 #604: how many judge calls this row cost (failed attempts included), so QA spend is counted, not estimated.
     if (reader.calls !== undefined && !(Number.isInteger(reader.calls) && reader.calls > 0)) p.push('reader.calls, when given, is a positive integer');
   }
@@ -148,7 +149,7 @@ export function buildBookCheck(input = {}, { methodsDir = METHODS_DIR } = {}) {
     run_id,
     ...(frame !== undefined ? { frame } : {}),
     pages_read: [...pages_read],
-    reader: { kind: reader.kind, ...(reader.model ? { model: reader.model } : {}), ...(reader.role ? { role: reader.role } : {}), image_opened: reader.image_opened, ...(reader.via ? { via: reader.via } : {}), ...(reader.pool ? { pool: reader.pool } : {}), ...(reader.calls ? { calls: reader.calls } : {}) },
+    reader: { kind: reader.kind, ...(reader.model ? { model: reader.model } : {}), ...(reader.model_requested ? { model_requested: reader.model_requested } : {}), ...(reader.model_source ? { model_source: reader.model_source } : {}), ...(reader.role ? { role: reader.role } : {}), image_opened: reader.image_opened, ...(reader.via ? { via: reader.via } : {}), ...(reader.pool ? { pool: reader.pool } : {}), ...(reader.calls ? { calls: reader.calls } : {}) },
     verdict,
     ...(verdict_source ? { verdict_source } : {}),
     ...(classes ? { classes: [...new Set(classes)] } : {}),

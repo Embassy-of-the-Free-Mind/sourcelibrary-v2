@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-07",
+  "kind": "fixed",
+  "topic": "reading",
+  "highlight": false,
+  "title": "Continuous reading skips blank leaves",
+  "text": "In the continuous reading view, blank leaves left bare page numbers between paragraphs. They are now passed over, and links to those pages still land in the right place.",
+  "pr": 1904
+}

@@ -77,6 +77,7 @@ import { uncheckedLite } from '../lib/ocr-first-gate.mjs';
 // One direction only: repair-recheck.mjs imports nothing from here (a cycle through this file's top-level await deadlocks).
 import { rel, enReader, routeCell, recheckBlocks, REPAIR_LANE } from '../audit/repair-recheck.mjs';
 import { AGY_BULK_MODEL } from '../lib/agy-bulk-model.mjs';
+import { answeredIds } from '../lib/model-ids.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const METHOD_ID = 'wrong-leaf-repair';
@@ -587,7 +588,7 @@ async function record(db, OUT, items, judged, { runId, pool }) {
   if (!verdicts.length) return { inserted: 0 };
   return recordPageVerdicts(db, {
     method_id: METHOD_ID, method_version: METHOD_VERSION, run_id: runId, checked_at: new Date(), selection: 'picked', stages: ['ocr'],
-    reader: { kind: 'model', model: `agy ${AGY_MODEL}`, image_opened: true, via: 'agy', ...(pool ? { pool } : {}) },
+    reader: { kind: 'model', model: `agy ${AGY_MODEL}`, model_requested: AGY_MODEL, model_source: 'requested', image_opened: true, via: 'agy', ...(pool ? { pool } : {}) },
     evidence_path: path.join(OUT, 'ledger.jsonl'), reader_warning: false, exposure: 'live', verdicts,
     note: 'v3#627 standing repair: the transcription the page holds after the repair, judged blind against the image',
   }, { contain: false });
@@ -709,6 +710,12 @@ async function auditWave(db, OUT, items, { runId, home, concurrency, say }) {
  * written this run's row for any book that also had pages corrected, so the same run id dropped them as "already" (#930). */
 export const containRunId = (runId) => `${runId}-contain`;
 
+/** Who answered CONTAIN, from correct.mjs's per-page meta (#1965). With no id there, the alias asked for, said to be so. */
+export function containReader(list) {
+  const model = answeredIds(list.map((i) => i.contain_model));
+  return model ? { model, model_requested: 'opus' } : { model: 'opus', model_requested: 'opus', model_source: 'requested' };
+}
+
 /** Opus's CONTAIN answers (the page is not this leaf, or not text), recorded so the next wave does not ask again. */
 export async function recordContain(db, OUT, items, { runId }) {
   const list = items.filter((i) => i.outcome === 'contain');
@@ -721,7 +728,7 @@ export async function recordContain(db, OUT, items, { runId }) {
   }
   return recordPageVerdicts(db, {
     method_id: METHOD_ID, method_version: METHOD_VERSION, run_id: containRunId(runId), checked_at: new Date(), selection: 'picked', stages: ['ocr'],
-    reader: { kind: 'model', model: 'claude-opus-5-5', image_opened: true, via: 'claude-p' },
+    reader: { kind: 'model', ...containReader(list), image_opened: true, via: 'claude-p' },
     evidence_path: path.join(OUT, 'ledger.jsonl'), reader_warning: false, exposure: 'live', verdicts,
     note: 'v3#930 spare-lane repair: Opus, asked to correct a flagged page against its image, answered that the stored text is not this leaf; nothing was written',
   }, { contain: false });
@@ -868,7 +875,7 @@ async function run(db) {
     // 5b. the wave audit (flag source): a blind Gemini re-read of written English, before against after; the revert line
     const audit = flags && apply ? await auditWave(db, OUT, items, { runId, home: pick.home, concurrency, say }) : null;
     // 6. record, 7. release
-    for (const it of items) if (it.outcome === 'contain') it.contain_reason = metaOf(it)?.reason ?? null;
+    for (const it of items) if (it.outcome === 'contain') { const m = metaOf(it); it.contain_reason = m?.reason ?? null; it.contain_model = m?.model && m.model !== m.model_requested ? m.model : null; }
     const rec = apply ? await record(db, OUT, items, byPage, { runId, pool: pick.name }) : { inserted: 0, dry_run: true };
     if (apply && flags) rec.contain_rows = (await recordContain(db, OUT, items, { runId })).inserted ?? 0;
     const rel = await releaseRepaired(db, { apply, bookIds: new Set(items.map((i) => i.book_id)) });

@@ -21,7 +21,7 @@
 import { NextRequest } from 'next/server';
 import type { ApiIdentity } from '@/lib/api-auth';
 import { requireApiAccess } from '@/lib/api-auth';
-import { checkPageBudget } from '@/lib/api-budget';
+import { anonFulltextCeilingReached, checkPageBudget } from '@/lib/api-budget';
 import { logApiUsage } from '@/lib/api-usage';
 
 export interface ReadMeter {
@@ -42,7 +42,9 @@ export async function checkReadBudget(request: NextRequest): Promise<ReadMeter |
     // The decision's `allowed` is the API's hourly limit, not this page's: only the identity is used.
     const { identity } = await requireApiAccess(request);
     const budget = await checkPageBudget({ identity, request });
-    return { request, identity, overBudget: !budget.allowed };
+    // The day's shared anonymous allowance too: past it the sample only, as over a per-address budget.
+    const overBudget = !budget.allowed || await anonFulltextCeilingReached(identity);
+    return { request, identity, overBudget };
   } catch {
     return null;
   }

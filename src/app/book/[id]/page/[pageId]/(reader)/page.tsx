@@ -12,7 +12,7 @@ import { getTranscriptionsForPage } from '@/lib/music-transcriptions';
 import { jsonLdHtml } from '@/lib/json-ld';
 import { buildPageJsonLd } from '@/lib/page-json-ld';
 import { readerPageIndexable } from '@/lib/single-page-crawlers';
-import { generateCitations } from '@/lib/citation';
+import { generateCitations, translationWrittenAt } from '@/lib/citation';
 import { markPageForReader } from '@/lib/provenance';
 import { serveEnglishOriginalPage } from '@/lib/english-original-text';
 import { findFacingPartner } from '@/lib/facing-translation';
@@ -27,7 +27,10 @@ import { loadReaderTextLayers, applyReaderTextLayer } from '@/lib/reader-text-la
 import { getQualityWarnings } from '@/lib/book-warnings';
 import { getScanGaps } from '@/lib/scan-gaps';
 import { getPrintedNumbers } from '@/lib/printed-numbers';
+import { IMPRINT_PLACE_PROJECTION } from '@/lib/imprint';
+import { USTC_CITATION_PROJECTION } from '@/lib/ustc-citation';
 import { ocrMeasure } from '@/lib/ocr-measure';
+import { getPageReportStatuses } from '@/lib/page-report-status';
 import { getRepeatKeeperId, getSplitLeafId, isArchivedSplit } from '../page-data';
 import { readerPageListFilter, isReaderListedPage, resolveRepeatKeepers, mapChapterPageIds, REPEAT_KEEPER_PROJECTION } from '@/lib/reader-pages';
 
@@ -70,6 +73,13 @@ const BOOK_NAV_PROJECTION = {
   // (consolidation: #4361); resolveHoldingCopy reads both.
   'image_source.contributing_library': 1, 'image_source.shelfmark': 1,
   contributing_library: 1, shelfmark: 1,
+  // The rest of what src/lib/citation.ts reads: the original's imprint, the
+  // published edition (DOI, version, date) and when the translation was written.
+  // Not pages_translated: the reader opens its panes by it (ocrByDefault in Reader2C).
+  ...IMPRINT_PLACE_PROJECTION, publisher: 1, format: 1, ustc_id: 1, ...USTC_CITATION_PROJECTION,
+  content_type: 1, resource_type: 1, 'field_provenance.display_title': 1,
+  last_translation_at: 1, original_language: 1,
+  'editions.status': 1, 'editions.doi': 1, 'editions.version': 1, 'editions.published_at': 1,
   // Metered reader (#4357): isPageFree() needs the book's page total.
   pages_count: 1,
 };
@@ -174,7 +184,7 @@ export default async function PageEditorPage({ params, allowHidden = false, lang
   // The reader's contents panel turns pages client-side, so no redirect would
   // catch it.
   const chapters = (book.chapters ?? []) as { pageId?: string; pageNumber?: number }[];
-  const [qualityWarnings, scanGaps, printedNumbers, chapterKeepers] = await Promise.all([
+  const [qualityWarnings, scanGaps, printedNumbers, chapterKeepers, pageReports] = await Promise.all([
     getQualityWarnings(db, [scopedBookId]),
     getScanGaps(db, scopedBookId),
     getPrintedNumbers(db, scopedBookId),
@@ -182,6 +192,8 @@ export default async function PageEditorPage({ params, allowHidden = false, lang
       (ids) => db.collection('pages').find({ book_id: scopedBookId, id: { $in: ids } }, { projection: REPEAT_KEEPER_PROJECTION, maxTimeMS: 3000 }).toArray(),
       chapters.map((ch) => ch.pageId).filter((id): id is string => typeof id === 'string'),
     ).catch(() => new Map<string, string>()),
+    // What became of reader reports on these pages (v3#2307).
+    getPageReportStatuses(db, scopedBookId),
   ]);
   const readerChapters = mapChapterPageIds(chapters, chapterKeepers, (id) => {
     const n = (navPages as { id?: string; page_number?: unknown }[]).find((p) => p.id === id)?.page_number;
@@ -286,6 +298,7 @@ export default async function PageEditorPage({ params, allowHidden = false, lang
           scanGaps={scanGaps}
           printedNumbers={printedNumbers}
           ocrMeasure={lang === 'la' && book.language === 'Latin' ? ocrMeasure('latin') : null}
+          pageReports={pageReports}
         />
       </div>
       {musicTranscriptions.length > 0 && (
@@ -318,7 +331,8 @@ export default async function PageEditorPage({ params, allowHidden = false, lang
         const citation = ctx?.id ? null : generateCitations(
           book, serializedPage.page_number, scopedBookId, pageId, 'https://sourcelibrary.org',
           undefined, undefined, serializedPage.printed_page,
-          { transcription: !serializedPage.translation?.data },
+          // No access date: this HTML is cached, and the day it was rendered is nobody's visit.
+          { transcription: !serializedPage.translation?.data, translatedAt: translationWrittenAt(serializedPage), accessed: null },
         );
         return (
           <>

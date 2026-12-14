@@ -54,7 +54,7 @@ const CACHE = path.join(OUT, 'bdrc');
 const APPLY = has('apply');
 const CLEAR = has('clear');
 const ONLY_VOL = arg('volume') ? Number(arg('volume')) : null;
-const UA = { 'User-Agent': 'SourceLibrary-Tengyur-Catalogue/1.0 (#6145; derek@sourcelibrary.org)' };
+const UA = { 'User-Agent': 'SourceLibrary-Tengyur-Catalogue/1.0 (+https://sourcelibrary.org; #6145)' };
 
 const SOURCE = {
   outline: 'https://purl.bdrc.io/graph/O23703.jsonld',

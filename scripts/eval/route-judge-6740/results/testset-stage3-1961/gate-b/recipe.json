@@ -1,0 +1,30 @@
+{
+ "question": "model",
+ "issue": 1961,
+ "stage": "ocr",
+ "languages": [
+  "la",
+  "de",
+  "fr",
+  "grc",
+  "bo",
+  "zh"
+ ],
+ "baseline": "lite",
+ "arms": [
+  "lite",
+  "haiku",
+  "sonnet"
+ ],
+ "batch": {
+  "pages_per_call": 1,
+  "tested": null
+ },
+ "noise_floor": {
+  "repeat_kind": "repeat",
+  "from": null
+ },
+ "feeds": "cost",
+ "router_evidence": "none \u2014 10 pages a frame cell, one draw, three readers; a pointer for a cell test, not router-table evidence (#1961 forbids a routing change)",
+ "waive": {}
+}

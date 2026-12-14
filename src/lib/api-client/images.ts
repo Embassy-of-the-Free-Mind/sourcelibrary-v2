@@ -29,7 +29,7 @@ import { selfCallHeaders } from '@/lib/self-call';
 import { masterFenceHeaders, masterFenceRedirect } from '@/lib/master-fence';
 
 // Polite User-Agent for external library servers
-const USER_AGENT = 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org)';
+const USER_AGENT = 'SourceLibrary/1.0 (+https://sourcelibrary.org)';
 
 /**
  * Self-referential fetches (a server-side consumer pulling from our own

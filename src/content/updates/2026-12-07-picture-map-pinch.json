@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-07",
+  "kind": "fixed",
+  "topic": "explore",
+  "highlight": false,
+  "title": "Picture Map: pinch to zoom on a phone",
+  "text": "On a phone, pinching the Picture Map moved it sideways instead of zooming. Two fingers now zoom in and out around the point between them.",
+  "href": "/gallery/map",
+  "linkLabel": "Open the Picture Map",
+  "pr": 1899
+}

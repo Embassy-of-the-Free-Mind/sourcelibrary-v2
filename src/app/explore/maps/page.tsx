@@ -72,7 +72,7 @@ export default function MapsIndexPage() {
         <section className="pt-4 space-y-3">
           <h2 className="font-serif text-2xl" style={{ color: 'var(--text-primary)' }}>Concepts with a history</h2>
           <p className="leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-            Consciousness, harmony and magic are surveyed the same way, by tradition and date, as part of their{' '}
+            Consciousness, harmony, magic and invention are surveyed the same way, by tradition and date, as part of their{' '}
             <Link href="/explore/histories" className="underline">conceptual histories</Link>: each history opens its
             sources, with the works it quotes marked.
           </p>
@@ -80,7 +80,7 @@ export default function MapsIndexPage() {
             {MAP_THEMES.filter((t) => sourcesHref(t)).map((t) => (
               <li key={t.slug}>
                 <Link href={sourcesHref(t)!} className="font-serif text-lg hover:underline" style={{ color: 'var(--text-primary)' }}>The sources on {t.word.toLowerCase()}</Link>
-                <span className="text-sm" style={{ color: 'var(--text-muted)' }}> · {fmt(summary[t.slug as 'consciousness' | 'harmony' | 'magic'].works)} works</span>
+                <span className="text-sm" style={{ color: 'var(--text-muted)' }}> · {fmt(summary[t.slug as 'consciousness' | 'harmony' | 'magic' | 'invention'].works)} works</span>
               </li>
             ))}
           </ul>

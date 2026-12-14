@@ -39,6 +39,7 @@ import { AGY_BULK_DEFAULT, AGY_BULK_HISTORY, AGY_WITHDRAWN_BULK, agyRouteStage }
 import { loadCurrentTable } from '../lib/router-binding.mjs';
 import { oneLine, parseAgyModels, withdrawalStep, candidateModels, priceCandidates, pairedVerdict, applyPins, swapTranslationTable, swapWaivers, swapSummary, failedTests, newFailures, NOISE_CER, MARGIN_POINTS, PASS_P } from '../lib/model-swap.mjs';
 import { cerOf, FLOOR } from '../eval/capacity-1380/score-ocr.mjs';
+import { skipIfEngineUnavailable } from '../lib/engines.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '../..');
@@ -90,6 +91,8 @@ async function page(title, body, priority = 'high') {
 // ───────────────────────────── watch
 
 async function watch() {
+  // #2182: `agy models` on a suspended login refreshes its quota against Google (374 such reads on 2026-12-10)
+  skipIfEngineUnavailable('agy', 'model-swap watch');
   const dir = arg('state-dir', STATE_DIR);
   fs.mkdirSync(dir, { recursive: true });
   const dry = Boolean(arg('dry-run'));

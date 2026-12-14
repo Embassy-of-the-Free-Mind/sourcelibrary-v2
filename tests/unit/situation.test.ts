@@ -8,6 +8,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   alarmKey, corpusRate, cronMaxGapMin, format, groupAlarms, jobClock, laneSummary, parseOpenDecisions, summarize,
+  briefOf, formatBrief, FORWARD_ID,
 } from '../../scripts/maintenance/situation.mjs';
 import { heartbeatAt, mergeAlarmLog, summarizeDecisions, summarizeTaken } from '../../scripts/maintenance/work-board-push.mjs';
 import { untriagedDecisions } from '../../scripts/maintenance/ntfy-morning-digest.mjs';
@@ -271,5 +272,32 @@ describe('situation: the stage snapshot line (#368 item 6)', () => {
   });
   it('says when no snapshot is readable', () => {
     expect(format(summarize({ reports: fixtureReports(), live: { rows: [] }, ops: opsLevel, snapshot: null }, { now: NOW, hours: 12 }))).toMatch(/stage snapshot: none readable/);
+  });
+});
+
+describe('Claude weeks ahead (v3 #1488)', () => {
+  const fw = {
+    generated_at: new Date(NOW - 20 * 60e3).toISOString(),
+    block: 'Claude weeks ahead: ~0.3 account-weeks forecast lost past the 10% reserve (SLt); NOT MEASURED: SEC; translation lined up: 1,395 pages\n  SLt 55% left, resets Tue 14Z (2.7d), pace 1.4/day → ~41 pts lost past the reserve\n  SEC (5x) NOT MEASURED: no reading in the meter history; no box holds its login',
+    lines: [
+      { label: 'SLt', status: 'ok', alert_stage: 72, forecast_lost_pct: 41, lost_20x_pts: 41, hours_left: 65, cause: 'no translation work lined up', text: 'SLt …' },
+      { label: 'SEC', status: 'not-measured', alert_stage: null, text: 'SEC …' },
+    ],
+  };
+  it('situation prints the block under the accounts; a missing forecast is said', () => {
+    const with_ = format(summarize({ reports: { ...fixtureReports(), [FORWARD_ID]: fw }, live: { rows: [] }, ops: opsLevel, snapshot }, { now: NOW, hours: 12 }));
+    expect(with_).toMatch(/== Claude weeks ahead: .*SLt.*\(written 20m ago\)/);
+    expect(with_).toMatch(/SEC \(5x\) NOT MEASURED/);
+    const without = format(summarize({ reports: fixtureReports(), live: { rows: [] }, ops: opsLevel, snapshot }, { now: NOW, hours: 12 }));
+    expect(without).toMatch(/Claude weeks ahead: NO forecast/);
+  });
+  it('the brief lists the forecast loss and the unmeasured account, by label only', () => {
+    const s = summarize({ reports: { ...fixtureReports(), [FORWARD_ID]: fw }, live: { rows: [] }, ops: opsLevel, snapshot }, { now: NOW, hours: 12 });
+    const b = briefOf(s, {});
+    const whats = b.broke.map((x: { what: string }) => x.what).join('\n');
+    expect(whats).toMatch(/Claude weeks: unused past the reserve: SLt ~41 pts in 65h \(no translation work lined up\); NOT MEASURED: SEC/);
+    expect(b.broke.filter((x: { owner: string }) => x.owner === 'v3#1488').length).toBe(1);
+    const text = formatBrief(b, { maxBroke: 20 });
+    expect(text).toMatch(/Claude weeks ahead \(unused past reserve at reset\): SLt -41 in 3d/);
   });
 });

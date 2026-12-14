@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-28",
+  "kind": "improved",
+  "topic": "reading",
+  "highlight": false,
+  "title": "Hover a paragraph to find its translation",
+  "text": "On a desktop with the transcription and English side by side, hovering a paragraph lights its counterpart in the other pane, and a click scrolls it into view. It appears only where the two panes line up block for block.",
+  "pr": 1302
+}

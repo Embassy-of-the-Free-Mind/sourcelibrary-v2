@@ -12,7 +12,7 @@ import { ObjectId, type Db } from 'mongodb';
 import { generateApiKey } from './api-keys';
 import { DATASET_TIERS, type DatasetTier } from './types';
 import { sendApiKeyEmail } from '@/lib/membership-email';
-import { DEFAULT_EXPIRY_DAYS } from './key-grant';
+import { DEFAULT_EXPIRY_DAYS, DEFAULT_GRANT_TIER, uncappedGrantRefusal } from './key-grant';
 
 export const KEY_REQUESTS_COLLECTION = 'api_key_requests';
 
@@ -57,8 +57,15 @@ export async function reviewKeyRequest(
 
   const pending = await col.findOne({ _id, status: 'pending' }) as KeyRequestDoc | null;
   if (!pending) return { ok: false, code: 404, error: 'Request not found or already reviewed' };
-  const tier = (opts.tier || pending.requested_tier || 'full') as DatasetTier;
-  if (!DATASET_TIERS[tier]) return { ok: false, code: 400, error: `Invalid tier: ${tier}` };
+  // The reviewer's tier, else the free one. The tier the requester typed is shown to the
+  // reviewer and never minted on its own: it used to be, with 'full' as the fallback, so one
+  // tap on a request that named no tier made a key with no daily cap (#2223).
+  const tier = (opts.tier || DEFAULT_GRANT_TIER) as DatasetTier;
+  if (!Object.hasOwn(DATASET_TIERS, tier)) return { ok: false, code: 400, error: `Invalid tier: ${tier}` };
+  const purpose = typeof pending.use_case === 'string' ? pending.use_case.trim().slice(0, 500) || undefined : undefined;
+  // A reviewer who names a paid tier answers the same rule as the admin route.
+  const refusal = uncappedGrantRefusal({ tier, purpose, contact: pending.email });
+  if (refusal) return { ok: false, code: 400, error: refusal };
 
   // Claim before minting: only one reviewer gets past this line per request.
   const claim = await col.updateOne({ _id, status: 'pending' }, { $set: { status: 'approving' } });
@@ -73,7 +80,9 @@ export async function reviewKeyRequest(
       // An approved request is a hand-made key, so it expires like one (#828;
       // Derek, 2026-11-24). Before, this button minted a key with no end date.
       expiresAt,
-      purpose: typeof pending.use_case === 'string' ? pending.use_case.trim().slice(0, 500) || undefined : undefined,
+      purpose,
+      // Who to write to about this key: the address that asked for it.
+      contact: pending.email,
     });
   } catch (e) {
     await col.updateOne({ _id, status: 'approving' }, { $set: { status: 'pending' } });

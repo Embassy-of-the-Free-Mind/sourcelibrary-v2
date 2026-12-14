@@ -10,7 +10,7 @@ import { CerChart, PairChart, type CerRow, type PairRow } from './OcrCharts';
 // EXPERIMENTS.md entry for run en-ocr-ref-5124-2026-09 (PR #5216, issue #5124). Nothing
 // below was measured for this note; if a number is not in the report, it does not belong here.
 
-const HERO = 'https://images.sourcelibrary.org/archived/6990631aef12272ffdc8f4aa/324.jpg';
+const HERO = 'https://images.sourcelibrary.org/pages/6990631aef12272ffdc8f4aa/0324.jpg';
 const HERO_ALT =
   'Page 300 of Sachau’s 1879 translation of al-Bīrūnī’s Chronology of Ancient Nations. The page prints “5180 years” twice; the Archive’s text file has 6180 both times.';
 
@@ -57,11 +57,11 @@ const LANE_BOOK = `/book/${LANE}`;
 const LANE_PAGE = `/book/${LANE}?page=288`;
 
 const IMG = {
-  chronology: 'https://images.sourcelibrary.org/archived/6990631aef12272ffdc8f4aa/324.jpg',
-  spinoza: 'https://images.sourcelibrary.org/archived/695434421479a63c11088c27/122.jpg',
-  mooney: 'https://images.sourcelibrary.org/archived/699079c0db8b55d19ec67ceb/256.jpg',
-  porphyry: 'https://images.sourcelibrary.org/archived/69ad747b059a2da73405f323/199.jpg',
-  lane: 'https://images.sourcelibrary.org/archived/699079eadb8b55d19ec685b8/288.jpg',
+  chronology: 'https://images.sourcelibrary.org/pages/6990631aef12272ffdc8f4aa/0324.jpg',
+  spinoza: 'https://images.sourcelibrary.org/pages/695434421479a63c11088c27/0122.jpg',
+  mooney: 'https://images.sourcelibrary.org/pages/699079c0db8b55d19ec67ceb/0256.jpg',
+  porphyry: 'https://images.sourcelibrary.org/pages/69ad747b059a2da73405f323/0199.jpg',
+  lane: 'https://images.sourcelibrary.org/pages/699079eadb8b55d19ec685b8/0288.jpg',
 };
 
 // Chart data: scripts/eval/results/en-ocr-ref-5124/report.md, "Per stratum" (pooled CER and its

@@ -1,24 +1,32 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/mongodb';
 import { withAuth } from '@/lib/auth-helpers';
-import { recordBotAccess } from '@/lib/bot-access-log';
+import { botAccessFromBody, recordBotAccess } from '@/lib/bot-access-log';
 
 const COLLECTION = 'analytics_bot_access';
 const UNKNOWN_COLLECTION = 'bot_unknown_agents';
 const DB_TIMEOUT_MS = 3000;
 
+// A hit is a few short fields; anything larger is not one.
+const MAX_BODY_CHARS = 4000;
+
 /**
  * POST /api/analytics/bots — fire-and-forget bot access logging.
- * The proxy no longer calls this; it writes in process (src/lib/bot-access-log.ts, #1802).
- * Kept so a caller still on the old path writes the same rows.
+ * The proxy on Vercel no longer calls this; it writes in process (src/lib/bot-access-log.ts,
+ * #1802). A reader-origin box's proxy still posts here, and it holds no secret it could show,
+ * so the route stays open and instead takes only what a real hit looks like
+ * (botAccessFromBody): nothing a caller posts can be larger, or another shape, than the
+ * proxy's own hits. It always answers success, so a caller learns nothing from it.
  */
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
+    const raw = await request.text();
+    const hit = raw.length <= MAX_BODY_CHARS ? botAccessFromBody(JSON.parse(raw)) : null;
+    if (!hit) return NextResponse.json({ success: true });
     const timeout = new Promise<'timeout'>((resolve) =>
       setTimeout(() => resolve('timeout'), DB_TIMEOUT_MS)
     );
-    await Promise.race([recordBotAccess(body).catch(() => {}), timeout]);
+    await Promise.race([recordBotAccess(hit).catch(() => {}), timeout]);
     return NextResponse.json({ success: true });
   } catch {
     return NextResponse.json({ success: true });

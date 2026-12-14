@@ -36,7 +36,13 @@ function originalSrc(img: HTMLImageElement): string {
   const src = img.currentSrc || img.src;
   try {
     const u = new URL(src, window.location.href);
-    if (u.pathname === '/_next/image') return u.searchParams.get('url') || src;
+    const raw = u.pathname === '/_next/image' ? u.searchParams.get('url') || src : src;
+    // Masters (archived/, books/, uploads/) answer 403 to a browser tab (#1464):
+    // ask the image route for the large marked copy instead of linking the master.
+    if (/^https:\/\/images\.sourcelibrary\.org\/(archived|archive|books|uploads)\//.test(raw)) {
+      return `/api/image?url=${encodeURIComponent(raw)}&w=4000`;
+    }
+    return raw;
   } catch {
     /* keep src */
   }

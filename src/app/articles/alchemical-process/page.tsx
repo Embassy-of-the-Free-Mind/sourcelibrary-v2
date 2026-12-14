@@ -31,7 +31,7 @@ const P = 'text-secondary leading-relaxed mb-6 font-body';
 const H2 = 'font-serif text-2xl md:text-3xl text-primary mb-6';
 const H3 = 'font-serif text-xl text-primary mb-4';
 
-const ARCHIVED = 'https://images.sourcelibrary.org/archived';
+const ARCHIVED = 'https://images.sourcelibrary.org/pages';
 const CROPPED = 'https://images.sourcelibrary.org/cropped';
 
 const MAIER = 'atalanta-fleeing-maier';
@@ -234,7 +234,7 @@ export default function AlchemicalProcessPage() {
         <SourceQuote
           book={LIBAVIUS}
           page={24}
-          src={`${ARCHIVED}/69a5d7d74d84314297c07d7f/24.jpg`}
+          src={`${ARCHIVED}/69a5d7d74d84314297c07d7f/0024.jpg`}
           pageAlt="A page of Libavius's Alchemia (1597), signature C2, with the definition of alchemy."
           source={<>Libavius, <em>Alchemia</em> (1597)</>}
           original="Alchemia est ars perficiendi magisteria, & essentias puras è mistis separato corpore, extrahendi."
@@ -315,7 +315,7 @@ export default function AlchemicalProcessPage() {
           book={WAITE}
           page={47}
           printedPage={19}
-          src={`${ARCHIVED}/${WAITE_ID}/47.jpg`}
+          src={`${ARCHIVED}/${WAITE_ID}/0047.jpg`}
           pageAlt="Page 19 of Waite's The Secret Tradition in Alchemy (1926), printed English."
           source={<>Waite, <em>The Secret Tradition in Alchemy</em> (1926), summarising Atwood; his own English</>}
         >
@@ -480,7 +480,7 @@ export default function AlchemicalProcessPage() {
           book={ASHMOLE}
           page={207}
           printedPage={186}
-          src={`${ARCHIVED}/${ASHMOLE_ID}/207.jpg`}
+          src={`${ARCHIVED}/${ASHMOLE_ID}/0207.jpg`}
           pageAlt="Page 186 of Ashmole's Theatrum Chemicum Britannicum, the recapitulation of Ripley's Twelve Gates."
           source={<>Ripley, in Ashmole, <em>Theatrum Chemicum Britannicum</em> (1652), printed English</>}
         >
@@ -496,7 +496,7 @@ export default function AlchemicalProcessPage() {
           book={ASHMOLE}
           page={41}
           printedPage={20}
-          src={`${ARCHIVED}/${ASHMOLE_ID}/41.jpg`}
+          src={`${ARCHIVED}/${ASHMOLE_ID}/0041.jpg`}
           pageAlt="Page 20 of Ashmole's Theatrum Chemicum Britannicum, Norton's Ordinall."
           source={<>Norton, <em>The Ordinall</em>, in Ashmole (1652), printed English</>}
         >
@@ -516,7 +516,7 @@ export default function AlchemicalProcessPage() {
           book={GEBER}
           page={91}
           printedPage={75}
-          src={`${ARCHIVED}/${GEBER_ID}/91.jpg`}
+          src={`${ARCHIVED}/${GEBER_ID}/0091.jpg`}
           pageAlt="Page 75 of The Works of Geber (1678), printed English, on the definition of gold."
           source={<><em>The Works of Geber</em> (London, 1678), printed English</>}
         >
@@ -583,7 +583,7 @@ export default function AlchemicalProcessPage() {
         <h3 className={H3}>Puffers</h3>
 
         <PageFigure
-          src={`${ARCHIVED}/${EXAMEN_ID}/3.jpg`}
+          src={`${ARCHIVED}/${EXAMEN_ID}/0003.jpg`}
           alt="Title page of Maier's Examen fucorum (1617): engraving of a man at a furnace with bellows at his feet, three well-dressed men carrying purses on a pole, and a beehive at right."
           href={at(EXAMEN, 3)}
           source={<>Maier, <em>Examen fucorum pseudo-chymicorum</em> (Frankfurt, 1617), title page</>}
@@ -638,7 +638,7 @@ export default function AlchemicalProcessPage() {
           book={ZOSIMOS}
           page={281}
           printedPage={235}
-          src={`${ARCHIVED}/${ZOSIMOS_ID}/281.jpg`}
+          src={`${ARCHIVED}/${ZOSIMOS_ID}/0281.jpg`}
           pageAlt="Page 235 of Berthelot and Ruelle's Collection des anciens alchimistes grecs, French translation of Zosimos."
           source={<>Zosimos, in Berthelot and Ruelle (1887 to 1888); the French is theirs, the English an AI draft</>}
           original="Repose ton corps, calme tes passions, résiste au désir, au plaisir, à la colère, au chagrin et aux douze fatalités de la mort."
@@ -680,7 +680,7 @@ export default function AlchemicalProcessPage() {
           book={BOYLE}
           page={132}
           printedPage={108}
-          src={`${ARCHIVED}/${BOYLE_ID}/132.jpg`}
+          src={`${ARCHIVED}/${BOYLE_ID}/0132.jpg`}
           pageAlt="Page 108 of Boyle's The Sceptical Chymist (1661), printed English."
           source={<>Boyle, <em>The Sceptical Chymist</em> (London, 1661), printed English</>}
         >
@@ -745,7 +745,7 @@ export default function AlchemicalProcessPage() {
         <SourceQuote
           book={ROSARIUM}
           page={83}
-          src={`${ARCHIVED}/${ROSARIUM_ID}/83.jpg`}
+          src={`${ARCHIVED}/${ROSARIUM_ID}/0083.jpg`}
           pageAlt="A page of the Rosarium philosophorum (1550), with the saying Dealbate latonem et libros rumpite."
           source={<><em>Rosarium philosophorum</em> (1550), first occurrence</>}
           original="Dealbate latonem, & libros rumpite, ne corda vestra rumpantur"
@@ -756,7 +756,7 @@ export default function AlchemicalProcessPage() {
         <SourceQuote
           book={ROSARIUM}
           page={166}
-          src={`${ARCHIVED}/${ROSARIUM_ID}/166.jpg`}
+          src={`${ARCHIVED}/${ROSARIUM_ID}/0166.jpg`}
           pageAlt="A later page of the Rosarium philosophorum (1550), with the variant Dealbate latonem id est terram et libros reponite."
           source={<><em>Rosarium philosophorum</em> (1550), same volume, attributed to Geber</>}
           original="Dealbate latonem id est terram, & libros reponite ne corda vestra rumpantur"

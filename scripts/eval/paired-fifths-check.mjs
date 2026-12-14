@@ -15,6 +15,7 @@
  *   node --env-file=/root/sourcelibrary/.env.production.local scripts/eval/paired-fifths-check.mjs \
  *        --books=<id,id,...> | --books-file=<file, one id a line>  [--apply] [--max-calls=N] [--concurrency=3] [--run-id=…]
  *        [--evidence-dir=DIR] [--judge=claude-p|agy-opus] [--reader-warning=false]
+ *        [--pairs-only [--include-withdrawn] [--pair-cells=<cell,…>]]
  *
  * --judge (v3 #553): who reads. `claude-p` (the default) is `claude -p --model opus` on this box's Claude subscription,
  * behind the lane-judge pace guard. `agy-opus` is Claude Opus through agy's "Claude and GPT" pool (AGY_OPUS_MODEL), on
@@ -74,6 +75,11 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const arg = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split('=').slice(1).join('=');
 const APPLY = process.argv.includes('--apply');
 const PAIRS_ONLY = process.argv.includes('--pairs-only');
+// --include-withdrawn (v3 #2143, measurement only): judge the waiting pairs of challengers withdrawn from their cell too,
+// so a retired challenger's drawn pairs can be completed for the record. No route reads them to decide (production-pairs.json
+// decide: false, and a withdrawn challenger is off the menu). --pair-cells=<cell,…> keeps only the waiting pages of those cells.
+const INCLUDE_WITHDRAWN = process.argv.includes('--include-withdrawn');
+const PAIR_CELLS = arg('pair-cells') ? new Set(arg('pair-cells').split(',')) : null;
 export const METHOD = Object.freeze({ id: 'paired-fifths-check', version: '3' });
 /**
  * v3 (#656): the #8478 P5 prompt with the adopted severity rubric (critical / major / minor, and sure) in place of
@@ -283,7 +289,8 @@ async function main() {
   if (PAIRS_ONLY) {
     if (!PP.judge?.enabled) { console.error('--pairs-only: production-pairs.json judge.enabled is false'); process.exit(2); }
     let w;
-    await withMongo(async (db) => { w = await waitingPairPages(db, PP); }, { noTimeout: true }); // the default arms a 300s exit for the whole process
+    await withMongo(async (db) => { w = await waitingPairPages(db, PP, { includeWithdrawn: INCLUDE_WITHDRAWN }); }, { noTimeout: true }); // the default arms a 300s exit for the whole process
+    if (PAIR_CELLS) w.pages = w.pages.filter((x) => PAIR_CELLS.has(x.cell));
     waiting = new Map();
     for (const x of w.pages) (waiting.get(x.book_id) ?? waiting.set(x.book_id, new Set()).get(x.book_id)).add(`${x.fn}|${x.page_id}`);
     console.log(`pairs-only: ${w.pages.length} waiting paired page(s) in ${waiting.size} book(s); not waiting ${JSON.stringify(w.skipped)}`);
@@ -326,7 +333,7 @@ async function main() {
       // prefer_in_draw (v3 #1381): a page that carries a production pair takes the place of its fifth's pair, so the
       // check judges the live arm's text there; the pages stay a seeded random draw (the paired pages are one).
       const paired = (PP.judge?.prefer_in_draw || PP.judge?.enabled ? pairedPagesOf(meta, all) : [])
-        .filter((x) => !pairWithdrawn(PP, x.assignment))   // a challenger withdrawn from the cell is not judged there (#1570)
+        .filter((x) => INCLUDE_WITHDRAWN || !pairWithdrawn(PP, x.assignment))   // a challenger withdrawn from the cell is not judged there (#1570)
         .filter((x) => !PAIRS_ONLY || waiting.get(bookId)?.has(`${x.fn}|${x.page_id}`));
       const pairs = PAIRS_ONLY ? pairsAround(elig, paired.map((x) => x.page_number), partnerIndex)
         : PP.judge?.prefer_in_draw && paired.length ? preferPairedDraw(drawn, elig, paired.map((x) => x.page_number), partnerIndex) : drawn;
@@ -465,7 +472,7 @@ export function pairsAround(pages, nums, partner) {
  * has no challenger row in lane_judge_verdicts yet, and whose challenger is not withdrawn from its cell (#1570). Resolves { pages: [{ book_id, fn, page_id, cell, challenger, at }],
  * skipped: { <reason>: n } } for the pages left out. `reads` for tests.
  */
-export async function waitingPairPages(db, cfg, { reads = experimentReads } = {}) {
+export async function waitingPairPages(db, cfg, { reads = experimentReads, includeWithdrawn = false } = {}) {
   const exp = cfg.experiment;
   const books = await db.collection('books').find({ $or: PAIR_FUNCTIONS.map((fn) => ({ [`production_pairs.${fn}.experiment`]: exp, [`production_pairs.${fn}.drawn`]: true })) },
     { projection: { _id: 0, id: 1, production_pairs: 1 } }).toArray();
@@ -484,7 +491,7 @@ export async function waitingPairPages(db, cfg, { reads = experimentReads } = {}
     }
     const byBook = new Map();
     for (const w of want) {
-      if (pairWithdrawn(cfg, w.a)) { skip(`${fn}: challenger withdrawn from the cell`); continue; }
+      if (!includeWithdrawn && pairWithdrawn(cfg, w.a)) { skip(`${fn}: challenger withdrawn from the cell`); continue; }
       if (judged.has(w.id)) { skip('judged'); continue; }
       if (!live.has(w.id)) { skip(`${fn}: served text is not the live arm`); continue; }
       (byBook.get(w.b.id) ?? byBook.set(w.b.id, []).get(w.b.id)).push(w);

@@ -34,7 +34,7 @@ Someone asking what an old book says wants the author's words, and usually canno
 ### How to treat the sources
 
 - Quote only text you received, word for word. Give the author, the date, the page and the link.
-- Say so when the English is a machine translation, which most of it is. If an argument turns on one word, look at the original too. A snippet marked `summary` is AI description, not the author's words.
+- Unless a page credits a published translator, the English is Source Library's translation: credit it as such. If an argument turns on one word, look at the original too. A snippet marked `summary` is AI description, not the author's words.
 - Keep the printed page and the scan number apart. The `locator` field gives both.
 - Report what an author claimed as their claim, in their own terms. Give them a fair hearing. Many of these writers took magic and alchemy seriously for reasons worth understanding, and a modern sneer is not an argument. Their saying something happened does not make it so.
 - If a well-known quotation is not on the page, say that. Plenty are not.
@@ -200,8 +200,8 @@ GET /books/6836f8ee811c8ab472a49e36/quote?page=57
     "published": "1628"
   },
   "citation": {
-    "inline": "(Drebbel 1628, p. 57)",
-    "footnote": "Cornelius Drebbel, Two Treatises, trans. Source Library (2025), 57. DOI: 10.5281/zenodo.18053504.",
+    "inline": "(Drebbel 1628, p. 57, trans. Source Library 2025)",
+    "footnote": "Cornelius Drebbel, Two Treatises, trans. Source Library, version 1.0.0 (Source Library, 2025), 57, from the edition of 1628. https://doi.org/10.5281/zenodo.18053504.",
     "doi_url": "https://doi.org/10.5281/zenodo.18053504"
   }
 }
@@ -311,11 +311,11 @@ GET /api/iiif/{book_id}/manifest                    # Full IIIF Presentation 3.0
 
 ## Citation Format
 
-All published editions have DOIs via Zenodo. When citing Source Library translations:
+The quote endpoint returns finished citations: `inline`, `footnote` (Chicago note), `bibliography` (Chicago bibliography), `chicago` (author-date), `mla`, `apa` and `bibtex`. Print them as returned. Published editions link their DOI; everything else links its Source Library page, with the access date. A translation is cited as Source Library's own edition, with the printing it was made from named after it; a book printed in English is cited in its original edition.
 
-**Inline:** (Author Year, p. N)
-**Footnote:** Author, Title, trans. Source Library (Year), Page. DOI: ...
-**Bibliography:** Author. Title. Translated by Source Library. Year. DOI: ...
+**Inline:** (Author Year, p. N, trans. Source Library Year)
+**Footnote:** Author, Title, trans. Source Library (Source Library, Year), Page, from the edition Place: Printer, Year. Copy: Holding Library. Accessed Date, Link.
+**Bibliography:** Author. Title. Translated by Source Library. Source Library, Year. From the edition Place: Printer, Year. Copy: Holding Library. Accessed Date. Link.
 
 ## Collection Overview
 

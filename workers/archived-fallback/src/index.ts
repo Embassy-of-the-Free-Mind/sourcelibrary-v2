@@ -1,5 +1,5 @@
 /**
- * R2-then-e2 read path and fence for page-image masters (v2#5989, #1637, #1464 PR 4). NOT DEPLOYED.
+ * R2-then-Storage-Box read path and fence for page-image masters (v2#5989, #1637, #1613, #1464 PR 4). Deployed with FENCE off; routes are staged in wrangler.toml.
  *
  * PRIOR ART: workers/image-resize serves R2 objects with resize parameters but has no
  * second store and is not routed (images.sourcelibrary.org is R2's own custom domain
@@ -31,30 +31,33 @@
  * runs BEFORE the cache, and its own subrequest reads through it, so HITs stay HITs). The Worker never
  * rebuilds those answers itself and holds no R2 binding. It acts only on what R2 answers:
  *   - anything but a 404 for a GET/HEAD: passed on as it came (plus `x-sl-store: r2`);
- *   - a 404 for a GET/HEAD of a master key: the e2 fallback below, if switched on;
+ *   - a 404 for a GET/HEAD of a master key: the Storage Box fallback below, if switched on;
  *   - every other method (OPTIONS, PUT, …): passed on as it came; R2's domain has no write path.
  *
- * FALLBACK (switch E2_FALLBACK, default "0" in wrangler.toml). Only on R2's 404 for a master key that passed the fence:
- *   1. Cloudflare's cache for this key (origin + path; the query is not part of the key, since neither store
- *      reads it), then a SigV4-signed request for the SAME key in the IDrive e2 bucket. The answer carries the
- *      Content-Type and Cache-Control stored with the object (scripts/maintenance/copy-r2-to-e2.mjs copies
- *      both from R2), and a full 200 is put in Cloudflare's cache so the next reader does not reach e2.
- *   2. Neither store has it: R2's own 404, as it came. e2's "no such key" is remembered for E2_MISS_TTL
- *      seconds (default 300) so a script asking for keys that exist nowhere costs one e2 request per key per
+ * FALLBACK (switch COLD_FALLBACK, default "0" in wrangler.toml). Only on R2's 404 for a master key that passed the fence:
+ *   1. Cloudflare's cache for this key (origin + path; the query is not part of the key, since no store reads it),
+ *      then a GET (or HEAD) of `COLD_URL/<key>` carrying `x-sl-cold-key: <COLD_KEY>`. COLD_URL is the master relay
+ *      (scripts/workers/master-relay.mjs) on one of our boxes, which reads the two Hetzner Storage Boxes through
+ *      the read-only sub-account (#1637) and only for folders recorded as moved off R2 (moved-masters.mjs). Until
+ *      2026-12-04 this leg was a SigV4 request to IDrive e2; e2 was cancelled (#1832) and is not a read path.
+ *      A full 200 is put in Cloudflare's cache so the next reader does not reach the relay.
+ *   2. Neither store has it: R2's own 404, as it came. The relay's "no such key" is remembered for COLD_MISS_TTL
+ *      seconds (default 300) so a script asking for keys that exist nowhere costs one relay request per key per
  *      five minutes, not one per request (#1664 finding 8).
- * E2_FALLBACK = "1" with the e2 settings missing is R2-only (R2's 404, `x-sl-e2: unconfigured`), never a 502:
- * a half-filled deploy must not turn today's 404s into errors (finding 3).
- * An e2 failure (network, timeout before headers, 5xx, bad credentials) is a 502, never a 404: "the cold store
- * is down" must not read as "this page has no image". The e2 timeout covers the headers only; once they
+ * COLD_FALLBACK = "1" with COLD_URL or COLD_KEY missing is R2-only (R2's 404, `x-sl-cold: unconfigured`), never a
+ * 502: a half-filled deploy must not turn today's 404s into errors (finding 3).
+ * A relay failure (network, timeout before headers, 5xx, refused key) is a 502, never a 404: "the cold store
+ * is down" must not read as "this page has no image". The timeout covers the headers only; once they
  * arrive the body streams for as long as it needs (finding 7).
  *
- * Every response says where it came from: `X-SL-Store: r2 | e2 | e2-cache | none | e2-error | r2-error`.
+ * Every response says where it came from: `X-SL-Store: r2 | box | box-cache | none | box-error | r2-error`.
  *
- * E2_FALLBACK is the kill switch: anything but "1" makes this R2-only. Deleting the route
+ * COLD_FALLBACK is the kill switch: anything but "1" makes this R2-only. Deleting the route
  * removes the Worker and R2's custom domain serves as it does today.
  *
- * Any path that is not a master key is passed to the origin untouched, so a route typed too wide
- * cannot change what other image URLs return.
+ * Any path that is not under a master prefix is passed to the origin untouched (minus our key header), so a
+ * route typed too wide cannot change what other image URLs return. A path under a master prefix that is not a
+ * readable key is refused when the fence is on (#1693 L1), and passed untouched when it is off.
  *
  * Every response says what the fence did: `X-SL-Fence: off | off-no-key | open-prefix | key | ip | denied`.
  */
@@ -67,20 +70,16 @@ export interface CacheLike {
 export interface Ctx { waitUntil(p: Promise<unknown>): void }
 
 export interface Env {
-  /** "1" to fall back to e2 on an R2 miss. Anything else: R2 only. */
-  E2_FALLBACK?: string;
-  /** e.g. https://x1y2.fra.idrivee2-NN.com — no trailing slash needed. */
-  E2_ENDPOINT?: string;
-  E2_BUCKET?: string;
-  /** Only the signature uses it. Default us-east-1. */
-  E2_REGION?: string;
-  /** Worker secrets: a READ-ONLY e2 access key. */
-  E2_ACCESS_KEY_ID?: string;
-  E2_SECRET_ACCESS_KEY?: string;
-  /** Time allowed for e2 to send headers (the body is not timed). Default 10000. */
-  E2_TIMEOUT_MS?: string;
-  /** Seconds an e2 "no such key" is remembered in Cloudflare's cache. Default 300; "0" remembers nothing. */
-  E2_MISS_TTL?: string;
+  /** "1" to fall back to the Storage Box relay on an R2 miss. Anything else: R2 only. */
+  COLD_FALLBACK?: string;
+  /** The relay's base URL, e.g. https://relay.example.org/master — https only; no trailing slash needed. */
+  COLD_URL?: string;
+  /** Worker secret: the value the relay expects in `x-sl-cold-key`. */
+  COLD_KEY?: string;
+  /** Time allowed for the relay to send HEADERS (the body is not timed). Default 10000. */
+  COLD_TIMEOUT_MS?: string;
+  /** Seconds a relay "no such key" is remembered in Cloudflare's cache. Default 300; "0" remembers nothing. */
+  COLD_MISS_TTL?: string;
   /** "1" closes the master prefixes to everyone but FENCE_KEY holders and FENCE_ALLOW_IPS. Default off. */
   FENCE?: string;
   /** Worker secret: the value callers send in `x-sl-master-key`. */
@@ -94,7 +93,7 @@ export interface Env {
 
 type Fetcher = (input: Request | string | URL, init?: RequestInit) => Promise<Response>;
 /** `fetch` is the Workers global: called with the incoming Request, it reaches R2's own domain (the zone's origin). */
-export interface Deps { fetch: Fetcher; cache: CacheLike; now: () => Date }
+export interface Deps { fetch: Fetcher; cache: CacheLike }
 
 /** Prefixes that hold full-size masters (#1464, #1613 Q1). `pages/` holds them only as `…-full.<ext>`. */
 export const MASTER_PREFIXES = ['archived/', 'archive/', 'books/', 'uploads/', 'deepzoom/'] as const;
@@ -106,8 +105,9 @@ export const FENCE_MESSAGE =
   'Read this book at https://sourcelibrary.org/ (high-resolution, watermarked page images are there for signed-in readers).\n' +
   'For bulk or research access, write to us: https://sourcelibrary.org/contact\n';
 export const DEFAULT_CACHE_CONTROL = 'public, max-age=86400'; // what R2 objects under archived/ carry today
-const EMPTY_SHA256 = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855';
-const PASS_FROM_E2 = ['content-type', 'cache-control', 'etag', 'last-modified', 'content-length', 'content-range', 'accept-ranges'];
+/** The header the relay checks. scripts/workers/master-relay.mjs reads the same name. */
+export const COLD_KEY_HEADER = 'x-sl-cold-key';
+const PASS_FROM_COLD = ['x-sl-box', 'content-type', 'cache-control', 'etag', 'last-modified', 'content-length', 'content-range', 'accept-ranges'];
 
 /** The master prefix `key` sits under (`pages/` for a `-full` key), or null. */
 export function masterPrefixOf(key: string): string | null {
@@ -207,9 +207,31 @@ export function ipAllowed(ip: string, entries: string | undefined): boolean {
 
 /** May this request read the master `key`? Pure: the switch, the prefix list, the header, the address. */
 export function fenceVerdict(request: Request, env: Env, key: string): FenceVerdict {
+  return verdictFor(request, env, masterPrefixOf(key));
+}
+
+/**
+ * The master prefix a path sits under even when it is NOT a readable key (#1693 L1): a `%` sequence that does
+ * not decode, a trailing `/`, a `..` segment, the bare prefix. Compared without case, on the decoded path when it
+ * decodes, the raw path, and the path decoded byte by byte. The prefix must be followed by `/` or end the path,
+ * so a sibling such as `bookshelf/` or `archives/` is not caught (it is no master prefix). `pages/` is left out:
+ * it is not routed, and only its `-full` keys are masters.
+ */
+export function unreadableMasterPrefix(url: URL): string | null {
+  const raw = url.pathname.slice(1);
+  let path = raw;
+  try { path = decodeURIComponent(raw); } catch { /* keep the raw form */ }
+  // Byte by byte as well, so one bad sequence later in the path cannot hide an encoded prefix (`/%61rchived/x/%ZZ`).
+  const bytewise = raw.replace(/%([0-9a-f]{2})/gi, (_, h: string) => String.fromCharCode(parseInt(h, 16)));
+  for (const form of [path.toLowerCase(), raw.toLowerCase(), bytewise.toLowerCase()]) {
+    for (const p of MASTER_PREFIXES) if (form.startsWith(p) || form === p.slice(0, -1)) return p;
+  }
+  return null;
+}
+
+function verdictFor(request: Request, env: Env, prefix: string | null): FenceVerdict {
   if (env.FENCE !== '1') return 'off';
   if (!env.FENCE_KEY) return 'off-no-key';
-  const prefix = masterPrefixOf(key);
   const { covered } = fencedPrefixes(env.FENCE_PREFIXES);
   if (!prefix || !covered.includes(prefix)) return 'open-prefix';
   const sent = request.headers.get(MASTER_KEY_HEADER);
@@ -219,57 +241,15 @@ export function fenceVerdict(request: Request, env: Env, key: string): FenceVerd
   return 'denied';
 }
 
-// ── SigV4 (header auth) with WebCrypto ───────────────────────────────────────
 const enc = new TextEncoder();
-const hex = (buf: ArrayBuffer) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
-async function hmac(key: ArrayBuffer | Uint8Array<ArrayBuffer>, data: string): Promise<ArrayBuffer> {
-  const k = await crypto.subtle.importKey('raw', key, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-  return crypto.subtle.sign('HMAC', k, enc.encode(data));
-}
-/** RFC 3986 encoding of one path segment, as S3 canonical URIs require. */
-export const encodeSegment = (s: string) =>
-  encodeURIComponent(s).replace(/[!'()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
 
-export interface SignInput {
-  method: string;
-  url: URL;
-  /** Extra headers to send AND sign (lower-case names), e.g. { range: 'bytes=0-9' }. */
-  headers?: Record<string, string>;
-  accessKeyId: string;
-  secretAccessKey: string;
-  region: string;
-  now: Date;
-}
-
-/** Headers for a body-less S3 request signed with AWS Signature Version 4. */
-export async function signS3(input: SignInput): Promise<Record<string, string>> {
-  const amzDate = input.now.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-  const day = amzDate.slice(0, 8);
-  const all: Record<string, string> = {
-    ...(input.headers ?? {}),
-    host: input.url.host,
-    'x-amz-content-sha256': EMPTY_SHA256,
-    'x-amz-date': amzDate,
-  };
-  const names = Object.keys(all).sort();
-  const canonicalHeaders = names.map((n) => `${n}:${all[n].trim().replace(/\s+/g, ' ')}\n`).join('');
-  const signedHeaders = names.join(';');
-  const query = [...input.url.searchParams.entries()]
-    .map(([k, v]) => `${encodeSegment(k)}=${encodeSegment(v)}`).sort().join('&');
-  const canonicalRequest = [input.method, input.url.pathname, query, canonicalHeaders, signedHeaders, EMPTY_SHA256].join('\n');
-  const scope = `${day}/${input.region}/s3/aws4_request`;
-  const toSign = ['AWS4-HMAC-SHA256', amzDate, scope, hex(await crypto.subtle.digest('SHA-256', enc.encode(canonicalRequest)))].join('\n');
-  let k = await hmac(enc.encode(`AWS4${input.secretAccessKey}`), day);
-  for (const part of [input.region, 's3', 'aws4_request']) k = await hmac(k, part);
-  const signature = hex(await hmac(k, toSign));
-  const { host: _host, ...sent } = all; // fetch sets Host itself
-  return { ...sent, authorization: `AWS4-HMAC-SHA256 Credential=${input.accessKeyId}/${scope}, SignedHeaders=${signedHeaders}, Signature=${signature}` };
-}
-
-/** Path-style URL of `key` in the e2 bucket, each segment encoded once. */
-export function e2Url(env: Env, key: string): URL {
-  const base = (env.E2_ENDPOINT ?? '').replace(/\/+$/, '');
-  return new URL(`${base}/${encodeSegment(env.E2_BUCKET ?? '')}/${key.split('/').map(encodeSegment).join('/')}`);
+/** `COLD_URL/<key>`, each key segment encoded once. Null for a URL that is not https. */
+export function coldUrl(env: Env, key: string): URL | null {
+  let base: URL;
+  try { base = new URL((env.COLD_URL ?? '').replace(/\/+$/, '')); } catch { return null; }
+  if (base.protocol !== 'https:') return null;
+  const seg = (x: string) => encodeURIComponent(x).replace(/[!'()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
+  return new URL(`${base.href.replace(/\/+$/, '')}/${key.split('/').map(seg).join('/')}`);
 }
 
 // ── responses ────────────────────────────────────────────────────────────────
@@ -277,67 +257,72 @@ function plain(status: number, text: string, store: string): Response {
   return new Response(text, { status, headers: { 'content-type': 'text/plain', 'cache-control': 'no-store', 'x-sl-store': store } });
 }
 
-/** The cache entry for an e2 copy: origin + path only, so `?n=<counter>` cannot mint a new entry per request. */
-export function e2CacheUrl(request: Request): string {
+/**
+ * The cache entry for a Storage Box copy: a path of its own, never the reader's URL, and no query, so
+ * `?n=<counter>` cannot mint a new entry per request. NOT the reader's URL (stage-1 canary, 2026-12-08): the
+ * Worker's own fetch(request) to R2's domain goes through the zone cache under that URL, so R2's 404 (cached for
+ * a week) sat at the same key and was served as a "box-cache" copy, hiding the relay's real one.
+ */
+export function coldCacheUrl(request: Request): string {
   const u = new URL(request.url);
-  return `${u.origin}${u.pathname}`;
+  return `${u.origin}/.sl-cold-copy${u.pathname}`;
 }
-/** Where an e2 "no such key" is remembered: a path no reader can request (the leading `/.` never reaches a key). */
-export function e2MissUrl(request: Request): string {
+/** Set on every copy this Worker stores from the relay; a cached answer without it is not ours. */
+const COPY_MARK = 'x-sl-cold-copy';
+/** Where a relay "no such key" is remembered: a path no reader can request (the leading `/.` never reaches a key). */
+export function coldMissUrl(request: Request): string {
   const u = new URL(request.url);
-  return `${u.origin}/.sl-e2-miss${u.pathname}`;
+  return `${u.origin}/.sl-cold-miss${u.pathname}`;
 }
-const MISS_MARK = 'x-sl-e2-miss';
+const MISS_MARK = 'x-sl-cold-miss';
 
-/** `notFound` is R2's own 404, answered as it came when e2 has no copy either. */
-async function fromE2(request: Request, env: Env, ctx: Ctx, deps: Deps, key: string, notFound: Response): Promise<Response> {
-  const extra: Record<string, string> = {};
+/** `notFound` is R2's own 404, answered as it came when the Storage Box has no copy either. */
+async function fromCold(request: Request, env: Env, ctx: Ctx, deps: Deps, url: URL, notFound: Response): Promise<Response> {
+  const ask: Record<string, string> = { [COLD_KEY_HEADER]: env.COLD_KEY! };
   const range = request.headers.get('range');
-  if (range) extra.range = range;
+  if (range) ask.range = range;
   const inm = request.headers.get('if-none-match');
-  if (inm) extra['if-none-match'] = inm;
-  const url = e2Url(env, key);
+  if (inm) ask['if-none-match'] = inm;
   let upstream: Response;
   // The timer guards the wait for HEADERS only. An AbortSignal stays tied to the body stream, so a signal that
   // fired later would cut a large master off mid-body after its 200 and Content-Length had gone out.
   const abort = new AbortController();
-  const timeout = Number(env.E2_TIMEOUT_MS) > 0 ? Number(env.E2_TIMEOUT_MS) : 10_000;
+  const timeout = Number(env.COLD_TIMEOUT_MS) > 0 ? Number(env.COLD_TIMEOUT_MS) : 10_000;
   const timer = setTimeout(() => abort.abort(), timeout);
   try {
-    const headers = await signS3({
-      method: request.method, url, headers: extra, now: deps.now(), region: env.E2_REGION || 'us-east-1',
-      accessKeyId: env.E2_ACCESS_KEY_ID!, secretAccessKey: env.E2_SECRET_ACCESS_KEY!,
-    });
-    upstream = await deps.fetch(url, { method: request.method, headers, signal: abort.signal });
+    upstream = await deps.fetch(url, { method: request.method, headers: ask, signal: abort.signal, redirect: 'manual' });
   } catch {
-    return plain(502, 'cold store unreachable', 'e2-error');
+    return plain(502, 'cold store unreachable', 'box-error');
   } finally {
     clearTimeout(timer);
   }
   if (upstream.status === 404) {
-    const ttl = env.E2_MISS_TTL === undefined || env.E2_MISS_TTL === '' ? 300 : Number(env.E2_MISS_TTL);
+    const ttl = env.COLD_MISS_TTL === undefined || env.COLD_MISS_TTL === '' ? 300 : Number(env.COLD_MISS_TTL);
     if (ttl > 0) {
       const mark = new Response(null, { status: 404, headers: { 'cache-control': `max-age=${Math.floor(ttl)}`, [MISS_MARK]: '1' } });
-      ctx.waitUntil(deps.cache.put(new Request(e2MissUrl(request)), mark).catch(() => {}));
+      ctx.waitUntil(deps.cache.put(new Request(coldMissUrl(request)), mark).catch(() => {}));
     }
     return labelled(notFound, 'none');
   }
   if (![200, 206, 304].includes(upstream.status)) {
-    // 403 (bad key, clock skew), 5xx, anything unexpected. Never pass e2's XML error body on.
-    return plain(502, `cold store answered ${upstream.status}`, 'e2-error');
+    // 403 (wrong key), 3xx, 5xx, anything unexpected. Never pass the relay's error body on.
+    return plain(502, `cold store answered ${upstream.status}`, 'box-error');
   }
   const headers = new Headers();
-  for (const name of PASS_FROM_E2) {
+  for (const name of PASS_FROM_COLD) {
     const v = upstream.headers.get(name);
     if (v) headers.set(name, v);
   }
   if (!headers.has('cache-control')) headers.set('cache-control', DEFAULT_CACHE_CONTROL);
   if (!headers.has('accept-ranges')) headers.set('accept-ranges', 'bytes');
-  headers.set('x-sl-store', 'e2');
+  headers.set('x-sl-store', 'box');
   const response = new Response(request.method === 'HEAD' || upstream.status === 304 ? null : upstream.body, { status: upstream.status, headers });
   // Only a complete body can be stored; Cloudflare then answers ranges from it.
   if (request.method === 'GET' && upstream.status === 200) {
-    ctx.waitUntil(deps.cache.put(new Request(e2CacheUrl(request)), response.clone()).catch(() => {}));
+    const copy = response.clone();
+    const stored = new Response(copy.body, copy);
+    stored.headers.set(COPY_MARK, '1');
+    ctx.waitUntil(deps.cache.put(new Request(coldCacheUrl(request)), stored).catch(() => {}));
   }
   return response;
 }
@@ -345,24 +330,35 @@ async function fromE2(request: Request, env: Env, ctx: Ctx, deps: Deps, key: str
 export async function handle(request: Request, env: Env, ctx: Ctx, deps: Deps): Promise<Response> {
   const url = new URL(request.url);
   const key = keyFor(url);
-  if (!key) return deps.fetch(request); // not ours: let the origin answer as it does today
+  const reads = request.method === 'GET' || request.method === 'HEAD';
+  if (!key) {
+    // Under a master prefix but not a key the Worker can read (#1693 L1). No such form returns bytes from R2
+    // today (it answers 404), but the fence must not rest on that: with the fence on, refuse it unasked.
+    const prefix = reads ? unreadableMasterPrefix(url) : null;
+    if (prefix && verdictFor(request, env, prefix) === 'denied') return denied();
+    return deps.fetch(toOrigin(request)); // not ours: let the origin answer as it does today
+  }
   // Only GET and HEAD read an object. OPTIONS (the bucket's CORS preflight) and writes go to R2's domain as
   // they always have: it answers preflights from its CORS policy and refuses writes (401).
-  if (request.method !== 'GET' && request.method !== 'HEAD') return deps.fetch(request);
+  if (!reads) return deps.fetch(toOrigin(request));
   const fence = fenceVerdict(request, env, key);
   // A FENCE_PREFIXES entry the Worker did not understand is said on every master answer, so the probe sees it.
   const bad = env.FENCE === '1' ? fencedPrefixes(env.FENCE_PREFIXES).bad : [];
   let out: Response;
   if (fence === 'denied') {
-    out = new Response(FENCE_MESSAGE, {
-      status: 403,
-      headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'x-sl-store': 'none', 'x-sl-fence': 'denied' },
-    });
+    out = denied();
   } else {
     out = withFence(await serveMaster(request, env, ctx, deps, key), fence);
   }
   if (bad.length) out.headers.set('x-sl-fence-config', `unknown-prefix ${bad.join(',')}; covering all`);
   return out;
+}
+
+function denied(): Response {
+  return new Response(FENCE_MESSAGE, {
+    status: 403,
+    headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', 'x-sl-store': 'none', 'x-sl-fence': 'denied' },
+  });
 }
 
 /** Label the answer, and keep a fenced master out of shared caches. */
@@ -376,7 +372,8 @@ function withFence(res: Response, fence: FenceVerdict): Response {
   return out;
 }
 
-/** The request R2's domain sees: the reader's own, minus our fence key (R2 ignores it; it need not travel). */
+/** Every request the Worker forwards, on any path and any method, minus our fence key (#1693 L2): R2 ignores
+ *  it, and a secret should travel no further than the Worker that checks it. */
 function toOrigin(request: Request): Request {
   if (!request.headers.has(MASTER_KEY_HEADER)) return request;
   const r = new Request(request);
@@ -400,36 +397,38 @@ async function serveMaster(request: Request, env: Env, ctx: Ctx, deps: Deps, key
     return plain(502, 'image store unreachable', 'r2-error');
   }
   if (fromR2.status !== 404) return labelled(fromR2, 'r2');
-  if (env.E2_FALLBACK !== '1') return labelled(fromR2, 'none');
-  if (!env.E2_ENDPOINT || !env.E2_BUCKET || !env.E2_ACCESS_KEY_ID || !env.E2_SECRET_ACCESS_KEY) {
+  if (env.COLD_FALLBACK !== '1') return labelled(fromR2, 'none');
+  const url = env.COLD_KEY ? coldUrl(env, key) : null;
+  if (!url) {
     const out = labelled(fromR2, 'none'); // switched on but not filled in: R2-only, as if the switch were off
-    out.headers.set('x-sl-e2', 'unconfigured');
+    out.headers.set('x-sl-cold', 'unconfigured');
     return out;
   }
 
   if (request.method === 'GET') {
     // The reader's Range travels with the lookup: Cloudflare's cache answers a range from a stored full body.
     const range = request.headers.get('range');
-    const lookup = new Request(e2CacheUrl(request), range ? { headers: { range } } : undefined);
+    const lookup = new Request(coldCacheUrl(request), range ? { headers: { range } } : undefined);
     const cached = await deps.cache.match(lookup).catch(() => undefined);
-    if (cached) {
+    if (cached && (cached.status === 200 || cached.status === 206) && cached.headers.get(COPY_MARK) === '1') {
       const r = new Response(cached.body, cached);
-      r.headers.set('x-sl-store', 'e2-cache');
+      r.headers.set('x-sl-store', 'box-cache');
+      r.headers.delete(COPY_MARK);
       return r;
     }
   }
-  const miss = await deps.cache.match(new Request(e2MissUrl(request))).catch(() => undefined);
+  const miss = await deps.cache.match(new Request(coldMissUrl(request))).catch(() => undefined);
   if (miss && miss.headers.get(MISS_MARK) === '1') {
     const out = labelled(fromR2, 'none');
-    out.headers.set('x-sl-e2', 'miss-cached');
+    out.headers.set('x-sl-cold', 'miss-cached');
     return out;
   }
-  return fromE2(request, env, ctx, deps, key, fromR2);
+  return fromCold(request, env, ctx, deps, url, fromR2);
 }
 
 export default {
   fetch(request: Request, env: Env, ctx: Ctx): Promise<Response> {
     const cache = (caches as unknown as { default: CacheLike }).default;
-    return handle(request, env, ctx, { fetch: (i, init) => fetch(i as Request, init), cache, now: () => new Date() });
+    return handle(request, env, ctx, { fetch: (i, init) => fetch(i as Request, init), cache });
   },
 };

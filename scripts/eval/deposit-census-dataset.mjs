@@ -25,7 +25,7 @@ const SANDBOX = process.env.ZENODO_SANDBOX === 'true';
 const ZENODO_API = SANDBOX ? 'https://sandbox.zenodo.org/api' : 'https://zenodo.org/api';
 const ZENODO_URL = SANDBOX ? 'https://sandbox.zenodo.org' : 'https://zenodo.org';
 // Zenodo's firewall answers Node's default User-Agent with 403; same string as deposit-ft-dataset.mjs.
-const ZENODO_USER_AGENT = 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org)';
+const ZENODO_USER_AGENT = 'SourceLibrary/1.0 (+https://sourcelibrary.org)';
 
 const args = process.argv.slice(2);
 const getArg = (f) => { const i = args.indexOf(f); return i >= 0 ? args[i + 1] : null; };

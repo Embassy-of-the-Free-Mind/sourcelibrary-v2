@@ -8,12 +8,12 @@ import { auth } from '@/lib/auth';
 import { isBookReadable } from '@/lib/book-access';
 import { isInnerCircle } from '@/lib/auth-helpers';
 import { classifyImageAccess, hasPurchased, type ImageAccess } from '@/lib/purchases';
-import { checkAndRecordDownload } from '@/lib/download-cap';
+import { checkAndRecordDownload, downloadRefusalMessage } from '@/lib/download-cap';
 import { ANON_EMBED_DAILY_BOOK_CAP } from '@/lib/partner-embed-download';
 import { anonymousDownloadCapKey, ANON_EMBED_LIMIT_MESSAGE, isPartnerEmbedDownload } from '@/lib/partner-embed-download-server';
 import { stripEditorialWrappers } from '@/lib/strip-editorial-wrappers';
 import { markForExport } from '@/lib/provenance';
-import { generateCitations, type Citation } from '@/lib/citation';
+import { generateCitations, translationWrittenAt, type Citation } from '@/lib/citation';
 import { getRequestBaseUrl } from '@/lib/shortlinks';
 import { resolveImprintPlace } from '@/lib/imprint';
 import { pageExportImageUrl, fetchFacsimilePdfImage, missingImageNote } from '@/lib/export-page-images';
@@ -155,12 +155,12 @@ function buildReadme(opts: {
       ? 'Translation: not yet produced.'
       : trCorpus
         ? `Translation: ${info.corpusTranslation(trCorpus.name)}`
-        // No model means not ours to call AI (e.g. Sefaria's own English, `source: 'manual'`).
+        // No model means not ours (e.g. Sefaria's own English, `source: 'manual'`).
         : !page.translation.model
           ? 'Translation: included.'
           : page.translation.edited_by || page.translation.edited_at
-          ? `Translation: ${datedProvenanceLabel(info.machineTranslationEdited, textProducedAt(page, 'translation'), info)}`
-          : `Translation: ${datedProvenanceLabel(info.machineTranslation, textProducedAt(page, 'translation'), info)}`
+          ? `Translation: ${datedProvenanceLabel(info.ourTranslationEdited, textProducedAt(page, 'translation'), info)}`
+          : `Translation: ${datedProvenanceLabel(info.ourTranslation, textProducedAt(page, 'translation'), info)}`
   );
   lines.push('');
 
@@ -245,7 +245,7 @@ export async function GET(request: NextRequest, { params }: RouteContext) {
       if (!cap.allowed) {
         return NextResponse.json(
           {
-            error: 'Daily download limit reached (20 books/24h). For bulk or programmatic access, see https://sourcelibrary.org/licensing',
+            error: cap.message ?? downloadRefusalMessage('daily'),
             limit_reached: true,
           },
           { status: 429 },
@@ -265,7 +265,7 @@ export async function GET(request: NextRequest, { params }: RouteContext) {
       editions.find(e => e.id === book.current_edition_id) ||
       editions.find(e => e.status === 'published') ||
       null;
-    const citation = generateCitations(book, page.page_number, bookId, page.id, baseUrl, edition || undefined, undefined, page.printed_page, { transcription: printedEnglish });
+    const citation = generateCitations(book, page.page_number, bookId, page.id, baseUrl, edition || undefined, undefined, page.printed_page, { transcription: printedEnglish, translatedAt: translationWrittenAt(storedPage) });
 
     const bookTitle = book.display_title || book.title || 'untitled';
     const safeTitle = bookTitle

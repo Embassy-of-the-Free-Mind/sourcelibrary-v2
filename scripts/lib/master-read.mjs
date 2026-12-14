@@ -1,4 +1,4 @@
-// PRIOR ART: workers/archived-fallback (R2 then e2 for images.sourcelibrary.org/archived/*, NOT deployed; it serves
+// PRIOR ART: workers/archived-fallback (R2 then the Storage Box relay for images.sourcelibrary.org masters, NOT deployed; it serves
 //   browsers and cannot reach the Storage Box or answer S3-API readers). scripts/maintenance/copy-r2-to-storage-box.mjs
 //   (#1614) reaches the box over ssh to WRITE and hash, inside one script; its ssh()/run() are copied in shape here,
 //   not imported, because that file is a CLI with side effects at import. scripts/lib/erara-fetch.mjs fetchMindingErara
@@ -7,24 +7,27 @@
 /**
  * master-read — one way for our boxes to read a page-image master wherever it is (#1637, parent #1613).
  *
- * Order: R2 → the Storage Box (`sl-masters-1`) → IDrive e2. A store this box has no connection values for is
- * skipped and NAMED as skipped:
+ * Order: R2 → Storage Box `sl-masters-1` → Storage Box `sl-masters-2` (#1818). A store this box has no connection
+ * values for is skipped and NAMED as skipped:
  *   R2       R2_ACCOUNT_ID / R2_ACCESS_KEY_ID / R2_SECRET_ACCESS_KEY / R2_BUCKET_NAME from process.env
- *   box      /root/.storage-box-masters.env (STORAGE_BOX_MASTERS_USER, _HOST); ssh port 23 with the box's key.
- *            On 2026-12-03 only `main` has this file.
- *   e2       /root/.config/idrive-e2.env (AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, E2_ENDPOINT, E2_BUCKET[, E2_REGION]).
- *            On 2026-12-03 only `main` has this file.
- * The box host and user are scrubbed from every message (this repo is mirrored publicly).
+ *   boxes    the job boxes (gex45, l7a, cloudlayer): /root/.storage-box-masters-ro.env, a READ-ONLY sub-account per
+ *            box whose home is the box's `r2/` (STORAGE_BOX_RO_KEY_FILE, STORAGE_BOX_RO_1_USER/_HOST,
+ *            STORAGE_BOX_RO_2_USER/_HOST; #1637, Derek 2026-12-08). It wins when present.
+ *            Otherwise main's copy accounts: /root/.storage-box-masters.env and /root/.storage-box-masters-2.env
+ *            (STORAGE_BOX_MASTERS_USER, _HOST; ssh port 23 with the box's key).
+ *   e2       NOT a store. IDrive e2 was cancelled on 2026-12-04 (#1832); it is not loaded, asked or accepted in a
+ *            marker (moved-masters.mjs STORES).
+ * The box hosts and users are scrubbed from every message (this repo is mirrored publicly).
  *
  *   readMaster(key)            → { bytes, store, contentType, tried }   or throws MasterUnreadableError
- *   fetchPageImage(url, init)  → fetchMindingErara(url, init); on a 404 (or the Worker's 502 `x-sl-store: e2-error`)
- *                                for a master on images.sourcelibrary.org, the box then e2. A hit is a 200 Response with `x-sl-store`. A total miss is a 404
+ *   fetchPageImage(url, init)  → fetchMindingErara(url, init); on a 404 (or the Worker's 502 `x-sl-store: box-error`)
+ *                                for a master on images.sourcelibrary.org, the Storage Boxes. A hit is a 200 Response with `x-sl-store`. A total miss is a 404
  *                                Response with `x-sl-store: none` (callers keep their 404 handling) AFTER the miss is
  *                                logged and counted.
  *
  * A MISS EVERYWHERE is an error naming the key and every store with what it answered. It is counted per box per UTC
  * day in <state dir>/days/YYYY-MM-DD.json (`node scripts/lib/master-read.mjs status`), and when the key's folder is
- * recorded as moved (moved-masters.mjs) AND R2, the Storage Box and e2 were each asked and each answered "absent", it
+ * recorded as moved (moved-masters.mjs) AND R2 and the Storage Box(es) it names were each asked and each answered "absent", it
  * PAGES (ntfy, high, once per key per day): that is data loss in progress, not a broken page. A moved key that some
  * store could not answer for (not configured on this box, an error, the deadline) or whose marker could not be read
  * is counted as `unreadable_unsure` and does not page (#1665 findings 1, 2). A never-moved key absent everywhere is today's broken page;
@@ -32,9 +35,8 @@
  * Served-from-fallback reads are counted too (`fallback.<store>`), so "how often did a box read off R2" has a number.
  *
  * MARKER FIRST (#1665 finding 3). After an R2 miss the only thing asked is the folder's moved-masters marker (one R2
- * GET per folder per process per 10 min). The Storage Box and e2 are asked ONLY when the marker says the folder was
- * moved; with no marker (every folder, as of 2026-12-03) a master 404 opens no Storage Box session and makes no e2
- * request. A marker that cannot be read asks no other store either: the read fails and says why.
+ * GET per folder per process per 10 min). The Storage Boxes are asked ONLY when the marker says the folder was
+ * moved; with no marker (every folder, as of 2026-12-03) a master 404 opens no Storage Box session. A marker that cannot be read asks no other store either: the read fails and says why.
  *
  * BOUNDED. Every store call has a timeout (S3 requests: connect 10 s, idle 30 s, and an abort per request; ssh:
  * ConnectTimeout 20 s and a kill at the time left), and the whole read honours a deadline: the caller's `signal`
@@ -47,8 +49,8 @@
  * store or the marker errored is not remembered (#1665 finding 2).
  *
  * Check on a box (no write anywhere): `node --env-file=/root/sourcelibrary/.env.production.local
- *   scripts/lib/master-read.mjs read <key> [--from box|e2] [--all-stores] [--box-root r2/_control] [--out <file>]`
- * (--all-stores, implied by --box-root, asks the box and e2 without consulting the marker: control keys have none.)
+ *   scripts/lib/master-read.mjs read <key> [--from r2|sl-masters-1|sl-masters-2] [--all-stores] [--box-root r2/_control] [--out <file>]`
+ * (--all-stores, implied by --box-root, asks the boxes without consulting the marker: control keys have none.)
  */
 import fs from 'node:fs';
 import os from 'node:os';
@@ -59,16 +61,22 @@ import { S3Client, GetObjectCommand, HeadObjectCommand, ListObjectsV2Command } f
 import { fetchMindingErara } from './erara-fetch.mjs';
 import { movedRecordForKey, unitOfKey, unitOfMarkerKey, MOVED_PREFIX } from './moved-masters.mjs';
 import { readEnvFile } from './object-copy-helpers.mjs';
-import { BOX_NAME, BOX_ROOT, boxPathFor, parseStatOutput } from './storage-box-copy-plan.mjs';
+import { BOX_NAME, BOX_ROOT, boxPathFor, parseStatOutput, parseStatMtimeOutput } from './storage-box-copy-plan.mjs';
 import { ntfyPost } from './ntfy-send.mjs';
 
 export const BOX_ENV_FILE = '/root/.storage-box-masters.env';
-export const E2_ENV_FILE = '/root/.config/idrive-e2.env';
-export const STORE_ORDER = ['r2', BOX_NAME, 'e2'];
+export const BOX2_ENV_FILE = '/root/.storage-box-masters-2.env';
+/** The read-only sub-accounts on the job boxes (#1637). Their home is the box's `r2/`. */
+export const RO_ENV_FILE = '/root/.storage-box-masters-ro.env';
+export const BOX2_NAME = 'sl-masters-2';
+export const STORE_ORDER = ['r2', BOX_NAME, BOX2_NAME];
+/** The slots asked after R2, in order, once a marker says the folder left R2. */
+const OTHER_SLOTS = ['box', 'box2'];
+const OTHERS = 'the Storage Boxes';
 export const ABSENT_TTL_MS = 10 * 60 * 1000;
-/** A whole readMaster when the caller passes no signal: R2, the marker, the box and e2 together. */
+/** A whole readMaster when the caller passes no signal: R2, the marker and the boxes together. */
 export const READ_DEADLINE_MS = 120_000;
-/** One S3 request (R2 or e2 GET, HEAD, LIST page), on top of the client's connect and idle timeouts. */
+/** One S3 request (R2 GET, HEAD, LIST page), on top of the client's connect and idle timeouts. */
 export const S3_REQUEST_MS = 60_000;
 /** The moved-masters marker GET: a few hundred bytes. */
 export const MARKER_TIMEOUT_MS = 15_000;
@@ -227,14 +235,20 @@ export function _boxConnectionsMax({ reset = false } = {}) { const m = boxHeldMa
  * injectable for tests and must resolve { code, stdout: Buffer, stderr }. One connection per process (above); each
  * call takes `{ signal }` and is killed when it fires or after BOX_TIMEOUT_MS.
  */
-export function boxStore({ user, host, root = BOX_ROOT, exec, retries = 2, backoffMs = 2000 } = {}) {
+export function boxStore({ user, host, root = BOX_ROOT, home = '', keyFile, name = BOX_NAME, exec, retries = 2, backoffMs = 2000 } = {}) {
+  // `home`: the box directory the account starts in. '' for the box's main account; 'r2' for a read-only
+  // sub-account whose home is r2/ (#1637). Paths sent to the box drop it; keys read back put it back.
+  if (home && home !== BOX_ROOT) throw new Error(`box home must be '' or ${BOX_ROOT}, got ${home}`);
+  const onBox = (p) => (home ? p.slice(home.length + 1) : p);
+  const fromBox = (p) => (home ? `${home}/${p}` : p);
   const scrub = (s) => {
     let t = String(s ?? '');
-    if (host) t = t.split(host).join(BOX_NAME);
+    if (host) t = t.split(host).join(name);
     if (user) t = t.split(user).join('<box-user>');
     return t;
   };
-  const run = exec ?? ((remote, o) => runCapture('ssh', ['-p', '23', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20',
+  const idArgs = keyFile ? ['-i', keyFile, '-o', 'IdentitiesOnly=yes'] : [];
+  const run = exec ?? ((remote, o) => runCapture('ssh', ['-p', '23', ...idArgs, '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=20',
     '-o', 'ServerAliveInterval=15', '-o', 'ServerAliveCountMax=4', `${user}@${host}`, remote], { maxBytes: MAX_MASTER_BYTES, scrub, ...o }));
   // One ssh call, bounded by `signal`; retried on exit 255 (ssh itself failed) while the signal has not fired.
   const call = (remote, signal, accept) => withBoxConnection(async () => {
@@ -248,12 +262,16 @@ export function boxStore({ user, host, root = BOX_ROOT, exec, retries = 2, backo
       throw new Error(`ssh exit ${r.code}: ${scrub(r.stderr).slice(0, 160)}`);
     }
   }, signal);
+  const onlyMissing = (stderr) => {
+    const lines = String(stderr ?? '').split('\n').map((l) => l.trim()).filter(Boolean);
+    return lines.length > 0 && lines.every((l) => /No such file or directory/.test(l));
+  };
   const quoted = (p, what) => { if (p.includes("'")) throw new Error(`${what} cannot be quoted for the box shell`); return p; };
   return {
-    name: BOX_NAME,
+    name,
     scrub,
     get: (key, { signal } = {}) => {
-      const p = quoted(boxPathFor(key, root), `key ${key}`);
+      const p = quoted(onBox(boxPathFor(key, root)), `key ${key}`);
       return call(`cat '${p}'`, signal, (r) => {
         if (r.code === 0) {
           if (!r.stdout?.length) throw new Error('box returned 0 bytes');
@@ -272,7 +290,7 @@ export function boxStore({ user, host, root = BOX_ROOT, exec, retries = 2, backo
      * Deeper than MAX_LIST_DEPTH throws.
      */
     list: async (unit, { signal } = {}) => {
-      const top = quoted(boxPathFor(`${unit}x`, root).slice(0, -1), `folder ${unit}`);
+      const top = quoted(onBox(boxPathFor(`${unit}x`, root)).slice(0, -1), `folder ${unit}`);
       const out = [];
       const walk = async (dir, depth) => {
         if (depth > MAX_LIST_DEPTH) throw new Error(`box folder ${unit} is nested deeper than ${MAX_LIST_DEPTH} levels`);
@@ -282,15 +300,72 @@ export function boxStore({ user, host, root = BOX_ROOT, exec, retries = 2, backo
         const subdirs = [...seen.keys()].filter((p) => p.endsWith('/'));
         const isDir = new Set(subdirs.map((p) => p.slice(0, -1)));
         for (const [p, size] of seen) {
-          if (!p.endsWith('/') && !isDir.has(p) && p.startsWith(`${dir}`)) out.push({ key: p.slice(root.length + 1), size });
+          if (!p.endsWith('/') && !isDir.has(p) && p.startsWith(`${dir}`)) out.push({ key: fromBox(p).slice(root.length + 1), size });
         }
         for (const d of subdirs.sort()) await walk(quoted(d, `folder ${d}`), depth + 1);
       };
       await walk(top, 0);
       return out;
     },
+    /**
+     * list() for many folders at once, with each file's modification time (#2282): one `stat -c '%s|%Y|%n'` call
+     * covers a group of folders (`'<dir>'* '<dir>'*\/` per folder, the same globs list() sends), so a daily audit of
+     * ~20,000 folders makes hundreds of calls, not tens of thousands. Groups are cut at `maxFiles` expected files
+     * (`expect`: Map unit → count; the box's shell refuses an argument list near 14,000 names, GLOB_MAX_FILES) and
+     * `maxFolders` folders. Returns Map(unit → [{ key, size, mtime }]) (mtime in seconds); an absent folder is [].
+     * One connection, as every call here. An ssh failure throws (the audit reads that as "could not run").
+     */
+    listMany: async (units, { expect = new Map(), maxFiles = 5000, maxFolders = 40, signal } = {}) => {
+      const out = new Map(units.map((u) => [u, []]));
+      const tops = units.map((u) => ({ unit: u, dir: quoted(onBox(boxPathFor(`${u}x`, root)).slice(0, -1), `folder ${u}`) }));
+      const groups = [];
+      let g = [], n = 0;
+      for (const t of tops) {
+        const k = Math.max(1, Number(expect.get(t.unit)) || 1);
+        if (g.length && (n + k > maxFiles || g.length >= maxFolders)) { groups.push(g); g = []; n = 0; }
+        g.push(t); n += k;
+      }
+      if (g.length) groups.push(g);
+      // Every path the box prints starts with one of the folders asked for; index them by their unit's top folder
+      // (`<root>/<prefix>/<id>/`) so a 20,000-folder run is not a scan per file.
+      const byTop = new Map(tops.map((t) => [t.dir, t]));
+      const depths = [...new Set(tops.map((t) => t.dir.split('/').length - 1))];
+      const unitOfDir = (p) => {
+        const parts = p.split('/');
+        for (const k of depths) { const t = parts.length > k && byTop.get(`${parts.slice(0, k).join('/')}/`); if (t) return t; }
+        return undefined;
+      };
+      let level = groups;
+      for (let depth = 0; level.length; depth++) {
+        if (depth > MAX_LIST_DEPTH) throw new Error(`a box folder is nested deeper than ${MAX_LIST_DEPTH} levels`);
+        const next = [];
+        for (const grp of level) {
+          const globs = grp.map((t) => `'${t.dir}'* '${t.dir}'*/`).join(' ');
+          // A glob that matched nothing leaves a "No such file" line and exit 1: that folder is empty or absent. A call
+          // killed at the timeout or the size cap (code null / -1) is not an answer, whatever its stderr says. Any
+          // other complaint (a refused or over-long argument list, a permission error) is not an answer, so it throws,
+          // and the audit reads it as could-not-run, never as N folders gone empty (#2282 review).
+          const seen = await call(`stat -c '%s|%Y|%n' ${globs}`, signal, (r) => (r.code === 0 || (r.code === 1 && onlyMissing(r.stderr))
+            ? parseStatMtimeOutput(r.stdout?.toString()) : undefined));
+          const subdirs = [...seen.keys()].filter((p) => p.endsWith('/'));
+          const isDir = new Set(subdirs.map((p) => p.slice(0, -1)));
+          for (const [p, { size, mtime }] of seen) {
+            if (p.endsWith('/') || isDir.has(p)) continue;
+            const t = unitOfDir(p);
+            if (t) out.get(t.unit).push({ key: fromBox(p).slice(root.length + 1), size, mtime });
+          }
+          for (const d of subdirs.sort()) {
+            const t = unitOfDir(d);
+            if (t) next.push({ unit: t.unit, dir: quoted(d, `folder ${d}`) });
+          }
+        }
+        level = [];
+        for (let i = 0; i < next.length; i += maxFolders) level.push(next.slice(i, i + maxFolders));
+      }
+      return out;
+    },
     head: (key, { signal } = {}) => {
-      const p = quoted(boxPathFor(key, root), `key ${key}`);
+      const p = quoted(onBox(boxPathFor(key, root)), `key ${key}`);
       return call(`stat -c %s '${p}'`, signal, (r) => {
         const size = Number(String(r.stdout ?? '').trim());
         if (r.code === 0 && Number.isFinite(size) && size > 0) return { size };
@@ -306,7 +381,7 @@ export function boxStore({ user, host, root = BOX_ROOT, exec, retries = 2, backo
  * Which stores this box can reach. Never throws for a missing file: the store is then { name, skip: why }.
  * Files are read here and nowhere else; their values never reach a message.
  */
-export function loadStores({ env = process.env, boxEnvFile = BOX_ENV_FILE, e2EnvFile = E2_ENV_FILE, boxRoot = BOX_ROOT } = {}) {
+export function loadStores({ env = process.env, boxEnvFile = BOX_ENV_FILE, box2EnvFile = BOX2_ENV_FILE, roEnvFile = RO_ENV_FILE, boxRoot = BOX_ROOT } = {}) {
   boxPathFor('x', boxRoot); // r2, or a control root under it: a throw before any connection
 
   const out = {};
@@ -318,19 +393,22 @@ export function loadStores({ env = process.env, boxEnvFile = BOX_ENV_FILE, e2Env
     }), env.R2_BUCKET_NAME);
   } else out.r2 = { name: 'r2', skip: 'not configured on this box (R2_* not in env)' };
 
-  const box = fs.existsSync(boxEnvFile) ? readEnvFile(boxEnvFile) : null;
-  if (box?.STORAGE_BOX_MASTERS_USER && box?.STORAGE_BOX_MASTERS_HOST) {
-    out.box = boxStore({ user: box.STORAGE_BOX_MASTERS_USER, host: box.STORAGE_BOX_MASTERS_HOST, root: boxRoot });
-  } else out.box = { name: BOX_NAME, skip: `not configured on this box (${box ? `${boxEnvFile} lacks USER/HOST` : `no ${boxEnvFile}`})` };
-
-  const e2 = fs.existsSync(e2EnvFile) ? readEnvFile(e2EnvFile) : null;
-  if (e2?.AWS_ACCESS_KEY_ID && e2?.AWS_SECRET_ACCESS_KEY && e2?.E2_ENDPOINT && e2?.E2_BUCKET) {
-    out.e2 = s3Store('e2', new S3Client({
-      region: e2.E2_REGION || 'us-east-1', endpoint: e2.E2_ENDPOINT, forcePathStyle: true,
-      credentials: { accessKeyId: e2.AWS_ACCESS_KEY_ID, secretAccessKey: e2.AWS_SECRET_ACCESS_KEY },
-      requestHandler: S3_HANDLER,
-    }), e2.E2_BUCKET);
-  } else out.e2 = { name: 'e2', skip: `not configured on this box (${e2 ? `${e2EnvFile} lacks a value` : `no ${e2EnvFile}`})` };
+  // The read-only sub-accounts (job boxes) win; main falls back to its copy accounts' files.
+  const ro = fs.existsSync(roEnvFile) ? readEnvFile(roEnvFile) : null;
+  const boxFrom = (slot, n, name, file) => {
+    if (ro) {
+      const user = ro[`STORAGE_BOX_RO_${n}_USER`], host = ro[`STORAGE_BOX_RO_${n}_HOST`], keyFile = ro.STORAGE_BOX_RO_KEY_FILE;
+      if (user && host && keyFile) return boxStore({ name, user, host, keyFile, home: BOX_ROOT, root: boxRoot });
+      return { name, skip: `not configured on this box (${roEnvFile} lacks STORAGE_BOX_RO_${n}_USER/_HOST or STORAGE_BOX_RO_KEY_FILE)` };
+    }
+    const b = fs.existsSync(file) ? readEnvFile(file) : null;
+    if (b?.STORAGE_BOX_MASTERS_USER && b?.STORAGE_BOX_MASTERS_HOST) {
+      return boxStore({ name, user: b.STORAGE_BOX_MASTERS_USER, host: b.STORAGE_BOX_MASTERS_HOST, root: boxRoot });
+    }
+    return { name, skip: `not configured on this box (${b ? `${file} lacks USER/HOST` : `no ${file} (and no ${roEnvFile})`})` };
+  };
+  out.box = boxFrom('box', 1, BOX_NAME, boxEnvFile);
+  out.box2 = boxFrom('box2', 2, BOX2_NAME, box2EnvFile);
   return out;
 }
 
@@ -390,12 +468,12 @@ const absentUntil = new Map();
 
 /**
  * Read `key` from the first store that has it: R2; then, only when its folder's marker says it was moved off R2, the
- * Storage Box and e2 (#1665 finding 3).
+ * Storage Boxes (#1665 finding 3).
  * @param {string} key  an R2 key (validated as a plain key; any prefix may be read, only master folders can be moved)
  * @param {{ stores?: object, skipR2?: string, from?: string, allStores?: boolean, signal?: AbortSignal,
  *           deadlineMs?: number, now?: number, dir?: string, notify?: Function }} [opts]
  *   skipR2: why R2 was not asked (the caller just had its 404); from: ask only this store (checks); allStores: ask the
- *   box and e2 without the marker (live checks with control keys, which have none); signal: the caller's deadline;
+ *   boxes without the marker (live checks with control keys, which have none); signal: the caller's deadline;
  *   its abort reason is thrown, as fetch() does. deadlineMs: this read's own deadline (READ_DEADLINE_MS).
  */
 export async function readMaster(key, opts = {}) {
@@ -439,18 +517,18 @@ export async function readMaster(key, opts = {}) {
     else { const got = await ask('r2'); if (got) return got; }
   }
 
-  // The marker decides whether the box and e2 are asked at all. --from and allStores (named checks) skip it.
+  // The marker decides whether the boxes are asked at all. --from and allStores (named checks) skip it.
   let moved = null;
   let others = !!(opts.from || opts.allStores);
   if (!others) {
     const r2 = stores.r2;
     if (!unitOfKey(key)) {
-      tried.push({ store: 'moved-masters', outcome: `not a movable folder: ${BOX_NAME} and e2 not asked` });
+      tried.push({ store: 'moved-masters', outcome: `not a movable folder: ${OTHERS} not asked` });
     } else if (!r2 || r2.skip || !r2.send) {
-      tried.push({ store: 'moved-masters', outcome: `unknown (no R2 connection): ${BOX_NAME} and e2 not asked` });
+      tried.push({ store: 'moved-masters', outcome: `unknown (no R2 connection): ${OTHERS} not asked` });
     } else if (deadline.aborted) {
       heard.marker = 'error';
-      tried.push({ store: 'moved-masters', outcome: `not asked: the read deadline passed; ${BOX_NAME} and e2 not asked` });
+      tried.push({ store: 'moved-masters', outcome: `not asked: the read deadline passed; ${OTHERS} not asked` });
     } else {
       const markerSignal = boundSignal(deadline, MARKER_TIMEOUT_MS);
       try {
@@ -462,14 +540,16 @@ export async function readMaster(key, opts = {}) {
         // opens a Storage Box connection.
         heard.marker = 'error';
         moved = { unit: unitOfKey(key) ?? key, moved_at: 'unknown', stores: {}, error: e.message };
-        tried.push({ store: 'moved-masters', outcome: `error: ${String(e.message).slice(0, 160)}; ${BOX_NAME} and e2 not asked` });
+        tried.push({ store: 'moved-masters', outcome: `error: ${String(e.message).slice(0, 160)}; ${OTHERS} not asked` });
       }
       if (moved && !moved.error) others = true;
-      else if (!moved) tried.push({ store: 'moved-masters', outcome: `folder not recorded as moved: ${BOX_NAME} and e2 not asked` });
+      else if (!moved) tried.push({ store: 'moved-masters', outcome: `folder not recorded as moved: ${OTHERS} not asked` });
     }
   }
   if (others) {
-    for (const slot of ['box', 'e2']) {
+    for (const slot of OTHER_SLOTS) {
+      // A slot the stores object does not have is not a store here.
+      if (!stores[slot]) continue;
       if (!want(slot)) continue;
       const got = await ask(slot);
       if (got) return got;
@@ -477,15 +557,25 @@ export async function readMaster(key, opts = {}) {
   }
 
   const err = new MasterUnreadableError(key, tried, moved);
-  // Sure only when R2, the box and e2 were each asked and each answered absent (#1665 finding 1). A moved master
-  // that a store could not be asked for (not configured on this box, an error, the deadline) is counted, not paged.
-  err.unsure = !!moved && !['r2', 'box', 'e2'].every((slot) => heard[slot] === 'absent');
+  // Sure only when R2 and every store the marker names as holding the folder were each asked and each answered
+  // absent (#1665 finding 1; a folder leaves R2 with ONE checked Storage Box copy, #1832). A moved master that such a
+  // store could not be asked for (not configured on this box, an error, the deadline) is counted, not paged.
+  err.unsure = !!moved && !sureAbsent(moved, heard, stores);
   if (!opts.from) {
     // Remembered only when nothing errored: a transient R2 or marker error is asked again next time (#1665 finding 2).
     if (!Object.values(heard).includes('error')) absentUntil.set(key, { until: now + ABSENT_TTL_MS, err });
     await recordUnreadable(err, { dir: opts.dir, now, notify: opts.notify });
   }
   throw err;
+}
+
+/** R2 and every store the marker names (by store name) answered 'absent'. A marker naming no store is never sure. */
+function sureAbsent(moved, heard, stores) {
+  if (heard.r2 !== 'absent') return false;
+  const named = Object.keys(moved?.stores ?? {});
+  if (!named.length) return false;
+  const slotOf = (n) => OTHER_SLOTS.find((s) => (stores[s]?.name ?? s) === n || s === n);
+  return named.every((n) => { const slot = slotOf(n); return !!slot && heard[slot] === 'absent'; });
 }
 
 export function contentTypeOf(key) {
@@ -495,14 +585,14 @@ export function contentTypeOf(key) {
 
 /**
  * fetch() for a page image, as fetchMindingErara does, plus: a 404 for a master on our public image host is asked
- * of the Storage Box then e2. Every other answer, host or method is returned untouched.
+ * of the Storage Boxes. Every other answer, host or method is returned untouched.
  */
 export async function fetchPageImage(url, init = {}, opts = {}) {
   const res = await fetchMindingErara(url, init, opts);
-  // A 404, or the archived-fallback Worker's 502 `x-sl-store: e2-error` (R2 missed and the Worker could not ask e2:
-  // not configured, slow, down, or refused). Both mean R2 does not hold the master, so the box's own route to the
-  // Storage Box and e2 is asked (#1665, from the Worker review). Any other 5xx is returned untouched.
-  const workerE2Error = res.status === 502 && res.headers.get('x-sl-store') === 'e2-error';
+  // A 404, or the archived-fallback Worker's 502 `x-sl-store: box-error` (R2 missed and the Worker could not ask its
+  // Storage Box relay: slow, down, or refused; `e2-error` is the label of the Worker before #1613 step 3). Both mean R2
+  // does not hold the master, so the box's own route to the Storage Boxes is asked (#1665). Other 5xx: untouched.
+  const workerE2Error = res.status === 502 && ['box-error', 'e2-error'].includes(res.headers.get('x-sl-store'));
   if (res.status !== 404 && !workerE2Error) return res;
   const method = (init.method ?? 'GET').toUpperCase();
   const key = method === 'GET' ? masterKeyOfUrl(url) : null;
@@ -510,7 +600,7 @@ export async function fetchPageImage(url, init = {}, opts = {}) {
   try {
     // The caller's deadline (init.signal) bounds the fallback too (#1665 finding 3).
     const got = await readMaster(key, { ...opts, signal: init.signal ?? opts.signal,
-      skipR2: workerE2Error ? 'absent (502 e2-error from the public host: R2 missed)' : 'absent (404 from the public host)' });
+      skipR2: workerE2Error ? `absent (502 ${res.headers.get('x-sl-store')} from the public host: R2 missed)` : 'absent (404 from the public host)' });
     res.body?.cancel().catch(() => {});
     return new Response(got.bytes, { status: 200, headers: { 'content-type': got.contentType, 'content-length': String(got.bytes.length), 'x-sl-store': got.store } });
   } catch (e) {
@@ -532,14 +622,17 @@ export async function fetchPageImage(url, init = {}, opts = {}) {
 export async function listMovedMarkers({ stores = stores0() } = {}) {
   const r2 = stores.r2;
   if (!r2 || r2.skip || !r2.send) return null;
-  const units = new Set(), unmapped = [];
+  const units = new Set(), unmapped = [], etags = new Map();
   let ContinuationToken;
   do {
     const r = await r2.send(new ListObjectsV2Command({ Bucket: r2.bucket, Prefix: MOVED_PREFIX, ContinuationToken }));
-    for (const o of r.Contents ?? []) { const u = unitOfMarkerKey(o.Key); if (u) units.add(u); else unmapped.push(o.Key); }
+    for (const o of r.Contents ?? []) {
+      const u = unitOfMarkerKey(o.Key);
+      if (u) { units.add(u); if (o.ETag) etags.set(u, o.ETag); } else unmapped.push(o.Key);
+    }
     ContinuationToken = r.IsTruncated ? r.NextContinuationToken : undefined;
   } while (ContinuationToken);
-  return { units, unmapped };
+  return { units, unmapped, etags };
 }
 
 /** The folders recorded as moved: a Set, or null without R2 (see listMovedMarkers). */
@@ -551,12 +644,18 @@ export async function listMovedUnits(opts = {}) {
  * For an audit that met a miss on `key`: null when its folder is not in `movedUnits` (an ordinary miss, judged as
  * before); otherwise { store, size, tried } naming the other store that HOLDS it (HEAD/stat, no bytes), or
  * { store: null, tried } when none does — moved and absent, which the caller must page on.
+ *
+ * One exception, with proof (#2371): { store: null, neverHeld: { store, objects } } when every store answered
+ * absent AND the box the marker names holds the folder whole (the marker's object count and bytes). The name was
+ * then never one of the folder's objects: an audit built it from a page number (a split book has more pages than
+ * scans). That is the ordinary miss it was before the move, and callers must not page on it.
  */
 export async function movedVerdict(key, { movedUnits, stores = stores0() } = {}) {
   const unit = unitOfKey(key);
   if (!unit || !movedUnits?.has(unit)) return null;
   const tried = [];
-  for (const slot of ['box', 'e2']) {
+  for (const slot of OTHER_SLOTS) {
+    if (!stores[slot]) continue;
     const s = stores[slot];
     const name = s?.name ?? slot;
     if (!s || s.skip || !s.head) { tried.push({ store: name, outcome: s?.skip ?? 'not configured' }); continue; }
@@ -568,7 +667,36 @@ export async function movedVerdict(key, { movedUnits, stores = stores0() } = {})
   }
   // unsure: a store errored or could not be asked from this box, rather than answering "absent". Still a page (a
   // moved master nobody can confirm is a moved master nobody can serve), but its text must say so.
-  return { store: null, tried, unsure: tried.some((t) => t.outcome !== 'absent') };
+  const unsure = tried.some((t) => t.outcome !== 'absent');
+  if (!unsure) {
+    const neverHeld = await folderWholeWithout(unit, key, stores);
+    if (neverHeld) return { store: null, tried, unsure: false, neverHeld };
+  }
+  return { store: null, tried, unsure };
+}
+
+/**
+ * Proof that `key` was never one of the objects of the moved folder `unit` (#2371): { store, objects } when a box
+ * the marker names lists exactly the marker's object count and bytes and `key` is not among them; otherwise null.
+ * Null is the safe answer and every doubt gives it: no R2 here, a marker that is missing or does not validate, a box
+ * that errors, a folder that is short or long by one object or one byte. The caller then pages as before.
+ */
+async function folderWholeWithout(unit, key, stores) {
+  const r2 = stores.r2;
+  if (!r2 || r2.skip || !r2.send) return null;
+  let rec;
+  try { rec = await movedRecordForKey(r2.send, r2.bucket, key); } catch { return null; }
+  if (!rec) return null;
+  for (const name of Object.keys(rec.stores ?? {})) {
+    const s = OTHER_SLOTS.map((slot) => stores[slot]).find((x) => x && !x.skip && x.list && x.name === name);
+    if (!s) continue;
+    try {
+      const held = await s.list(unit);
+      const bytes = held.reduce((n, o) => n + o.size, 0);
+      if (held.length === rec.objects && bytes === rec.bytes && !held.some((o) => o.key === key)) return { store: name, objects: held.length };
+    } catch { /* a box that cannot be listed proves nothing */ }
+  }
+  return null;
 }
 
 /**
@@ -576,12 +704,15 @@ export async function movedVerdict(key, { movedUnits, stores = stores0() } = {})
  * is NOT present for a reader: readers reach a moved master only through a route that answers 200 (the Worker's
  * `x-sl-store: e2`), and this one did not. So it stays failing, as `moved-held-not-served`. In no store is
  * `moved-absent` (sure: every store asked answered absent; pages) or `moved-absent-unsure` (a store errored or was
- * not configured; counted, never paged). null: the folder is not recorded as moved, an ordinary miss.
+ * not configured; counted, never paged). `moved-never-held` (`neverHeld` set): the box holds the folder whole and
+ * this name was never in it, so it is no loss (#2371). null: the folder is not recorded as moved, an ordinary miss.
  */
 export async function movedMissLabel(key, { movedUnits, stores } = {}) {
   const v = await movedVerdict(key, { movedUnits, stores });
   if (!v) return null;
   if (v.store) return { label: 'moved-held-not-served', store: v.store, size: v.size, tried: v.tried, sure: true };
+  // The folder is whole on its box and never held this name (#2371): reported, never a loss.
+  if (v.neverHeld) return { label: 'moved-never-held', store: null, tried: v.tried, sure: true, neverHeld: v.neverHeld };
   return { label: v.unsure ? 'moved-absent-unsure' : 'moved-absent', store: null, tried: v.tried, sure: !v.unsure };
 }
 
@@ -600,14 +731,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     for (const s of Object.values(stores0())) console.log(`${s.name}: ${s.skip ?? 'configured'}`);
   } else if (cmd === 'read' && key) {
     try {
-      // --box-root (a control folder, never marked) and --all-stores ask the box and e2 without the marker.
+      // --box-root (a control folder, never marked) and --all-stores ask the boxes without the marker.
       const got = await readMaster(key, { from: opt('--from'), allStores: !!opt('--box-root') || process.argv.includes('--all-stores') });
       const { createHash } = await import('node:crypto');
       console.log(`${got.store} ${got.bytes.length} bytes md5 ${createHash('md5').update(got.bytes).digest('hex')} (${got.tried.map((t) => `${t.store}: ${t.outcome}`).join('; ') || 'first store'})`);
       if (opt('--out')) fs.writeFileSync(opt('--out'), got.bytes);
     } catch (e) { console.error(e.message); process.exit(1); }
   } else {
-    console.error('usage: master-read.mjs status [--date YYYY-MM-DD] | stores | read <key> [--from r2|box|e2] [--all-stores] [--box-root r2/_control[/…]] [--out file]');
+    console.error('usage: master-read.mjs status [--date YYYY-MM-DD] | stores | read <key> [--from r2|sl-masters-1|sl-masters-2] [--all-stores] [--box-root r2/_control[/…]] [--out file]');
     process.exit(2);
   }
 }

@@ -65,6 +65,8 @@ const UA = {
   android: 'Mozilla/5.0 (Linux; Android 14; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Mobile Safari/537.36',
   androidForgedReferrer: 'Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Mobile Safari/537.36',
   ours: 'sourcelibrary-attack-canary/1 (#4476)',
+  // Only the canary sends this; the automatic pool rule names it (v3 #1940).
+  poolAutoblockSentinel: 'pool-autoblock-canary/1 (v3 #1940)',
 };
 
 const hints = (v, platform) => ({
@@ -106,6 +108,11 @@ const CANONICAL_CASES = [
   // If rule 107c7af9 is removed, delete this row.
   { name: 'phone arriving from "www.google.org"', rule: 'CF 107c7af9 (forged search referrer)', ua: UA.androidForgedReferrer, headers: { referer: 'https://www.google.org/' }, expect: 'challenge' },
   { name: 'our own scripts', rule: 'must pass', ua: UA.ours, expect: 'pass' },
+  // The automatic pool-string rule (v3 #1940) holds a made-up user agent as its first clause so
+  // this row can prove the rule exists, is on and blocks. Its block page carries the marker, so a
+  // 403 from any other rule does not count. Rule tool and the create command:
+  // ops security/tools/cloudflare/pool-autoblock/rule.mjs. If the rule is deleted, delete this row.
+  { name: 'pool auto-block rule (sentinel string)', rule: 'CF pool-autoblock (#1940)', ua: UA.poolAutoblockSentinel, marker: '<!-- pool-autoblock -->', expect: 'block' },
 ];
 
 // Every other host the project answers on. Two rows each: the fleet's
@@ -248,6 +255,29 @@ function classify(res) {
   return `http ${res.status}`;
 }
 
+// The production-branch alias runs production outside Cloudflare and outside
+// Vercel Deployment Protection. Until #1470 round 4 it served /api/pages and
+// /api/mcp to anyone, including a browser string the edge blocks. It must now
+// send the page API back to the canonical host (alias-host-scope.ts).
+const RELEASE_ALIAS = 'sourcelibrary-v2-git-release-dereklomas-projects.vercel.app';
+async function releaseAliasLeaves() {
+  const row = { host: RELEASE_ALIAS, name: 'book text (partner Origin) on release alias', rule: 'alias-host-scope deployment policy', expect: 'canonical' };
+  try {
+    // Firefox, not a hintless Chrome: the client-hint gate answers that with a 403
+    // before the alias redirect. The forged partner Origin is the door #2005 closed
+    // (the embed-CORS branch used to pass /api/books through ahead of the redirect).
+    const origin = (process.env.EMBED_ALLOWED_ORIGINS || '').split(',')[0].trim();
+    const headers = { 'user-agent': UA.firefox, ...(origin ? { origin: `https://${origin}` } : {}) };
+    const res = await fetch(`https://${RELEASE_ALIAS}/api/books/canary/text?_canary=attack`, { headers, redirect: 'manual', signal: AbortSignal.timeout(30_000) });
+    await res.arrayBuffer().catch(() => {});
+    const loc = res.headers.get('location') || '';
+    const got = res.status >= 300 && res.status < 400 && loc.startsWith('https://sourcelibrary.org/') ? 'canonical' : `http ${res.status}`;
+    return { ...row, got, ok: got === 'canonical', status: res.status };
+  } catch (err) {
+    return { ...row, got: `error: ${err.message}`, ok: false };
+  }
+}
+
 async function probe(host, c) {
   const url = `https://${host}${c.path || BOOK_PATH}?_canary=attack`;
   const headers = { ...(c.headers || {}) };
@@ -255,8 +285,10 @@ async function probe(host, c) {
   headers['user-agent'] = c.ua;
   try {
     const res = await fetch(url, { headers, redirect: c.follow ? 'follow' : 'manual', signal: AbortSignal.timeout(30_000) });
-    await res.arrayBuffer().catch(() => {});
-    const got = classify(res);
+    const text = c.marker ? await res.text().catch(() => '') : (await res.arrayBuffer().catch(() => {}), '');
+    let got = classify(res);
+    // A row with a marker wants THAT rule's block page, not a 403 from another rule.
+    if (c.marker && got === 'block' && !text.includes(c.marker)) got = 'block by another rule';
     return { host, ...c, got, ok: got === c.expect, status: res.status, cfRay: res.headers.get('cf-ray') };
   } catch (err) {
     return { host, ...c, got: `error: ${err.message}`, ok: false };
@@ -379,6 +411,7 @@ async function main() {
   for (const host of PREVIEW_HOSTS) {
     rows.push(await probe(host, { name: 'anonymous Firefox on a preview build', rule: 'Vercel Deployment Protection', ua: UA.firefox, expect: 'login' }));
   }
+  rows.push(await releaseAliasLeaves());
   const prodBuild = await newestProductionBuildHost().catch(() => null);
   if (prodBuild) {
     rows.push(await probe(prodBuild, { name: 'fake auth header on a production build', rule: 'Vercel Deployment Protection', ua: UA.firefox, headers: { authorization: 'Bearer x' }, expect: 'login' }));

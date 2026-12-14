@@ -26,8 +26,8 @@ describe('claudeSubscriptionEnv', () => {
   });
 
   it('keeps only the allowlisted names', () => {
-    const env = claudeSubscriptionEnv({ ...SENTINELS, PATH: '/bin', HOME: '/root', CLAUDE_CONFIG_DIR: '/root/.claude-milo', TMPDIR: '/scratch', LANG: 'C.UTF-8', SOME_OTHER: 'x' });
-    expect(env).toEqual({ PATH: '/bin', HOME: '/root', CLAUDE_CONFIG_DIR: '/root/.claude-milo', TMPDIR: '/scratch', LANG: 'C.UTF-8' });
+    const env = claudeSubscriptionEnv({ ...SENTINELS, PATH: '/bin', HOME: '/root', USER: 'derek', CLAUDE_CONFIG_DIR: '/root/.claude-milo', TMPDIR: '/scratch', LANG: 'C.UTF-8', SOME_OTHER: 'x' });
+    expect(env).toEqual({ PATH: '/bin', HOME: '/root', USER: 'derek', CLAUDE_CONFIG_DIR: '/root/.claude-milo', TMPDIR: '/scratch', LANG: 'C.UTF-8' });
     expect(env).not.toHaveProperty('MONGODB_URI');
   });
   it('adds named extras, but refuses a name that would leave the subscription', () => {

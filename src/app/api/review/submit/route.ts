@@ -2,11 +2,15 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getReadDb } from '@/lib/mongodb';
 import { supabaseAdmin } from '@/lib/supabase';
 import { isValidRating, isValidVolunteerId, QUEUE_KEYS } from '@/lib/review-queue';
+import { guardPublicSubmission, jsonFitsWithin } from '@/lib/public-submission-guard';
 
 export const maxDuration = 5;
 
 const ALLOWED_QUEUES = new Set<string>(QUEUE_KEYS);
 const MAX_NOTE_LENGTH = 4000;
+// The largest honest `detail` is a review shift's: twelve findings of up to 800
+// characters and a dozen short fields, about 11,000 characters serialised.
+const MAX_DETAIL_CHARS = 32_000;
 
 /**
  * A book-run review of a test page (#6682) judged the planted English, not the page: the row
@@ -36,8 +40,9 @@ async function tagTestPage(detail: unknown, itemId: string, volunteerId: string)
  *
  * Body: { queue, item_id, rating?, note?, detail?, volunteer_id, volunteer_label? }
  *
- * Records one volunteer judgment. Anonymous (no auth). volunteer_id is the
- * per-browser uuid the client generates.
+ * Records one volunteer judgment. Anonymous (no auth), limited per address by
+ * the shared public-submission guard. volunteer_id is the per-browser uuid the
+ * client generates.
  *
  * `rating` and `note` are independently optional, but a submission must carry
  * at least one. A note WITHOUT a rating is deliberate and valid: a volunteer
@@ -46,6 +51,9 @@ async function tagTestPage(detail: unknown, itemId: string, volunteerId: string)
  * distribution the buttons exist to measure.
  */
 export async function POST(request: NextRequest) {
+  const limited = await guardPublicSubmission(request, 'review-submit');
+  if (limited) return limited;
+
   let body: Record<string, unknown>;
   try {
     body = await request.json();
@@ -79,6 +87,9 @@ export async function POST(request: NextRequest) {
   }
   if (!isValidVolunteerId(volunteerId)) {
     return NextResponse.json({ error: 'invalid volunteer_id' }, { status: 400 });
+  }
+  if (!jsonFitsWithin(detail, MAX_DETAIL_CHARS)) {
+    return NextResponse.json({ error: 'detail too large' }, { status: 400 });
   }
 
   if (!supabaseAdmin) {

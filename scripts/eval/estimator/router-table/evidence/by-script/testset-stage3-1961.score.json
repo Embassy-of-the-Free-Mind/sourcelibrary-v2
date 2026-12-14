@@ -1,0 +1,667 @@
+{
+ "generated_by": "#1961 (job testset-stage3-1961, 2026-12-08): the sealed test set of #264, one page per book, Sonnet one page a call on the live OCR prompt, blind Opus image judge. From scripts/eval/dataset/test-set-264/scores/ by evidence/derive_testset_stage3_1961.py; cut by the script type each page was drawn under",
+ "cells": {
+  "latin-lite|print": {
+   "task": "ocr",
+   "lang": "Latin",
+   "routes": {
+    "sonnet-read": {
+     "n": 88,
+     "books": 88,
+     "accept": "69/88",
+     "wrong_text_pages": "13/88",
+     "classes_k_of_n": {
+      "D1": "2/88",
+      "E2": "21/88",
+      "O10": "4/88",
+      "O11": "6/88",
+      "O12": "12/88",
+      "O14": "1/88",
+      "O15": "1/88",
+      "O16": "13/88",
+      "O17": "1/88",
+      "O5": "7/88",
+      "O6": "43/88",
+      "O7": "3/88",
+      "O8": "31/88",
+      "T6": "9/88"
+     },
+     "not_delivered": 1
+    },
+    "flash-lite-fresh": {
+     "n": 88,
+     "books": 88,
+     "accept": "46/88",
+     "wrong_text_pages": "29/88",
+     "classes_k_of_n": {
+      "D1": "5/88",
+      "E2": "33/88",
+      "I4": "4/88",
+      "O1": "3/88",
+      "O10": "6/88",
+      "O11": "18/88",
+      "O12": "16/88",
+      "O14": "1/88",
+      "O15": "3/88",
+      "O16": "13/88",
+      "O17": "2/88",
+      "O3": "1/88",
+      "O4": "2/88",
+      "O5": "23/88",
+      "O6": "67/88",
+      "O7": "4/88",
+      "O8": "27/88",
+      "O9": "1/88",
+      "T6": "8/88"
+     },
+     "not_delivered": 2
+    }
+   },
+   "paired": {
+    "sonnet-read|flash-lite-fresh": {
+     "n": 88,
+     "books": 88,
+     "both": 39,
+     "a_only": 30,
+     "b_only": 7,
+     "neither": 12
+    }
+   },
+   "fresh_draw_only": "34/40"
+  },
+  "latin-flash3|print": {
+   "task": "ocr",
+   "lang": "Latin",
+   "routes": {
+    "sonnet-read": {
+     "n": 77,
+     "books": 77,
+     "accept": "67/77",
+     "wrong_text_pages": "4/77",
+     "classes_k_of_n": {
+      "E2": "17/77",
+      "O10": "2/77",
+      "O11": "14/77",
+      "O12": "5/77",
+      "O13": "1/77",
+      "O14": "1/77",
+      "O16": "10/77",
+      "O17": "1/77",
+      "O6": "29/77",
+      "O7": "1/77",
+      "O8": "27/77",
+      "T6": "14/77"
+     },
+     "not_delivered": 1
+    },
+    "flash-lite-fresh": {
+     "n": 77,
+     "books": 77,
+     "accept": "39/77",
+     "wrong_text_pages": "25/77",
+     "classes_k_of_n": {
+      "D1": "2/77",
+      "E2": "26/77",
+      "I4": "1/77",
+      "O10": "7/77",
+      "O11": "15/77",
+      "O12": "5/77",
+      "O14": "1/77",
+      "O16": "9/77",
+      "O17": "1/77",
+      "O2": "1/77",
+      "O5": "18/77",
+      "O6": "53/77",
+      "O7": "13/77",
+      "O8": "38/77",
+      "O9": "1/77",
+      "T6": "10/77"
+     },
+     "not_delivered": 1
+    }
+   },
+   "paired": {
+    "sonnet-read|flash-lite-fresh": {
+     "n": 77,
+     "books": 77,
+     "both": 35,
+     "a_only": 32,
+     "b_only": 4,
+     "neither": 6
+    }
+   },
+   "fresh_draw_only": "36/40"
+  },
+  "latin-flash3|unknown": {
+   "task": "ocr",
+   "lang": "Latin",
+   "routes": {
+    "sonnet-read": {
+     "n": 88,
+     "books": 85,
+     "accept": "67/88",
+     "wrong_text_pages": "13/88",
+     "classes_k_of_n": {
+      "D1": "2/88",
+      "E2": "17/88",
+      "I3": "1/88",
+      "I4": "1/88",
+      "O1": "1/88",
+      "O10": "6/88",
+      "O11": "10/88",
+      "O12": "11/88",
+      "O14": "3/88",
+      "O15": "2/88",
+      "O16": "14/88",
+      "O18": "3/88",
+      "O3": "1/88",
+      "O5": "5/88",
+      "O6": "43/88",
+      "O7": "3/88",
+      "O8": "23/88",
+      "T10": "1/88",
+      "T6": "13/88"
+     },
+     "not_delivered": 2
+    },
+    "flash-lite-fresh": {
+     "n": 88,
+     "books": 88,
+     "accept": "35/88",
+     "wrong_text_pages": "41/88",
+     "classes_k_of_n": {
+      "D1": "1/88",
+      "E2": "30/88",
+      "I3": "1/88",
+      "I4": "12/88",
+      "O1": "4/88",
+      "O10": "6/88",
+      "O11": "12/88",
+      "O12": "18/88",
+      "O13": "2/88",
+      "O15": "5/88",
+      "O16": "15/88",
+      "O17": "1/88",
+      "O18": "1/88",
+      "O4": "3/88",
+      "O5": "20/88",
+      "O6": "63/88",
+      "O7": "10/88",
+      "O8": "35/88",
+      "T5": "1/88",
+      "T6": "7/88"
+     },
+     "not_delivered": 5
+    }
+   },
+   "paired": {
+    "sonnet-read|flash-lite-fresh": {
+     "n": 88,
+     "books": 88,
+     "both": 34,
+     "a_only": 33,
+     "b_only": 1,
+     "neither": 20
+    }
+   },
+   "fresh_draw_only": "31/40"
+  },
+  "latin-blank|print": {
+   "task": "ocr",
+   "lang": "Latin",
+   "routes": {
+    "sonnet-read": {
+     "n": 89,
+     "books": 89,
+     "accept": "75/89",
+     "wrong_text_pages": "7/89",
+     "classes_k_of_n": {
+      "D1": "4/89",
+      "E2": "30/89",
+      "O1": "1/89",
+      "O10": "1/89",
+      "O11": "12/89",
+      "O12": "9/89",
+      "O13": "1/89",
+      "O15": "4/89",
+      "O16": "5/89",
+      "O17": "1/89",
+      "O5": "3/89",
+      "O6": "29/89",
+      "O7": "4/89",
+      "O8": "36/89",
+      "T6": "14/89"
+     },
+     "not_delivered": 3
+    },
+    "flash-lite-fresh": {
+     "n": 89,
+     "books": 89,
+     "accept": "45/89",
+     "wrong_text_pages": "25/89",
+     "classes_k_of_n": {
+      "D1": "3/89",
+      "E2": "26/89",
+      "I4": "6/89",
+      "O1": "2/89",
+      "O10": "7/89",
+      "O11": "23/89",
+      "O12": "20/89",
+      "O15": "3/89",
+      "O16": "14/89",
+      "O17": "1/89",
+      "O4": "1/89",
+      "O5": "13/89",
+      "O6": "64/89",
+      "O7": "7/89",
+      "O8": "39/89",
+      "O9": "1/89",
+      "T6": "11/89"
+     },
+     "not_delivered": 1
+    }
+   },
+   "paired": {
+    "sonnet-read|flash-lite-fresh": {
+     "n": 89,
+     "books": 89,
+     "both": 41,
+     "a_only": 34,
+     "b_only": 4,
+     "neither": 10
+    }
+   },
+   "fresh_draw_only": "32/40"
+  },
+  "german-lite|print": {
+   "task": "ocr",
+   "lang": "German",
+   "routes": {
+    "sonnet-read": {
+     "n": 90,
+     "books": 90,
+     "accept": "84/90",
+     "wrong_text_pages": "2/90",
+     "classes_k_of_n": {
+      "D1": "2/90",
+      "E2": "26/90",
+      "I3": "1/90",
+      "O10": "4/90",
+      "O11": "10/90",
+      "O12": "5/90",
+      "O13": "2/90",
+      "O14": "3/90",
+      "O16": "10/90",
+      "O17": "1/90",
+      "O5": "2/90",
+      "O6": "23/90",
+      "O7": "2/90",
+      "O8": "28/90",
+      "O9": "1/90",
+      "T10": "1/90",
+      "T6": "9/90"
+     },
+     "not_delivered": 0
+    },
+    "flash-lite-fresh": {
+     "n": 90,
+     "books": 90,
+     "accept": "58/90",
+     "wrong_text_pages": "22/90",
+     "classes_k_of_n": {
+      "D1": "1/90",
+      "E2": "24/90",
+      "I3": "1/90",
+      "I4": "7/90",
+      "O1": "1/90",
+      "O10": "3/90",
+      "O11": "18/90",
+      "O12": "7/90",
+      "O13": "1/90",
+      "O14": "1/90",
+      "O16": "18/90",
+      "O17": "1/90",
+      "O4": "2/90",
+      "O5": "9/90",
+      "O6": "56/90",
+      "O7": "8/90",
+      "O8": "63/90",
+      "T6": "8/90"
+     },
+     "not_delivered": 3
+    }
+   },
+   "paired": {
+    "sonnet-read|flash-lite-fresh": {
+     "n": 90,
+     "books": 90,
+     "both": 55,
+     "a_only": 29,
+     "b_only": 3,
+     "neither": 3
+    }
+   },
+   "fresh_draw_only": "36/40"
+  },
+  "german-flash3|print": {
+   "task": "ocr",
+   "lang": "German",
+   "routes": {
+    "sonnet-read": {
+     "n": 10,
+     "books": 10,
+     "accept": "8/10",
+     "wrong_text_pages": "0/10",
+     "classes_k_of_n": {
+      "E2": "3/10",
+      "O11": "1/10",
+      "O12": "2/10",
+      "O14": "1/10",
+      "O16": "3/10",
+      "O6": "5/10",
+      "O8": "4/10",
+      "T6": "2/10"
+     },
+     "not_delivered": 0
+    },
+    "flash-lite-fresh": {
+     "n": 10,
+     "books": 10,
+     "accept": "6/10",
+     "wrong_text_pages": "2/10",
+     "classes_k_of_n": {
+      "E2": "5/10",
+      "I4": "1/10",
+      "O1": "1/10",
+      "O11": "2/10",
+      "O12": "2/10",
+      "O16": "1/10",
+      "O5": "3/10",
+      "O6": "7/10",
+      "O7": "1/10",
+      "O8": "9/10",
+      "T6": "1/10"
+     },
+     "not_delivered": 0
+    }
+   },
+   "paired": {
+    "sonnet-read|flash-lite-fresh": {
+     "n": 10,
+     "books": 10,
+     "both": 5,
+     "a_only": 3,
+     "b_only": 1,
+     "neither": 1
+    }
+   },
+   "fresh_draw_only": "0/0"
+  },
+  "german-flash3|unknown": {
+   "task": "ocr",
+   "lang": "German",
+   "routes": {
+    "sonnet-read": {
+     "n": 54,
+     "books": 54,
+     "accept": "43/54",
+     "wrong_text_pages": "6/54",
+     "classes_k_of_n": {
+      "E2": "18/54",
+      "I3": "4/54",
+      "O1": "1/54",
+      "O10": "2/54",
+      "O11": "8/54",
+      "O12": "2/54",
+      "O14": "1/54",
+      "O16": "9/54",
+      "O17": "1/54",
+      "O5": "4/54",
+      "O6": "20/54",
+      "O7": "3/54",
+      "O8": "17/54",
+      "T6": "5/54"
+     },
+     "not_delivered": 2
+    },
+    "flash-lite-fresh": {
+     "n": 54,
+     "books": 54,
+     "accept": "33/54",
+     "wrong_text_pages": "14/54",
+     "classes_k_of_n": {
+      "E2": "12/54",
+      "I3": "4/54",
+      "O1": "3/54",
+      "O10": "4/54",
+      "O11": "9/54",
+      "O12": "8/54",
+      "O14": "2/54",
+      "O15": "1/54",
+      "O16": "13/54",
+      "O5": "8/54",
+      "O6": "29/54",
+      "O7": "5/54",
+      "O8": "31/54",
+      "T6": "4/54"
+     },
+     "not_delivered": 3
+    }
+   },
+   "paired": {
+    "sonnet-read|flash-lite-fresh": {
+     "n": 54,
+     "books": 54,
+     "both": 28,
+     "a_only": 15,
+     "b_only": 5,
+     "neither": 6
+    }
+   },
+   "fresh_draw_only": "33/40"
+  },
+  "german-blank|print": {
+   "task": "ocr",
+   "lang": "German",
+   "routes": {
+    "sonnet-read": {
+     "n": 42,
+     "books": 42,
+     "accept": "35/42",
+     "wrong_text_pages": "3/42",
+     "classes_k_of_n": {
+      "D1": "3/42",
+      "E2": "14/42",
+      "O10": "1/42",
+      "O11": "3/42",
+      "O12": "5/42",
+      "O14": "2/42",
+      "O16": "10/42",
+      "O5": "4/42",
+      "O6": "10/42",
+      "O7": "3/42",
+      "O8": "15/42",
+      "T6": "3/42"
+     },
+     "not_delivered": 2
+    },
+    "flash-lite-fresh": {
+     "n": 42,
+     "books": 42,
+     "accept": "20/42",
+     "wrong_text_pages": "14/42",
+     "classes_k_of_n": {
+      "D1": "1/42",
+      "E2": "13/42",
+      "I4": "5/42",
+      "O1": "1/42",
+      "O10": "2/42",
+      "O11": "10/42",
+      "O12": "7/42",
+      "O13": "1/42",
+      "O16": "10/42",
+      "O5": "7/42",
+      "O6": "30/42",
+      "O7": "3/42",
+      "O8": "22/42",
+      "O9": "1/42"
+     },
+     "not_delivered": 1
+    }
+   },
+   "paired": {
+    "sonnet-read|flash-lite-fresh": {
+     "n": 42,
+     "books": 42,
+     "both": 19,
+     "a_only": 16,
+     "b_only": 1,
+     "neither": 6
+    }
+   },
+   "fresh_draw_only": "30/37"
+  },
+  "greek-flash3|print": {
+   "task": "ocr",
+   "lang": "Greek",
+   "routes": {
+    "sonnet-read": {
+     "n": 89,
+     "books": 89,
+     "accept": "37/89",
+     "wrong_text_pages": "37/89",
+     "classes_k_of_n": {
+      "E2": "27/89",
+      "I3": "2/89",
+      "O1": "2/89",
+      "O10": "7/89",
+      "O11": "8/89",
+      "O12": "18/89",
+      "O14": "2/89",
+      "O15": "4/89",
+      "O16": "13/89",
+      "O3": "3/89",
+      "O4": "1/89",
+      "O5": "18/89",
+      "O6": "45/89",
+      "O7": "6/89",
+      "O8": "27/89",
+      "T10": "1/89",
+      "T6": "3/89"
+     },
+     "not_delivered": 9
+    },
+    "flash-lite-fresh": {
+     "n": 89,
+     "books": 89,
+     "accept": "21/89",
+     "wrong_text_pages": "55/89",
+     "classes_k_of_n": {
+      "D1": "1/89",
+      "E2": "20/89",
+      "I3": "1/89",
+      "I4": "9/89",
+      "O1": "5/89",
+      "O10": "9/89",
+      "O11": "8/89",
+      "O12": "26/89",
+      "O16": "10/89",
+      "O3": "1/89",
+      "O4": "3/89",
+      "O5": "26/89",
+      "O6": "63/89",
+      "O7": "11/89",
+      "O8": "21/89",
+      "T5": "2/89",
+      "T6": "4/89",
+      "T8": "1/89"
+     },
+     "not_delivered": 5
+    }
+   },
+   "paired": {
+    "sonnet-read|flash-lite-fresh": {
+     "n": 89,
+     "books": 89,
+     "both": 17,
+     "a_only": 20,
+     "b_only": 4,
+     "neither": 48
+    }
+   },
+   "fresh_draw_only": "18/40"
+  },
+  "greek-flash3|unknown": {
+   "task": "ocr",
+   "lang": "Greek",
+   "routes": {
+    "sonnet-read": {
+     "n": 88,
+     "books": 88,
+     "accept": "29/88",
+     "wrong_text_pages": "46/88",
+     "classes_k_of_n": {
+      "D1": "2/88",
+      "E2": "21/88",
+      "I3": "7/88",
+      "O1": "9/88",
+      "O10": "5/88",
+      "O11": "5/88",
+      "O12": "25/88",
+      "O14": "10/88",
+      "O16": "23/88",
+      "O18": "15/88",
+      "O3": "1/88",
+      "O4": "3/88",
+      "O5": "17/88",
+      "O6": "39/88",
+      "O7": "5/88",
+      "O8": "15/88",
+      "T6": "1/88",
+      "T8": "1/88"
+     },
+     "not_delivered": 9
+    },
+    "flash-lite-fresh": {
+     "n": 88,
+     "books": 88,
+     "accept": "24/88",
+     "wrong_text_pages": "48/88",
+     "classes_k_of_n": {
+      "E2": "21/88",
+      "I3": "4/88",
+      "I4": "7/88",
+      "O1": "19/88",
+      "O10": "6/88",
+      "O11": "9/88",
+      "O12": "35/88",
+      "O13": "1/88",
+      "O14": "4/88",
+      "O15": "1/88",
+      "O16": "19/88",
+      "O17": "1/88",
+      "O3": "1/88",
+      "O4": "11/88",
+      "O5": "26/88",
+      "O6": "55/88",
+      "O7": "10/88",
+      "O8": "16/88",
+      "T6": "2/88"
+     },
+     "not_delivered": 10
+    }
+   },
+   "paired": {
+    "sonnet-read|flash-lite-fresh": {
+     "n": 88,
+     "books": 88,
+     "both": 19,
+     "a_only": 10,
+     "b_only": 5,
+     "neither": 54
+    }
+   },
+   "fresh_draw_only": "14/39"
+  }
+ }
+}

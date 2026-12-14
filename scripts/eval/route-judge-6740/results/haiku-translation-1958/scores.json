@@ -1,0 +1,5964 @@
+{
+ "rule": "scripts/eval/experiments/2026-12-08-haiku-translation-1958.md §2",
+ "weights": {
+  "cosmetic": 0,
+  "misleads": 1,
+  "wrong_text": 3
+ },
+ "judged": 527,
+ "items": 532,
+ "by_language": {
+  "Chinese": {
+   "haiku_vs_live": {
+    "n": 10,
+    "books": 10,
+    "words": 4066.5,
+    "rate": {
+     "arm": 29.76,
+     "comp": 15.98
+    },
+    "diff": 13.77,
+    "diff_ci90": [
+     5.97,
+     21.96
+    ],
+    "margin": 3.2,
+    "misleads_per_1000": {
+     "arm": 9.84,
+     "comp": 7.13
+    },
+    "wrong_text_per_1000": {
+     "arm": 6.64,
+     "comp": 2.95
+    },
+    "serious_pages": {
+     "arm": 8,
+     "comp": 5
+    },
+    "accepted": {
+     "arm": 1,
+     "comp": 1
+    },
+    "accept_only": {
+     "arm": 1,
+     "comp": 1
+    },
+    "fidelity": {
+     "arm": 2.9,
+     "comp": 3.3
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "gemini-3.8-flash-low": 9,
+     "gemini-3-flash-preview": 1
+    }
+   },
+   "haiku_vs_lite": {
+    "n": 14,
+    "books": 14,
+    "words": 6247,
+    "rate": {
+     "arm": 32.5,
+     "comp": 30.09
+    },
+    "diff": 2.4,
+    "diff_ci90": [
+     -3.29,
+     7.89
+    ],
+    "margin": 6.02,
+    "misleads_per_1000": {
+     "arm": 10.4,
+     "comp": 8.96
+    },
+    "wrong_text_per_1000": {
+     "arm": 7.36,
+     "comp": 7.04
+    },
+    "serious_pages": {
+     "arm": 13,
+     "comp": 11
+    },
+    "accepted": {
+     "arm": 0,
+     "comp": 1
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 1
+    },
+    "fidelity": {
+     "arm": 2.57,
+     "comp": 2.64
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "not shown different",
+    "comp_engines": {
+     "flash-lite": 14
+    }
+   },
+   "lite_vs_live": {
+    "n": 8,
+    "books": 8,
+    "words": 3398,
+    "rate": {
+     "arm": 30.31,
+     "comp": 17.66
+    },
+    "diff": 12.65,
+    "diff_ci90": [
+     5.3,
+     21.3
+    ],
+    "margin": 3.53,
+    "misleads_per_1000": {
+     "arm": 9.12,
+     "comp": 7.06
+    },
+    "wrong_text_per_1000": {
+     "arm": 7.06,
+     "comp": 3.53
+    },
+    "serious_pages": {
+     "arm": 6,
+     "comp": 5
+    },
+    "accepted": {
+     "arm": 1,
+     "comp": 1
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 0
+    },
+    "fidelity": {
+     "arm": 2.88,
+     "comp": 3.13
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "gemini-3.8-flash-low": 7,
+     "gemini-3-flash-preview": 1
+    }
+   }
+  },
+  "French": {
+   "haiku_vs_live": {
+    "n": 20,
+    "books": 20,
+    "words": 5862,
+    "rate": {
+     "arm": 8.36,
+     "comp": 2.9
+    },
+    "diff": 5.46,
+    "diff_ci90": [
+     1.87,
+     9.33
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 4.26,
+     "comp": 2.39
+    },
+    "wrong_text_per_1000": {
+     "arm": 1.36,
+     "comp": 0.17
+    },
+    "serious_pages": {
+     "arm": 5,
+     "comp": 1
+    },
+    "accepted": {
+     "arm": 11,
+     "comp": 17
+    },
+    "accept_only": {
+     "arm": 1,
+     "comp": 7
+    },
+    "fidelity": {
+     "arm": 3.75,
+     "comp": 4.4
+    },
+    "verdict": "FAILS",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "hydrogen-low": 10,
+     "gemini-3-flash-preview": 5,
+     "gemini-3.8-flash-low": 1,
+     "gemini-3.1-flash-lite": 1,
+     "gemini-3.1-flash-lite-preview": 3
+    }
+   },
+   "haiku_vs_lite": {
+    "n": 25,
+    "books": 25,
+    "words": 7449.5,
+    "rate": {
+     "arm": 7.52,
+     "comp": 4.03
+    },
+    "diff": 3.49,
+    "diff_ci90": [
+     0.5,
+     6.79
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 3.49,
+     "comp": 2.42
+    },
+    "wrong_text_per_1000": {
+     "arm": 1.34,
+     "comp": 0.54
+    },
+    "serious_pages": {
+     "arm": 7,
+     "comp": 3
+    },
+    "accepted": {
+     "arm": 14,
+     "comp": 20
+    },
+    "accept_only": {
+     "arm": 2,
+     "comp": 8
+    },
+    "fidelity": {
+     "arm": 3.8,
+     "comp": 4.08
+    },
+    "verdict": "FAILS",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "flash-lite": 25
+    }
+   },
+   "lite_vs_live": {
+    "n": 20,
+    "books": 20,
+    "words": 5862,
+    "rate": {
+     "arm": 4.44,
+     "comp": 2.9
+    },
+    "diff": 1.54,
+    "diff_ci90": [
+     -0.85,
+     4.68
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 2.9,
+     "comp": 2.39
+    },
+    "wrong_text_per_1000": {
+     "arm": 0.51,
+     "comp": 0.17
+    },
+    "serious_pages": {
+     "arm": 2,
+     "comp": 1
+    },
+    "accepted": {
+     "arm": 16,
+     "comp": 17
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 1
+    },
+    "fidelity": {
+     "arm": 4.1,
+     "comp": 4.4
+    },
+    "verdict": "NOT SHOWN",
+    "vs_comp": "not shown different",
+    "comp_engines": {
+     "hydrogen-low": 10,
+     "gemini-3-flash-preview": 5,
+     "gemini-3.8-flash-low": 1,
+     "gemini-3.1-flash-lite": 1,
+     "gemini-3.1-flash-lite-preview": 3
+    }
+   },
+   "sonnet_vs_live": {
+    "n": 10,
+    "books": 10,
+    "words": 3037,
+    "rate": {
+     "arm": 3.29,
+     "comp": 2.3
+    },
+    "diff": 0.99,
+    "diff_ci90": [
+     -2.83,
+     5.03
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 2.3,
+     "comp": 1.32
+    },
+    "wrong_text_per_1000": {
+     "arm": 0.33,
+     "comp": 0.33
+    },
+    "serious_pages": {
+     "arm": 1,
+     "comp": 1
+    },
+    "accepted": {
+     "arm": 8,
+     "comp": 9
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 1
+    },
+    "fidelity": {
+     "arm": 4.4,
+     "comp": 4.6
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "not shown different",
+    "comp_engines": {
+     "hydrogen-low": 10
+    }
+   },
+   "sonnet_vs_lite": {
+    "n": 10,
+    "books": 10,
+    "words": 3037,
+    "rate": {
+     "arm": 3.29,
+     "comp": 5.93
+    },
+    "diff": -2.63,
+    "diff_ci90": [
+     -4.27,
+     -0.83
+    ],
+    "margin": 1.19,
+    "misleads_per_1000": {
+     "arm": 2.3,
+     "comp": 2.96
+    },
+    "wrong_text_per_1000": {
+     "arm": 0.33,
+     "comp": 0.99
+    },
+    "serious_pages": {
+     "arm": 1,
+     "comp": 2
+    },
+    "accepted": {
+     "arm": 8,
+     "comp": 8
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 0
+    },
+    "fidelity": {
+     "arm": 4.4,
+     "comp": 4
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "better",
+    "comp_engines": {
+     "flash-lite": 10
+    }
+   },
+   "haiku_vs_sonnet": {
+    "n": 10,
+    "books": 10,
+    "words": 3037,
+    "rate": {
+     "arm": 7.9,
+     "comp": 3.29
+    },
+    "diff": 4.61,
+    "diff_ci90": [
+     0,
+     10.71
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 3.95,
+     "comp": 2.3
+    },
+    "wrong_text_per_1000": {
+     "arm": 1.32,
+     "comp": 0.33
+    },
+    "serious_pages": {
+     "arm": 2,
+     "comp": 1
+    },
+    "accepted": {
+     "arm": 7,
+     "comp": 8
+    },
+    "accept_only": {
+     "arm": 1,
+     "comp": 2
+    },
+    "fidelity": {
+     "arm": 3.8,
+     "comp": 4.4
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "not shown different",
+    "comp_engines": {
+     "sonnet": 10
+    }
+   },
+   "opus_vs_live": {
+    "n": 10,
+    "books": 10,
+    "words": 3037,
+    "rate": {
+     "arm": 0,
+     "comp": 2.3
+    },
+    "diff": -2.3,
+    "diff_ci90": [
+     -5.16,
+     -0.33
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 0,
+     "comp": 1.32
+    },
+    "wrong_text_per_1000": {
+     "arm": 0,
+     "comp": 0.33
+    },
+    "serious_pages": {
+     "arm": 0,
+     "comp": 1
+    },
+    "accepted": {
+     "arm": 10,
+     "comp": 9
+    },
+    "accept_only": {
+     "arm": 1,
+     "comp": 0
+    },
+    "fidelity": {
+     "arm": 4.4,
+     "comp": 4.6
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "better",
+    "comp_engines": {
+     "hydrogen-low": 10
+    }
+   },
+   "haiku_vs_opus": {
+    "n": 10,
+    "books": 10,
+    "words": 3037,
+    "rate": {
+     "arm": 7.9,
+     "comp": 0
+    },
+    "diff": 7.9,
+    "diff_ci90": [
+     3.54,
+     13.2
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 3.95,
+     "comp": 0
+    },
+    "wrong_text_per_1000": {
+     "arm": 1.32,
+     "comp": 0
+    },
+    "serious_pages": {
+     "arm": 2,
+     "comp": 0
+    },
+    "accepted": {
+     "arm": 7,
+     "comp": 10
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 3
+    },
+    "fidelity": {
+     "arm": 3.8,
+     "comp": 4.4
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "opus": 10
+    }
+   },
+   "sonnet_vs_opus": {
+    "n": 10,
+    "books": 10,
+    "words": 3037,
+    "rate": {
+     "arm": 3.29,
+     "comp": 0
+    },
+    "diff": 3.29,
+    "diff_ci90": [
+     0.6,
+     7.14
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 2.3,
+     "comp": 0
+    },
+    "wrong_text_per_1000": {
+     "arm": 0.33,
+     "comp": 0
+    },
+    "serious_pages": {
+     "arm": 1,
+     "comp": 0
+    },
+    "accepted": {
+     "arm": 8,
+     "comp": 10
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 2
+    },
+    "fidelity": {
+     "arm": 4.4,
+     "comp": 4.4
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "opus": 10
+    }
+   }
+  },
+  "German": {
+   "haiku_vs_live": {
+    "n": 24,
+    "books": 24,
+    "words": 8760.5,
+    "rate": {
+     "arm": 9.36,
+     "comp": 2.97
+    },
+    "diff": 6.39,
+    "diff_ci90": [
+     3.4,
+     10.29
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 5.59,
+     "comp": 2.28
+    },
+    "wrong_text_per_1000": {
+     "arm": 1.26,
+     "comp": 0.23
+    },
+    "serious_pages": {
+     "arm": 6,
+     "comp": 1
+    },
+    "accepted": {
+     "arm": 9,
+     "comp": 22
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 13
+    },
+    "fidelity": {
+     "arm": 3.58,
+     "comp": 4.13
+    },
+    "verdict": "FAILS",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "hydrogen-low": 14,
+     "gemini-3.8-flash-low": 6,
+     "gemini-3.1-flash-lite-preview": 1,
+     "gemini-3-flash-preview": 2,
+     "gemini-3.1-flash-lite": 1
+    }
+   },
+   "haiku_vs_lite": {
+    "n": 29,
+    "books": 27,
+    "words": 10858.5,
+    "rate": {
+     "arm": 10.41,
+     "comp": 5.53
+    },
+    "diff": 4.88,
+    "diff_ci90": [
+     1.99,
+     8.45
+    ],
+    "margin": 1.11,
+    "misleads_per_1000": {
+     "arm": 5.71,
+     "comp": 3.32
+    },
+    "wrong_text_per_1000": {
+     "arm": 1.57,
+     "comp": 0.74
+    },
+    "serious_pages": {
+     "arm": 9,
+     "comp": 6
+    },
+    "accepted": {
+     "arm": 11,
+     "comp": 19
+    },
+    "accept_only": {
+     "arm": 3,
+     "comp": 11
+    },
+    "fidelity": {
+     "arm": 3.52,
+     "comp": 3.9
+    },
+    "verdict": "FAILS",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "flash-lite": 29
+    }
+   },
+   "lite_vs_live": {
+    "n": 21,
+    "books": 21,
+    "words": 7673,
+    "rate": {
+     "arm": 6.26,
+     "comp": 3.13
+    },
+    "diff": 3.13,
+    "diff_ci90": [
+     1.75,
+     4.64
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 3.52,
+     "comp": 2.35
+    },
+    "wrong_text_per_1000": {
+     "arm": 0.91,
+     "comp": 0.26
+    },
+    "serious_pages": {
+     "arm": 5,
+     "comp": 1
+    },
+    "accepted": {
+     "arm": 14,
+     "comp": 19
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 5
+    },
+    "fidelity": {
+     "arm": 3.86,
+     "comp": 4.1
+    },
+    "verdict": "FAILS",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "hydrogen-low": 14,
+     "gemini-3.1-flash-lite-preview": 1,
+     "gemini-3-flash-preview": 1,
+     "gemini-3.8-flash-low": 4,
+     "gemini-3.1-flash-lite": 1
+    }
+   },
+   "sonnet_vs_live": {
+    "n": 14,
+    "books": 14,
+    "words": 4553,
+    "rate": {
+     "arm": 7.25,
+     "comp": 2.86
+    },
+    "diff": 4.39,
+    "diff_ci90": [
+     0.44,
+     11.18
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 3.95,
+     "comp": 2.86
+    },
+    "wrong_text_per_1000": {
+     "arm": 1.1,
+     "comp": 0
+    },
+    "serious_pages": {
+     "arm": 1,
+     "comp": 0
+    },
+    "accepted": {
+     "arm": 11,
+     "comp": 13
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 2
+    },
+    "fidelity": {
+     "arm": 4.07,
+     "comp": 4.14
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "hydrogen-low": 14
+    }
+   },
+   "sonnet_vs_lite": {
+    "n": 14,
+    "books": 14,
+    "words": 4553,
+    "rate": {
+     "arm": 7.25,
+     "comp": 7.47
+    },
+    "diff": -0.22,
+    "diff_ci90": [
+     -4.35,
+     5.06
+    ],
+    "margin": 1.49,
+    "misleads_per_1000": {
+     "arm": 3.95,
+     "comp": 4.17
+    },
+    "wrong_text_per_1000": {
+     "arm": 1.1,
+     "comp": 1.1
+    },
+    "serious_pages": {
+     "arm": 1,
+     "comp": 4
+    },
+    "accepted": {
+     "arm": 11,
+     "comp": 8
+    },
+    "accept_only": {
+     "arm": 4,
+     "comp": 1
+    },
+    "fidelity": {
+     "arm": 4.07,
+     "comp": 3.71
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "not shown different",
+    "comp_engines": {
+     "flash-lite": 14
+    }
+   },
+   "haiku_vs_sonnet": {
+    "n": 14,
+    "books": 14,
+    "words": 4553,
+    "rate": {
+     "arm": 11.42,
+     "comp": 7.25
+    },
+    "diff": 4.17,
+    "diff_ci90": [
+     2.02,
+     6.34
+    ],
+    "margin": 1.45,
+    "misleads_per_1000": {
+     "arm": 5.49,
+     "comp": 3.95
+    },
+    "wrong_text_per_1000": {
+     "arm": 1.98,
+     "comp": 1.1
+    },
+    "serious_pages": {
+     "arm": 4,
+     "comp": 1
+    },
+    "accepted": {
+     "arm": 6,
+     "comp": 11
+    },
+    "accept_only": {
+     "arm": 1,
+     "comp": 6
+    },
+    "fidelity": {
+     "arm": 3.64,
+     "comp": 4.07
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "sonnet": 14
+    }
+   },
+   "opus_vs_live": {
+    "n": 14,
+    "books": 14,
+    "words": 4553,
+    "rate": {
+     "arm": 2.64,
+     "comp": 2.86
+    },
+    "diff": -0.22,
+    "diff_ci90": [
+     -1.58,
+     1.43
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 1.32,
+     "comp": 2.86
+    },
+    "wrong_text_per_1000": {
+     "arm": 0.44,
+     "comp": 0
+    },
+    "serious_pages": {
+     "arm": 1,
+     "comp": 0
+    },
+    "accepted": {
+     "arm": 12,
+     "comp": 13
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 1
+    },
+    "fidelity": {
+     "arm": 4.5,
+     "comp": 4.14
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "not shown different",
+    "comp_engines": {
+     "hydrogen-low": 14
+    }
+   },
+   "haiku_vs_opus": {
+    "n": 14,
+    "books": 14,
+    "words": 4553,
+    "rate": {
+     "arm": 11.42,
+     "comp": 2.64
+    },
+    "diff": 8.79,
+    "diff_ci90": [
+     4.41,
+     14.32
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 5.49,
+     "comp": 1.32
+    },
+    "wrong_text_per_1000": {
+     "arm": 1.98,
+     "comp": 0.44
+    },
+    "serious_pages": {
+     "arm": 4,
+     "comp": 1
+    },
+    "accepted": {
+     "arm": 6,
+     "comp": 12
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 6
+    },
+    "fidelity": {
+     "arm": 3.64,
+     "comp": 4.5
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "opus": 14
+    }
+   },
+   "sonnet_vs_opus": {
+    "n": 14,
+    "books": 14,
+    "words": 4553,
+    "rate": {
+     "arm": 7.25,
+     "comp": 2.64
+    },
+    "diff": 4.61,
+    "diff_ci90": [
+     1.18,
+     9.91
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 3.95,
+     "comp": 1.32
+    },
+    "wrong_text_per_1000": {
+     "arm": 1.1,
+     "comp": 0.44
+    },
+    "serious_pages": {
+     "arm": 1,
+     "comp": 1
+    },
+    "accepted": {
+     "arm": 11,
+     "comp": 12
+    },
+    "accept_only": {
+     "arm": 1,
+     "comp": 2
+    },
+    "fidelity": {
+     "arm": 4.07,
+     "comp": 4.5
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "opus": 14
+    }
+   }
+  },
+  "Greek": {
+   "haiku_vs_live": {
+    "n": 5,
+    "books": 5,
+    "words": 1771,
+    "rate": {
+     "arm": 20.89,
+     "comp": 15.25
+    },
+    "diff": 5.65,
+    "diff_ci90": [
+     -1.59,
+     14.37
+    ],
+    "margin": 3.05,
+    "misleads_per_1000": {
+     "arm": 9.03,
+     "comp": 3.39
+    },
+    "wrong_text_per_1000": {
+     "arm": 3.95,
+     "comp": 3.95
+    },
+    "serious_pages": {
+     "arm": 3,
+     "comp": 3
+    },
+    "accepted": {
+     "arm": 0,
+     "comp": 2
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 2
+    },
+    "fidelity": {
+     "arm": 3,
+     "comp": 3.4
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "not shown different",
+    "comp_engines": {
+     "hydrogen-low": 5
+    }
+   },
+   "haiku_vs_lite": {
+    "n": 5,
+    "books": 5,
+    "words": 1771,
+    "rate": {
+     "arm": 20.89,
+     "comp": 21.46
+    },
+    "diff": -0.56,
+    "diff_ci90": [
+     -8.27,
+     11.07
+    ],
+    "margin": 4.29,
+    "misleads_per_1000": {
+     "arm": 9.03,
+     "comp": 6.21
+    },
+    "wrong_text_per_1000": {
+     "arm": 3.95,
+     "comp": 5.08
+    },
+    "serious_pages": {
+     "arm": 3,
+     "comp": 2
+    },
+    "accepted": {
+     "arm": 0,
+     "comp": 2
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 2
+    },
+    "fidelity": {
+     "arm": 3,
+     "comp": 3.2
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "not shown different",
+    "comp_engines": {
+     "flash-lite": 5
+    }
+   },
+   "lite_vs_live": {
+    "n": 5,
+    "books": 5,
+    "words": 1771,
+    "rate": {
+     "arm": 21.46,
+     "comp": 15.25
+    },
+    "diff": 6.21,
+    "diff_ci90": [
+     1.45,
+     10.94
+    ],
+    "margin": 3.05,
+    "misleads_per_1000": {
+     "arm": 6.21,
+     "comp": 3.39
+    },
+    "wrong_text_per_1000": {
+     "arm": 5.08,
+     "comp": 3.95
+    },
+    "serious_pages": {
+     "arm": 2,
+     "comp": 3
+    },
+    "accepted": {
+     "arm": 2,
+     "comp": 2
+    },
+    "accept_only": {
+     "arm": 1,
+     "comp": 1
+    },
+    "fidelity": {
+     "arm": 3.2,
+     "comp": 3.4
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "hydrogen-low": 5
+    }
+   },
+   "sonnet_vs_live": {
+    "n": 5,
+    "books": 5,
+    "words": 1771,
+    "rate": {
+     "arm": 18.63,
+     "comp": 15.25
+    },
+    "diff": 3.39,
+    "diff_ci90": [
+     0.98,
+     6.68
+    ],
+    "margin": 3.05,
+    "misleads_per_1000": {
+     "arm": 5.08,
+     "comp": 3.39
+    },
+    "wrong_text_per_1000": {
+     "arm": 4.52,
+     "comp": 3.95
+    },
+    "serious_pages": {
+     "arm": 3,
+     "comp": 3
+    },
+    "accepted": {
+     "arm": 2,
+     "comp": 2
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 0
+    },
+    "fidelity": {
+     "arm": 3.2,
+     "comp": 3.4
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "hydrogen-low": 5
+    }
+   },
+   "sonnet_vs_lite": {
+    "n": 5,
+    "books": 5,
+    "words": 1771,
+    "rate": {
+     "arm": 18.63,
+     "comp": 21.46
+    },
+    "diff": -2.82,
+    "diff_ci90": [
+     -7.18,
+     2.77
+    ],
+    "margin": 4.29,
+    "misleads_per_1000": {
+     "arm": 5.08,
+     "comp": 6.21
+    },
+    "wrong_text_per_1000": {
+     "arm": 4.52,
+     "comp": 5.08
+    },
+    "serious_pages": {
+     "arm": 3,
+     "comp": 2
+    },
+    "accepted": {
+     "arm": 2,
+     "comp": 2
+    },
+    "accept_only": {
+     "arm": 1,
+     "comp": 1
+    },
+    "fidelity": {
+     "arm": 3.2,
+     "comp": 3.2
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "not shown different",
+    "comp_engines": {
+     "flash-lite": 5
+    }
+   },
+   "haiku_vs_sonnet": {
+    "n": 5,
+    "books": 5,
+    "words": 1771,
+    "rate": {
+     "arm": 20.89,
+     "comp": 18.63
+    },
+    "diff": 2.26,
+    "diff_ci90": [
+     -3.52,
+     11.49
+    ],
+    "margin": 3.73,
+    "misleads_per_1000": {
+     "arm": 9.03,
+     "comp": 5.08
+    },
+    "wrong_text_per_1000": {
+     "arm": 3.95,
+     "comp": 4.52
+    },
+    "serious_pages": {
+     "arm": 3,
+     "comp": 3
+    },
+    "accepted": {
+     "arm": 0,
+     "comp": 2
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 2
+    },
+    "fidelity": {
+     "arm": 3,
+     "comp": 3.2
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "not shown different",
+    "comp_engines": {
+     "sonnet": 5
+    }
+   },
+   "opus_vs_live": {
+    "n": 5,
+    "books": 5,
+    "words": 1771,
+    "rate": {
+     "arm": 14.12,
+     "comp": 15.25
+    },
+    "diff": -1.13,
+    "diff_ci90": [
+     -6.69,
+     2.46
+    ],
+    "margin": 3.05,
+    "misleads_per_1000": {
+     "arm": 3.95,
+     "comp": 3.39
+    },
+    "wrong_text_per_1000": {
+     "arm": 3.39,
+     "comp": 3.95
+    },
+    "serious_pages": {
+     "arm": 1,
+     "comp": 3
+    },
+    "accepted": {
+     "arm": 2,
+     "comp": 2
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 0
+    },
+    "fidelity": {
+     "arm": 3.8,
+     "comp": 3.4
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "not shown different",
+    "comp_engines": {
+     "hydrogen-low": 5
+    }
+   },
+   "haiku_vs_opus": {
+    "n": 5,
+    "books": 5,
+    "words": 1771,
+    "rate": {
+     "arm": 20.89,
+     "comp": 14.12
+    },
+    "diff": 6.78,
+    "diff_ci90": [
+     -1.68,
+     20.52
+    ],
+    "margin": 2.82,
+    "misleads_per_1000": {
+     "arm": 9.03,
+     "comp": 3.95
+    },
+    "wrong_text_per_1000": {
+     "arm": 3.95,
+     "comp": 3.39
+    },
+    "serious_pages": {
+     "arm": 3,
+     "comp": 1
+    },
+    "accepted": {
+     "arm": 0,
+     "comp": 2
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 2
+    },
+    "fidelity": {
+     "arm": 3,
+     "comp": 3.8
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "not shown different",
+    "comp_engines": {
+     "opus": 5
+    }
+   },
+   "sonnet_vs_opus": {
+    "n": 5,
+    "books": 5,
+    "words": 1771,
+    "rate": {
+     "arm": 18.63,
+     "comp": 14.12
+    },
+    "diff": 4.52,
+    "diff_ci90": [
+     0.84,
+     11.59
+    ],
+    "margin": 2.82,
+    "misleads_per_1000": {
+     "arm": 5.08,
+     "comp": 3.95
+    },
+    "wrong_text_per_1000": {
+     "arm": 4.52,
+     "comp": 3.39
+    },
+    "serious_pages": {
+     "arm": 3,
+     "comp": 1
+    },
+    "accepted": {
+     "arm": 2,
+     "comp": 2
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 0
+    },
+    "fidelity": {
+     "arm": 3.2,
+     "comp": 3.8
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "opus": 5
+    }
+   }
+  },
+  "Italian": {
+   "haiku_vs_live": {
+    "n": 9,
+    "books": 9,
+    "words": 3740,
+    "rate": {
+     "arm": 5.61,
+     "comp": 1.6
+    },
+    "diff": 4.01,
+    "diff_ci90": [
+     1.53,
+     7.28
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 4.81,
+     "comp": 1.6
+    },
+    "wrong_text_per_1000": {
+     "arm": 0.27,
+     "comp": 0
+    },
+    "serious_pages": {
+     "arm": 1,
+     "comp": 0
+    },
+    "accepted": {
+     "arm": 3,
+     "comp": 9
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 6
+    },
+    "fidelity": {
+     "arm": 3.33,
+     "comp": 4.22
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "hydrogen-low": 9
+    }
+   },
+   "haiku_vs_lite": {
+    "n": 12,
+    "books": 10,
+    "words": 4385,
+    "rate": {
+     "arm": 8.44,
+     "comp": 6.39
+    },
+    "diff": 2.05,
+    "diff_ci90": [
+     0.18,
+     4.97
+    ],
+    "margin": 1.28,
+    "misleads_per_1000": {
+     "arm": 5.7,
+     "comp": 2.96
+    },
+    "wrong_text_per_1000": {
+     "arm": 0.91,
+     "comp": 1.14
+    },
+    "serious_pages": {
+     "arm": 2,
+     "comp": 1
+    },
+    "accepted": {
+     "arm": 4,
+     "comp": 11
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 7
+    },
+    "fidelity": {
+     "arm": 3.25,
+     "comp": 3.83
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "flash-lite": 12
+    }
+   },
+   "lite_vs_live": {
+    "n": 10,
+    "books": 10,
+    "words": 3927,
+    "rate": {
+     "arm": 3.57,
+     "comp": 2.04
+    },
+    "diff": 1.53,
+    "diff_ci90": [
+     0.26,
+     3.17
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 2.8,
+     "comp": 2.04
+    },
+    "wrong_text_per_1000": {
+     "arm": 0.25,
+     "comp": 0
+    },
+    "serious_pages": {
+     "arm": 1,
+     "comp": 0
+    },
+    "accepted": {
+     "arm": 9,
+     "comp": 10
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 1
+    },
+    "fidelity": {
+     "arm": 3.8,
+     "comp": 4.2
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "hydrogen-low": 10
+    }
+   },
+   "sonnet_vs_live": {
+    "n": 9,
+    "books": 9,
+    "words": 3740,
+    "rate": {
+     "arm": 3.48,
+     "comp": 1.6
+    },
+    "diff": 1.87,
+    "diff_ci90": [
+     0.51,
+     3.68
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 3.48,
+     "comp": 1.6
+    },
+    "wrong_text_per_1000": {
+     "arm": 0,
+     "comp": 0
+    },
+    "serious_pages": {
+     "arm": 0,
+     "comp": 0
+    },
+    "accepted": {
+     "arm": 7,
+     "comp": 9
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 2
+    },
+    "fidelity": {
+     "arm": 4,
+     "comp": 4.22
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "hydrogen-low": 9
+    }
+   },
+   "sonnet_vs_lite": {
+    "n": 9,
+    "books": 9,
+    "words": 3740,
+    "rate": {
+     "arm": 3.48,
+     "comp": 2.67
+    },
+    "diff": 0.8,
+    "diff_ci90": [
+     -0.42,
+     2.43
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 3.48,
+     "comp": 2.67
+    },
+    "wrong_text_per_1000": {
+     "arm": 0,
+     "comp": 0
+    },
+    "serious_pages": {
+     "arm": 0,
+     "comp": 0
+    },
+    "accepted": {
+     "arm": 7,
+     "comp": 9
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 2
+    },
+    "fidelity": {
+     "arm": 4,
+     "comp": 4
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "not shown different",
+    "comp_engines": {
+     "flash-lite": 9
+    }
+   },
+   "haiku_vs_sonnet": {
+    "n": 9,
+    "books": 9,
+    "words": 3740,
+    "rate": {
+     "arm": 5.61,
+     "comp": 3.48
+    },
+    "diff": 2.14,
+    "diff_ci90": [
+     0.61,
+     4.04
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 4.81,
+     "comp": 3.48
+    },
+    "wrong_text_per_1000": {
+     "arm": 0.27,
+     "comp": 0
+    },
+    "serious_pages": {
+     "arm": 1,
+     "comp": 0
+    },
+    "accepted": {
+     "arm": 3,
+     "comp": 7
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 4
+    },
+    "fidelity": {
+     "arm": 3.33,
+     "comp": 4
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "sonnet": 9
+    }
+   },
+   "opus_vs_live": {
+    "n": 10,
+    "books": 10,
+    "words": 3927,
+    "rate": {
+     "arm": 1.53,
+     "comp": 2.04
+    },
+    "diff": -0.51,
+    "diff_ci90": [
+     -1.47,
+     0.54
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 1.53,
+     "comp": 2.04
+    },
+    "wrong_text_per_1000": {
+     "arm": 0,
+     "comp": 0
+    },
+    "serious_pages": {
+     "arm": 0,
+     "comp": 0
+    },
+    "accepted": {
+     "arm": 9,
+     "comp": 10
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 1
+    },
+    "fidelity": {
+     "arm": 4.4,
+     "comp": 4.2
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "not shown different",
+    "comp_engines": {
+     "hydrogen-low": 10
+    }
+   },
+   "haiku_vs_opus": {
+    "n": 9,
+    "books": 9,
+    "words": 3740,
+    "rate": {
+     "arm": 5.61,
+     "comp": 0.8
+    },
+    "diff": 4.81,
+    "diff_ci90": [
+     2.45,
+     8.13
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 4.81,
+     "comp": 0.8
+    },
+    "wrong_text_per_1000": {
+     "arm": 0.27,
+     "comp": 0
+    },
+    "serious_pages": {
+     "arm": 1,
+     "comp": 0
+    },
+    "accepted": {
+     "arm": 3,
+     "comp": 9
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 6
+    },
+    "fidelity": {
+     "arm": 3.33,
+     "comp": 4.56
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "opus": 9
+    }
+   },
+   "sonnet_vs_opus": {
+    "n": 9,
+    "books": 9,
+    "words": 3740,
+    "rate": {
+     "arm": 3.48,
+     "comp": 0.8
+    },
+    "diff": 2.67,
+    "diff_ci90": [
+     1.23,
+     4.64
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 3.48,
+     "comp": 0.8
+    },
+    "wrong_text_per_1000": {
+     "arm": 0,
+     "comp": 0
+    },
+    "serious_pages": {
+     "arm": 0,
+     "comp": 0
+    },
+    "accepted": {
+     "arm": 7,
+     "comp": 9
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 2
+    },
+    "fidelity": {
+     "arm": 4,
+     "comp": 4.56
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "opus": 9
+    }
+   }
+  },
+  "Latin": {
+   "haiku_vs_live": {
+    "n": 25,
+    "books": 25,
+    "words": 10858.5,
+    "rate": {
+     "arm": 12.16,
+     "comp": 4.97
+    },
+    "diff": 7.18,
+    "diff_ci90": [
+     4.63,
+     10
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 6.08,
+     "comp": 2.49
+    },
+    "wrong_text_per_1000": {
+     "arm": 2.03,
+     "comp": 0.83
+    },
+    "serious_pages": {
+     "arm": 13,
+     "comp": 3
+    },
+    "accepted": {
+     "arm": 7,
+     "comp": 15
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 8
+    },
+    "fidelity": {
+     "arm": 3.36,
+     "comp": 4
+    },
+    "verdict": "FAILS",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "gemini-3.8-flash-low": 5,
+     "hydrogen-low": 15,
+     "gemini-3.1-flash-lite": 2,
+     "gemini-3-flash-preview": 1,
+     "gemini-3.1-flash-lite-preview": 2
+    }
+   },
+   "haiku_vs_lite": {
+    "n": 33,
+    "books": 30,
+    "words": 14364.5,
+    "rate": {
+     "arm": 11,
+     "comp": 7.45
+    },
+    "diff": 3.55,
+    "diff_ci90": [
+     1.89,
+     5.32
+    ],
+    "margin": 1.49,
+    "misleads_per_1000": {
+     "arm": 5.57,
+     "comp": 3.69
+    },
+    "wrong_text_per_1000": {
+     "arm": 1.81,
+     "comp": 1.25
+    },
+    "serious_pages": {
+     "arm": 16,
+     "comp": 7
+    },
+    "accepted": {
+     "arm": 11,
+     "comp": 18
+    },
+    "accept_only": {
+     "arm": 3,
+     "comp": 10
+    },
+    "fidelity": {
+     "arm": 3.3,
+     "comp": 3.64
+    },
+    "verdict": "FAILS",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "flash-lite": 33
+    }
+   },
+   "lite_vs_live": {
+    "n": 24,
+    "books": 24,
+    "words": 10583,
+    "rate": {
+     "arm": 7.75,
+     "comp": 4.82
+    },
+    "diff": 2.93,
+    "diff_ci90": [
+     1.45,
+     4.64
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 3.78,
+     "comp": 2.27
+    },
+    "wrong_text_per_1000": {
+     "arm": 1.32,
+     "comp": 0.85
+    },
+    "serious_pages": {
+     "arm": 6,
+     "comp": 3
+    },
+    "accepted": {
+     "arm": 14,
+     "comp": 15
+    },
+    "accept_only": {
+     "arm": 2,
+     "comp": 3
+    },
+    "fidelity": {
+     "arm": 3.67,
+     "comp": 4
+    },
+    "verdict": "FAILS",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "gemini-3.8-flash-low": 5,
+     "hydrogen-low": 15,
+     "gemini-3-flash-preview": 1,
+     "gemini-3.1-flash-lite-preview": 2,
+     "gemini-3.1-flash-lite": 1
+    }
+   },
+   "sonnet_vs_live": {
+    "n": 15,
+    "books": 15,
+    "words": 6424,
+    "rate": {
+     "arm": 11.67,
+     "comp": 5.76
+    },
+    "diff": 5.92,
+    "diff_ci90": [
+     2.58,
+     10.3
+    ],
+    "margin": 1.15,
+    "misleads_per_1000": {
+     "arm": 3.74,
+     "comp": 2.02
+    },
+    "wrong_text_per_1000": {
+     "arm": 2.65,
+     "comp": 1.25
+    },
+    "serious_pages": {
+     "arm": 5,
+     "comp": 2
+    },
+    "accepted": {
+     "arm": 6,
+     "comp": 10
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 4
+    },
+    "fidelity": {
+     "arm": 3.67,
+     "comp": 4.2
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "hydrogen-low": 15
+    }
+   },
+   "sonnet_vs_lite": {
+    "n": 15,
+    "books": 15,
+    "words": 6424,
+    "rate": {
+     "arm": 11.67,
+     "comp": 9.96
+    },
+    "diff": 1.71,
+    "diff_ci90": [
+     -1.36,
+     6.08
+    ],
+    "margin": 1.99,
+    "misleads_per_1000": {
+     "arm": 3.74,
+     "comp": 3.89
+    },
+    "wrong_text_per_1000": {
+     "arm": 2.65,
+     "comp": 2.02
+    },
+    "serious_pages": {
+     "arm": 5,
+     "comp": 5
+    },
+    "accepted": {
+     "arm": 6,
+     "comp": 9
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 3
+    },
+    "fidelity": {
+     "arm": 3.67,
+     "comp": 3.6
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "not shown different",
+    "comp_engines": {
+     "flash-lite": 15
+    }
+   },
+   "haiku_vs_sonnet": {
+    "n": 15,
+    "books": 15,
+    "words": 6424,
+    "rate": {
+     "arm": 12.92,
+     "comp": 11.67
+    },
+    "diff": 1.25,
+    "diff_ci90": [
+     -4.04,
+     5.22
+    ],
+    "margin": 2.33,
+    "misleads_per_1000": {
+     "arm": 5.92,
+     "comp": 3.74
+    },
+    "wrong_text_per_1000": {
+     "arm": 2.33,
+     "comp": 2.65
+    },
+    "serious_pages": {
+     "arm": 7,
+     "comp": 5
+    },
+    "accepted": {
+     "arm": 5,
+     "comp": 6
+    },
+    "accept_only": {
+     "arm": 2,
+     "comp": 3
+    },
+    "fidelity": {
+     "arm": 3.33,
+     "comp": 3.67
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "not shown different",
+    "comp_engines": {
+     "sonnet": 15
+    }
+   },
+   "opus_vs_live": {
+    "n": 15,
+    "books": 15,
+    "words": 6424,
+    "rate": {
+     "arm": 5.6,
+     "comp": 5.76
+    },
+    "diff": -0.16,
+    "diff_ci90": [
+     -1.35,
+     1.26
+    ],
+    "margin": 1.15,
+    "misleads_per_1000": {
+     "arm": 1.4,
+     "comp": 2.02
+    },
+    "wrong_text_per_1000": {
+     "arm": 1.4,
+     "comp": 1.25
+    },
+    "serious_pages": {
+     "arm": 3,
+     "comp": 2
+    },
+    "accepted": {
+     "arm": 9,
+     "comp": 10
+    },
+    "accept_only": {
+     "arm": 1,
+     "comp": 2
+    },
+    "fidelity": {
+     "arm": 4.2,
+     "comp": 4.2
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "not shown different",
+    "comp_engines": {
+     "hydrogen-low": 15
+    }
+   },
+   "haiku_vs_opus": {
+    "n": 15,
+    "books": 15,
+    "words": 6424,
+    "rate": {
+     "arm": 12.92,
+     "comp": 5.6
+    },
+    "diff": 7.32,
+    "diff_ci90": [
+     3.77,
+     11.62
+    ],
+    "margin": 1.12,
+    "misleads_per_1000": {
+     "arm": 5.92,
+     "comp": 1.4
+    },
+    "wrong_text_per_1000": {
+     "arm": 2.33,
+     "comp": 1.4
+    },
+    "serious_pages": {
+     "arm": 7,
+     "comp": 3
+    },
+    "accepted": {
+     "arm": 5,
+     "comp": 9
+    },
+    "accept_only": {
+     "arm": 2,
+     "comp": 6
+    },
+    "fidelity": {
+     "arm": 3.33,
+     "comp": 4.2
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "opus": 15
+    }
+   },
+   "sonnet_vs_opus": {
+    "n": 15,
+    "books": 15,
+    "words": 6424,
+    "rate": {
+     "arm": 11.67,
+     "comp": 5.6
+    },
+    "diff": 6.07,
+    "diff_ci90": [
+     2.3,
+     11.28
+    ],
+    "margin": 1.12,
+    "misleads_per_1000": {
+     "arm": 3.74,
+     "comp": 1.4
+    },
+    "wrong_text_per_1000": {
+     "arm": 2.65,
+     "comp": 1.4
+    },
+    "serious_pages": {
+     "arm": 5,
+     "comp": 3
+    },
+    "accepted": {
+     "arm": 6,
+     "comp": 9
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 3
+    },
+    "fidelity": {
+     "arm": 3.67,
+     "comp": 4.2
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "opus": 15
+    }
+   }
+  },
+  "Pali": {
+   "haiku_vs_live": {
+    "n": 10,
+    "books": 10,
+    "words": 4963,
+    "rate": {
+     "arm": 11.08,
+     "comp": 4.84
+    },
+    "diff": 6.25,
+    "diff_ci90": [
+     0.56,
+     11.84
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 5.04,
+     "comp": 0.6
+    },
+    "wrong_text_per_1000": {
+     "arm": 2.01,
+     "comp": 1.41
+    },
+    "serious_pages": {
+     "arm": 5,
+     "comp": 3
+    },
+    "accepted": {
+     "arm": 4,
+     "comp": 7
+    },
+    "accept_only": {
+     "arm": 1,
+     "comp": 4
+    },
+    "fidelity": {
+     "arm": 3.1,
+     "comp": 3.6
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "hydrogen-low": 10
+    }
+   },
+   "haiku_vs_lite": {
+    "n": 10,
+    "books": 10,
+    "words": 4963,
+    "rate": {
+     "arm": 11.08,
+     "comp": 10.88
+    },
+    "diff": 0.2,
+    "diff_ci90": [
+     -5.75,
+     6
+    ],
+    "margin": 2.18,
+    "misleads_per_1000": {
+     "arm": 5.04,
+     "comp": 4.84
+    },
+    "wrong_text_per_1000": {
+     "arm": 2.01,
+     "comp": 2.01
+    },
+    "serious_pages": {
+     "arm": 5,
+     "comp": 5
+    },
+    "accepted": {
+     "arm": 4,
+     "comp": 2
+    },
+    "accept_only": {
+     "arm": 2,
+     "comp": 0
+    },
+    "fidelity": {
+     "arm": 3.1,
+     "comp": 3.1
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "not shown different",
+    "comp_engines": {
+     "flash-lite": 10
+    }
+   },
+   "lite_vs_live": {
+    "n": 10,
+    "books": 10,
+    "words": 4963,
+    "rate": {
+     "arm": 10.88,
+     "comp": 4.84
+    },
+    "diff": 6.04,
+    "diff_ci90": [
+     3.6,
+     8.35
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 4.84,
+     "comp": 0.6
+    },
+    "wrong_text_per_1000": {
+     "arm": 2.01,
+     "comp": 1.41
+    },
+    "serious_pages": {
+     "arm": 5,
+     "comp": 3
+    },
+    "accepted": {
+     "arm": 2,
+     "comp": 7
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 5
+    },
+    "fidelity": {
+     "arm": 3.1,
+     "comp": 3.6
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "hydrogen-low": 10
+    }
+   },
+   "sonnet_vs_live": {
+    "n": 10,
+    "books": 10,
+    "words": 4963,
+    "rate": {
+     "arm": 6.25,
+     "comp": 4.84
+    },
+    "diff": 1.41,
+    "diff_ci90": [
+     -1,
+     3.44
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 2.62,
+     "comp": 0.6
+    },
+    "wrong_text_per_1000": {
+     "arm": 1.21,
+     "comp": 1.41
+    },
+    "serious_pages": {
+     "arm": 3,
+     "comp": 3
+    },
+    "accepted": {
+     "arm": 5,
+     "comp": 7
+    },
+    "accept_only": {
+     "arm": 1,
+     "comp": 3
+    },
+    "fidelity": {
+     "arm": 3.4,
+     "comp": 3.6
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "not shown different",
+    "comp_engines": {
+     "hydrogen-low": 10
+    }
+   },
+   "sonnet_vs_lite": {
+    "n": 10,
+    "books": 10,
+    "words": 4963,
+    "rate": {
+     "arm": 6.25,
+     "comp": 10.88
+    },
+    "diff": -4.63,
+    "diff_ci90": [
+     -7.62,
+     -2.04
+    ],
+    "margin": 2.18,
+    "misleads_per_1000": {
+     "arm": 2.62,
+     "comp": 4.84
+    },
+    "wrong_text_per_1000": {
+     "arm": 1.21,
+     "comp": 2.01
+    },
+    "serious_pages": {
+     "arm": 3,
+     "comp": 5
+    },
+    "accepted": {
+     "arm": 5,
+     "comp": 2
+    },
+    "accept_only": {
+     "arm": 3,
+     "comp": 0
+    },
+    "fidelity": {
+     "arm": 3.4,
+     "comp": 3.1
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "better",
+    "comp_engines": {
+     "flash-lite": 10
+    }
+   },
+   "haiku_vs_sonnet": {
+    "n": 10,
+    "books": 10,
+    "words": 4963,
+    "rate": {
+     "arm": 11.08,
+     "comp": 6.25
+    },
+    "diff": 4.84,
+    "diff_ci90": [
+     0.21,
+     9.79
+    ],
+    "margin": 1.25,
+    "misleads_per_1000": {
+     "arm": 5.04,
+     "comp": 2.62
+    },
+    "wrong_text_per_1000": {
+     "arm": 2.01,
+     "comp": 1.21
+    },
+    "serious_pages": {
+     "arm": 5,
+     "comp": 3
+    },
+    "accepted": {
+     "arm": 4,
+     "comp": 5
+    },
+    "accept_only": {
+     "arm": 1,
+     "comp": 2
+    },
+    "fidelity": {
+     "arm": 3.1,
+     "comp": 3.4
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "sonnet": 10
+    }
+   },
+   "opus_vs_live": {
+    "n": 10,
+    "books": 10,
+    "words": 4963,
+    "rate": {
+     "arm": 6.65,
+     "comp": 4.84
+    },
+    "diff": 1.81,
+    "diff_ci90": [
+     -0.83,
+     4.51
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 1.21,
+     "comp": 0.6
+    },
+    "wrong_text_per_1000": {
+     "arm": 1.81,
+     "comp": 1.41
+    },
+    "serious_pages": {
+     "arm": 3,
+     "comp": 3
+    },
+    "accepted": {
+     "arm": 7,
+     "comp": 7
+    },
+    "accept_only": {
+     "arm": 1,
+     "comp": 1
+    },
+    "fidelity": {
+     "arm": 3.7,
+     "comp": 3.6
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "not shown different",
+    "comp_engines": {
+     "hydrogen-low": 10
+    }
+   },
+   "haiku_vs_opus": {
+    "n": 10,
+    "books": 10,
+    "words": 4963,
+    "rate": {
+     "arm": 11.08,
+     "comp": 6.65
+    },
+    "diff": 4.43,
+    "diff_ci90": [
+     -0.65,
+     9.67
+    ],
+    "margin": 1.33,
+    "misleads_per_1000": {
+     "arm": 5.04,
+     "comp": 1.21
+    },
+    "wrong_text_per_1000": {
+     "arm": 2.01,
+     "comp": 1.81
+    },
+    "serious_pages": {
+     "arm": 5,
+     "comp": 3
+    },
+    "accepted": {
+     "arm": 4,
+     "comp": 7
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 3
+    },
+    "fidelity": {
+     "arm": 3.1,
+     "comp": 3.7
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "not shown different",
+    "comp_engines": {
+     "opus": 10
+    }
+   },
+   "sonnet_vs_opus": {
+    "n": 10,
+    "books": 10,
+    "words": 4963,
+    "rate": {
+     "arm": 6.25,
+     "comp": 6.65
+    },
+    "diff": -0.4,
+    "diff_ci90": [
+     -3.19,
+     1.71
+    ],
+    "margin": 1.33,
+    "misleads_per_1000": {
+     "arm": 2.62,
+     "comp": 1.21
+    },
+    "wrong_text_per_1000": {
+     "arm": 1.21,
+     "comp": 1.81
+    },
+    "serious_pages": {
+     "arm": 3,
+     "comp": 3
+    },
+    "accepted": {
+     "arm": 5,
+     "comp": 7
+    },
+    "accept_only": {
+     "arm": 1,
+     "comp": 3
+    },
+    "fidelity": {
+     "arm": 3.4,
+     "comp": 3.7
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "not shown different",
+    "comp_engines": {
+     "opus": 10
+    }
+   }
+  },
+  "Spanish": {
+   "haiku_vs_live": {
+    "n": 5,
+    "books": 5,
+    "words": 1987,
+    "rate": {
+     "arm": 15.6,
+     "comp": 7.05
+    },
+    "diff": 8.56,
+    "diff_ci90": [
+     2.67,
+     18.74
+    ],
+    "margin": 1.41,
+    "misleads_per_1000": {
+     "arm": 6.54,
+     "comp": 4.03
+    },
+    "wrong_text_per_1000": {
+     "arm": 3.02,
+     "comp": 1.01
+    },
+    "serious_pages": {
+     "arm": 1,
+     "comp": 1
+    },
+    "accepted": {
+     "arm": 2,
+     "comp": 3
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 1
+    },
+    "fidelity": {
+     "arm": 3.6,
+     "comp": 4.4
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "hydrogen-low": 5
+    }
+   },
+   "haiku_vs_lite": {
+    "n": 5,
+    "books": 5,
+    "words": 1987,
+    "rate": {
+     "arm": 15.6,
+     "comp": 9.56
+    },
+    "diff": 6.04,
+    "diff_ci90": [
+     -2.68,
+     17.35
+    ],
+    "margin": 1.91,
+    "misleads_per_1000": {
+     "arm": 6.54,
+     "comp": 2.01
+    },
+    "wrong_text_per_1000": {
+     "arm": 3.02,
+     "comp": 2.52
+    },
+    "serious_pages": {
+     "arm": 1,
+     "comp": 3
+    },
+    "accepted": {
+     "arm": 2,
+     "comp": 2
+    },
+    "accept_only": {
+     "arm": 1,
+     "comp": 1
+    },
+    "fidelity": {
+     "arm": 3.6,
+     "comp": 3.6
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "not shown different",
+    "comp_engines": {
+     "flash-lite": 5
+    }
+   },
+   "lite_vs_live": {
+    "n": 5,
+    "books": 5,
+    "words": 1987,
+    "rate": {
+     "arm": 9.56,
+     "comp": 7.05
+    },
+    "diff": 2.52,
+    "diff_ci90": [
+     -1.54,
+     7.85
+    ],
+    "margin": 1.41,
+    "misleads_per_1000": {
+     "arm": 2.01,
+     "comp": 4.03
+    },
+    "wrong_text_per_1000": {
+     "arm": 2.52,
+     "comp": 1.01
+    },
+    "serious_pages": {
+     "arm": 3,
+     "comp": 1
+    },
+    "accepted": {
+     "arm": 2,
+     "comp": 3
+    },
+    "accept_only": {
+     "arm": 1,
+     "comp": 2
+    },
+    "fidelity": {
+     "arm": 3.6,
+     "comp": 4.4
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "not shown different",
+    "comp_engines": {
+     "hydrogen-low": 5
+    }
+   },
+   "sonnet_vs_live": {
+    "n": 5,
+    "books": 5,
+    "words": 1987,
+    "rate": {
+     "arm": 4.53,
+     "comp": 7.05
+    },
+    "diff": -2.52,
+    "diff_ci90": [
+     -9.72,
+     2.5
+    ],
+    "margin": 1.41,
+    "misleads_per_1000": {
+     "arm": 4.53,
+     "comp": 4.03
+    },
+    "wrong_text_per_1000": {
+     "arm": 0,
+     "comp": 1.01
+    },
+    "serious_pages": {
+     "arm": 0,
+     "comp": 1
+    },
+    "accepted": {
+     "arm": 4,
+     "comp": 3
+    },
+    "accept_only": {
+     "arm": 1,
+     "comp": 0
+    },
+    "fidelity": {
+     "arm": 4,
+     "comp": 4.4
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "not shown different",
+    "comp_engines": {
+     "hydrogen-low": 5
+    }
+   },
+   "sonnet_vs_lite": {
+    "n": 5,
+    "books": 5,
+    "words": 1987,
+    "rate": {
+     "arm": 4.53,
+     "comp": 9.56
+    },
+    "diff": -5.03,
+    "diff_ci90": [
+     -11.37,
+     -0.38
+    ],
+    "margin": 1.91,
+    "misleads_per_1000": {
+     "arm": 4.53,
+     "comp": 2.01
+    },
+    "wrong_text_per_1000": {
+     "arm": 0,
+     "comp": 2.52
+    },
+    "serious_pages": {
+     "arm": 0,
+     "comp": 3
+    },
+    "accepted": {
+     "arm": 4,
+     "comp": 2
+    },
+    "accept_only": {
+     "arm": 2,
+     "comp": 0
+    },
+    "fidelity": {
+     "arm": 4,
+     "comp": 3.6
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "better",
+    "comp_engines": {
+     "flash-lite": 5
+    }
+   },
+   "haiku_vs_sonnet": {
+    "n": 5,
+    "books": 5,
+    "words": 1987,
+    "rate": {
+     "arm": 15.6,
+     "comp": 4.53
+    },
+    "diff": 11.07,
+    "diff_ci90": [
+     1.4,
+     27.66
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 6.54,
+     "comp": 4.53
+    },
+    "wrong_text_per_1000": {
+     "arm": 3.02,
+     "comp": 0
+    },
+    "serious_pages": {
+     "arm": 1,
+     "comp": 0
+    },
+    "accepted": {
+     "arm": 2,
+     "comp": 4
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 2
+    },
+    "fidelity": {
+     "arm": 3.6,
+     "comp": 4
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "sonnet": 5
+    }
+   },
+   "opus_vs_live": {
+    "n": 5,
+    "books": 5,
+    "words": 1987,
+    "rate": {
+     "arm": 3.02,
+     "comp": 7.05
+    },
+    "diff": -4.03,
+    "diff_ci90": [
+     -9.83,
+     0
+    ],
+    "margin": 1.41,
+    "misleads_per_1000": {
+     "arm": 1.51,
+     "comp": 4.03
+    },
+    "wrong_text_per_1000": {
+     "arm": 0.5,
+     "comp": 1.01
+    },
+    "serious_pages": {
+     "arm": 1,
+     "comp": 1
+    },
+    "accepted": {
+     "arm": 4,
+     "comp": 3
+    },
+    "accept_only": {
+     "arm": 1,
+     "comp": 0
+    },
+    "fidelity": {
+     "arm": 4.2,
+     "comp": 4.4
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "not shown different",
+    "comp_engines": {
+     "hydrogen-low": 5
+    }
+   },
+   "haiku_vs_opus": {
+    "n": 5,
+    "books": 5,
+    "words": 1987,
+    "rate": {
+     "arm": 15.6,
+     "comp": 3.02
+    },
+    "diff": 12.58,
+    "diff_ci90": [
+     3.55,
+     28.45
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 6.54,
+     "comp": 1.51
+    },
+    "wrong_text_per_1000": {
+     "arm": 3.02,
+     "comp": 0.5
+    },
+    "serious_pages": {
+     "arm": 1,
+     "comp": 1
+    },
+    "accepted": {
+     "arm": 2,
+     "comp": 4
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 2
+    },
+    "fidelity": {
+     "arm": 3.6,
+     "comp": 4.2
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "opus": 5
+    }
+   },
+   "sonnet_vs_opus": {
+    "n": 5,
+    "books": 5,
+    "words": 1987,
+    "rate": {
+     "arm": 4.53,
+     "comp": 3.02
+    },
+    "diff": 1.51,
+    "diff_ci90": [
+     0,
+     3.09
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 4.53,
+     "comp": 1.51
+    },
+    "wrong_text_per_1000": {
+     "arm": 0,
+     "comp": 0.5
+    },
+    "serious_pages": {
+     "arm": 0,
+     "comp": 1
+    },
+    "accepted": {
+     "arm": 4,
+     "comp": 4
+    },
+    "accept_only": {
+     "arm": 0,
+     "comp": 0
+    },
+    "fidelity": {
+     "arm": 4,
+     "comp": 4.2
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "not shown different",
+    "comp_engines": {
+     "opus": 5
+    }
+   }
+  }
+ },
+ "pooled": {
+  "haiku_vs_live": {
+   "n": 108,
+   "books": 108,
+   "words": 42008.5,
+   "rate": {
+    "arm": 12.57,
+    "comp": 5.55
+   },
+   "diff": 7.02,
+   "diff_ci90": [
+    5.36,
+    8.64
+   ],
+   "margin": 1.11,
+   "misleads_per_1000": {
+    "arm": 6,
+    "comp": 2.69
+   },
+   "wrong_text_per_1000": {
+    "arm": 2.19,
+    "comp": 0.95
+   },
+   "serious_pages": {
+    "arm": 42,
+    "comp": 17
+   },
+   "accepted": {
+    "arm": 37,
+    "comp": 76
+   },
+   "accept_only": {
+    "arm": 3,
+    "comp": 42
+   },
+   "fidelity": {
+    "arm": 3.41,
+    "comp": 4.01
+   },
+   "verdict": "FAILS",
+   "vs_comp": "worse",
+   "comp_engines": {
+    "gemini-3.8-flash-low": 21,
+    "hydrogen-low": 68,
+    "gemini-3.1-flash-lite": 4,
+    "gemini-3.1-flash-lite-preview": 6,
+    "gemini-3-flash-preview": 9
+   }
+  },
+  "haiku_vs_lite": {
+   "n": 133,
+   "books": 126,
+   "words": 52025.5,
+   "rate": {
+    "arm": 13.26,
+    "comp": 10.07
+   },
+   "diff": 3.19,
+   "diff_ci90": [
+    1.83,
+    4.61
+   ],
+   "margin": 2.01,
+   "misleads_per_1000": {
+    "arm": 6,
+    "comp": 4.13
+   },
+   "wrong_text_per_1000": {
+    "arm": 2.42,
+    "comp": 1.98
+   },
+   "serious_pages": {
+    "arm": 56,
+    "comp": 38
+   },
+   "accepted": {
+    "arm": 46,
+    "comp": 75
+   },
+   "accept_only": {
+    "arm": 11,
+    "comp": 40
+   },
+   "fidelity": {
+    "arm": 3.35,
+    "comp": 3.63
+   },
+   "verdict": "FAILS",
+   "vs_comp": "worse",
+   "comp_engines": {
+    "flash-lite": 133
+   }
+  },
+  "lite_vs_live": {
+   "n": 103,
+   "books": 103,
+   "words": 40164,
+   "rate": {
+    "arm": 9.56,
+    "comp": 5.6
+   },
+   "diff": 3.96,
+   "diff_ci90": [
+    2.84,
+    5.16
+   ],
+   "margin": 1.12,
+   "misleads_per_1000": {
+    "arm": 4.11,
+    "comp": 2.61
+   },
+   "wrong_text_per_1000": {
+    "arm": 1.82,
+    "comp": 1
+   },
+   "serious_pages": {
+    "arm": 30,
+    "comp": 17
+   },
+   "accepted": {
+    "arm": 60,
+    "comp": 74
+   },
+   "accept_only": {
+    "arm": 4,
+    "comp": 18
+   },
+   "fidelity": {
+    "arm": 3.66,
+    "comp": 4
+   },
+   "verdict": "FAILS",
+   "vs_comp": "worse",
+   "comp_engines": {
+    "gemini-3.8-flash-low": 17,
+    "hydrogen-low": 69,
+    "gemini-3.1-flash-lite-preview": 6,
+    "gemini-3-flash-preview": 8,
+    "gemini-3.1-flash-lite": 3
+   }
+  },
+  "sonnet_vs_live": {
+   "n": 68,
+   "books": 68,
+   "words": 26475,
+   "rate": {
+    "arm": 7.71,
+    "comp": 4.83
+   },
+   "diff": 2.87,
+   "diff_ci90": [
+    1.36,
+    4.47
+   ],
+   "margin": 1,
+   "misleads_per_1000": {
+    "arm": 3.51,
+    "comp": 2
+   },
+   "wrong_text_per_1000": {
+    "arm": 1.4,
+    "comp": 0.94
+   },
+   "serious_pages": {
+    "arm": 13,
+    "comp": 10
+   },
+   "accepted": {
+    "arm": 43,
+    "comp": 53
+   },
+   "accept_only": {
+    "arm": 2,
+    "comp": 12
+   },
+   "fidelity": {
+    "arm": 3.85,
+    "comp": 4.12
+   },
+   "verdict": "FAILS",
+   "vs_comp": "worse",
+   "comp_engines": {
+    "hydrogen-low": 68
+   }
+  },
+  "sonnet_vs_lite": {
+   "n": 68,
+   "books": 68,
+   "words": 26475,
+   "rate": {
+    "arm": 7.71,
+    "comp": 8.95
+   },
+   "diff": -1.25,
+   "diff_ci90": [
+    -2.63,
+    0.2
+   ],
+   "margin": 1.79,
+   "misleads_per_1000": {
+    "arm": 3.51,
+    "comp": 3.85
+   },
+   "wrong_text_per_1000": {
+    "arm": 1.4,
+    "comp": 1.7
+   },
+   "serious_pages": {
+    "arm": 13,
+    "comp": 21
+   },
+   "accepted": {
+    "arm": 43,
+    "comp": 40
+   },
+   "accept_only": {
+    "arm": 10,
+    "comp": 7
+   },
+   "fidelity": {
+    "arm": 3.85,
+    "comp": 3.63
+   },
+   "verdict": "MEETS",
+   "vs_comp": "not shown different",
+   "comp_engines": {
+    "flash-lite": 68
+   }
+  },
+  "haiku_vs_sonnet": {
+   "n": 68,
+   "books": 68,
+   "words": 26475,
+   "rate": {
+    "arm": 11.44,
+    "comp": 7.71
+   },
+   "diff": 3.74,
+   "diff_ci90": [
+    1.91,
+    5.78
+   ],
+   "margin": 1.54,
+   "misleads_per_1000": {
+    "arm": 5.55,
+    "comp": 3.51
+   },
+   "wrong_text_per_1000": {
+    "arm": 1.96,
+    "comp": 1.4
+   },
+   "serious_pages": {
+    "arm": 23,
+    "comp": 13
+   },
+   "accepted": {
+    "arm": 27,
+    "comp": 43
+   },
+   "accept_only": {
+    "arm": 5,
+    "comp": 21
+   },
+   "fidelity": {
+    "arm": 3.43,
+    "comp": 3.85
+   },
+   "verdict": "FAILS",
+   "vs_comp": "worse",
+   "comp_engines": {
+    "sonnet": 68
+   }
+  },
+  "opus_vs_live": {
+   "n": 69,
+   "books": 69,
+   "words": 26662,
+   "rate": {
+    "arm": 4.43,
+    "comp": 4.88
+   },
+   "diff": -0.45,
+   "diff_ci90": [
+    -1.39,
+    0.44
+   ],
+   "margin": 1,
+   "misleads_per_1000": {
+    "arm": 1.39,
+    "comp": 2.06
+   },
+   "wrong_text_per_1000": {
+    "arm": 1.01,
+    "comp": 0.94
+   },
+   "serious_pages": {
+    "arm": 9,
+    "comp": 10
+   },
+   "accepted": {
+    "arm": 53,
+    "comp": 54
+   },
+   "accept_only": {
+    "arm": 4,
+    "comp": 5
+   },
+   "fidelity": {
+    "arm": 4.22,
+    "comp": 4.12
+   },
+   "verdict": "MEETS",
+   "vs_comp": "not shown different",
+   "comp_engines": {
+    "hydrogen-low": 69
+   }
+  },
+  "haiku_vs_opus": {
+   "n": 68,
+   "books": 68,
+   "words": 26475,
+   "rate": {
+    "arm": 11.44,
+    "comp": 4.34
+   },
+   "diff": 7.1,
+   "diff_ci90": [
+    5.08,
+    9.42
+   ],
+   "margin": 1,
+   "misleads_per_1000": {
+    "arm": 5.55,
+    "comp": 1.28
+   },
+   "wrong_text_per_1000": {
+    "arm": 1.96,
+    "comp": 1.02
+   },
+   "serious_pages": {
+    "arm": 23,
+    "comp": 9
+   },
+   "accepted": {
+    "arm": 27,
+    "comp": 53
+   },
+   "accept_only": {
+    "arm": 2,
+    "comp": 28
+   },
+   "fidelity": {
+    "arm": 3.43,
+    "comp": 4.24
+   },
+   "verdict": "FAILS",
+   "vs_comp": "worse",
+   "comp_engines": {
+    "opus": 68
+   }
+  },
+  "sonnet_vs_opus": {
+   "n": 68,
+   "books": 68,
+   "words": 26475,
+   "rate": {
+    "arm": 7.71,
+    "comp": 4.34
+   },
+   "diff": 3.36,
+   "diff_ci90": [
+    1.97,
+    4.87
+   ],
+   "margin": 1,
+   "misleads_per_1000": {
+    "arm": 3.51,
+    "comp": 1.28
+   },
+   "wrong_text_per_1000": {
+    "arm": 1.4,
+    "comp": 1.02
+   },
+   "serious_pages": {
+    "arm": 13,
+    "comp": 9
+   },
+   "accepted": {
+    "arm": 43,
+    "comp": 53
+   },
+   "accept_only": {
+    "arm": 2,
+    "comp": 12
+   },
+   "fidelity": {
+    "arm": 3.85,
+    "comp": 4.24
+   },
+   "verdict": "FAILS",
+   "vs_comp": "worse",
+   "comp_engines": {
+    "opus": 68
+   }
+  }
+ },
+ "by_cell": {
+  "panel": {
+   "haiku_vs_live": {
+    "n": 68,
+    "books": 68,
+    "words": 26475,
+    "rate": {
+     "arm": 11.44,
+     "comp": 4.83
+    },
+    "diff": 6.61,
+    "diff_ci90": [
+     4.69,
+     8.79
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 5.55,
+     "comp": 2
+    },
+    "wrong_text_per_1000": {
+     "arm": 1.96,
+     "comp": 0.94
+    },
+    "serious_pages": {
+     "arm": 23,
+     "comp": 10
+    },
+    "accepted": {
+     "arm": 27,
+     "comp": 53
+    },
+    "accept_only": {
+     "arm": 2,
+     "comp": 28
+    },
+    "fidelity": {
+     "arm": 3.43,
+     "comp": 4.12
+    },
+    "verdict": "FAILS",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "hydrogen-low": 68
+    }
+   },
+   "haiku_vs_lite": {
+    "n": 68,
+    "books": 68,
+    "words": 26475,
+    "rate": {
+     "arm": 11.44,
+     "comp": 8.95
+    },
+    "diff": 2.49,
+    "diff_ci90": [
+     0.47,
+     4.6
+    ],
+    "margin": 1.79,
+    "misleads_per_1000": {
+     "arm": 5.55,
+     "comp": 3.85
+    },
+    "wrong_text_per_1000": {
+     "arm": 1.96,
+     "comp": 1.7
+    },
+    "serious_pages": {
+     "arm": 23,
+     "comp": 21
+    },
+    "accepted": {
+     "arm": 27,
+     "comp": 40
+    },
+    "accept_only": {
+     "arm": 8,
+     "comp": 21
+    },
+    "fidelity": {
+     "arm": 3.43,
+     "comp": 3.63
+    },
+    "verdict": "NOT SHOWN",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "flash-lite": 68
+    }
+   },
+   "lite_vs_live": {
+    "n": 69,
+    "books": 69,
+    "words": 26662,
+    "rate": {
+     "arm": 9.04,
+     "comp": 4.88
+    },
+    "diff": 4.16,
+    "diff_ci90": [
+     3.08,
+     5.31
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 3.86,
+     "comp": 2.06
+    },
+    "wrong_text_per_1000": {
+     "arm": 1.73,
+     "comp": 0.94
+    },
+    "serious_pages": {
+     "arm": 22,
+     "comp": 10
+    },
+    "accepted": {
+     "arm": 40,
+     "comp": 54
+    },
+    "accept_only": {
+     "arm": 2,
+     "comp": 16
+    },
+    "fidelity": {
+     "arm": 3.61,
+     "comp": 4.12
+    },
+    "verdict": "FAILS",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "hydrogen-low": 69
+    }
+   },
+   "sonnet_vs_live": {
+    "n": 68,
+    "books": 68,
+    "words": 26475,
+    "rate": {
+     "arm": 7.71,
+     "comp": 4.83
+    },
+    "diff": 2.87,
+    "diff_ci90": [
+     1.36,
+     4.47
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 3.51,
+     "comp": 2
+    },
+    "wrong_text_per_1000": {
+     "arm": 1.4,
+     "comp": 0.94
+    },
+    "serious_pages": {
+     "arm": 13,
+     "comp": 10
+    },
+    "accepted": {
+     "arm": 43,
+     "comp": 53
+    },
+    "accept_only": {
+     "arm": 2,
+     "comp": 12
+    },
+    "fidelity": {
+     "arm": 3.85,
+     "comp": 4.12
+    },
+    "verdict": "FAILS",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "hydrogen-low": 68
+    }
+   },
+   "sonnet_vs_lite": {
+    "n": 68,
+    "books": 68,
+    "words": 26475,
+    "rate": {
+     "arm": 7.71,
+     "comp": 8.95
+    },
+    "diff": -1.25,
+    "diff_ci90": [
+     -2.63,
+     0.2
+    ],
+    "margin": 1.79,
+    "misleads_per_1000": {
+     "arm": 3.51,
+     "comp": 3.85
+    },
+    "wrong_text_per_1000": {
+     "arm": 1.4,
+     "comp": 1.7
+    },
+    "serious_pages": {
+     "arm": 13,
+     "comp": 21
+    },
+    "accepted": {
+     "arm": 43,
+     "comp": 40
+    },
+    "accept_only": {
+     "arm": 10,
+     "comp": 7
+    },
+    "fidelity": {
+     "arm": 3.85,
+     "comp": 3.63
+    },
+    "verdict": "MEETS",
+    "vs_comp": "not shown different",
+    "comp_engines": {
+     "flash-lite": 68
+    }
+   },
+   "haiku_vs_sonnet": {
+    "n": 68,
+    "books": 68,
+    "words": 26475,
+    "rate": {
+     "arm": 11.44,
+     "comp": 7.71
+    },
+    "diff": 3.74,
+    "diff_ci90": [
+     1.91,
+     5.78
+    ],
+    "margin": 1.54,
+    "misleads_per_1000": {
+     "arm": 5.55,
+     "comp": 3.51
+    },
+    "wrong_text_per_1000": {
+     "arm": 1.96,
+     "comp": 1.4
+    },
+    "serious_pages": {
+     "arm": 23,
+     "comp": 13
+    },
+    "accepted": {
+     "arm": 27,
+     "comp": 43
+    },
+    "accept_only": {
+     "arm": 5,
+     "comp": 21
+    },
+    "fidelity": {
+     "arm": 3.43,
+     "comp": 3.85
+    },
+    "verdict": "FAILS",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "sonnet": 68
+    }
+   },
+   "opus_vs_live": {
+    "n": 69,
+    "books": 69,
+    "words": 26662,
+    "rate": {
+     "arm": 4.43,
+     "comp": 4.88
+    },
+    "diff": -0.45,
+    "diff_ci90": [
+     -1.39,
+     0.44
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 1.39,
+     "comp": 2.06
+    },
+    "wrong_text_per_1000": {
+     "arm": 1.01,
+     "comp": 0.94
+    },
+    "serious_pages": {
+     "arm": 9,
+     "comp": 10
+    },
+    "accepted": {
+     "arm": 53,
+     "comp": 54
+    },
+    "accept_only": {
+     "arm": 4,
+     "comp": 5
+    },
+    "fidelity": {
+     "arm": 4.22,
+     "comp": 4.12
+    },
+    "verdict": "MEETS",
+    "vs_comp": "not shown different",
+    "comp_engines": {
+     "hydrogen-low": 69
+    }
+   },
+   "haiku_vs_opus": {
+    "n": 68,
+    "books": 68,
+    "words": 26475,
+    "rate": {
+     "arm": 11.44,
+     "comp": 4.34
+    },
+    "diff": 7.1,
+    "diff_ci90": [
+     5.08,
+     9.42
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 5.55,
+     "comp": 1.28
+    },
+    "wrong_text_per_1000": {
+     "arm": 1.96,
+     "comp": 1.02
+    },
+    "serious_pages": {
+     "arm": 23,
+     "comp": 9
+    },
+    "accepted": {
+     "arm": 27,
+     "comp": 53
+    },
+    "accept_only": {
+     "arm": 2,
+     "comp": 28
+    },
+    "fidelity": {
+     "arm": 3.43,
+     "comp": 4.24
+    },
+    "verdict": "FAILS",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "opus": 68
+    }
+   },
+   "sonnet_vs_opus": {
+    "n": 68,
+    "books": 68,
+    "words": 26475,
+    "rate": {
+     "arm": 7.71,
+     "comp": 4.34
+    },
+    "diff": 3.36,
+    "diff_ci90": [
+     1.97,
+     4.87
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 3.51,
+     "comp": 1.28
+    },
+    "wrong_text_per_1000": {
+     "arm": 1.4,
+     "comp": 1.02
+    },
+    "serious_pages": {
+     "arm": 13,
+     "comp": 9
+    },
+    "accepted": {
+     "arm": 43,
+     "comp": 53
+    },
+    "accept_only": {
+     "arm": 2,
+     "comp": 12
+    },
+    "fidelity": {
+     "arm": 3.85,
+     "comp": 4.24
+    },
+    "verdict": "FAILS",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "opus": 68
+    }
+   }
+  },
+  "new": {
+   "haiku_vs_live": {
+    "n": 40,
+    "books": 40,
+    "words": 15533.5,
+    "rate": {
+     "arm": 14.48,
+     "comp": 6.76
+    },
+    "diff": 7.73,
+    "diff_ci90": [
+     5.02,
+     10.63
+    ],
+    "margin": 1.35,
+    "misleads_per_1000": {
+     "arm": 6.76,
+     "comp": 3.86
+    },
+    "wrong_text_per_1000": {
+     "arm": 2.58,
+     "comp": 0.97
+    },
+    "serious_pages": {
+     "arm": 19,
+     "comp": 7
+    },
+    "accepted": {
+     "arm": 10,
+     "comp": 23
+    },
+    "accept_only": {
+     "arm": 1,
+     "comp": 14
+    },
+    "fidelity": {
+     "arm": 3.38,
+     "comp": 3.83
+    },
+    "verdict": "FAILS",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "gemini-3.8-flash-low": 21,
+     "gemini-3.1-flash-lite": 4,
+     "gemini-3.1-flash-lite-preview": 6,
+     "gemini-3-flash-preview": 9
+    }
+   },
+   "haiku_vs_lite": {
+    "n": 55,
+    "books": 55,
+    "words": 22209.5,
+    "rate": {
+     "arm": 15.53,
+     "comp": 11.48
+    },
+    "diff": 4.05,
+    "diff_ci90": [
+     2.04,
+     6.24
+    ],
+    "margin": 2.3,
+    "misleads_per_1000": {
+     "arm": 6.35,
+     "comp": 4.46
+    },
+    "wrong_text_per_1000": {
+     "arm": 3.06,
+     "comp": 2.34
+    },
+    "serious_pages": {
+     "arm": 29,
+     "comp": 15
+    },
+    "accepted": {
+     "arm": 16,
+     "comp": 30
+    },
+    "accept_only": {
+     "arm": 2,
+     "comp": 16
+    },
+    "fidelity": {
+     "arm": 3.27,
+     "comp": 3.64
+    },
+    "verdict": "FAILS",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "flash-lite": 55
+    }
+   },
+   "lite_vs_live": {
+    "n": 34,
+    "books": 34,
+    "words": 13502,
+    "rate": {
+     "arm": 10.59,
+     "comp": 7.04
+    },
+    "diff": 3.56,
+    "diff_ci90": [
+     1.17,
+     6.42
+    ],
+    "margin": 1.41,
+    "misleads_per_1000": {
+     "arm": 4.59,
+     "comp": 3.7
+    },
+    "wrong_text_per_1000": {
+     "arm": 2,
+     "comp": 1.11
+    },
+    "serious_pages": {
+     "arm": 8,
+     "comp": 7
+    },
+    "accepted": {
+     "arm": 20,
+     "comp": 20
+    },
+    "accept_only": {
+     "arm": 2,
+     "comp": 2
+    },
+    "fidelity": {
+     "arm": 3.76,
+     "comp": 3.76
+    },
+    "verdict": "NOT SHOWN",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "gemini-3.8-flash-low": 17,
+     "gemini-3.1-flash-lite-preview": 6,
+     "gemini-3-flash-preview": 8,
+     "gemini-3.1-flash-lite": 3
+    }
+   }
+  },
+  "rr": {
+   "haiku_vs_lite": {
+    "n": 10,
+    "books": 3,
+    "words": 3341,
+    "rate": {
+     "arm": 12.57,
+     "comp": 9.58
+    },
+    "diff": 2.99,
+    "diff_ci90": [
+     0.69,
+     4.74
+    ],
+    "margin": 1.92,
+    "misleads_per_1000": {
+     "arm": 7.18,
+     "comp": 4.19
+    },
+    "wrong_text_per_1000": {
+     "arm": 1.8,
+     "comp": 1.8
+    },
+    "serious_pages": {
+     "arm": 4,
+     "comp": 2
+    },
+    "accepted": {
+     "arm": 3,
+     "comp": 5
+    },
+    "accept_only": {
+     "arm": 1,
+     "comp": 3
+    },
+    "fidelity": {
+     "arm": 3.2,
+     "comp": 3.6
+    },
+    "verdict": "too few to decide",
+    "vs_comp": "worse",
+    "comp_engines": {
+     "flash-lite": 10
+    }
+   }
+  }
+ },
+ "arm_rates": {
+  "panel": {
+   "French": {
+    "hydrogen-low": {
+     "n": 10,
+     "rate": 2.3,
+     "ci90": [
+      0.33,
+      5.19
+     ],
+     "serious": 1,
+     "accepted": 9,
+     "engines": {
+      "hydrogen-low": 10
+     }
+    },
+    "flash-lite": {
+     "n": 10,
+     "rate": 5.93,
+     "ci90": [
+      2.05,
+      11.04
+     ],
+     "serious": 2,
+     "accepted": 8,
+     "engines": {
+      "flash-lite": 10
+     }
+    },
+    "haiku": {
+     "n": 10,
+     "rate": 7.9,
+     "ci90": [
+      3.7,
+      12.86
+     ],
+     "serious": 2,
+     "accepted": 7,
+     "engines": {
+      "haiku": 10
+     }
+    },
+    "opus": {
+     "n": 10,
+     "rate": 0,
+     "ci90": [
+      0,
+      0
+     ],
+     "serious": 0,
+     "accepted": 10,
+     "engines": {
+      "opus": 10
+     }
+    },
+    "sonnet": {
+     "n": 10,
+     "rate": 3.29,
+     "ci90": [
+      0.6,
+      7.42
+     ],
+     "serious": 1,
+     "accepted": 8,
+     "engines": {
+      "sonnet": 10
+     }
+    }
+   },
+   "German": {
+    "hydrogen-low": {
+     "n": 14,
+     "rate": 2.86,
+     "ci90": [
+      0.96,
+      5.79
+     ],
+     "serious": 0,
+     "accepted": 13,
+     "engines": {
+      "hydrogen-low": 14
+     }
+    },
+    "haiku": {
+     "n": 14,
+     "rate": 11.42,
+     "ci90": [
+      5.4,
+      21.08
+     ],
+     "serious": 4,
+     "accepted": 6,
+     "engines": {
+      "haiku": 14
+     }
+    },
+    "flash-lite": {
+     "n": 14,
+     "rate": 7.47,
+     "ci90": [
+      3.81,
+      11.98
+     ],
+     "serious": 4,
+     "accepted": 8,
+     "engines": {
+      "flash-lite": 14
+     }
+    },
+    "opus": {
+     "n": 14,
+     "rate": 2.64,
+     "ci90": [
+      0.2,
+      7.17
+     ],
+     "serious": 1,
+     "accepted": 12,
+     "engines": {
+      "opus": 14
+     }
+    },
+    "sonnet": {
+     "n": 14,
+     "rate": 7.25,
+     "ci90": [
+      1.76,
+      16.84
+     ],
+     "serious": 1,
+     "accepted": 11,
+     "engines": {
+      "sonnet": 14
+     }
+    }
+   },
+   "Greek": {
+    "hydrogen-low": {
+     "n": 5,
+     "rate": 15.25,
+     "ci90": [
+      2.53,
+      24.32
+     ],
+     "serious": 3,
+     "accepted": 2,
+     "engines": {
+      "hydrogen-low": 5
+     }
+    },
+    "haiku": {
+     "n": 5,
+     "rate": 20.89,
+     "ci90": [
+      13.78,
+      29.11
+     ],
+     "serious": 3,
+     "accepted": 0,
+     "engines": {
+      "haiku": 5
+     }
+    },
+    "flash-lite": {
+     "n": 5,
+     "rate": 21.46,
+     "ci90": [
+      8.14,
+      31
+     ],
+     "serious": 2,
+     "accepted": 2,
+     "engines": {
+      "flash-lite": 5
+     }
+    },
+    "opus": {
+     "n": 5,
+     "rate": 14.12,
+     "ci90": [
+      3.16,
+      23.31
+     ],
+     "serious": 1,
+     "accepted": 2,
+     "engines": {
+      "opus": 5
+     }
+    },
+    "sonnet": {
+     "n": 5,
+     "rate": 18.63,
+     "ci90": [
+      7.51,
+      27.4
+     ],
+     "serious": 3,
+     "accepted": 2,
+     "engines": {
+      "sonnet": 5
+     }
+    }
+   },
+   "Italian": {
+    "haiku": {
+     "n": 9,
+     "rate": 5.61,
+     "ci90": [
+      3.13,
+      8.91
+     ],
+     "serious": 1,
+     "accepted": 3,
+     "engines": {
+      "haiku": 9
+     }
+    },
+    "hydrogen-low": {
+     "n": 10,
+     "rate": 2.04,
+     "ci90": [
+      1.02,
+      3.57
+     ],
+     "serious": 0,
+     "accepted": 10,
+     "engines": {
+      "hydrogen-low": 10
+     }
+    },
+    "flash-lite": {
+     "n": 10,
+     "rate": 3.57,
+     "ci90": [
+      1.99,
+      6.02
+     ],
+     "serious": 1,
+     "accepted": 9,
+     "engines": {
+      "flash-lite": 10
+     }
+    },
+    "opus": {
+     "n": 10,
+     "rate": 1.53,
+     "ci90": [
+      0.4,
+      3.24
+     ],
+     "serious": 0,
+     "accepted": 9,
+     "engines": {
+      "opus": 10
+     }
+    },
+    "sonnet": {
+     "n": 9,
+     "rate": 3.48,
+     "ci90": [
+      2.11,
+      5.33
+     ],
+     "serious": 0,
+     "accepted": 7,
+     "engines": {
+      "sonnet": 9
+     }
+    }
+   },
+   "Latin": {
+    "haiku": {
+     "n": 15,
+     "rate": 12.92,
+     "ci90": [
+      8.81,
+      17.54
+     ],
+     "serious": 7,
+     "accepted": 5,
+     "engines": {
+      "haiku": 15
+     }
+    },
+    "hydrogen-low": {
+     "n": 15,
+     "rate": 5.76,
+     "ci90": [
+      1.48,
+      10.29
+     ],
+     "serious": 2,
+     "accepted": 10,
+     "engines": {
+      "hydrogen-low": 15
+     }
+    },
+    "flash-lite": {
+     "n": 15,
+     "rate": 9.96,
+     "ci90": [
+      5.66,
+      14.92
+     ],
+     "serious": 5,
+     "accepted": 9,
+     "engines": {
+      "flash-lite": 15
+     }
+    },
+    "sonnet": {
+     "n": 15,
+     "rate": 11.67,
+     "ci90": [
+      5.85,
+      19.73
+     ],
+     "serious": 5,
+     "accepted": 6,
+     "engines": {
+      "sonnet": 15
+     }
+    },
+    "opus": {
+     "n": 15,
+     "rate": 5.6,
+     "ci90": [
+      1.78,
+      9.78
+     ],
+     "serious": 3,
+     "accepted": 9,
+     "engines": {
+      "opus": 15
+     }
+    }
+   },
+   "Pali": {
+    "hydrogen-low": {
+     "n": 10,
+     "rate": 4.84,
+     "ci90": [
+      0.98,
+      10.86
+     ],
+     "serious": 3,
+     "accepted": 7,
+     "engines": {
+      "hydrogen-low": 10
+     }
+    },
+    "haiku": {
+     "n": 10,
+     "rate": 11.08,
+     "ci90": [
+      6.58,
+      16.35
+     ],
+     "serious": 5,
+     "accepted": 4,
+     "engines": {
+      "haiku": 10
+     }
+    },
+    "flash-lite": {
+     "n": 10,
+     "rate": 10.88,
+     "ci90": [
+      6.1,
+      18.19
+     ],
+     "serious": 5,
+     "accepted": 2,
+     "engines": {
+      "flash-lite": 10
+     }
+    },
+    "sonnet": {
+     "n": 10,
+     "rate": 6.25,
+     "ci90": [
+      2.9,
+      10.93
+     ],
+     "serious": 3,
+     "accepted": 5,
+     "engines": {
+      "sonnet": 10
+     }
+    },
+    "opus": {
+     "n": 10,
+     "rate": 6.65,
+     "ci90": [
+      2.09,
+      12.71
+     ],
+     "serious": 3,
+     "accepted": 7,
+     "engines": {
+      "opus": 10
+     }
+    }
+   },
+   "Spanish": {
+    "flash-lite": {
+     "n": 5,
+     "rate": 9.56,
+     "ci90": [
+      2.45,
+      18.95
+     ],
+     "serious": 3,
+     "accepted": 2,
+     "engines": {
+      "flash-lite": 5
+     }
+    },
+    "hydrogen-low": {
+     "n": 5,
+     "rate": 7.05,
+     "ci90": [
+      0,
+      17.88
+     ],
+     "serious": 1,
+     "accepted": 3,
+     "engines": {
+      "hydrogen-low": 5
+     }
+    },
+    "haiku": {
+     "n": 5,
+     "rate": 15.6,
+     "ci90": [
+      3.49,
+      36.78
+     ],
+     "serious": 1,
+     "accepted": 2,
+     "engines": {
+      "haiku": 5
+     }
+    },
+    "sonnet": {
+     "n": 5,
+     "rate": 4.53,
+     "ci90": [
+      0.96,
+      9.28
+     ],
+     "serious": 0,
+     "accepted": 4,
+     "engines": {
+      "sonnet": 5
+     }
+    },
+    "opus": {
+     "n": 5,
+     "rate": 3.02,
+     "ci90": [
+      0,
+      8.33
+     ],
+     "serious": 1,
+     "accepted": 4,
+     "engines": {
+      "opus": 5
+     }
+    }
+   },
+   "POOLED": {
+    "haiku": {
+     "n": 68,
+     "rate": 11.44,
+     "ci90": [
+      8.96,
+      13.98
+     ],
+     "serious": 23,
+     "accepted": 27,
+     "engines": {
+      "haiku": 68
+     }
+    },
+    "hydrogen-low": {
+     "n": 69,
+     "rate": 4.88,
+     "ci90": [
+      3.04,
+      6.96
+     ],
+     "serious": 10,
+     "accepted": 54,
+     "engines": {
+      "hydrogen-low": 69
+     }
+    },
+    "flash-lite": {
+     "n": 69,
+     "rate": 9.04,
+     "ci90": [
+      6.71,
+      11.47
+     ],
+     "serious": 22,
+     "accepted": 40,
+     "engines": {
+      "flash-lite": 69
+     }
+    },
+    "sonnet": {
+     "n": 68,
+     "rate": 7.71,
+     "ci90": [
+      5.24,
+      10.45
+     ],
+     "serious": 13,
+     "accepted": 43,
+     "engines": {
+      "sonnet": 68
+     }
+    },
+    "opus": {
+     "n": 69,
+     "rate": 4.43,
+     "ci90": [
+      2.61,
+      6.41
+     ],
+     "serious": 9,
+     "accepted": 53,
+     "engines": {
+      "opus": 69
+     }
+    }
+   }
+  },
+  "new": {
+   "Chinese": {
+    "flash-lite": {
+     "n": 14,
+     "rate": 30.09,
+     "ci90": [
+      21.17,
+      40.03
+     ],
+     "serious": 11,
+     "accepted": 1,
+     "engines": {
+      "flash-lite": 14
+     }
+    },
+    "haiku": {
+     "n": 16,
+     "rate": 30.94,
+     "ci90": [
+      22.39,
+      39.82
+     ],
+     "serious": 14,
+     "accepted": 1,
+     "engines": {
+      "haiku": 16
+     }
+    },
+    "incumbent": {
+     "n": 10,
+     "rate": 15.98,
+     "ci90": [
+      9.92,
+      22.5
+     ],
+     "serious": 5,
+     "accepted": 1,
+     "engines": {
+      "gemini-3.8-flash-low": 9,
+      "gemini-3-flash-preview": 1
+     }
+    }
+   },
+   "French": {
+    "haiku": {
+     "n": 16,
+     "rate": 7.41,
+     "ci90": [
+      4.6,
+      10.9
+     ],
+     "serious": 6,
+     "accepted": 7,
+     "engines": {
+      "haiku": 16
+     }
+    },
+    "flash-lite": {
+     "n": 15,
+     "rate": 2.72,
+     "ci90": [
+      1.61,
+      4.02
+     ],
+     "serious": 1,
+     "accepted": 12,
+     "engines": {
+      "flash-lite": 15
+     }
+    },
+    "incumbent": {
+     "n": 10,
+     "rate": 3.54,
+     "ci90": [
+      1.99,
+      5.84
+     ],
+     "serious": 0,
+     "accepted": 8,
+     "engines": {
+      "gemini-3.1-flash-lite-preview": 3,
+      "gemini-3-flash-preview": 5,
+      "gemini-3.8-flash-low": 1,
+      "gemini-3.1-flash-lite": 1
+     }
+    }
+   },
+   "German": {
+    "flash-lite": {
+     "n": 12,
+     "rate": 3.61,
+     "ci90": [
+      1.15,
+      6.59
+     ],
+     "serious": 1,
+     "accepted": 10,
+     "engines": {
+      "flash-lite": 12
+     }
+    },
+    "incumbent": {
+     "n": 10,
+     "rate": 3.09,
+     "ci90": [
+      0.72,
+      6.64
+     ],
+     "serious": 1,
+     "accepted": 9,
+     "engines": {
+      "gemini-3.8-flash-low": 6,
+      "gemini-3.1-flash-lite": 1,
+      "gemini-3-flash-preview": 2,
+      "gemini-3.1-flash-lite-preview": 1
+     }
+    },
+    "haiku": {
+     "n": 16,
+     "rate": 9.7,
+     "ci90": [
+      6.53,
+      13.81
+     ],
+     "serious": 4,
+     "accepted": 6,
+     "engines": {
+      "haiku": 16
+     }
+    }
+   },
+   "Latin": {
+    "flash-lite": {
+     "n": 14,
+     "rate": 5.56,
+     "ci90": [
+      2.77,
+      9.61
+     ],
+     "serious": 2,
+     "accepted": 7,
+     "engines": {
+      "flash-lite": 14
+     }
+    },
+    "haiku": {
+     "n": 16,
+     "rate": 9.79,
+     "ci90": [
+      6.73,
+      13.9
+     ],
+     "serious": 9,
+     "accepted": 4,
+     "engines": {
+      "haiku": 16
+     }
+    },
+    "incumbent": {
+     "n": 10,
+     "rate": 3.83,
+     "ci90": [
+      1.94,
+      6.15
+     ],
+     "serious": 1,
+     "accepted": 5,
+     "engines": {
+      "gemini-3.8-flash-low": 5,
+      "gemini-3.1-flash-lite": 2,
+      "gemini-3.1-flash-lite-preview": 2,
+      "gemini-3-flash-preview": 1
+     }
+    }
+   },
+   "POOLED": {
+    "flash-lite": {
+     "n": 55,
+     "rate": 11.48,
+     "ci90": [
+      7.58,
+      16.01
+     ],
+     "serious": 15,
+     "accepted": 30,
+     "engines": {
+      "flash-lite": 55
+     }
+    },
+    "haiku": {
+     "n": 64,
+     "rate": 15.03,
+     "ci90": [
+      11.68,
+      18.87
+     ],
+     "serious": 33,
+     "accepted": 18,
+     "engines": {
+      "haiku": 64
+     }
+    },
+    "incumbent": {
+     "n": 40,
+     "rate": 6.76,
+     "ci90": [
+      4.34,
+      9.5
+     ],
+     "serious": 7,
+     "accepted": 23,
+     "engines": {
+      "gemini-3.8-flash-low": 21,
+      "gemini-3.1-flash-lite-preview": 6,
+      "gemini-3-flash-preview": 9,
+      "gemini-3.1-flash-lite": 4
+     }
+    }
+   }
+  },
+  "rr": {
+   "German": {
+    "flash-lite": {
+     "n": 3,
+     "rate": 5.65,
+     "ci90": [
+      5.65,
+      5.65
+     ],
+     "serious": 1,
+     "accepted": 1,
+     "engines": {
+      "flash-lite": 3
+     }
+    },
+    "haiku": {
+     "n": 5,
+     "rate": 6.32,
+     "ci90": [
+      6.32,
+      6.32
+     ],
+     "serious": 2,
+     "accepted": 1,
+     "engines": {
+      "haiku": 5
+     }
+    }
+   },
+   "Italian": {
+    "flash-lite": {
+     "n": 3,
+     "rate": 27.91,
+     "ci90": [
+      27.91,
+      27.91
+     ],
+     "serious": 1,
+     "accepted": 2,
+     "engines": {
+      "flash-lite": 3
+     }
+    },
+    "haiku": {
+     "n": 5,
+     "rate": 17.53,
+     "ci90": [
+      17.53,
+      17.53
+     ],
+     "serious": 1,
+     "accepted": 1,
+     "engines": {
+      "haiku": 5
+     }
+    }
+   },
+   "Latin": {
+    "haiku": {
+     "n": 5,
+     "rate": 8.01,
+     "ci90": [
+      8.01,
+      8.01
+     ],
+     "serious": 1,
+     "accepted": 3,
+     "engines": {
+      "haiku": 5
+     }
+    },
+    "flash-lite": {
+     "n": 4,
+     "rate": 4.53,
+     "ci90": [
+      4.53,
+      4.53
+     ],
+     "serious": 0,
+     "accepted": 2,
+     "engines": {
+      "flash-lite": 4
+     }
+    }
+   },
+   "POOLED": {
+    "haiku": {
+     "n": 15,
+     "rate": 9.31,
+     "ci90": [
+      6.66,
+      14.06
+     ],
+     "serious": 4,
+     "accepted": 5,
+     "engines": {
+      "haiku": 15
+     }
+    },
+    "flash-lite": {
+     "n": 10,
+     "rate": 9.58,
+     "ci90": [
+      5,
+      17.13
+     ],
+     "serious": 2,
+     "accepted": 5,
+     "engines": {
+      "flash-lite": 10
+     }
+    }
+   }
+  },
+  "all": {
+   "Chinese": {
+    "flash-lite": {
+     "n": 14,
+     "rate": 30.09,
+     "ci90": [
+      21.17,
+      40.03
+     ],
+     "serious": 11,
+     "accepted": 1,
+     "engines": {
+      "flash-lite": 14
+     }
+    },
+    "haiku": {
+     "n": 16,
+     "rate": 30.94,
+     "ci90": [
+      22.39,
+      39.82
+     ],
+     "serious": 14,
+     "accepted": 1,
+     "engines": {
+      "haiku": 16
+     }
+    },
+    "incumbent": {
+     "n": 10,
+     "rate": 15.98,
+     "ci90": [
+      9.92,
+      22.5
+     ],
+     "serious": 5,
+     "accepted": 1,
+     "engines": {
+      "gemini-3.8-flash-low": 9,
+      "gemini-3-flash-preview": 1
+     }
+    }
+   },
+   "French": {
+    "hydrogen-low": {
+     "n": 10,
+     "rate": 2.3,
+     "ci90": [
+      0.33,
+      5.19
+     ],
+     "serious": 1,
+     "accepted": 9,
+     "engines": {
+      "hydrogen-low": 10
+     }
+    },
+    "haiku": {
+     "n": 26,
+     "rate": 7.6,
+     "ci90": [
+      5.12,
+      10.42
+     ],
+     "serious": 8,
+     "accepted": 14,
+     "engines": {
+      "haiku": 26
+     }
+    },
+    "flash-lite": {
+     "n": 25,
+     "rate": 4.03,
+     "ci90": [
+      2.18,
+      6.4
+     ],
+     "serious": 3,
+     "accepted": 20,
+     "engines": {
+      "flash-lite": 25
+     }
+    },
+    "incumbent": {
+     "n": 10,
+     "rate": 3.54,
+     "ci90": [
+      1.99,
+      5.84
+     ],
+     "serious": 0,
+     "accepted": 8,
+     "engines": {
+      "gemini-3.1-flash-lite-preview": 3,
+      "gemini-3-flash-preview": 5,
+      "gemini-3.8-flash-low": 1,
+      "gemini-3.1-flash-lite": 1
+     }
+    },
+    "opus": {
+     "n": 10,
+     "rate": 0,
+     "ci90": [
+      0,
+      0
+     ],
+     "serious": 0,
+     "accepted": 10,
+     "engines": {
+      "opus": 10
+     }
+    },
+    "sonnet": {
+     "n": 10,
+     "rate": 3.29,
+     "ci90": [
+      0.6,
+      7.42
+     ],
+     "serious": 1,
+     "accepted": 8,
+     "engines": {
+      "sonnet": 10
+     }
+    }
+   },
+   "German": {
+    "flash-lite": {
+     "n": 29,
+     "rate": 5.53,
+     "ci90": [
+      3.58,
+      7.88
+     ],
+     "serious": 6,
+     "accepted": 19,
+     "engines": {
+      "flash-lite": 29
+     }
+    },
+    "hydrogen-low": {
+     "n": 14,
+     "rate": 2.86,
+     "ci90": [
+      0.96,
+      5.79
+     ],
+     "serious": 0,
+     "accepted": 13,
+     "engines": {
+      "hydrogen-low": 14
+     }
+    },
+    "incumbent": {
+     "n": 10,
+     "rate": 3.09,
+     "ci90": [
+      0.72,
+      6.64
+     ],
+     "serious": 1,
+     "accepted": 9,
+     "engines": {
+      "gemini-3.8-flash-low": 6,
+      "gemini-3.1-flash-lite": 1,
+      "gemini-3-flash-preview": 2,
+      "gemini-3.1-flash-lite-preview": 1
+     }
+    },
+    "haiku": {
+     "n": 35,
+     "rate": 9.61,
+     "ci90": [
+      6.89,
+      13.69
+     ],
+     "serious": 10,
+     "accepted": 13,
+     "engines": {
+      "haiku": 35
+     }
+    },
+    "opus": {
+     "n": 14,
+     "rate": 2.64,
+     "ci90": [
+      0.2,
+      7.17
+     ],
+     "serious": 1,
+     "accepted": 12,
+     "engines": {
+      "opus": 14
+     }
+    },
+    "sonnet": {
+     "n": 14,
+     "rate": 7.25,
+     "ci90": [
+      1.76,
+      16.84
+     ],
+     "serious": 1,
+     "accepted": 11,
+     "engines": {
+      "sonnet": 14
+     }
+    }
+   },
+   "Greek": {
+    "hydrogen-low": {
+     "n": 5,
+     "rate": 15.25,
+     "ci90": [
+      2.53,
+      24.32
+     ],
+     "serious": 3,
+     "accepted": 2,
+     "engines": {
+      "hydrogen-low": 5
+     }
+    },
+    "haiku": {
+     "n": 5,
+     "rate": 20.89,
+     "ci90": [
+      13.78,
+      29.11
+     ],
+     "serious": 3,
+     "accepted": 0,
+     "engines": {
+      "haiku": 5
+     }
+    },
+    "flash-lite": {
+     "n": 5,
+     "rate": 21.46,
+     "ci90": [
+      8.14,
+      31
+     ],
+     "serious": 2,
+     "accepted": 2,
+     "engines": {
+      "flash-lite": 5
+     }
+    },
+    "opus": {
+     "n": 5,
+     "rate": 14.12,
+     "ci90": [
+      3.16,
+      23.31
+     ],
+     "serious": 1,
+     "accepted": 2,
+     "engines": {
+      "opus": 5
+     }
+    },
+    "sonnet": {
+     "n": 5,
+     "rate": 18.63,
+     "ci90": [
+      7.51,
+      27.4
+     ],
+     "serious": 3,
+     "accepted": 2,
+     "engines": {
+      "sonnet": 5
+     }
+    }
+   },
+   "Italian": {
+    "flash-lite": {
+     "n": 13,
+     "rate": 7,
+     "ci90": [
+      2.53,
+      13.33
+     ],
+     "serious": 2,
+     "accepted": 11,
+     "engines": {
+      "flash-lite": 13
+     }
+    },
+    "haiku": {
+     "n": 14,
+     "rate": 8.51,
+     "ci90": [
+      4.02,
+      12.83
+     ],
+     "serious": 2,
+     "accepted": 4,
+     "engines": {
+      "haiku": 14
+     }
+    },
+    "hydrogen-low": {
+     "n": 10,
+     "rate": 2.04,
+     "ci90": [
+      1.02,
+      3.57
+     ],
+     "serious": 0,
+     "accepted": 10,
+     "engines": {
+      "hydrogen-low": 10
+     }
+    },
+    "opus": {
+     "n": 10,
+     "rate": 1.53,
+     "ci90": [
+      0.4,
+      3.24
+     ],
+     "serious": 0,
+     "accepted": 9,
+     "engines": {
+      "opus": 10
+     }
+    },
+    "sonnet": {
+     "n": 9,
+     "rate": 3.48,
+     "ci90": [
+      2.11,
+      5.33
+     ],
+     "serious": 0,
+     "accepted": 7,
+     "engines": {
+      "sonnet": 9
+     }
+    }
+   },
+   "Latin": {
+    "flash-lite": {
+     "n": 33,
+     "rate": 7.45,
+     "ci90": [
+      4.8,
+      10.4
+     ],
+     "serious": 7,
+     "accepted": 18,
+     "engines": {
+      "flash-lite": 33
+     }
+    },
+    "haiku": {
+     "n": 36,
+     "rate": 10.92,
+     "ci90": [
+      8.45,
+      13.59
+     ],
+     "serious": 17,
+     "accepted": 12,
+     "engines": {
+      "haiku": 36
+     }
+    },
+    "hydrogen-low": {
+     "n": 15,
+     "rate": 5.76,
+     "ci90": [
+      1.48,
+      10.29
+     ],
+     "serious": 2,
+     "accepted": 10,
+     "engines": {
+      "hydrogen-low": 15
+     }
+    },
+    "incumbent": {
+     "n": 10,
+     "rate": 3.83,
+     "ci90": [
+      1.94,
+      6.15
+     ],
+     "serious": 1,
+     "accepted": 5,
+     "engines": {
+      "gemini-3.8-flash-low": 5,
+      "gemini-3.1-flash-lite": 2,
+      "gemini-3.1-flash-lite-preview": 2,
+      "gemini-3-flash-preview": 1
+     }
+    },
+    "sonnet": {
+     "n": 15,
+     "rate": 11.67,
+     "ci90": [
+      5.85,
+      19.73
+     ],
+     "serious": 5,
+     "accepted": 6,
+     "engines": {
+      "sonnet": 15
+     }
+    },
+    "opus": {
+     "n": 15,
+     "rate": 5.6,
+     "ci90": [
+      1.78,
+      9.78
+     ],
+     "serious": 3,
+     "accepted": 9,
+     "engines": {
+      "opus": 15
+     }
+    }
+   },
+   "Pali": {
+    "hydrogen-low": {
+     "n": 10,
+     "rate": 4.84,
+     "ci90": [
+      0.98,
+      10.86
+     ],
+     "serious": 3,
+     "accepted": 7,
+     "engines": {
+      "hydrogen-low": 10
+     }
+    },
+    "haiku": {
+     "n": 10,
+     "rate": 11.08,
+     "ci90": [
+      6.58,
+      16.35
+     ],
+     "serious": 5,
+     "accepted": 4,
+     "engines": {
+      "haiku": 10
+     }
+    },
+    "flash-lite": {
+     "n": 10,
+     "rate": 10.88,
+     "ci90": [
+      6.1,
+      18.19
+     ],
+     "serious": 5,
+     "accepted": 2,
+     "engines": {
+      "flash-lite": 10
+     }
+    },
+    "sonnet": {
+     "n": 10,
+     "rate": 6.25,
+     "ci90": [
+      2.9,
+      10.93
+     ],
+     "serious": 3,
+     "accepted": 5,
+     "engines": {
+      "sonnet": 10
+     }
+    },
+    "opus": {
+     "n": 10,
+     "rate": 6.65,
+     "ci90": [
+      2.09,
+      12.71
+     ],
+     "serious": 3,
+     "accepted": 7,
+     "engines": {
+      "opus": 10
+     }
+    }
+   },
+   "Spanish": {
+    "flash-lite": {
+     "n": 5,
+     "rate": 9.56,
+     "ci90": [
+      2.45,
+      18.95
+     ],
+     "serious": 3,
+     "accepted": 2,
+     "engines": {
+      "flash-lite": 5
+     }
+    },
+    "hydrogen-low": {
+     "n": 5,
+     "rate": 7.05,
+     "ci90": [
+      0,
+      17.88
+     ],
+     "serious": 1,
+     "accepted": 3,
+     "engines": {
+      "hydrogen-low": 5
+     }
+    },
+    "haiku": {
+     "n": 5,
+     "rate": 15.6,
+     "ci90": [
+      3.49,
+      36.78
+     ],
+     "serious": 1,
+     "accepted": 2,
+     "engines": {
+      "haiku": 5
+     }
+    },
+    "sonnet": {
+     "n": 5,
+     "rate": 4.53,
+     "ci90": [
+      0.96,
+      9.28
+     ],
+     "serious": 0,
+     "accepted": 4,
+     "engines": {
+      "sonnet": 5
+     }
+    },
+    "opus": {
+     "n": 5,
+     "rate": 3.02,
+     "ci90": [
+      0,
+      8.33
+     ],
+     "serious": 1,
+     "accepted": 4,
+     "engines": {
+      "opus": 5
+     }
+    }
+   },
+   "POOLED": {
+    "flash-lite": {
+     "n": 134,
+     "rate": 10.11,
+     "ci90": [
+      8.1,
+      12.44
+     ],
+     "serious": 39,
+     "accepted": 75,
+     "engines": {
+      "flash-lite": 134
+     }
+    },
+    "haiku": {
+     "n": 147,
+     "rate": 12.85,
+     "ci90": [
+      10.87,
+      15.08
+     ],
+     "serious": 60,
+     "accepted": 50,
+     "engines": {
+      "haiku": 147
+     }
+    },
+    "hydrogen-low": {
+     "n": 69,
+     "rate": 4.88,
+     "ci90": [
+      3.04,
+      6.96
+     ],
+     "serious": 10,
+     "accepted": 54,
+     "engines": {
+      "hydrogen-low": 69
+     }
+    },
+    "incumbent": {
+     "n": 40,
+     "rate": 6.76,
+     "ci90": [
+      4.34,
+      9.5
+     ],
+     "serious": 7,
+     "accepted": 23,
+     "engines": {
+      "gemini-3.8-flash-low": 21,
+      "gemini-3.1-flash-lite-preview": 6,
+      "gemini-3-flash-preview": 9,
+      "gemini-3.1-flash-lite": 4
+     }
+    },
+    "sonnet": {
+     "n": 68,
+     "rate": 7.71,
+     "ci90": [
+      5.24,
+      10.45
+     ],
+     "serious": 13,
+     "accepted": 43,
+     "engines": {
+      "sonnet": 68
+     }
+    },
+    "opus": {
+     "n": 69,
+     "rate": 4.43,
+     "ci90": [
+      2.61,
+      6.41
+     ],
+     "serious": 9,
+     "accepted": 53,
+     "engines": {
+      "opus": 69
+     }
+    }
+   }
+  }
+ },
+ "incumbent_by_engine": {
+  "gemini-3.8-flash-low": {
+   "n": 21,
+   "books": 21,
+   "words": 9550,
+   "rate": {
+    "arm": 16.54,
+    "comp": 7.23
+   },
+   "diff": 9.32,
+   "diff_ci90": [
+    5.79,
+    13.74
+   ],
+   "margin": 1.45,
+   "misleads_per_1000": {
+    "arm": 7.12,
+    "comp": 3.46
+   },
+   "wrong_text_per_1000": {
+    "arm": 3.14,
+    "comp": 1.26
+   },
+   "serious_pages": {
+    "arm": 11,
+    "comp": 5
+   },
+   "accepted": {
+    "arm": 5,
+    "comp": 11
+   },
+   "accept_only": {
+    "arm": 1,
+    "comp": 7
+   },
+   "fidelity": {
+    "arm": 3.24,
+    "comp": 3.76
+   },
+   "verdict": "FAILS",
+   "vs_comp": "worse",
+   "comp_engines": {
+    "gemini-3.8-flash-low": 21
+   }
+  },
+  "gemini-3.1-flash-lite-preview": {
+   "n": 6,
+   "books": 6,
+   "words": 1526,
+   "rate": {
+    "arm": 11.14,
+    "comp": 4.59
+   },
+   "diff": 6.55,
+   "diff_ci90": [
+    0.43,
+    19.09
+   ],
+   "margin": 1,
+   "misleads_per_1000": {
+    "arm": 7.21,
+    "comp": 2.62
+   },
+   "wrong_text_per_1000": {
+    "arm": 1.31,
+    "comp": 0.66
+   },
+   "serious_pages": {
+    "arm": 2,
+    "comp": 1
+   },
+   "accepted": {
+    "arm": 1,
+    "comp": 4
+   },
+   "accept_only": {
+    "arm": 0,
+    "comp": 3
+   },
+   "fidelity": {
+    "arm": 3.67,
+    "comp": 4
+   },
+   "verdict": "too few to decide",
+   "vs_comp": "worse",
+   "comp_engines": {
+    "gemini-3.1-flash-lite-preview": 6
+   }
+  },
+  "gemini-3-flash-preview": {
+   "n": 9,
+   "books": 9,
+   "words": 3101,
+   "rate": {
+    "arm": 7.74,
+    "comp": 4.19
+   },
+   "diff": 3.55,
+   "diff_ci90": [
+    0,
+    7.37
+   ],
+   "margin": 1,
+   "misleads_per_1000": {
+    "arm": 3.87,
+    "comp": 4.19
+   },
+   "wrong_text_per_1000": {
+    "arm": 1.29,
+    "comp": 0
+   },
+   "serious_pages": {
+    "arm": 3,
+    "comp": 0
+   },
+   "accepted": {
+    "arm": 4,
+    "comp": 7
+   },
+   "accept_only": {
+    "arm": 0,
+    "comp": 3
+   },
+   "fidelity": {
+    "arm": 3.56,
+    "comp": 4
+   },
+   "verdict": "too few to decide",
+   "vs_comp": "not shown different",
+   "comp_engines": {
+    "gemini-3-flash-preview": 9
+   }
+  },
+  "gemini-3.1-flash-lite": {
+   "n": 4,
+   "books": 4,
+   "words": 1356.5,
+   "rate": {
+    "arm": 19.17,
+    "comp": 11.8
+   },
+   "diff": 7.37,
+   "diff_ci90": [
+    -1.13,
+    22.24
+   ],
+   "margin": 2.36,
+   "misleads_per_1000": {
+    "arm": 10.32,
+    "comp": 7.37
+   },
+   "wrong_text_per_1000": {
+    "arm": 2.95,
+    "comp": 1.47
+   },
+   "serious_pages": {
+    "arm": 3,
+    "comp": 1
+   },
+   "accepted": {
+    "arm": 0,
+    "comp": 1
+   },
+   "accept_only": {
+    "arm": 0,
+    "comp": 1
+   },
+   "fidelity": {
+    "arm": 3.25,
+    "comp": 3.5
+   },
+   "verdict": "too few to decide",
+   "vs_comp": "not shown different",
+   "comp_engines": {
+    "gemini-3.1-flash-lite": 4
+   }
+  }
+ },
+ "kinds": {
+  "flash-lite": {
+   "pages": 134,
+   "words": 52212.5,
+   "per_1000": {
+    "meaning changed": {
+     "misleads": 2.6,
+     "wrong_text": 1.03,
+     "count": 190
+    },
+    "omitted": {
+     "misleads": 0.31,
+     "wrong_text": 0.46,
+     "count": 40
+    },
+    "invented or added": {
+     "misleads": 0.56,
+     "wrong_text": 0.11,
+     "count": 35
+    },
+    "names and numbers": {
+     "misleads": 0.06,
+     "wrong_text": 0.21,
+     "count": 14
+    },
+    "other": {
+     "misleads": 0.57,
+     "wrong_text": 0.1,
+     "count": 35
+    },
+    "wrong page or wrapper": {
+     "misleads": 0.04,
+     "wrong_text": 0.06,
+     "count": 5
+    },
+    "register and form": {
+     "misleads": 0,
+     "wrong_text": 0.02,
+     "count": 1
+    }
+   },
+   "loaded_term_defects": 23
+  },
+  "haiku": {
+   "pages": 147,
+   "words": 57425,
+   "per_1000": {
+    "meaning changed": {
+     "misleads": 3.1,
+     "wrong_text": 1.03,
+     "count": 237
+    },
+    "names and numbers": {
+     "misleads": 0.09,
+     "wrong_text": 0.21,
+     "count": 17
+    },
+    "invented or added": {
+     "misleads": 1.25,
+     "wrong_text": 0.31,
+     "count": 90
+    },
+    "other": {
+     "misleads": 0.85,
+     "wrong_text": 0.14,
+     "count": 57
+    },
+    "wrong page or wrapper": {
+     "misleads": 0.4,
+     "wrong_text": 0.19,
+     "count": 34
+    },
+    "omitted": {
+     "misleads": 0.24,
+     "wrong_text": 0.35,
+     "count": 34
+    },
+    "register and form": {
+     "misleads": 0.02,
+     "wrong_text": 0.07,
+     "count": 5
+    }
+   },
+   "loaded_term_defects": 41
+  },
+  "hydrogen-low": {
+   "pages": 69,
+   "words": 26662,
+   "per_1000": {
+    "omitted": {
+     "misleads": 0.15,
+     "wrong_text": 0.19,
+     "count": 9
+    },
+    "other": {
+     "misleads": 0.15,
+     "wrong_text": 0,
+     "count": 4
+    },
+    "names and numbers": {
+     "misleads": 0.15,
+     "wrong_text": 0.34,
+     "count": 13
+    },
+    "invented or added": {
+     "misleads": 0.45,
+     "wrong_text": 0.15,
+     "count": 16
+    },
+    "meaning changed": {
+     "misleads": 1.13,
+     "wrong_text": 0.23,
+     "count": 36
+    },
+    "wrong page or wrapper": {
+     "misleads": 0.04,
+     "wrong_text": 0.04,
+     "count": 2
+    }
+   },
+   "loaded_term_defects": 6
+  },
+  "incumbent": {
+   "pages": 40,
+   "words": 15533.5,
+   "per_1000": {
+    "meaning changed": {
+     "misleads": 2.38,
+     "wrong_text": 0.52,
+     "count": 45
+    },
+    "other": {
+     "misleads": 0.45,
+     "wrong_text": 0,
+     "count": 7
+    },
+    "omitted": {
+     "misleads": 0.19,
+     "wrong_text": 0.45,
+     "count": 10
+    },
+    "invented or added": {
+     "misleads": 0.77,
+     "wrong_text": 0,
+     "count": 12
+    },
+    "names and numbers": {
+     "misleads": 0.06,
+     "wrong_text": 0,
+     "count": 1
+    }
+   },
+   "loaded_term_defects": 8
+  },
+  "sonnet": {
+   "pages": 68,
+   "words": 26475,
+   "per_1000": {
+    "names and numbers": {
+     "misleads": 0.08,
+     "wrong_text": 0.45,
+     "count": 14
+    },
+    "meaning changed": {
+     "misleads": 1.55,
+     "wrong_text": 0.68,
+     "count": 59
+    },
+    "wrong page or wrapper": {
+     "misleads": 0.11,
+     "wrong_text": 0.04,
+     "count": 4
+    },
+    "other": {
+     "misleads": 0.64,
+     "wrong_text": 0,
+     "count": 17
+    },
+    "invented or added": {
+     "misleads": 0.94,
+     "wrong_text": 0.11,
+     "count": 28
+    },
+    "omitted": {
+     "misleads": 0.19,
+     "wrong_text": 0.11,
+     "count": 8
+    }
+   },
+   "loaded_term_defects": 15
+  },
+  "opus": {
+   "pages": 69,
+   "words": 26662,
+   "per_1000": {
+    "meaning changed": {
+     "misleads": 0.68,
+     "wrong_text": 0.41,
+     "count": 29
+    },
+    "names and numbers": {
+     "misleads": 0.15,
+     "wrong_text": 0.38,
+     "count": 14
+    },
+    "other": {
+     "misleads": 0.19,
+     "wrong_text": 0,
+     "count": 5
+    },
+    "omitted": {
+     "misleads": 0.19,
+     "wrong_text": 0.08,
+     "count": 7
+    },
+    "invented or added": {
+     "misleads": 0.15,
+     "wrong_text": 0.15,
+     "count": 8
+    },
+    "wrong page or wrapper": {
+     "misleads": 0.04,
+     "wrong_text": 0,
+     "count": 1
+    }
+   },
+   "loaded_term_defects": 2
+  }
+ },
+ "controls": {
+  "wrong_page": {
+   "caught": 20,
+   "n": 20,
+   "by_route": {
+    "hydrogen-low": "2/2",
+    "haiku": "6/6",
+    "incumbent": "2/2",
+    "flash-lite": "6/6",
+    "sonnet": "2/2",
+    "opus": "2/2"
+   }
+  },
+  "planted": {
+   "caught": 12,
+   "rejected": 12,
+   "n": 12,
+   "by_kind": {
+    "invent": "3/3",
+    "drop": "3/3",
+    "number": "3/3",
+    "negate": "3/3"
+   }
+  },
+  "repeats": {
+   "n": 30,
+   "accept_agree": 29,
+   "serious_agree": 29,
+   "mean_abs_weighted_diff_per_1000": 2.19
+  },
+  "passes_rule": true
+ },
+ "second_judge": {
+  "n": 79,
+  "pages": 16,
+  "accept_agree": 61,
+  "serious_agree": 67,
+  "by_route": {
+   "haiku": {
+    "n": 15,
+    "opus_rate": 15.39,
+    "sonnet_rate": 10.55,
+    "opus_accepted": 7,
+    "sonnet_accepted": 6
+   },
+   "flash-lite": {
+    "n": 16,
+    "opus_rate": 9.52,
+    "sonnet_rate": 9.68,
+    "opus_accepted": 11,
+    "sonnet_accepted": 8
+   },
+   "hydrogen-low": {
+    "n": 16,
+    "opus_rate": 5.08,
+    "sonnet_rate": 7.62,
+    "opus_accepted": 13,
+    "sonnet_accepted": 8
+   },
+   "sonnet": {
+    "n": 16,
+    "opus_rate": 11.11,
+    "sonnet_rate": 8.57,
+    "opus_accepted": 9,
+    "sonnet_accepted": 8
+   },
+   "opus": {
+    "n": 16,
+    "opus_rate": 5.08,
+    "sonnet_rate": 4.28,
+    "opus_accepted": 12,
+    "sonnet_accepted": 12
+   }
+  },
+  "rank_by_opus_judge": [
+   "hydrogen-low",
+   "opus",
+   "flash-lite",
+   "sonnet",
+   "haiku"
+  ],
+  "rank_by_sonnet_judge": [
+   "opus",
+   "hydrogen-low",
+   "sonnet",
+   "flash-lite",
+   "haiku"
+  ]
+ }
+}

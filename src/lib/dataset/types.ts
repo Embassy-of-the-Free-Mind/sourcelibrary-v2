@@ -94,7 +94,13 @@ export interface ApiKeyDoc {
     requests_per_minute: number;
     pages_per_day: number;
   };
-  status: 'active' | 'revoked' | 'expired';
+  /** 'suspended' is set by us (scripts/maintenance/suspend-api-keys.mjs): the key is refused and its
+   *  account cannot make a new free key. 'revoked' is the holder's own act and can be replaced. */
+  status: 'active' | 'revoked' | 'expired' | 'suspended';
+  suspended_at?: Date;
+  /** Why, in a sentence, with the issue number. The holder can read it: GET /api/dataset/v1/keys
+   *  returns the key's whole record (minus the hash) to its own account. Write it for their eyes. */
+  suspended_reason?: string;
   /** What the key was granted for, in a sentence (hand-made keys, #828). */
   purpose?: string;
   /** Who to write to about this key: an address or a name. Never served to the holder's callers. */

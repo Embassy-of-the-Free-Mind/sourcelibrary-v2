@@ -22,7 +22,10 @@
  */
 import { writeFileSync } from 'fs';
 
-const URL = 'https://ykhxaecbbxaaqlujuzde.supabase.co';
+// No default address: this script once had Supabase's built in and could only fail after the
+// 2026-11-28 switch; now it must be told which database to use (#943).
+const URL = process.env.SUPABASE_URL;
+if (!URL) throw new Error('SUPABASE_URL is not set: run with node --env-file=<env file>');
 const KEY = process.env.SUPABASE_ANON_KEY;
 const H = { apikey: KEY, Authorization: `Bearer ${KEY}` };
 const SEL = 'id,author_1,title,year,classification_1,has_english_translation';

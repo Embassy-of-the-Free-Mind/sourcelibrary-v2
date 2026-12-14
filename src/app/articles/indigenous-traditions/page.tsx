@@ -448,7 +448,7 @@ export default function IndigenousTraditionsPage() {
         </div>
 
         <p className="text-secondary leading-relaxed mb-8">
-          As Source Library&apos;s AI translation pipeline processes these volumes, it will make many of them searchable and readable in English for the first time: not just the famous works like <em>Black Elk Speaks</em> or the <em>Popol Vuh</em>, which are already well-known, but the detailed ethnographic records that have sat unread in library stacks for a century. Matthews&apos;s Navajo song texts, the Cherokee formulas in syllabary, Rattray&apos;s Ashanti ritual descriptions, the Middle Welsh of the <em>Mabinogion</em>: these are the primary sources from which all secondary accounts derive, and they deserve to be accessible.
+          As Source Library&apos;s translation pipeline processes these volumes, it will make many of them searchable and readable in English for the first time: not just the famous works like <em>Black Elk Speaks</em> or the <em>Popol Vuh</em>, which are already well-known, but the detailed ethnographic records that have sat unread in library stacks for a century. Matthews&apos;s Navajo song texts, the Cherokee formulas in syllabary, Rattray&apos;s Ashanti ritual descriptions, the Middle Welsh of the <em>Mabinogion</em>: these are the primary sources from which all secondary accounts derive, and they deserve to be accessible.
         </p>
 
         <div className="bg-white rounded-xl p-8 shadow-sm border border-border-light mt-12">

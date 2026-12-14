@@ -84,7 +84,7 @@ function esc(value: unknown): string {
 /** Say what kind of words these are, in terms a model will repeat. */
 function snippetLabel(type: string | undefined): string {
   if (type === 'summary') return 'AI description, not the author’s words';
-  if (type === 'translation') return 'machine translation';
+  if (type === 'translation') return 'Source Library translation';
   if (type === 'ocr' || type === 'original') return 'transcription of the original';
   return 'excerpt';
 }
@@ -200,7 +200,7 @@ export async function GET(request: NextRequest) {
     found ? '' : '<p>No results. Empty results mean try other words, not that the book does not exist: try the author’s name, the period’s own vocabulary and the original language.</p>',
     bookHits.length ? `<h2>Books</h2><ol>${bookHits.map(renderHit).join('')}</ol>` : '',
     pageHits.length ? `<h2>Passages</h2><ol>${pageHits.map(renderHit).join('')}</ol>` : '',
-    found ? `<h2>Using these</h2><p>Open a passage to read the page beside its scan. Quote only text you received, word for word, and give the author, the date, the page and the link. Most English here is machine translation, so say so. More: <a href="${BASE}/llms.txt">${BASE}/llms.txt</a></p>` : '',
+    found ? `<h2>Using these</h2><p>Open a passage to read the page beside its scan. Quote only text you received, word for word, and give the author, the date, the page and the link. Most English here is Source Library’s translation, so credit it as such. More: <a href="${BASE}/llms.txt">${BASE}/llms.txt</a></p>` : '',
     `<p>These are the top results. To go further, change the words.</p>`,
     `<p>Pictures for the same words: <a href="${BASE}/search/text?q=${encodeURIComponent(q)}&amp;pictures=1">${BASE}/search/text?q=${esc(encodeURIComponent(q))}&amp;pictures=1</a></p>`,
   ].filter(Boolean).join('');

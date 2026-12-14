@@ -19,7 +19,7 @@ import { getShortUrl } from '@/lib/shortlinks';
 export type ReaderShareMethod = 'copy_link' | 'copy_link_ref' | 'native_share';
 
 /** How a reader took a citation. */
-export type ReaderCiteMethod = 'copy_citation';
+export type ReaderCiteMethod = 'copy_citation' | 'download_citation';
 
 /** Props for the `share` event when a reader copies a page link. */
 export function readerSharePayload(
@@ -34,9 +34,9 @@ export function readerSharePayload(
 /** Props for the `cite` event when a reader copies the citation in the cite panel. */
 export function readerCitePayload(
   method: ReaderCiteMethod,
-  { bookId, page }: { bookId: string; page?: number | null },
+  { bookId, page, format }: { bookId: string; page?: number | null; /** A CITE_FORMATS id. */ format?: string },
 ): Record<string, string | number | undefined> {
-  return { method, bookId, page: page ?? undefined, surface: 'reader' };
+  return { method, format, bookId, page: page ?? undefined, surface: 'reader' };
 }
 
 /**

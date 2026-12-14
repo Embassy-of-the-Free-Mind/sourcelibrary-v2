@@ -1,0 +1,25 @@
+{
+ "page_id": "6a9f3fb883c3b522416e55b4",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16508,
+ "image_bytes": 1788312,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Spanish</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>300</page-num>\n\n->— 300 —<-\n\n<margin>Zurita, Manuscrito, página 73.</margin>era principal, los mesmos de su pueblo le mataban, porque decian que les volvia á echar en vergüenza y en afrenta, é ya que en la guerra no habia sido hombre para prender á otro ó para se defender, que muriera allá delante los ídolos, como preso en guerra, y que muriendo ansí, moria con más honra, que no volviendo fugitivo.\n\nHabia pena de muerte á cualquiera que hurtaba el atavio de guerra de los señores, ó descosia y hurtaba parte notable de ello, aunque fuese muy propinco pariente ; y ansí el temor del riguroso castigo, guardaba la falta de las puertas, que no las usaban. La mesma pena de muerte tenia el que en las guerras se vestia de las armas y divisas de los señores de México, ó Tezcucu, que eran señaladas sobre todas, y á solas sus personas eran lícitas y no á otra.\n\n## CAPÍTULO 14\n\nEN EL CUAL SE PROSIGUE Y ACABA LA MATERIA DE LA GUERRA, Y CUENTA LA HONRA QUE HACIAN AL QUE EL SEÑOR PRENDIA LA PRIMERA VEZ EN LA GUERRA, Y LA QUE AL SEÑOR MESMO ERA HECHA.\n\nTenian estos naturales en mucho cuando su señor era esforzado y valiente hombre, porque teniendo tal señor y capitan salian con mucho ánimo á las guerras, segund que leemos lo hacian los hijos de Israel en tiempo que fueron regidos y gobernados por jueces. Entonces Dios los elegia y nombraba : aquí ellos se habian de mostrar y señalar, y en tanto que esto no hacian los señores, aunque estuviesen elegidos y confirmados, y en la posesion del señorio, parecia, que no estaban contentos, ni usaban libremente de la ejecucion y dignidad de señor, como los otros que ya se habian mostrado ser valientes hombres en las guerras. Ca tenian de costumbre que ni los señores ni los hijos de señores no se poner joyas de oro ni de plata, ni piedras preciosas, ni mantas ricas de labores, ni pintadas, ni plumajes en la cabeza, hasta que oviese hecho alguna valentia, matando ó prendiendo por su mano\n\n<vocab>guerra, señores, México, Tezcuco, valentía, atavio, castigo, jueces, Israel</vocab>\n<<<END>>>",
+   "input_tokens": 5227,
+   "output_tokens": 617,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00223225,
+   "secs": 4.651,
+   "unwrap_problem": null
+  }
+ ]
+}

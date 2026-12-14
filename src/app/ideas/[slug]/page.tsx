@@ -58,7 +58,7 @@ export default async function IdeaPage({ params }: { params: Promise<{ slug: str
         <p className="text-secondary leading-relaxed mb-4">
           These passages are about the same idea and come from books of different traditions. Each is quoted from the
           page it links to. The passages were found by AI readers and the quotations were checked by program against
-          the pages, last on {VERIFIED_ON}. The English is AI translation unless a passage says otherwise, so read the
+          the pages, last on {VERIFIED_ON}. The English is Source Library&rsquo;s translation unless a passage says otherwise, so read the
           page before you cite it.
         </p>
         <p className="text-sm text-muted mb-0">

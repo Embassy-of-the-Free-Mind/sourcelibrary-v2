@@ -31,7 +31,7 @@ import { GoogleGenerativeAI } from '@google/generative-ai';
 const APPLY = process.argv.includes('--apply');
 const LIMIT = (() => { const i = process.argv.indexOf('--limit'); return i > -1 ? Number(process.argv[i + 1]) : Infinity; })();
 const MODEL = 'gemini-3.1-flash-lite';
-const UA = 'SourceLibrary-author-reconcile/1.0 (https://sourcelibrary.org; admin@sourcelibrary.org)';
+const UA = 'SourceLibrary-author-reconcile/1.0 (+https://sourcelibrary.org)';
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const yearOf = (s) => { const m = String(s || '').match(/\b(\d{3,4})\b/); return m ? Number(m[1]) : null; };
 

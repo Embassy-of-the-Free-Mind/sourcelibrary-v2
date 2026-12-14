@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb0c87442d702bccb9227c",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 17445,
+ "image_bytes": 2367039,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>391</page-num>\n<header>DE DIEV ET DE L'VNIVERS. 391</header>\n<sig>Dddd. j.</sig>\n\ncouurir la súspition de leur auarice & ambition, comme le passage des Persiés en Grece: & le meurtre des legats & ambassadeurs des Persiés, qui fut perpetré & commis des Macedoniens. L'occasion de faire quelque chose, comme la mort de Philippe laissant ses exercices belliqueus, & la Grece euacuee & depouillee des bons capitaines par les decôfitures de la gédarmerie, en sorte que tous ses peuples & suiets consentoient auec Alexâdre ou par grace, ou par crainte. Mais Dieu n'est de telle sorte, ains il est la cause, l'origine, <margin>Dieu.</margin> la source, & le commencemét de toutes les choses qui sont en l'vnivers. Dieu est la sommaire perfection, & ne contéple chose plus grande que soi: il est de tant grande clarté, que lui seul la peut comprendre: par sa clarté il enlumine tout l'vnivers: il est immobile & sans varieté, duquel aucun ne peut soustenir ne porter la splendeur vn seul moment de tems: plus facilement tu pourrois soustenir des yeux tout vn an le Soleil de l'esté en Midi, que tu peusses contempler en ton esprit la clarté & splendeur de Dieu vn moment de tés: à laquelle côtemplatiô si quelqu'vn se presente, il est en vn seul moment trefheureus: c'est la vraie eâtase & rauissemét d'esprit, concedé seulement aus gés de bien, & qui sont sages meilleur que toute humaine felicité. Dieu est autre chose qu'vn intellect ou intelligèce, trop meilleur, trop plus heureus, plus puissant & plus digne. Qu'est-ce dôc? Si ie le sauoi, ie seroi Dieu: car personne ne cognoit Dieu, ne que c'est: lui seul le cognoit: & entêdu que nous ne sauons que c'est, il nous est trop moins concedé & permis de cognoistre & sauoir son propre nom: ne mesmement des intelligences: mais nous vsons des noms imposés par l'imagination, que nous conceuûs d'icelles, ou l'imagination de la puissance, ou de la clarté, splêdeur & dignité. Plusieurs noms ont esté feins des mechans qui ont osé entreprendre de blasonner de Dieu, comme lon feroit d'vn d'entre nous. Coustumieremét les noms sont pris de la nature des choses, de leurs forces & proprietés, lesquelles nous cognoissons: mais i'ai monstré que les intelligences & nature d'icelles, & trop plus la nature du haut Dieu tout puissant, est incognue totalement à nostre esprit. Commét donc sera-il licite d'imposer vn nom propre aux intelligences, ou à Dieu? <margin>Dieu & les intelligences n'ont de nom propre.</margin>\n\nMaintenât il doit suffire d'auoir traité par les gerres & especes tant des choses, & tant grâdes de la Subtilité, & subtiles inuentiôs: car de traiter en particulier, les particulieres n'auroient iamais fin, quoi qu'elles soient comprises sus les gerres & especes. Les choses qui sôt ici mises pour exêples, nous en auûs adioussé aucunes pour la facilité de l'experiêce, aucunes, pource qu'elles sembloient estre <margin>L'epilogue & conclusion de l'eure present</margin>\n\n<vocab>Dieu, univers, perfection, intelligence, imagination, subtilité, nature</vocab>\n<<<END>>>",
+   "input_tokens": 5526,
+   "output_tokens": 919,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00276,
+   "secs": 5.869,
+   "unwrap_problem": null
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "question": "route",
+ "issue": 1915,
+ "stage": "ocr",
+ "languages": [
+  "es",
+  "fr",
+  "la"
+ ],
+ "baseline": "gpu-draft",
+ "arms": [
+  "gpu-draft",
+  "gpu>agy-flash-low",
+  "gpu>flash-lite-api"
+ ],
+ "batch": {
+  "pages_per_call": 1,
+  "tested": null
+ },
+ "noise_floor": {
+  "repeat_kind": "repeat",
+  "from": null
+ },
+ "feeds": "route",
+ "router_evidence": "none \u2014 the European GPU-draft lanes are ocr-filler / armc lanes outside router_cells; the router table is not edited (brief)",
+ "waive": {},
+ "note": "Round 2 (job eurolite-gate-2): pages drawn at random from every stored GPU draft; cells = the four lanes; the absolute bar decides, agy is a reported comparison only."
+}

@@ -55,7 +55,7 @@ export async function meanOf(buffer) {
  * The stores this script reads masters from (#1665 finding 6). R2 is the script's own client and
  * bucket, the bucket it writes to, so R2 is never "not configured" when R2_BUCKET_NAME is unset
  * (loadStores needs it; this script defaults it) and a read never asks a different bucket than the
- * put writes. The Storage Box and e2 come from loadStores as on every other box.
+ * put writes. The Storage Boxes come from loadStores as on every other box.
  */
 export function repairStores({ r2, bucket, env = process.env, load = loadStores } = {}) {
   if (!r2 || !bucket) throw new Error('repairStores needs the R2 client and the bucket');
@@ -106,7 +106,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
         let master;
         try {
           await sleep(700);
-          const res = await fetch(src, { headers: { 'User-Agent': 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org)' }, signal: AbortSignal.timeout(60_000) });
+          const res = await fetch(src, { headers: { 'User-Agent': 'SourceLibrary/1.0 (+https://sourcelibrary.org)' }, signal: AbortSignal.timeout(60_000) });
           if (!res.ok) { note('refused_source_http', { http: res.status }); if (res.status === 429 || res.status === 403) throw new Error(`Internet Archive answered ${res.status}: stopping`); continue; }
           master = Buffer.from(await res.arrayBuffer());
         } catch (e) { if (/stopping/.test(e.message)) throw e; note('refused_source_fetch', { why: String(e.message).slice(0, 80) }); continue; }

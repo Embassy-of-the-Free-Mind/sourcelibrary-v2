@@ -14,6 +14,7 @@
  *     dial: { paused, daily_budget_usd },
  *     spend_today_usd, spend_rows, spend_costless_rows,
  *     collector_last_run: { cron, timestamp, status } | null,
+ *     what_ran: { day, translation[], ocr[], stages[], declared, gaps[], new_gaps[], timings_ms } | { error },   // #2182, what-ran.mjs, what-ran-gaps.mjs
  *   }
  *
  * The /platform/admin/line page and /api/admin/line read this collection.
@@ -22,12 +23,20 @@
  *   set -a; source .env.production.local; set +a; \
  *     node scripts/workers/stage-coverage-snapshot.mjs
  *   node scripts/workers/stage-coverage-snapshot.mjs --dry-run   # print, don't write
+ *   node scripts/workers/stage-coverage-snapshot.mjs --test-gap  # send ONE labelled test page through the route-gap
+ *                                                                # push path (gapPush -> buildAlertPushes -> ntfy), measure
+ *                                                                # and write nothing (#2182 proof 4)
  */
 
 import { withMongo } from '../lib/mongo.mjs';
 import { measureAllStages, computeStageDeltas, findStalled, buildAlertPushes, formatSummaryLine } from '../lib/stage-coverage.mjs';
 import { getTodaySpendUsd, readDailyBudgetUsd } from '../lib/spend-guard.mjs';
 import { ntfyFetch, ntfyUrl } from '../lib/ntfy-send.mjs';
+import { measureWhatRan } from '../lib/what-ran.mjs';
+import { routeStageTable } from '../lib/route-stages.mjs';
+import { findGaps, newGaps, gapPush, RENOTIFY_DAYS, SLACK_HOURS } from '../lib/what-ran-gaps.mjs';
+import { promptArmFor } from '../lib/plain-translation.mjs';
+import { readFileSync } from 'node:fs';
 
 const DRY_RUN = process.argv.includes('--dry-run');
 const NO_PUSH = process.argv.includes('--no-push');
@@ -38,8 +47,9 @@ const NO_PUSH = process.argv.includes('--no-push');
 // archaeology's core finding: zero expensive incidents were caught by
 // monitoring).
 const NTFY_TOPIC = ntfyUrl();
+/** Returns true only when the push was sent. */
 async function pushNtfy(title, message, priority = 'high') {
-  if (NO_PUSH || DRY_RUN) return;
+  if (NO_PUSH || DRY_RUN) return false;
   try {
     await ntfyFetch(NTFY_TOPIC, {
       method: 'POST',
@@ -47,8 +57,10 @@ async function pushNtfy(title, message, priority = 'high') {
       body: message,
     });
     console.log('[stage-coverage] ntfy push sent: ' + title);
+    return true;
   } catch (err) {
     console.error('[stage-coverage] ntfy push failed: ' + err.message);
+    return false;
   }
 }
 
@@ -72,6 +84,18 @@ async function getCollectorLastRun(db) {
     timestamp: row.timestamp || row.finished_at || null,
     status: row.status || null,
   };
+}
+
+if (process.argv.includes('--test-gap')) {
+  if (NO_PUSH || DRY_RUN) { console.error('--test-gap sends a real push; drop --no-push / --dry-run'); process.exit(2); }
+  const test = { key: 'test', loud: true, pages: 0, text: 'TEST, not a real gap: a labelled page sent by hand through the route-gap push path to prove it arrives (#2182)' };
+  // Same path as a real gap; only the priority is lowered, so the proof does not ring a phone at night.
+  const gp = { ...gapPush([test], 'TEST'), priority: 'low' };
+  let sent = false;
+  for (const push of buildAlertPushes({ stages: [], stalled: [], collectorAgeHours: 0, agingUncollected: 0, routeGapPush: gp })) {
+    if (push === gp) sent = await pushNtfy(push.title, push.body, push.priority);
+  }
+  process.exit(sent ? 0 : 1);
 }
 
 await withMongo(async (db) => {
@@ -100,6 +124,35 @@ await withMongo(async (db) => {
     created_at: { $lt: staleBatchCutoff },
   }, { maxTimeMS: 60_000 }).catch(() => null);
 
+  // What the day just ended wrote, by engine and prompt, and how often each quality stage fired (#2182). Its own
+  // failure is stored as { error } and never sinks the snapshot.
+  let whatRan;
+  let routeGapPush = null;
+  let table = null;
+  try {
+    table = routeStageTable();
+    whatRan = await measureWhatRan(db, { table });
+  } catch (err) {
+    whatRan = { error: String(err?.message || err).slice(0, 300) };
+    console.error('[stage-coverage] what-ran failed: ' + whatRan.error);
+  }
+  // The gap rule (#2182 C): stored nightly, pushed only when new this week. Its own try: a failure here keeps the
+  // counts above and stores `gaps_error`.
+  if (!whatRan.error) {
+    try {
+      const tr = JSON.parse(readFileSync(new URL('../lib/translation-routing-table.json', import.meta.url), 'utf8'));
+      whatRan.gaps = findGaps({ whatRan, tr, table, promptArmFor });
+      const previous = await db.collection('stage_coverage_snapshots')
+        .find({ timestamp: { $gte: new Date(Date.now() - (RENOTIFY_DAYS * 24 + SLACK_HOURS) * 3600_000) }, 'what_ran.paged': { $exists: true } }, { projection: { 'what_ran.paged': 1 } })
+        .maxTimeMS(20_000).toArray();
+      whatRan.new_gaps = newGaps(whatRan.gaps, previous.map((d) => d.what_ran)).map((g) => g.key);
+      routeGapPush = gapPush(whatRan.gaps.filter((g) => whatRan.new_gaps.includes(g.key)), whatRan.day);
+    } catch (err) {
+      whatRan.gaps_error = String(err?.message || err).slice(0, 300);
+      console.error('[stage-coverage] route gaps failed: ' + whatRan.gaps_error);
+    }
+  }
+
   const doc = {
     timestamp: new Date(),
     aging_uncollected_batches: agingUncollected,
@@ -113,21 +166,28 @@ await withMongo(async (db) => {
     spend_rows: spend.rows,
     spend_costless_rows: spend.costlessRows,
     collector_last_run: collectorLastRun,
+    what_ran: whatRan,
     duration_ms: Date.now() - started,
   };
 
+  let inserted = null;
   if (DRY_RUN) {
     console.log(JSON.stringify(doc, null, 2));
   } else {
-    await db.collection('stage_coverage_snapshots').insertOne(doc);
+    inserted = await db.collection('stage_coverage_snapshots').insertOne(doc);
   }
 
   // ── Alerts: push only what someone would act on ──
   // A broken probe (the instrument) and a stalled stage (the pipeline) go out
   // as separate pushes and are never counted together (#359).
   const collectorAgeMs = collectorLastRun?.timestamp ? Date.now() - new Date(collectorLastRun.timestamp).getTime() : Infinity;
-  for (const push of buildAlertPushes({ stages, stalled, collectorAgeHours: collectorAgeMs / 3600000, agingUncollected })) {
-    await pushNtfy(push.title, push.body, push.priority);
+  for (const push of buildAlertPushes({ stages, stalled, collectorAgeHours: collectorAgeMs / 3600000, agingUncollected, routeGapPush })) {
+    const sent = await pushNtfy(push.title, push.body, push.priority);
+    // Only a push that went out counts as paged (#2182): --no-push or an ntfy failure leaves the gap new for tomorrow.
+    if (sent && push === routeGapPush && inserted?.insertedId) {
+      await db.collection('stage_coverage_snapshots').updateOne({ _id: inserted.insertedId }, { $set: { 'what_ran.paged': whatRan.new_gaps } })
+        .catch((err) => console.error('[stage-coverage] could not record the route-gap page as sent (it will page again tomorrow): ' + err.message));
+    }
   }
 
   // One-line human summary — this is what the cron log shows.

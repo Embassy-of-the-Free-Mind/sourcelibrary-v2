@@ -12,6 +12,7 @@
  * scripts/lib/transcript-error-classes.mjs is #1188's detector, used here to leave flagged pages out.
  *
  * The model writes no text: it returns three numbers, and a passage is the stored text at that place.
+ * #1949 added prompt v3 (a search criterion) and the Claude backend; scripts/lib/claude-cli.mjs claudeCall is the call.
  */
 import type { Db } from 'mongodb';
 import type { Page } from '@/lib/types';
@@ -31,9 +32,23 @@ import { inLongsEra } from './english-longs.mjs';
 // @ts-expect-error untyped .mjs
 import { gatedTextCall, firstJson } from './agy-cli.mjs';
 import { AGY_BULK_MODEL } from './agy-bulk-model.mjs';
+// @ts-expect-error untyped .mjs
+import { claudeCall } from './claude-cli.mjs';
+// @ts-expect-error untyped .mjs
+import { claudeSubscriptionEnv } from './claude-cli-env.mjs';
 
-/** The model the picks are made with; the blind test ran on this one, so the rollout must too. */
-export const PICK_MODEL = AGY_BULK_MODEL;
+/**
+ * Where the pick call goes. Claude (Sonnet, subscription, clean `claude -p` via claudeCall) since #1949: bulk agy is
+ * off (#182, Google accounts suspended 3-5 Dec). agy stays as an option; the #1196 and #1228 tests ran on it.
+ */
+export type PickBackend = 'claude' | 'agy';
+export const PICK_BACKEND: PickBackend = 'claude';
+export const PICK_MODELS: Record<PickBackend, string> = { claude: 'claude-sonnet-5-5', agy: AGY_BULK_MODEL };
+/** The model the picks are made with by default; the #1949 test ran v2 and v3 on this one, so the rollout must too. */
+export const PICK_MODEL = PICK_MODELS[PICK_BACKEND];
+const PICK_SYSTEM = 'You choose passages for a library. Answer with the JSON asked for and nothing else.';
+/** A Claude reply that means the login's allowance is spent: stop, do not retry. */
+export const CLAUDE_LIMIT_RE = /usage limit|rate limit|hit your limit|limit reached|resets at/i;
 /** Candidates one call reads, at most (#1196: "up to ~40"). */
 export const MAX_SHOWN = 40;
 export const PICKS = 3;
@@ -140,10 +155,16 @@ export const PICK_CRITERION = {
     "- gives a taste of the book's substance: an argument made, a scene, a story, a claim or an observation, in concrete terms;",
     "- is NOT a statement of what the book will do (its purpose, plan, subject or method), an apology to the reader, or a preface about the book's making;",
   ],
+  // v3 (#1949): v2's two bullets kept, plus a search criterion, so the front-page quote carries the words a searcher types.
+  v3: [
+    "- gives a taste of the book's substance: an argument made, a scene, a story, a claim or an observation, in concrete terms;",
+    "- is NOT a statement of what the book will do (its purpose, plan, subject or method), an apology to the reader, or a preface about the book's making;",
+    "- names the book's subject, its people, places or key terms in the words a reader would type into a search engine to find a book like this (for example \"the archeus\", \"the philosopher's stone\", \"Hermes Trismegistus\"), while it still makes sense on its own and is worth reading;",
+  ],
 } as const;
 export type PickPromptVersion = keyof typeof PICK_CRITERION;
-/** The version the rollout uses: the one the passing test measured. */
-export const PICK_PROMPT_VERSION: PickPromptVersion = 'v2';
+/** The version the rollout uses: the one the passing test measured (v3 on Claude Sonnet, #1949, scripts/eval/experiments/2026-12-08-model-pick-prompt-v3-search-1949.md). */
+export const PICK_PROMPT_VERSION: PickPromptVersion = 'v3';
 
 /** The pick prompt. Exported so the experiment note can print it and a test can pin it. */
 export function pickPrompt(book: PickBook, shown: readonly BookPassage[], version: PickPromptVersion = PICK_PROMPT_VERSION): string {
@@ -180,23 +201,44 @@ export function parsePick(text: string, n: number): number[] | null {
   return nums;
 }
 
-export interface PickResult { picks: number[] | null; calls: number; problem: string | null; quota: boolean; raw: string[] }
+export interface PickResult {
+  picks: number[] | null; calls: number; problem: string | null; quota: boolean; raw: string[];
+  /** The model that answered (Claude resolves it per call), for the entry's provenance. */
+  model: string;
+  /** Claude only: summed token usage of the calls. */
+  usage?: { input: number; cache_read: number; cache_create: number; output: number };
+}
 
-/** One book's pick: one agy call, and one retry when the answer is not three valid numbers. */
-export async function pickForBook(book: PickBook, shown: readonly BookPassage[], { tmp, version }: { tmp?: string; version?: PickPromptVersion } = {}): Promise<PickResult> {
+interface OneCall { text: string; cls: string | null; calls: number; model?: string | null; usage?: PickResult['usage'] | null }
+
+async function claudePickCall(prompt: string, label: string): Promise<OneCall> {
+  const r = await claudeCall(prompt, { model: PICK_MODELS.claude, system: PICK_SYSTEM, env: claudeSubscriptionEnv(), label, timeoutMs: 180_000 });
+  if (r.ok) return { text: r.text, cls: null, calls: 1, model: r.model, usage: r.usage };
+  return { text: '', cls: CLAUDE_LIMIT_RE.test(String(r.error || '')) ? 'quota' : `claude: ${String(r.error || '').slice(0, 120)}`, calls: 1, usage: r.usage };
+}
+
+/** One book's pick: one call, and one retry when the answer is not three valid numbers. */
+export async function pickForBook(book: PickBook, shown: readonly BookPassage[], { tmp, version, backend = PICK_BACKEND }: { tmp?: string; version?: PickPromptVersion; backend?: PickBackend } = {}): Promise<PickResult> {
   const prompt = pickPrompt(book, shown, version);
   const raw: string[] = [];
   let calls = 0;
   let problem: string | null = null;
+  let model = PICK_MODELS[backend];
+  const usage = { input: 0, cache_read: 0, cache_create: 0, output: 0 };
+  const done = (picks: number[] | null, quota = false) => ({ picks, calls, problem: picks ? null : problem, quota, raw, model, ...(backend === 'claude' ? { usage } : {}) });
   for (let attempt = 0; attempt < 2; attempt++) {
-    const r = await gatedTextCall(prompt, { model: PICK_MODEL, task: 'translate', attempts: 2, ...(tmp ? { tmp } : {}) });
+    const r: OneCall = backend === 'claude'
+      ? await claudePickCall(prompt, `model-pick ${version ?? PICK_PROMPT_VERSION} ${book.id}`)
+      : await gatedTextCall(prompt, { model: PICK_MODELS.agy, task: 'translate', attempts: 2, ...(tmp ? { tmp } : {}) });
     calls += r.calls;
+    if (r.model) model = r.model;
+    if (r.usage) for (const k of Object.keys(usage) as (keyof typeof usage)[]) usage[k] += r.usage[k] || 0;
     raw.push(String(r.text || '').slice(0, 500));
-    if (r.cls === 'quota') return { picks: null, calls, problem: 'quota', quota: true, raw };
+    if (r.cls === 'quota') { problem = 'quota'; return done(null, true); }
     if (r.cls) { problem = r.cls; continue; }
     const picks = parsePick(r.text, shown.length);
-    if (picks) return { picks, calls, problem: null, quota: false, raw };
+    if (picks) return done(picks);
     problem = 'not three valid numbers';
   }
-  return { picks: null, calls, problem, quota: false, raw };
+  return done(null);
 }

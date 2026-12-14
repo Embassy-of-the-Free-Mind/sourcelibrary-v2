@@ -10,7 +10,7 @@ import path from 'node:path';
 
 const SCRIPT = path.resolve(__dirname, '../../scripts/workers/claude-job.sh');
 
-type Box = { root?: number; load?: string; weekly?: string; gaps?: string };
+type Box = { root?: number; load?: string; weekly?: string; drain?: boolean; gaps?: string };
 // Source the wrapper's functions, then replace the four probes of the box (root disk, load, the account's week,
 // setup) with fixed readings, and the pager with a line on stdout. SL points at an empty folder so the refusal
 // does not run the real job-where.sh, which asks every box over the network.
@@ -22,6 +22,7 @@ const box = (b: Box, body: string, env: Record<string, string> = {}) => {
     'root_free_gb() { echo 50; }',
     `load5_per_core() { echo ${b.load ?? '0.40'}; }`,
     `weekly_pct() { echo "${b.weekly ?? '20'}"; }`,
+    `drain_active() { return ${b.drain ? 0 : 1}; }`,
     `setup_gaps() { echo "${b.gaps ?? ''}"; }`,
     'ntfy_job() { echo "PAGE $1: $3"; }',
   ].join('\n');
@@ -75,6 +76,61 @@ describe('claude-job.sh ready_state: where and start give one answer', () => {
     expect(s.rc).toBe(6);
     expect(s.out).toContain('at 93% of its weekly limit');
     expect(s.out).not.toContain('PAGE');
+  });
+
+  it('the last 10% is Derek\'s reserve: 91% is refused until he calls `drain on`, then up to 99% (#1949)', () => {
+    // team@ on 2026-12-08: 91% with 18 minutes left, and the only way in was JOB_IGNORE_LIMIT.
+    expect(where({ weekly: '91' })).toBe('no:weekly-91pct');
+    const kept = start({ weekly: '91' });
+    expect(kept.rc).toBe(6);
+    expect(kept.out).toContain("(>= 90%; the last 10% is Derek's reserve, released only by `drain on`)");
+    expect(where({ weekly: '91', drain: true })).toBe('yes');
+    expect(start({ weekly: '91', drain: true }).rc).toBe(0);
+    expect(where({ weekly: '98', drain: true })).toBe('yes');
+    expect(where({ weekly: '99', drain: true })).toBe('no:weekly-99pct');
+    expect(start({ weekly: '99', drain: true }).rc).toBe(6);
+  });
+
+  // The real drain_active / drain_released over a meter file and a flag folder.
+  const drainBox = (flags: Record<string, string>, body: string, resetInH = 3) => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cjr-drain-'));
+    const meter = path.join(dir, 'latest.json');
+    const resets = new Date(Date.now() + resetInH * 3600 * 1000).toISOString();
+    const lim = [{ key: 'weekly_all:all', percent: 91, resets_at: resets }];
+    fs.writeFileSync(meter, JSON.stringify({
+      claude_code_account: 'A@example.org',
+      accounts: [{ email: 'a@example.org', ok: true, limits: lim }, { email: 'b@example.org', ok: true, limits: lim }],
+    }));
+    const flagDir = path.join(dir, 'drain');
+    fs.mkdirSync(flagDir);
+    for (const [n, v] of Object.entries(flags)) fs.writeFileSync(path.join(flagDir, n), v + '\n');
+    const r = spawnSync('bash', ['-c', `CLAUDE_JOB_LIB=1 source "${SCRIPT}" 2>/dev/null\nclaude_json() { echo /nonexistent; }\n${body}`],
+      { encoding: 'utf8', env: { ...process.env, CLAUDE_LIMITS_FILE: meter, DRAIN_DIR: flagDir } });
+    return r.stdout.trim();
+  };
+  const ago = (h: number) => new Date(Date.now() - h * 3600 * 1000).toISOString().replace(/\.\d+Z$/, 'Z');
+  const active = 'drain_active && echo on || echo off';
+
+  it('no flag keeps the reserve; a flag set this week for the login (any case) or for all releases it', () => {
+    expect(drainBox({}, active)).toBe('off');
+    expect(drainBox({ 'a@example.org': ago(1) }, active)).toBe('on');
+    expect(drainBox({ all: ago(1) }, active)).toBe('on');
+    expect(drainBox({ 'b@example.org': ago(1) }, active)).toBe('off');
+    expect(drainBox({ all: ago(1) }, 'drain_released')).toBe('a@example.org,b@example.org');
+    expect(drainBox({ 'b@example.org': ago(1) }, 'drain_released')).toBe('b@example.org');
+  });
+
+  it('a flag from an earlier week lapses: set before reset minus 7 days, it does not count', () => {
+    // Reset in 3 h, so this week began 165 h ago; a flag set 170 h ago belongs to last week.
+    expect(drainBox({ all: ago(170) }, active)).toBe('off');
+    expect(drainBox({ all: ago(160) }, active)).toBe('on');
+    expect(drainBox({ all: ago(170) }, 'drain_released')).toBe('');
+  });
+
+  it('drain on/off writes and removes the flag; a name with a slash is refused', () => {
+    expect(drainBox({}, 'drain_cmd on A@Example.org >/dev/null; drain_active && echo on || echo off')).toBe('on');
+    expect(drainBox({ all: ago(1) }, 'drain_cmd off all >/dev/null; drain_active && echo on || echo off')).toBe('off');
+    expect(drainBox({}, 'drain_cmd on ../x 2>&1; echo rc=$?')).toContain('rc=2');
   });
 
   it('no meter reading (absent or stale) is no weekly check, in both', () => {

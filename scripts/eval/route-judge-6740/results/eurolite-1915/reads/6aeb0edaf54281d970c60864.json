@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb0edaf54281d970c60864",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 15574,
+ "image_bytes": 1674500,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>printed</script>\n<page-type>text</page-type>\n<header>Liure I. des voyages</header>\n\nfossez profonds, là se reposa trois iours pour reprendre haleine, attendant ceux qu'il auoit enuoyé du lieu de Zaclotan aux Tlaxcateques.\n\nPremiere touche de guerre contre ceux de Tlaxcallan.\n\n<image-desc size=\"small\" type=\"decorative\" significance=\"low\">Decorative initial S</image-desc>Ans auoir plus d'intelligence auec les Tlaxcalleques, puis que responce tardoit trop à venir, le camp partit soubs la conduicte du capitaine Ferdinand, il n'auoit pas encores beaucoup marché, quand à la sortie de la vallee par où il estoit entré, rencontra vne longue muraille, laquelle estoit faicte de pierre taillee, de la hauteur d'vn stade & demy, & large de vingt pieds, ayant par le dessu vn marche-pied, pour du lōg de la courtine repousser l'ennemy: ceste muraille couroit au trauers de la valee d'vne mõtagne à l'autre, & ne pouuoit-on passer q par vne seule entree, large de dix pas, auquel endroict la muraille se doubloit en forme de rauelin, le passage eust esté bien difficile qui l'eust voulu deffendre. Ferdinand s'enquist pourquoy estoit là\n\n<vocab>Zaclotan, Tlaxcateques, Tlaxcallan, Ferdinand, muraille, rauelin</vocab>\n<<<END>>>",
+   "input_tokens": 4979,
+   "output_tokens": 391,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00183125,
+   "secs": 5.847,
+   "unwrap_problem": null
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+# One preview's `next start` (#1988). Instance = the preview's slug; sl-preview-build enables, restarts and reaps it.
+# The port is the preview's own (state/<slug>/port.env, written by the builder); Caddy (sl-preview-proxy) routes to it.
+#
+# The environment file is root's (0600): systemd reads it before dropping to slpreview. A build runs as another user
+# (slpbuild), so it can read neither the file nor a running preview's environment. It holds the READ-ONLY login
+# (`previewbox`) and no paid key. The log file is opened by systemd (root) in root's folder.
+[Unit]
+Description=Source Library preview %i (next start)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=slpreview
+Group=slpreview
+Slice=sl-preview.slice
+WorkingDirectory=/srv/sl-preview/live/%i
+EnvironmentFile=/etc/sl-preview/env
+EnvironmentFile=/srv/sl-preview/state/%i/port.env
+Environment=GUARD_APP_DIR=/srv/sl-preview/live/%i
+Environment=GUARD_LOG=/srv/sl-preview/run/guard-%i.jsonl
+ExecStart=/srv/sl-preview/live/%i/node_modules/.bin/next start -p ${PORT} -H localhost
+Restart=on-failure
+RestartSec=5
+MemoryMax=3G
+StandardOutput=append:/srv/sl-preview/log/%i.log
+StandardError=append:/srv/sl-preview/log/%i.log
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/srv/sl-preview/builds /srv/sl-preview/run
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

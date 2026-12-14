@@ -17,12 +17,13 @@
  * NON-default by scripts/maintenance/translation-prompt-v22-plain.mjs: the DB default stays v21, so every path that
  * loads the default (the realtime and site paths, the retired paid lanes) keeps writing inline notes.
  *
- * WHERE IT IS USED (promptArmFor, the cells v2#7499 passed): the subscription CLI readers that `cli-translate.mjs apply`
- * writes, which is where the notes step runs:
- *   - agy 3.8 Flash: every language (the pool passed, superior; every Flash language cell is n < 30 and follows it).
- *   - Opus (claude -p): every language except Sanskrit and Pali (test-next: reversal pages 0 -> 2 on a tiny count).
- *   - anything else (flash-lite, unknown engines): the default, v21. lite Greek failed the reversal guard, and no lite
- *     lane runs the notes step.
+ * WHERE IT IS USED (promptArmFor): every translation model, by default. A model is kept on the inline-notes default
+ * only where a measurement says PLAIN fails on it (PLAIN_OPT_OUTS, each with its evidence). The readers that send it
+ * (`cli-translate.mjs` and `claude-translate.mjs` read) are written by `cli-translate.mjs apply`, where the notes step
+ * runs. The rule is by capability, not a model-name allowlist: an allowlist of `^gemini-3.8-flash` silently put the
+ * live agy lanes back on inline notes when the bulk model became gemini-4-hydrogen-low on 2026-12-01 (#2166 gap 2).
+ * Measurement: scripts/eval/experiments/2026-10-27-prompt-bench-7499.md (PLAIN passed at the pool level on all three
+ * engines it ran, lite, 3.8 Flash and Opus, +0.24 to +0.26; omission pages halved); shipped by #1442.
  * TRANSLATION_PROMPT_ARM=default turns PLAIN off for a run (rollback without a deploy).
  *
  * A PLAIN read also gets the previous page's English through plainSeed (its notes, summary and keywords out), as the
@@ -115,22 +116,40 @@ export async function loadPlainPrompt(db) {
 }
 
 const firstLanguage = (book) => String(book?.language || '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().split(/[;,/(]/)[0].trim();
-const OPUS_DEFAULT_LANGUAGES = /\b(?:sanskrit|pali)\b/;
 
 /**
- * 'plain' or 'default' for one book on one engine, with the reason (v2#7499's per-cell decisions).
+ * Where a measurement says PLAIN must not run. Each entry: which models (a test on the lower-cased model id), which
+ * books (a test on the book's first language, or null for every book), and the evidence. Add an entry only with a
+ * measurement behind it; an unmeasured model gets PLAIN, because every reader that sends it runs the notes step.
+ */
+export const PLAIN_OPT_OUTS = Object.freeze([
+  Object.freeze({
+    id: 'flash-lite',
+    model: (m) => /flash-lite/.test(m),
+    language: null,
+    why: 'Flash-Lite: lite Greek failed the reversal guard (13 -> 18 of 69 pages), and no lite lane runs the notes step (v2#7499, 2026-10-27-prompt-bench-7499.md)',
+  }),
+  Object.freeze({
+    id: 'opus-sanskrit-pali',
+    model: (m) => /opus/.test(m),
+    language: (l) => /\b(?:sanskrit|pali)\b/.test(l),
+    why: 'Opus Sanskrit/Pali: reversal pages 0 -> 2, test-next (v2#7499, 2026-10-27-prompt-bench-7499.md)',
+  }),
+]);
+
+/**
+ * 'plain' or 'default' for one book on one engine, with the reason. PLAIN unless an opt-out with a measurement fits.
  * @param {{ model: string, book: object, env?: object }} p
  */
 export function promptArmFor({ model, book, env = process.env }) {
   if (env.TRANSLATION_PROMPT_ARM === 'default') return { arm: 'default', why: 'TRANSLATION_PROMPT_ARM=default' };
-  if (firstLanguage(book) === 'english') return { arm: 'default', why: 'English book (modernized, not translated)' };
-  const m = String(model || '').toLowerCase();
-  if (/^gemini-3\.8-flash(?!-lite)/.test(m)) return { arm: 'plain', why: 'agy 3.8 Flash: pool passed (v2#7499)' };
-  if (/opus/.test(m)) {
-    if (OPUS_DEFAULT_LANGUAGES.test(firstLanguage(book))) return { arm: 'default', why: 'Opus Sanskrit/Pali: test-next (v2#7499)' };
-    return { arm: 'plain', why: 'Opus: pool passed (v2#7499)' };
-  }
-  return { arm: 'default', why: `engine ${model || 'unknown'}: no notes step on its lane` };
+  const lang = firstLanguage(book);
+  if (lang === 'english') return { arm: 'default', why: 'English book (modernized, not translated)' };
+  const m = String(model || '').toLowerCase().trim();
+  if (!m) return { arm: 'default', why: 'no model named' };
+  const out = PLAIN_OPT_OUTS.find((o) => o.model(m) && (!o.language || o.language(lang)));
+  if (out) return { arm: 'default', why: out.why, opt_out: out.id };
+  return { arm: 'plain', why: `${model}: PLAIN is the default for every translation model (v2#7499 pool pass; #2166)` };
 }
 
 /** The prompts a reader passes to translate-core for this book: PLAIN in place of the translation prompt, or as loaded. */

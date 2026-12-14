@@ -680,7 +680,7 @@ const COPIES: Copy[] = [
   { id: 'ingest-bdrc.mjs LANG_MAP', step: 'step 4 (#5334)', drift: () =>
     mapDrift(Object.fromEntries(Object.values(lit<Record<string, { tradition: string; iso: string }>>('scripts/works-catalog/ingest-bdrc.mjs', 'LANG_MAP')).map((v) => [v.iso, v.tradition]))) },
   { id: 'enrich-bph-from-csv.mjs LANG_MAP', step: 'step 4 (#5334)', drift: () => mapDrift(lit('scripts/migration/enrich-bph-from-csv.mjs', 'LANG_MAP')) },
-  { id: 'batch-mint-doi.mjs LANG_MAP', step: 'step 4 (#5334)', drift: () => mapDrift(lit('scripts/batch/batch-mint-doi.mjs', 'LANG_MAP')) },
+  { id: 'zenodo-metadata.ts LANGUAGE_CODES', step: 'step 4 (#5334)', drift: () => mapDrift(lit('src/lib/zenodo-metadata.ts', 'LANGUAGE_CODES')) },
   { id: 'kloss-enrich.mjs LANG_MARKERS (keys)', step: 'step 4 (#5334)', drift: () => unknownTokens(Object.keys(lit('scripts/import/kloss-enrich.mjs', 'LANG_MARKERS'))) },
   // ── sweep-local vocabularies (retired by the step-5 backfill) ──
   { id: 'normalize-language-tags.mjs CODE', step: 'step 5 (#5335)', drift: () => mapDrift(lit('scripts/maintenance/normalize-language-tags.mjs', 'CODE')) },

@@ -5,7 +5,6 @@ import { getReadDb } from '@/lib/mongodb';
 import { getSiteStats } from '@/lib/site-stats';
 import { loadJourney } from '@/lib/journey/load-journey';
 import type { JourneyData, JourneyInstanceConfig } from '@/lib/journey/types';
-import { READER_UI_STRINGS } from '@/lib/reader-strings';
 import SiteHeader from '@/components/layout/SiteHeader';
 import JourneyFilm from '@/components/journey/JourneyFilm';
 import JourneyProse from '@/components/journey/JourneyProse';
@@ -249,7 +248,7 @@ export default async function HowItWorksPage() {
       <div className="max-w-[var(--container-standard)] mx-auto px-6 pb-8">
         <ConnectFigure pageLabel={PAGE_LABEL} readerUrl={data.readerPath} connect={data.connect} />
         <RecordFigure r={record} />
-        <PeopleFigure draftLabel={READER_UI_STRINGS.en.info.machineDraftNotice} />
+        <PeopleFigure />
       </div>
 
       <div className="max-w-[var(--container-standard)] mx-auto px-6">

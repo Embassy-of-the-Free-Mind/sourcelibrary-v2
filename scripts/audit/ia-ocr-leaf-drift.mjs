@@ -62,7 +62,7 @@ async function stageImages(rows) {
   const out = fs.createWriteStream(IMG_OUT, { flags: 'a' });
   const thumb = (u) => String(u).replace(/\/full\/(full|pct:\d+)\//, '/full/pct:12/');
   let lastIa = 0;
-  const hashUrl = async (u) => { if (/archive\.org/.test(u)) { const w = 550 - (Date.now() - lastIa); if (w > 0) await new Promise((r) => setTimeout(r, w)); lastIa = Date.now(); } const r = await fetch(u, { headers: { 'User-Agent': 'SourceLibrary ia-ocr (team@sourcelibrary.org)' }, signal: AbortSignal.timeout(45000) }); if (!r.ok) throw new Error(`http ${r.status}`); return hashBuffer(Buffer.from(await r.arrayBuffer())); };
+  const hashUrl = async (u) => { if (/archive\.org/.test(u)) { const w = 550 - (Date.now() - lastIa); if (w > 0) await new Promise((r) => setTimeout(r, w)); lastIa = Date.now(); } const r = await fetch(u, { headers: { 'User-Agent': 'SourceLibrary ia-ocr (+https://sourcelibrary.org)' }, signal: AbortSignal.timeout(45000) }); if (!r.ok) throw new Error(`http ${r.status}`); return hashBuffer(Buffer.from(await r.arrayBuffer())); };
   await withMongo(async (db) => {
     const P = db.collection('pages'); let n = 0;
     for (const r of rows) {

@@ -11,6 +11,7 @@
  *        dry run: builds every row, REPRODUCES each published k/n from the rows, writes the plan to --out (default
  *        $JOB_SCRATCH/backfill-test-verdicts), and reports what it would insert
  *   ... --apply   inserts the rows of every test whose k/n all reproduce. A test that does not reproduce is reported
+ *   ... --apply --add-repeats   also inserts the rep > 0 rows of a test already held (a test-retest added later, #2151).
  *                 and NOT written (never forced). Refuses unless every store reader filters origin (judge-rows.mjs).
  *
  * Tests (one adapter each): the Chinese re-read cell of 2026-11-03 (#8008) and its cheap arms (#8017); #7568's Step T
@@ -59,7 +60,7 @@ const routerOf = (score, cell, route) => RIX.get(`${score.includes('/') ? score 
 const ruleRoutes = new Map(RULES.cells.map((c) => [c.id, new Set(c.routes.map((r) => r.id))]));
 
 const routeJudgeVerdict = (v) => (v && typeof v.accept === 'boolean' ? { accept: v.accept, fidelity: v.fidelity ?? null, defects: v.defects ?? [], reader_note: v.reader_note ?? null } : null);
-const judgeOf = (v, instrument = ROUTE_JUDGE) => ({ instrument, model: v?.model ?? 'claude-opus-5-5', prompt_sha: v?.prompt_sha ?? null });
+const judgeOf = (v, instrument = ROUTE_JUDGE) => ({ instrument, model: v?.model ?? 'claude-opus-5-5', ...(v?.model ? {} : { model_source: 'typed by the backfill' }), prompt_sha: v?.prompt_sha ?? null });
 const usd = (v) => (v?.list_usd != null ? Number(v.list_usd) : null);
 
 /** k/n per (cell, route) from built rows: kind item, the route judge's own accept, or a named rule over own words. */
@@ -151,7 +152,7 @@ function stepT() {
         if (!m) { rows.push({ _error: `step-t ${lang} ${t.slug}: no book id in slug` }); continue; }
         rows.push(testRow({ kind: 'item', book_id: m[1], page_id: pid.get(t.slug) ?? null, page_number: Number(m[2]), selection: 'random', cell, route, lang,
           test: { id: 'correct-vs-reread-7568', issue: 7568, record: 'scripts/eval/flash-reread-5924/T-TASK.md', arm, evidence: `${EVID}${score}`, stratum: lang },
-          judge: { instrument: 'step-t-7568 (flash-reread-5924/T-TASK.md, blind X/Y/Z with the image)', model: 'claude-opus' },
+          judge: { instrument: 'step-t-7568 (flash-reread-5924/T-TASK.md, blind X/Y/Z with the image)', model: 'claude-opus', model_source: 'typed by the backfill' },
           verdict: { rating: t.V[arm], defects: t.defects?.[arm] ?? [], why: t.why ?? null, ntl: t.ntl?.[arm] ?? null, strip: t.strip?.[arm] ?? null, prefer: { CL: t.CL ?? null, CR: t.CR ?? null, RL: t.RL ?? null } },
           settings: arm === 'C' ? { draft_source: 'gemini-3.1-flash-lite' } : arm === 'R' ? { model: 'gemini-3.8-flash-low' } : { model: 'gemini-3.1-flash-lite' },
           judged_at: null, backfilled_at: NOW, router: routerOf(score, cell, route) }));
@@ -219,7 +220,7 @@ function flagsOnly({ testId, file, score, cellOf, arms, record, issue = 7263 }) 
     const cell = cellOf(g);
     rows.push(testRow({ kind: 'item', book_id: p.book_id, page_id: p.page_id ?? null, page_number: p.page_number ?? null, selection: 'random', cell, route, script_type: p.script ?? (score.includes('v4') ? 'print' : null),
       test: { id: testId, issue, record, arm, evidence: `${EVID}${score}`, stratum: g === '_' ? null : g },
-      judge: { instrument: ROUTE_JUDGE, model: 'claude-opus-5-5' },
+      judge: { instrument: ROUTE_JUDGE, model: 'claude-opus-5-5', model_source: 'typed by the backfill' },
       verdict: { accept: f.accept, fidelity: f.fidelity ?? null, defects: [], reader_note: null, words_kept: false, wrong_text: !!f.wrong },
       outcome: { accept: f.accept, wrong_text: !!f.wrong, mapped_by: 'own fields as the test kept them (accept, wrong); judge words not kept' },
       judged_at: null, backfilled_at: NOW, router: routerOf(score, cell, route) }));
@@ -242,6 +243,33 @@ function haikuCell1548() {
   const ROUTE = { hydrogen: 'agy-h4-low@4-read', haiku: 'haiku-read@1' };
   const MODEL = { hydrogen: 'gemini-4-hydrogen-low', haiku: 'claude-haiku-5-5' };
   const rows = [], published = [];
+  // Test-retest (#2151): the packet's own `repeat` items (the same text in a second call, `of` = the first item) and
+  // the seeded 10% re-judge in retest-2151/ (the same instrument, 2026-12-10). Both go in as rep > 0 rows of the
+  // item they repeat; the k/n reproduction below reads rep 0 only.
+  const repsOf = new Map();
+  const retest = [];
+  for (const k of key) if (k.kind === 'repeat' && k.of) {
+    const first = key.find((x) => x.judged_as === k.of);
+    if (first) retest.push({ k: { ...first }, v: V.get(k.judged_as), rep: k.rep ?? 1, pkt: items.get(k.judged_as) }), repsOf.set(k.of, Math.max(repsOf.get(k.of) ?? 0, k.rep ?? 1));
+  }
+  const RT = `${dir}/retest-2151/verdicts-opus.jsonl.gz`;
+  if (fs.existsSync(R(RT))) for (const v of readJsonl(RT)) {
+    const first = key.find((x) => x.judged_as === v.id);
+    if (first && v.verdict) retest.push({ k: first, v: { ...v, id: `${v.id}#retest` }, rep: (repsOf.get(v.id) ?? 0) + 1, pkt: items.get(v.id) });
+  }
+  const toRow = ({ k, v, rep, pkt }) => {
+    const scoreCell = CELL[k.cell] ?? k.cell, route = ROUTE[k.route] ?? k.route;
+    return testRow({
+      kind: k.kind, book_id: k.book_id, page_id: k.page_id ?? null, page_number: k.page_number ?? null,
+      selection: 'random', cell: scoreCell, route, script_type: 'print', lang: LANG[k.cell] ?? null, task: 'ocr',
+      test: { id: 'route-judge:haiku-cell-1548', issue: 1548, record: `${dir}/`, arm: k.route, evidence: `${EVID}${score}`, stratum: k.cell, verdict_id: v.id },
+      rep, judge: judgeOf(v), verdict: routeJudgeVerdict(v.verdict), cost: { judge_list_usd: usd(v) },
+      judged_at: v.at ?? null, backfilled_at: NOW, text_hash: pkt?.text != null ? sha(String(pkt.text).trim()) : null,
+      settings: { model: MODEL[k.route] ?? null, pages_per_call: k.route === 'hydrogen' ? 4 : 1 },
+      router: routerOf(score, scoreCell, route),
+    });
+  };
+  for (const x of retest) if (x.v?.verdict) rows.push(toRow(x));
   for (const k of key) {
     const v = V.get(k.judged_as ?? k.id);
     if (!v) continue;
@@ -345,7 +373,9 @@ async function main() {
     const col = c.db('bookstore').collection(COLLECTION);
     // Another session may have exported the same test (zh-print-arms-7263 and others): never a second copy.
     const held = new Set((await col.distinct('test.id', verdictQuery({}, { tests: 'only' }))).filter(Boolean));
-    const todo = rows.filter((r) => !held.has(r.test.id));
+    // --add-repeats (#2151): a held test may still take its rep > 0 rows (a test-retest added later); their _ids are
+    // fixed by testRow, so a second run inserts nothing twice.
+    const todo = rows.filter((r) => !held.has(r.test.id) || (flag('add-repeats') && (r.test.rep ?? 0) > 0));
     if (held.size) console.log(`already in the store, skipped: ${[...held].join(', ')}`);
     let inserted = 0, dup = 0;
     for (let i = 0; i < todo.length; i += 500) {

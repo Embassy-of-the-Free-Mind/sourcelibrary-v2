@@ -17,13 +17,14 @@
  * `confirmed: { by, at, method: 'by eye' }`: someone read the page image and saw the passage printed there.
  * A model's opinion of "the most quotable page" is not evidence and has no type in EVIDENCE_ORDER.
  *
- * MODEL PICKS (#1196). The same documents may carry `model_pick` entries: a model (agy, on the
- * subscription) read the book's numbered candidate passages (bookCandidatePassages) and named the best
+ * MODEL PICKS (#1196). The same documents may carry `model_pick` entries: a model (agy, or Claude Sonnet since
+ * #1949, both on subscriptions) read the book's numbered candidate passages (bookCandidatePassages) and named the best
  * three BY NUMBER; it wrote no text. Each entry: { type: 'model_pick', source, date, model, rank (1 best),
  * block (the English prose block the passage starts at), hash (passageTextHash of the passage it saw),
  * candidates (how many the book had), shown (how many the model read), run, prompt }. They are written by
  * scripts/maintenance/model-pick-passages.mts only, after a blind test (#1228, prompt v2) found picks preferred
- * to the positional opening on 86% of the books where they differ. A pick is never usable evidence (usableEvidence refuses its type), never labelled
+ * to the positional opening on 86% of the books where they differ; prompt v3 (#1949, a search criterion) then
+ * beat v2 on the search question 19 of 24 without losing the open question beyond noise. A pick is never usable evidence (usableEvidence refuses its type), never labelled
  * as famous or quoted, and never opens a page past the free sample: the card shows it after every
  * evidenced passage and before position, only while the stored text still hashes the same.
  *

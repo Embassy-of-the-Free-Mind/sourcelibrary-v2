@@ -131,15 +131,15 @@ describe('transcriptionReliability', () => {
     expect(transcriptionReliability(kangyur, otherPrompt)?.level).toBe('unreliable');
   });
 
-  it('says accuracy is unknown where there is no reference text', () => {
-    const f = transcriptionReliability(nyingma, yig);
-    expect(f?.level).toBe('caution');
-    expect(f?.message).toMatch(/unknown/);
+  it('says nothing about a Yigdzin page where there is no reference text (#2095: no generic caveat)', () => {
+    expect(transcriptionReliability(nyingma, yig)).toBeNull();
+    // A Gemini-read page of the same book keeps the strong, measured warning.
+    expect(transcriptionReliability(nyingma, { ocr: { model: 'gemini-3.1-flash-lite' } })?.level).toBe('unreliable');
   });
 
   it('matches the Kangyur spellings in our titles', () => {
     for (const title of ['Kangyur vol. 3', 'Neyphug Kanjur', 'bka\' \'gyur', 'Bka\'gyur']) {
-      expect(transcriptionReliability({ language: 'Tibetan', title }, yig)?.message).not.toMatch(/unknown/);
+      expect(transcriptionReliability({ language: 'Tibetan', title }, yig)?.level).toBe('caution');
     }
   });
 });

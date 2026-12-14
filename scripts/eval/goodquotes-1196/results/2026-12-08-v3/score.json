@@ -1,0 +1,444 @@
+{
+ "arms": {
+  "A": "prompt v2 pick #1",
+  "B": "prompt v3 pick #1"
+ },
+ "pick_model": "claude-sonnet-5-5",
+ "judge": "claude-opus-5-5 (claudeCall), blind, both orders, one question a call",
+ "books": 100,
+ "same_pick": 76,
+ "same_by_stratum": {
+  "en": 30,
+  "tr": 46
+ },
+ "search_b_win_rate": 0.7916666666666666,
+ "open_net_loss": 0.041666666666666664,
+ "open_noise_hi": 0.13319649395317873,
+ "checks": {
+  "search_b_wins_60": true,
+  "open_not_lost_beyond_noise": true,
+  "open_positive_control": true
+ },
+ "ships_v3": true,
+ "rule": "Among books where the v3 pick differs from v2: v3 wins the search question on >= 60%; on the open question (v2 wins - v3 wins)/n <= the upper 95% bound of the same-arm spurious win rate; the open positive control passes (famous >= 70%).",
+ "open": {
+  "all": {
+   "books": 24,
+   "A": 11,
+   "B": 10,
+   "tie": 3,
+   "missing": 0,
+   "split_orders": 3,
+   "n": 24,
+   "A_rate": 0.4583333333333333,
+   "B_rate": 0.4166666666666667,
+   "B_ci": [
+    0.24467347246538232,
+    0.6116566235061137
+   ]
+  },
+  "en": {
+   "books": 9,
+   "A": 6,
+   "B": 3,
+   "tie": 0,
+   "missing": 0,
+   "split_orders": 0,
+   "n": 9,
+   "A_rate": 0.6666666666666666,
+   "B_rate": 0.3333333333333333,
+   "B_ci": [
+    0.12058159868274292,
+    0.6458026525009103
+   ]
+  },
+  "tr": {
+   "books": 15,
+   "A": 5,
+   "B": 7,
+   "tie": 3,
+   "missing": 0,
+   "split_orders": 3,
+   "n": 15,
+   "A_rate": 0.3333333333333333,
+   "B_rate": 0.4666666666666667,
+   "B_ci": [
+    0.24809225259746442,
+    0.6988336984894922
+   ]
+  },
+  "noise_floor": {
+   "books": 25,
+   "A": 0,
+   "A2": 0,
+   "tie": 25,
+   "missing": 0,
+   "split_orders": 0,
+   "n": 25,
+   "A_rate": 0,
+   "A2_rate": 0,
+   "A2_ci": [
+    0,
+    0.13319649395317873
+   ],
+   "spurious_win_rate": 0,
+   "spurious_win_ci": [
+    0,
+    0.13319649395317873
+   ]
+  },
+  "positive_control": {
+   "books": 7,
+   "famous": 7,
+   "dull": 0,
+   "tie": 0,
+   "missing": 0,
+   "split_orders": 0,
+   "n": 7,
+   "famous_rate": 1,
+   "dull_rate": 0,
+   "dull_ci": [
+    0,
+    0.35433884297520657
+   ]
+  },
+  "position_bias": {
+   "judged": 48,
+   "first_chosen": 23,
+   "second_chosen": 25,
+   "same": 0
+  },
+  "per_book": [
+   {
+    "book_id": "6a090c5644b481aa5a37ddef",
+    "stratum": "en",
+    "verdict": "B"
+   },
+   {
+    "book_id": "69b2fff95545150b61b4b36a",
+    "stratum": "tr",
+    "verdict": "B"
+   },
+   {
+    "book_id": "69b2235a56715b0e324772cb",
+    "stratum": "tr",
+    "verdict": "A"
+   },
+   {
+    "book_id": "69afcbf01d30e5732fb01679",
+    "stratum": "en",
+    "verdict": "A"
+   },
+   {
+    "book_id": "69b185e9c4be2cdd0edc464c",
+    "stratum": "tr",
+    "verdict": "tie"
+   },
+   {
+    "book_id": "69dbcacd1040d1d5e20aec13",
+    "stratum": "tr",
+    "verdict": "A"
+   },
+   {
+    "book_id": "69af4702b8e08960c7fbbbeb",
+    "stratum": "tr",
+    "verdict": "tie"
+   },
+   {
+    "book_id": "69b51e13cf111105c4296494",
+    "stratum": "tr",
+    "verdict": "A"
+   },
+   {
+    "book_id": "69b4ccfcd5b6c3815e1a33a4",
+    "stratum": "tr",
+    "verdict": "tie"
+   },
+   {
+    "book_id": "6a500f7be39653852101ac86",
+    "stratum": "tr",
+    "verdict": "B"
+   },
+   {
+    "book_id": "695592cd7bd6d2cd1d61b759",
+    "stratum": "en",
+    "verdict": "A"
+   },
+   {
+    "book_id": "69aec1eeca7400b16b4f7649",
+    "stratum": "en",
+    "verdict": "B"
+   },
+   {
+    "book_id": "69af21faf98f6eff774cbbc1",
+    "stratum": "tr",
+    "verdict": "A"
+   },
+   {
+    "book_id": "69a5536bbab4924e15759c34",
+    "stratum": "en",
+    "verdict": "B"
+   },
+   {
+    "book_id": "69af21d4a854057228c07e4e",
+    "stratum": "tr",
+    "verdict": "B"
+   },
+   {
+    "book_id": "69ef218eb3e2d3a0927f38fc",
+    "stratum": "en",
+    "verdict": "A"
+   },
+   {
+    "book_id": "69b51eb69a81ef7feb3d983f",
+    "stratum": "tr",
+    "verdict": "B"
+   },
+   {
+    "book_id": "6a8f619bddd2f57fe0f7e59a",
+    "stratum": "en",
+    "verdict": "A"
+   },
+   {
+    "book_id": "69ef2f6672c1376fdf2af248",
+    "stratum": "tr",
+    "verdict": "B"
+   },
+   {
+    "book_id": "6990799759c453700d93c972",
+    "stratum": "tr",
+    "verdict": "B"
+   },
+   {
+    "book_id": "6991bce1879c23a0fef51a77",
+    "stratum": "en",
+    "verdict": "A"
+   },
+   {
+    "book_id": "69a552e542054c7ce7176515",
+    "stratum": "en",
+    "verdict": "A"
+   },
+   {
+    "book_id": "69af226ef98f6eff774cc51c",
+    "stratum": "tr",
+    "verdict": "B"
+   },
+   {
+    "book_id": "69af408e2a17c2103c81fd5b",
+    "stratum": "tr",
+    "verdict": "A"
+   }
+  ]
+ },
+ "search": {
+  "all": {
+   "books": 24,
+   "A": 4,
+   "B": 19,
+   "tie": 1,
+   "missing": 0,
+   "split_orders": 1,
+   "n": 24,
+   "A_rate": 0.16666666666666666,
+   "B_rate": 0.7916666666666666,
+   "B_ci": [
+    0.5952915551476453,
+    0.9075531089521192
+   ]
+  },
+  "en": {
+   "books": 9,
+   "A": 2,
+   "B": 7,
+   "tie": 0,
+   "missing": 0,
+   "split_orders": 0,
+   "n": 9,
+   "A_rate": 0.2222222222222222,
+   "B_rate": 0.7777777777777778,
+   "B_ci": [
+    0.4525833436728054,
+    0.9367762376877727
+   ]
+  },
+  "tr": {
+   "books": 15,
+   "A": 2,
+   "B": 12,
+   "tie": 1,
+   "missing": 0,
+   "split_orders": 1,
+   "n": 15,
+   "A_rate": 0.13333333333333333,
+   "B_rate": 0.8,
+   "B_ci": [
+    0.5481406466534955,
+    0.9295257935638959
+   ]
+  },
+  "noise_floor": {
+   "books": 25,
+   "A": 0,
+   "A2": 0,
+   "tie": 25,
+   "missing": 0,
+   "split_orders": 0,
+   "n": 25,
+   "A_rate": 0,
+   "A2_rate": 0,
+   "A2_ci": [
+    0,
+    0.13319649395317873
+   ],
+   "spurious_win_rate": 0,
+   "spurious_win_ci": [
+    0,
+    0.13319649395317873
+   ]
+  },
+  "positive_control": {
+   "books": 7,
+   "famous": 6,
+   "dull": 1,
+   "tie": 0,
+   "missing": 0,
+   "split_orders": 0,
+   "n": 7,
+   "famous_rate": 0.8571428571428571,
+   "dull_rate": 0.14285714285714285,
+   "dull_ci": [
+    0.02567895594897479,
+    0.5131345033190299
+   ]
+  },
+  "position_bias": {
+   "judged": 48,
+   "first_chosen": 25,
+   "second_chosen": 23,
+   "same": 0
+  },
+  "per_book": [
+   {
+    "book_id": "6a090c5644b481aa5a37ddef",
+    "stratum": "en",
+    "verdict": "B"
+   },
+   {
+    "book_id": "69b2fff95545150b61b4b36a",
+    "stratum": "tr",
+    "verdict": "B"
+   },
+   {
+    "book_id": "69b2235a56715b0e324772cb",
+    "stratum": "tr",
+    "verdict": "A"
+   },
+   {
+    "book_id": "69afcbf01d30e5732fb01679",
+    "stratum": "en",
+    "verdict": "A"
+   },
+   {
+    "book_id": "69b185e9c4be2cdd0edc464c",
+    "stratum": "tr",
+    "verdict": "B"
+   },
+   {
+    "book_id": "69dbcacd1040d1d5e20aec13",
+    "stratum": "tr",
+    "verdict": "tie"
+   },
+   {
+    "book_id": "69af4702b8e08960c7fbbbeb",
+    "stratum": "tr",
+    "verdict": "B"
+   },
+   {
+    "book_id": "69b51e13cf111105c4296494",
+    "stratum": "tr",
+    "verdict": "B"
+   },
+   {
+    "book_id": "69b4ccfcd5b6c3815e1a33a4",
+    "stratum": "tr",
+    "verdict": "B"
+   },
+   {
+    "book_id": "6a500f7be39653852101ac86",
+    "stratum": "tr",
+    "verdict": "B"
+   },
+   {
+    "book_id": "695592cd7bd6d2cd1d61b759",
+    "stratum": "en",
+    "verdict": "B"
+   },
+   {
+    "book_id": "69aec1eeca7400b16b4f7649",
+    "stratum": "en",
+    "verdict": "B"
+   },
+   {
+    "book_id": "69af21faf98f6eff774cbbc1",
+    "stratum": "tr",
+    "verdict": "B"
+   },
+   {
+    "book_id": "69a5536bbab4924e15759c34",
+    "stratum": "en",
+    "verdict": "B"
+   },
+   {
+    "book_id": "69af21d4a854057228c07e4e",
+    "stratum": "tr",
+    "verdict": "B"
+   },
+   {
+    "book_id": "69ef218eb3e2d3a0927f38fc",
+    "stratum": "en",
+    "verdict": "B"
+   },
+   {
+    "book_id": "69b51eb69a81ef7feb3d983f",
+    "stratum": "tr",
+    "verdict": "B"
+   },
+   {
+    "book_id": "6a8f619bddd2f57fe0f7e59a",
+    "stratum": "en",
+    "verdict": "B"
+   },
+   {
+    "book_id": "69ef2f6672c1376fdf2af248",
+    "stratum": "tr",
+    "verdict": "B"
+   },
+   {
+    "book_id": "6990799759c453700d93c972",
+    "stratum": "tr",
+    "verdict": "A"
+   },
+   {
+    "book_id": "6991bce1879c23a0fef51a77",
+    "stratum": "en",
+    "verdict": "A"
+   },
+   {
+    "book_id": "69a552e542054c7ce7176515",
+    "stratum": "en",
+    "verdict": "B"
+   },
+   {
+    "book_id": "69af226ef98f6eff774cc51c",
+    "stratum": "tr",
+    "verdict": "B"
+   },
+   {
+    "book_id": "69af408e2a17c2103c81fd5b",
+    "stratum": "tr",
+    "verdict": "B"
+   }
+  ]
+ }
+}

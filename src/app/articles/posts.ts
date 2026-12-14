@@ -36,12 +36,54 @@ export const LINKED_PAGES: BlogPost[] = [
     date: '2 March 2026',
     readTime: '',
     kind: 'interactive',
-    image: 'https://images.sourcelibrary.org/archived/699fcd499ff0f1d2c4518062/498.jpg',
+    image: 'https://images.sourcelibrary.org/pages/699fcd499ff0f1d2c4518062/0498.jpg',
     imageAlt: 'Engraved board for rithmomachia, the battle of numbers: a chequered board with rows of numbered square, triangular and round pieces.',
   },
 ];
 
 export const posts: BlogPost[] = [
+  {
+    slug: 'atlas-of-renaissance-magic',
+    title: 'An Atlas of Renaissance Magic',
+    subtitle:
+      'Eleven pictures from the books of learned magic, 1489 to 1617, each shown beside the passage it belongs to.',
+    summary:
+      'Eleven pictures from the books of Renaissance magic, 1489 to 1617, from Ficino’s painted heavens to Fludd’s ape of Nature, each beside its passage.',
+    date: '13 December 2026',
+    readTime: '14 min read',
+    kind: 'tours',
+    image: 'https://images.sourcelibrary.org/pages/6970e3729b09d309d780a2a0/plate-6974f8b6501ac7478d4455a3-display.jpg',
+    imageAlt:
+      'Heinrich Khunrath, Amphitheatrum sapientiae aeternae (1609): a man kneels in prayer at a tent beside a table of instruments and an alchemist’s furnaces.',
+  },
+  {
+    slug: 'black-stones',
+    title: 'Black Stones: Coal in Europe after Marco Polo',
+    subtitle:
+      'Marco Polo saw the Chinese burn stones instead of wood. What European writers made of it, and of the coal under their own feet.',
+    summary:
+      'Marco Polo’s burning stones of Cathay, read in Europe beside the coal of Liège, Aachen and Scotland: Münster, Libavius, Cardano, Thölde and Digby.',
+    date: '11 December 2026',
+    readTime: '10 min read',
+    kind: 'stories',
+    image: 'https://images.sourcelibrary.org/pages/69b5258c2379d2fed6c28e3b/0102.jpg',
+    imageAlt:
+      'Peeter Heyns, Spieghel der werelt (1583): the verse on the bishopric of Liège, with the side note Anno 1198, beside an engraved map of the Meuse valley.',
+  },
+  {
+    slug: 'what-has-reached-english',
+    title: 'What Has Reached English',
+    subtitle:
+      'For three in four of the old books we have translated, we could find no other English. What five centuries of translators chose, and what they left.',
+    summary:
+      'Three in four of the 20,526 old works we translated had no other English we could find. What five centuries of translators chose, and what they left.',
+    date: '10 December 2026',
+    readTime: '10 min read',
+    kind: 'research',
+    image: '/articles/what-has-reached-english/gemma-staff-river.jpg',
+    imageAlt:
+      'Woodcut from Gemma Frisius, On the Astronomical and Geometrical Staff (1545): an observer on a tower sights across a river to a second tower.',
+  },
   {
     slug: 'first-thanksgiving-ceres-horn-of-plenty',
     title: 'The First Thanksgiving Is One Paragraph Long',
@@ -187,7 +229,7 @@ export const posts: BlogPost[] = [
     date: '3 November 2026',
     readTime: '13 min read',
     kind: 'stories',
-    image: 'https://images.sourcelibrary.org/archived/69527350ab34727b1f048c2e/78.jpg',
+    image: 'https://images.sourcelibrary.org/pages/69527350ab34727b1f048c2e/0078.jpg',
     imageAlt:
       'Kircher’s folding plate of the Pamphilian obelisk: its four faces of hieroglyphs drawn side by side, with the papal arms and the obelisk in Piazza Navona between them.',
   },
@@ -202,7 +244,7 @@ export const posts: BlogPost[] = [
     readTime: '11 min read',
     kind: 'stories',
     // Title page of the 1533 Cologne De occulta philosophia (the C. G. Jung copy, e-rara), reader page 6, opened by eye.
-    image: 'https://images.sourcelibrary.org/archived/69bd9ca46120d54bd037001f/6.jpg',
+    image: 'https://images.sourcelibrary.org/pages/69bd9ca46120d54bd037001f/0006.jpg',
     imageAlt:
       'Title page of De occulta philosophia libri tres (Cologne, 1533), with a woodcut portrait of Agrippa in a cap and fur collar.',
   },
@@ -239,7 +281,7 @@ export const posts: BlogPost[] = [
     date: '8 October 2026',
     readTime: '',
     kind: 'research',
-    image: 'https://images.sourcelibrary.org/archived/86fe639a-5f3d-4e9e-9d99-128742a10809/84.jpg',
+    image: 'https://images.sourcelibrary.org/pages/86fe639a-5f3d-4e9e-9d99-128742a10809/0084.jpg',
     imageAlt: 'A manuscript page of close English handwriting, numbered 70 at the top.',
   },
   {
@@ -251,7 +293,7 @@ export const posts: BlogPost[] = [
     date: '10 May 2026',
     readTime: '',
     kind: 'research',
-    image: 'https://images.sourcelibrary.org/archived/695591547bd6d2cd1d618a62/154.jpg',
+    image: 'https://images.sourcelibrary.org/pages/695591547bd6d2cd1d618a62/0154.jpg',
     imageAlt: 'Engraving headed “Clef XII”: an alchemist in his laboratory beside a furnace, a lion devouring a serpent at his feet, the sun and moon in the window.',
   },
   {
@@ -339,7 +381,7 @@ export const posts: BlogPost[] = [
     readTime: '29 min read',
     kind: 'stories',
     // Robert Fludd's world monochord, Utriusque cosmi historia (1617), scan p. 99.
-    image: 'https://images.sourcelibrary.org/archived/69904dd67d19f3f2aac1d49d/99.jpg',
+    image: 'https://images.sourcelibrary.org/pages/69904dd67d19f3f2aac1d49d/0099.jpg',
     imageAlt:
       'Engraving: a hand from a cloud tunes a single string that runs from the earth through the planets to the stars, with musical ratios marked beside it.',
     imagePosition: 'center 20%',
@@ -377,7 +419,7 @@ export const posts: BlogPost[] = [
     date: '16 October 2026',
     readTime: '15 min read',
     kind: 'tours',
-    image: 'https://images.sourcelibrary.org/archived/69dfd990220eedf04e13b0cf/40.jpg',
+    image: 'https://images.sourcelibrary.org/pages/69dfd990220eedf04e13b0cf/0040.jpg',
     imageAlt: 'A page of the Dresden Codex with columns of glyphs and two descending serpents',
     imagePosition: 'center 30%',
   },
@@ -392,7 +434,7 @@ export const posts: BlogPost[] = [
     readTime: '15 min read',
     kind: 'interactive',
     // A Venus page of the Dresden Codex (reader page 27), identified by eye.
-    image: 'https://images.sourcelibrary.org/archived/69dfd990220eedf04e13b0cf/27.jpg',
+    image: 'https://images.sourcelibrary.org/pages/69dfd990220eedf04e13b0cf/0027.jpg',
     imageAlt:
       'A Venus page of the Dresden Codex: columns of day signs and bar-and-dot numbers beside three painted panels, the top one a seated god on a blue ground.',
   },
@@ -521,7 +563,7 @@ export const posts: BlogPost[] = [
     slug: 'four-commentaries-on-nothing',
     title: 'Four Commentaries on Nothing',
     subtitle:
-      'Nāgārjuna with Candrakīrti, the Diamond Sutra and the Chan master Wukong, a Latin dictionary of Kabbalah, and Dionysius with Johann Eck: four commentaries that warn readers not to turn “nothing” into a doctrine. What our machine translations of them got right and wrong, and what we fixed.',
+      'Nāgārjuna with Candrakīrti, the Diamond Sutra and the Chan master Wukong, a Latin dictionary of Kabbalah, and Dionysius with Johann Eck: four commentaries that warn readers not to turn “nothing” into a doctrine. What our translations of them got right and wrong, and what we fixed.',
     summary:
       'Candrakīrti on Nāgārjuna, Wukong on the Diamond Sutra, a Kabbalah dictionary and Eck on Dionysius, with our translation errors and fixes.',
     date: '7 October 2026',
@@ -583,7 +625,7 @@ export const posts: BlogPost[] = [
     date: '28 September 2026',
     readTime: '8 min read',
     kind: 'research',
-    image: 'https://images.sourcelibrary.org/archived/6990631aef12272ffdc8f4aa/324.jpg',
+    image: 'https://images.sourcelibrary.org/pages/6990631aef12272ffdc8f4aa/0324.jpg',
     imageAlt: 'Page 300 of Sachau\u2019s 1879 translation of al-B\u012br\u016bn\u012b\u2019s Chronology of Ancient Nations, which prints 5180 years twice; the Archive\u2019s text has 6180 both times.',
   },
   {
@@ -597,7 +639,7 @@ export const posts: BlogPost[] = [
     readTime: '11 min read',
     kind: 'research',
     // Glauber, Furni Novi Philosophici (1649), reader page 25, opened by eye: a full Fraktur text page.
-    image: 'https://images.sourcelibrary.org/archived/6a26c3beaad44c98627cb64a/25.jpg',
+    image: 'https://images.sourcelibrary.org/pages/6a26c3beaad44c98627cb64a/0025.jpg',
     imageAlt:
       'Page 25 of Glauber’s Furni Novi Philosophici (1649), printed in Fraktur under the running head “Philosophischer Oefen”.',
   },
@@ -650,7 +692,7 @@ export const posts: BlogPost[] = [
     date: '11 September 2026',
     readTime: '12 min read',
     kind: 'tours',
-    image: 'https://images.sourcelibrary.org/archived/695573e7f63a757109172b1d/293.jpg',
+    image: 'https://images.sourcelibrary.org/pages/695573e7f63a757109172b1d/0293.jpg',
     imageAlt: 'Plate XXII of Praetorius\'s Theatrum Instrumentorum, 1620: folk instruments including a keyed fiddle.',
   },
   {
@@ -745,7 +787,7 @@ export const posts: BlogPost[] = [
     date: '23 July 2026',
     readTime: '9 min read',
     kind: 'research',
-    image: 'https://images.sourcelibrary.org/archived/69a5e9bb787d6e9b8d42e183/120.jpg',
+    image: 'https://images.sourcelibrary.org/pages/69a5e9bb787d6e9b8d42e183/0120.jpg',
     imageAlt:
       "Page 109 of Eznik of Kołb's Ełc ałandoc' in the 1826 Venice printing, the Armenian page most models could not read.",
   },
@@ -759,7 +801,7 @@ export const posts: BlogPost[] = [
     date: '19 July 2026',
     readTime: '3 instruments',
     kind: 'interactive',
-    image: 'https://images.sourcelibrary.org/archived/6955739df63a7571091720cf/80.jpg',
+    image: 'https://images.sourcelibrary.org/pages/6955739df63a7571091720cf/0080.jpg',
     imageAlt:
       'A page of the Boethius manuscript: nested red arcs mapping the chromatic and enharmonic tetrachords, with string names and monochord numbers.',
   },
@@ -817,7 +859,7 @@ export const posts: BlogPost[] = [
     date: '15 July 2026',
     readTime: '12 min read',
     kind: 'stories',
-    image: 'https://images.sourcelibrary.org/archived/6952d12e77f38f6761bc5bec/74.jpg',
+    image: 'https://images.sourcelibrary.org/pages/6952d12e77f38f6761bc5bec/0074.jpg',
     imageAlt:
       "The five Platonic solids (Kepler's figurae mundanae) from Harmonices Mundi, 1619.",
     imagePosition: 'center 90%',
@@ -845,7 +887,7 @@ export const posts: BlogPost[] = [
     date: '25 June 2026',
     readTime: '13 min read',
     kind: 'research',
-    image: 'https://images.sourcelibrary.org/archived/6992c88d4f3a879124230200/346.jpg',
+    image: 'https://images.sourcelibrary.org/pages/6992c88d4f3a879124230200/0346.jpg',
     imageAlt: 'Woodcut of laborers forging a large iron anchor, from the Tiangong Kaiwu (1637)',
   },
   {
@@ -871,7 +913,7 @@ export const posts: BlogPost[] = [
     date: '21 June 2026',
     readTime: '6 min read',
     kind: 'research',
-    image: 'https://images.sourcelibrary.org/archived/6952dac677f38f6761bc683a/98.jpg',
+    image: 'https://images.sourcelibrary.org/pages/6952dac677f38f6761bc683a/0098.jpg',
     imageAlt: 'The monochordum mundanum from Robert Fludd’s Utriusque Cosmi Historia, vol. 1, 1617: a hand reaching from a cloud tunes a single string stretched from earth to heaven, its intervals marked against the planets.',
     imagePosition: 'center 17%',
   },
@@ -885,7 +927,7 @@ export const posts: BlogPost[] = [
     date: '19 June 2026',
     readTime: '11 min read',
     kind: 'research',
-    image: 'https://images.sourcelibrary.org/archived/69af0a0a4c57359b8d2d0f49/6.jpg',
+    image: 'https://images.sourcelibrary.org/pages/69af0a0a4c57359b8d2d0f49/0006.jpg',
     imageAlt: "Engraved frontispiece of Athanasius Kircher's Arithmologia, 1665: a radiant triangle above a sphere, two scholars below. A genuine first English translation.",
   },
   {
@@ -898,7 +940,7 @@ export const posts: BlogPost[] = [
     date: '19 June 2026',
     readTime: '9 min read',
     kind: 'stories',
-    image: 'https://images.sourcelibrary.org/archived/69ef286185daccce30f2ca01/389.jpg',
+    image: 'https://images.sourcelibrary.org/pages/69ef286185daccce30f2ca01/0389.jpg',
     imageAlt: "Botanical woodcut of the cannabis plant labelled 'Bangue' in Cristóvão da Costa's Tractado, 1578",
   },
   {
@@ -931,7 +973,7 @@ export const posts: BlogPost[] = [
     slug: 'how-big-is-the-library',
     title: 'How Big Is the Library?',
     subtitle:
-      'We counted every word: original OCR, AI translation, and enrichment. Roughly five to seven billion words, about the size of English Wikipedia. With the methodology, and the recitation-loop bug that nearly tripled the count.',
+      'We counted every word: original OCR, English translation, and enrichment. Roughly five to seven billion words, about the size of English Wikipedia. With the methodology, and the recitation-loop bug that nearly tripled the count.',
     summary:
       'We counted every word: OCR, translations and enrichment. Five to seven billion, about the size of English Wikipedia, and a bug that nearly tripled it.',
     date: '1 June 2026',
@@ -988,7 +1030,7 @@ export const posts: BlogPost[] = [
     date: '30 May 2026',
     readTime: '11 min read',
     kind: 'stories',
-    image: 'https://images.sourcelibrary.org/archived/6990505e7d19f3f2aac1e2b7/5.jpg',
+    image: 'https://images.sourcelibrary.org/pages/6990505e7d19f3f2aac1e2b7/0005.jpg',
     imageAlt: "Frontispiece of Athanasius Kircher's Turris Babel (1679)",
   },
   {
@@ -1025,7 +1067,7 @@ export const posts: BlogPost[] = [
     date: '17 May 2026',
     readTime: '16 min read',
     kind: 'tours',
-    image: 'https://images.sourcelibrary.org/archived/699065973dc2ed39a49f1e71/2.jpg',
+    image: 'https://images.sourcelibrary.org/pages/699065973dc2ed39a49f1e71/0002.jpg',
     imageAlt: 'Detail from the Ripley Scroll, 15th-century illustrated alchemical manuscript, Bodleian Library MS Bodl. Rolls 1',
   },
   {
@@ -1037,7 +1079,7 @@ export const posts: BlogPost[] = [
     date: '17 May 2026',
     readTime: '9 min read',
     kind: 'research',
-    image: 'https://images.sourcelibrary.org/archived/695592c47bd6d2cd1d61b10b/209.jpg',
+    image: 'https://images.sourcelibrary.org/pages/695592c47bd6d2cd1d61b10b/0209.jpg',
     imageAlt: 'Woodcut of Ramon Llull, labelled “Raymundus Lullus”, pelted with stones by a crowd outside a walled harbour town, above a printed table of his Art’s alphabet.',
   },
   {
@@ -1061,7 +1103,7 @@ export const posts: BlogPost[] = [
     date: '23 April 2026',
     readTime: '10 min read',
     kind: 'research',
-    image: 'https://images.sourcelibrary.org/archived/6956eaf4f23ebf30578dba35/221.jpg',
+    image: 'https://images.sourcelibrary.org/pages/6956eaf4f23ebf30578dba35/0221.jpg',
     imageAlt: 'Comparative table of five scripts from Agrippa’s Occult Philosophy, 1531',
   },
   {
@@ -1107,11 +1149,11 @@ export const posts: BlogPost[] = [
     subtitle:
       'The same Hermetic vision, rendered by a Renaissance philosopher in 1481, a 17th-century English scribe, and an AI in 2026. Three translations of the Poimandres, three centuries, one text.',
     summary:
-      'The Poimandres in three translations side by side: Ficino’s Latin of 1481, a 17th-century English version and an AI translation made in 2026.',
+      'The Poimandres in three translations side by side: Ficino’s Latin of 1481, a 17th-century English version and Source Library’s translation made in 2026.',
     date: '19 April 2026',
     readTime: '10 min read',
     kind: 'stories',
-    image: 'https://images.sourcelibrary.org/archived/69938e765d28b693146d0f99/19.jpg',
+    image: 'https://images.sourcelibrary.org/pages/69938e765d28b693146d0f99/0019.jpg',
     imageAlt: 'First page of the Greek text of the Pimander of Hermes Trismegistus, with an ornamental headpiece and a large decorated initial.',
   },
   {
@@ -1123,7 +1165,7 @@ export const posts: BlogPost[] = [
     date: '16 April 2026',
     readTime: '12 min read',
     kind: 'stories',
-    image: 'https://images.sourcelibrary.org/archived/695677fdbe7c607c5f03b2d9/717.jpg',
+    image: 'https://images.sourcelibrary.org/pages/695677fdbe7c607c5f03b2d9/0717.jpg',
     imageAlt: 'Engraved plate from the Philosophical Transactions, vol. III, plate V: a branching anatomical specimen surrounded by numbered figures of instruments, shells and coins.',
   },
   {
@@ -1161,7 +1203,7 @@ export const posts: BlogPost[] = [
     date: '17 April 2026',
     readTime: '4 min read',
     kind: 'interactive',
-    image: 'https://images.sourcelibrary.org/archived/6953cc3677f38f6761be156e/383.jpg',
+    image: 'https://images.sourcelibrary.org/pages/6953cc3677f38f6761be156e/0383.jpg',
     imageAlt: 'Engraving of a damaged papyrus column, headed “Col. 8”, written in Greek capitals and torn by vertical cracks.',
   },
   {
@@ -1173,7 +1215,7 @@ export const posts: BlogPost[] = [
     date: '24 March 2026',
     readTime: '10 min read',
     kind: 'research',
-    image: 'https://images.sourcelibrary.org/archived/6990630be7b7642c081de08b/8.jpg',
+    image: 'https://images.sourcelibrary.org/pages/6990630be7b7642c081de08b/0008.jpg',
     imageAlt: 'Page from the Zohar, Cremona 1558 edition, showing dense Rashi script in Aramaic',
   },
   {
@@ -1185,7 +1227,7 @@ export const posts: BlogPost[] = [
     date: '21 March 2026',
     readTime: '10 min read',
     kind: 'research',
-    image: 'https://images.sourcelibrary.org/archived/69528b19ab34727b1f04f2fe/8.jpg',
+    image: 'https://images.sourcelibrary.org/pages/69528b19ab34727b1f04f2fe/0008.jpg',
     imageAlt: 'Decorated title of The Book of the Divine Consolation of the Blessed Angela da Foligno, a large initial A framing a woman reading, inside a border of leafy scrolls.',
   },
   {
@@ -1197,7 +1239,7 @@ export const posts: BlogPost[] = [
     date: '16 March 2026',
     readTime: '6 min read',
     kind: 'interactive',
-    image: 'https://images.sourcelibrary.org/archived/6990601f8cbcc9a4dba2c624/7.jpg',
+    image: 'https://images.sourcelibrary.org/pages/6990601f8cbcc9a4dba2c624/0007.jpg',
     imageAlt: 'A tree printed in a Sanskrit book, its leaves and roots labelled in Devanagari, above two paragraphs of text.',
   },
   {
@@ -1233,7 +1275,7 @@ export const posts: BlogPost[] = [
     date: '2 November 2026',
     readTime: '9 min read',
     kind: 'research',
-    image: 'https://images.sourcelibrary.org/archived/6a19bfb49b13f9ea2b27283f/13.jpg',
+    image: 'https://images.sourcelibrary.org/pages/6a19bfb49b13f9ea2b27283f/0013.jpg',
     imageAlt: 'Title page of The Divine Pymander of Hermes Mercurius Trismegistus (London, 1650), translated into English by Doctor Everard, in a printed border.',
   },
   {
@@ -1245,7 +1287,7 @@ export const posts: BlogPost[] = [
     date: '30 October 2026',
     readTime: '9 min read',
     kind: 'research',
-    image: 'https://images.sourcelibrary.org/archived/6990505e7d19f3f2aac1e2b7/5.jpg',
+    image: 'https://images.sourcelibrary.org/pages/6990505e7d19f3f2aac1e2b7/0005.jpg',
     imageAlt: 'Engraved frontispiece of Athanasius Kircher, Turris Babel (Amsterdam, 1679): robed figures in the foreground, the tower rising in the background under a sky of angels.',
   },
   {
@@ -1307,7 +1349,7 @@ export const posts: BlogPost[] = [
     date: '14 March 2026',
     readTime: '10 min read',
     kind: 'research',
-    image: 'https://images.sourcelibrary.org/archived/a5d0c381-d4ea-42cd-8864-44457e7fda33/366.jpg',
+    image: 'https://images.sourcelibrary.org/pages/a5d0c381-d4ea-42cd-8864-44457e7fda33/0366.jpg',
     imageAlt: "Kircher's Sciathericon chart of the fixed stars, from Ars Magna Lucis et Umbrae, 1646",
   },
   // Hidden: needs rewrite with proper import session data
@@ -1317,7 +1359,7 @@ export const posts: BlogPost[] = [
   //   subtitle: 'A human curator and three AI agents worked in parallel...',
   //   date: '9 March 2026',
   //   readTime: '12 min read',
-  //   image: 'https://images.sourcelibrary.org/archived/695230c6ab34727b1f044784/9.jpg',
+  //   image: 'https://images.sourcelibrary.org/pages/695230c6ab34727b1f044784/0009.jpg',
   //   imageAlt: 'Page from a 16th-century manuscript showing mechanical diagrams',
   // },
   {
@@ -1329,7 +1371,7 @@ export const posts: BlogPost[] = [
     date: '8 March 2026',
     readTime: '15 min read',
     kind: 'stories',
-    image: 'https://images.sourcelibrary.org/archived/695230c6ab34727b1f044784/9.jpg',
+    image: 'https://images.sourcelibrary.org/pages/695230c6ab34727b1f044784/0009.jpg',
     imageAlt: 'The opening of Hero of Alexandria\'s Pneumatica in a 16th-century Greek manuscript: a red interlace headpiece and initial over Greek minuscule.',
   },
   {
@@ -1366,7 +1408,7 @@ export const posts: BlogPost[] = [
     date: '2 March 2026',
     readTime: '18 min read',
     kind: 'tours',
-    image: 'https://images.sourcelibrary.org/archived/699fcd499ff0f1d2c4518062/498.jpg',
+    image: 'https://images.sourcelibrary.org/pages/699fcd499ff0f1d2c4518062/0498.jpg',
     imageAlt: 'Copperplate engraving of a Rithmomachia game board from Selenus, Das Schach- oder König-Spiel, 1616',
   },
   {
@@ -1378,7 +1420,7 @@ export const posts: BlogPost[] = [
     date: '27 February 2026',
     readTime: '22 min read',
     kind: 'stories',
-    image: 'https://images.sourcelibrary.org/archived/695230c6ab34727b1f044784/93.jpg',
+    image: 'https://images.sourcelibrary.org/pages/695230c6ab34727b1f044784/0093.jpg',
     imageAlt: 'Page from a 16th-century Greek manuscript showing Hero of Alexandria\'s Aeolipile diagram',
   },
   {
@@ -1403,7 +1445,7 @@ export const posts: BlogPost[] = [
     date: '23 February 2026',
     readTime: '10 min read',
     kind: 'research',
-    image: 'https://images.sourcelibrary.org/archived/6952587bab34727b1f045546/3.jpg',
+    image: 'https://images.sourcelibrary.org/pages/6952587bab34727b1f045546/0003.jpg',
     imageAlt: 'Title page of Symbola Aureae Mensae by Michael Maier, with twelve alchemist portrait medallions, 1617',
   },
   {
@@ -1415,7 +1457,7 @@ export const posts: BlogPost[] = [
     date: '22 February 2026',
     readTime: '15 min read',
     kind: 'tours',
-    image: 'https://images.sourcelibrary.org/archived/694b3b5b58a47807cc735dce/34.jpg',
+    image: 'https://images.sourcelibrary.org/pages/694b3b5b58a47807cc735dce/0034.jpg',
     imageAlt: "The heliocentric diagram of the planetary spheres from Copernicus's De Revolutionibus, 1543",
   },
   {
@@ -1427,7 +1469,7 @@ export const posts: BlogPost[] = [
     date: '21 February 2026',
     readTime: '18 min read',
     kind: 'stories',
-    image: 'https://images.sourcelibrary.org/archived/6953b56577f38f6761bd979d/62.jpg',
+    image: 'https://images.sourcelibrary.org/pages/6953b56577f38f6761bd979d/0062.jpg',
     imageAlt: 'Illustration of a jinn from the Book of Wonders, 14th century',
   },
   {
@@ -1439,7 +1481,7 @@ export const posts: BlogPost[] = [
     date: '21 February 2026',
     readTime: '22 min read',
     kind: 'stories',
-    image: 'https://images.sourcelibrary.org/archived/699068948034a3640265b709/311.jpg',
+    image: 'https://images.sourcelibrary.org/pages/699068948034a3640265b709/0311.jpg',
     imageAlt: 'Zodiac Man (Homo Signorum) from a medieval astrological manuscript',
   },
   {
@@ -1451,7 +1493,7 @@ export const posts: BlogPost[] = [
     date: '20 February 2026',
     readTime: '20 min read',
     kind: 'tours',
-    image: 'https://images.sourcelibrary.org/archived/4d4089b9-9227-4cc5-b0a2-9b06ee731061/2.jpg',
+    image: 'https://images.sourcelibrary.org/pages/4d4089b9-9227-4cc5-b0a2-9b06ee731061/0002.jpg',
     imageAlt: 'Frontispiece of Kircher\'s Oedipus Aegyptiacus, 1653',
   },
   {
@@ -1463,7 +1505,7 @@ export const posts: BlogPost[] = [
     date: '18 February 2026',
     readTime: '8 min read',
     kind: 'library',
-    image: 'https://images.sourcelibrary.org/archived/699065973dc2ed39a49f1e71/5.jpg',
+    image: 'https://images.sourcelibrary.org/pages/699065973dc2ed39a49f1e71/0005.jpg',
     imageAlt: 'The red and green lions beneath the radiant sun, from the Ripley Scroll, Bodleian Library, c. 1450',
   },
   {
@@ -1475,7 +1517,7 @@ export const posts: BlogPost[] = [
     date: '17 February 2026',
     readTime: '16 min read',
     kind: 'stories',
-    image: 'https://images.sourcelibrary.org/archived/6992cac0d4d545ae73feea71/6.jpg',
+    image: 'https://images.sourcelibrary.org/pages/6992cac0d4d545ae73feea71/0006.jpg',
     imageAlt: 'He Tu (River Map) diagram from Chinese cosmological tradition',
   },
   {
@@ -1499,7 +1541,7 @@ export const posts: BlogPost[] = [
     date: '16 February 2026',
     readTime: '15 min read',
     kind: 'stories',
-    image: 'https://images.sourcelibrary.org/archived/6867c580aadfee9e955eca92/4.jpg',
+    image: 'https://images.sourcelibrary.org/pages/6867c580aadfee9e955eca92/0004.jpg',
     imageAlt: 'Title page of Aurora by Jakob Bohme, with cosmic diagram and Fraktur typography',
   },
   {

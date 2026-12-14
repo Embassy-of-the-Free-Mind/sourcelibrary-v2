@@ -53,7 +53,7 @@ const HOLD = {
   release_when: { kind: 'decision', ref: 'release syriac-ocr-lane-trial' },
   source: IMPORTER,
 };
-const UA = 'SourceLibrary acquisition (contact: derek@sourcelibrary.org)';
+const UA = 'SourceLibrary acquisition (+https://sourcelibrary.org)';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const slugify = (t, m = 70) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')

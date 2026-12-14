@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-26",
+  "kind": "improved",
+  "topic": "reading",
+  "highlight": false,
+  "title": "A page with only a scan says why",
+  "text": "A page that shows only its scan now says whether the leaf is blank or simply not transcribed yet, instead of looking broken.",
+  "pr": 1076
+}

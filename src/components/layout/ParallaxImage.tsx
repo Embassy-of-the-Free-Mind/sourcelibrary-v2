@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
-import { optimisable } from '@/components/articles/image-hosts';
+import { optimisable, masterViaProxy } from '@/components/articles/image-hosts';
 
 // How much slower than the page the picture moves (0 = moves with the page).
 const PARALLAX = 0.3;
@@ -63,7 +63,8 @@ export default function ParallaxImage({ src, alt, srcset }: { src: string; alt: 
       />
     );
   }
-  if (optimisable(src)) {
+  const shown = masterViaProxy(src); // a fenced master goes through /api/image, not the optimiser
+  if (optimisable(shown)) {
     return (
       <Image
         ref={img}
@@ -83,7 +84,7 @@ export default function ParallaxImage({ src, alt, srcset }: { src: string; alt: 
     /* eslint-disable-next-line @next/next/no-img-element */
     <img
       ref={img}
-      src={src}
+      src={shown}
       alt={alt}
       fetchPriority="high"
       className={className}

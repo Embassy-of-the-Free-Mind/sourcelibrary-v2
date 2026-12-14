@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb0bab442d702bccb90eb0",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 15799,
+ "image_bytes": 1772500,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Latin</language>\n<script>printed</script>\n<page-type>text</page-type>\n<header>L I B E R I.</header>\n<page-num>53</page-num>\n\nPrincipio inſtabilis longe præſciſcere ſenſus\nSit curæ vobis populi: variatur in horas,\nVt pelagi facies, dubium, ac mutabile vulgus:\nAdde quod hic rerum ſummas moderatur habenas\nFœmina; diuiſi circumſtant vndique reges;\nForſitan aut rerum nouitas, ſuſpectaue verax\nNoſtra Fides illos tacita inflammauerit ira:\nDiſſimulate metum interea, belloque parati\nViuite concordes animis, pacemque fouete :\nQuod ſi fœdifragæ vos iuſta in prælia gentes\nForte trahent, armiſque petent, inſiſtite contrà;\nHanc primum ſeruate arcem, ſpes omnis in illa eſt :\nBellaque dum in longum trahitis, dimittite certum,\nQui ſubito noſtras hæc per mare portet ad aures:\nAuxilio præſens adero, dabit India pœnas,\nEt magno pacem hanc optabit forſitan emptam.\nAt ſi nulla dies ſanctum inuiolabile fœdus\nFregerit, vt reor, atque vtinam Deus orſa ſecundet;\nMollia ne ſoluat ſe ſegnis in ocia miles,\nProcurate Duces: quot iam blanda ocia gentes\nExitio ſtrauere graui, regnisque beatis\nExtrema ſteterunt cauſſæ, cur victa perirent\nFunditus exæquata ſolo? poſt ocia prædæ\nCæcus amor, Venerisque ſubit; ne pectora peſtis\nHeu premat hæc, dulcique irrepat in oſſa venenos\nErgo omni ſtudio gentem exercete quietam.\n\nInterea\n\n<vocab>Latin poetry, political advice, military discipline, peace, war, India</vocab>\n<<<END>>>",
+   "input_tokens": 5165,
+   "output_tokens": 525,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00207875,
+   "secs": 5.024,
+   "unwrap_problem": null
+  }
+ ]
+}

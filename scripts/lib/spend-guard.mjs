@@ -38,7 +38,7 @@
 
 import { ObjectId } from 'mongodb';
 
-const SUPABASE_URL = process.env.SUPABASE_URL || 'https://ykhxaecbbxaaqlujuzde.supabase.co';
+const SUPABASE_URL = process.env.SUPABASE_URL || 'https://pg-api.sourcelibrary.org';
 const SUPABASE_SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 // 40 pages × 1000 rows. A day with >40K usage rows is far past any sane dial —
 // treat overflow as over-budget rather than scanning forever.

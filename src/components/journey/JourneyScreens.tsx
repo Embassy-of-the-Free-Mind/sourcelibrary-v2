@@ -11,12 +11,8 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { checkSentences, connectSentences, editionName, type JourneyData } from '@/lib/journey/types';
 import type { ScreenKey } from './journey-timeline';
-import { READER_UI_STRINGS } from '@/lib/reader-strings';
 import { trimImage } from '@/lib/journey/page-trim';
 import s from './JourneyFilm.module.css';
-
-/** The reader's own wording, so the film can never paraphrase the label. */
-const MACHINE_DRAFT_NOTICE = READER_UI_STRINGS.en.info.machineDraftNotice;
 
 /**
  * A scan with any dark scanner bed around the page trimmed off (page-trim.ts).
@@ -98,13 +94,6 @@ function ReaderPane({ d, variant, originalFont }: { d: JourneyData; variant: Scr
         <div className={s.col}>
           <div className={s.colHead}>English</div>
           <div className={s.colBody} data-scroll="">
-            {d.machineDraft && (
-              <p className={s.draft}>
-                <span className={variant === 'draft' ? s.hl : undefined} data-hl={variant === 'draft' ? '' : undefined}>
-                  {MACHINE_DRAFT_NOTICE}
-                </span>
-              </p>
-            )}
             {marked(d.paneEnglish, eSpans)}
           </div>
         </div>
@@ -308,7 +297,5 @@ export function screenText(d: JourneyData, k: ScreenKey): ScreenText {
           ? 'What has been checked on this book, and the correction this page has had. Every revision is kept.'
           : 'What has been checked on this book. A correction would be kept here as a revision.',
       };
-    case 'draft':
-      return { title: 'Saying what is checked', body: 'Until a scholar has reviewed it, every translated page carries this label. Readers can report a problem on any page.' };
   }
 }

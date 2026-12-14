@@ -31,7 +31,7 @@ const DB_TIMEOUT_MS = 3000;
  */
 const SIGNED_IN_EVENTS = new Set([
   'giving_banner_view', 'giving_banner_dismiss', 'giving_banner_held',
-  'give_nav_click', 'donate_click', 'pledge_submit',
+  'give_nav_click', 'donate_click', 'pledge_submit', 'give_step', 'give_thanks_view',
 ]);
 
 /** Same decode as src/proxy.ts (page states): a valid session token, or false. */

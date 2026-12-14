@@ -12,6 +12,8 @@ export type Edition = {
 export type Work = {
   n: string; tr: string; rg: string; d: number; dl: string; g: string; gl: string;
   st: 'readable' | 'visible' | 'hidden' | 'anthology' | 'absent'; adj: boolean; gap: string; nt: string; eds: Edition[];
+  /** cited part: a held work not yet readable whole, whose pages the history cites are translated (#2064): book, first page to open, pages translated (or transcribed, for an English edition) */
+  cp?: { b: string; p: number; n: number };
 };
 export type ThemeData = { works: Work[]; anth?: unknown[] };
 /** One row of public/data/graph/lens-<theme>.json: [pages, via v|e|b, evidence url, term, gloss]. */
@@ -48,10 +50,17 @@ export type LayersData = {
 export type CitedData = { concept: string; generated: string; claims: number; linked: number; works: Record<string, [string, string, string][]> };
 export type CitedConfig = { data: CitedData; base: string; title: string };
 
+/** A map's own time axis (#2029): piecewise-linear breaks [year, fraction of the width], its eras [from, to, label] and
+ *  its tick years. Without one, the shared axis (-2300 to 1960, Bronze Age to Modern) is drawn. */
+export type TimeScale = { breaks: [number, number][]; eras: [number, number, string][]; ticks: number[] };
+
 export type TimelineConfig = {
   figLabels: [string, string, string, string];
   adjacentLabel?: string;
   l2Topic?: string;
+  scale?: TimeScale;
+  /** The tag on a level-2 passage marked checked (v); default 'checked by a reader' (#2029: a history's quotes). */
+  checkedLabel?: string;
 };
 
 export const REGIONS: [string, string[]][] = [
@@ -59,8 +68,9 @@ export const REGIONS: [string, string[]][] = [
   ['The Classical World', ['Greek', 'Roman', 'Hellenistic & Late Antique', 'Hermetic & Gnostic']],
   ['Christian East and West', ['Early Christian & Monastic', 'Byzantine & Orthodox', 'Syriac & Armenian', 'Medieval Latin']],
   ['The Islamic World and Iran', ['Zoroastrian', 'Arabic', 'Persian', 'Turkic', 'Kabbalistic & Hasidic']],
-  // Grimoires, Demonology & Witch Trials, Natural Magic & Early Science and New Thought & Mind Cure are the Map of Magic's rows (#7402)
-  ['Europe after 1350', ['Renaissance & Early Modern Europe', 'Grimoires', 'Demonology & Witch Trials', 'Natural Magic & Early Science', 'Modern European', 'Norse & Celtic', 'Slavic & Finnic', 'Theosophical & Modern Esoteric', 'New Thought & Mind Cure']],
+  // Grimoires, Demonology & Witch Trials, Natural Magic & Early Science and New Thought & Mind Cure are the Map of Magic's rows (#7402);
+  // Early Modern Latin and European Vernaculars are the Map of Invention's (#2029)
+  ['Europe after 1350', ['Renaissance & Early Modern Europe', 'Early Modern Latin', 'European Vernaculars', 'Grimoires', 'Demonology & Witch Trials', 'Natural Magic & Early Science', 'Modern European', 'Norse & Celtic', 'Slavic & Finnic', 'Theosophical & Modern Esoteric', 'New Thought & Mind Cure']],
   ['South and Southeast Asia', ['Indian', 'Buddhist', 'Tibetan', 'Southeast Asian']],
   ['East Asia', ['Chinese', 'Japanese', 'Korean & Vietnamese']],
   ['Africa, the Americas, Oceania', ['African', 'Native American & Mesoamerican', 'Oceanian']],
@@ -128,11 +138,11 @@ export function mountTimeline(root: HTMLElement, D: ThemeData, cfg: TimelineConf
 
   // ---- time scale (piecewise linear: antiquity compressed, modernity expanded) ----
   const LEFT = 200, RIGHT = 24, TOP = 44, ROWH = 24, REGGAP = 30;
-  const minD = Math.min(-2300, ...W.map((w) => w.d)), maxD = 1960;
-  const BP: [number, number][] = [[Math.min(-2300, minD), 0], [-500, 0.21], [600, 0.47], [1400, 0.65], [maxD, 1]];
+  const minD = Math.min(-2300, ...W.map((w) => w.d)), maxD = cfg.scale ? cfg.scale.breaks[cfg.scale.breaks.length - 1][0] : 1960;
+  const BP: [number, number][] = cfg.scale ? cfg.scale.breaks : [[Math.min(-2300, minD), 0], [-500, 0.21], [600, 0.47], [1400, 0.65], [maxD, 1]];
   function xs(y: number, width: number) { const w = width - LEFT - RIGHT; y = Math.max(BP[0][0], Math.min(maxD, y)); for (let i = 1; i < BP.length; i++) { if (y <= BP[i][0]) { const [y0, f0] = BP[i - 1], [y1, f1] = BP[i]; return LEFT + w * (f0 + (f1 - f0) * (y - y0) / (y1 - y0)); } } return LEFT + w; }
-  const ERAS: [number, number, string][] = [[BP[0][0], -1200, 'Bronze Age'], [-1200, -300, 'Axial Age'], [-300, 600, 'Late Antiquity'], [600, 1450, 'Medieval'], [1450, 1800, 'Early Modern'], [1800, 1960, 'Modern']];
-  const TICKS = [-2000, -1000, -500, 0, 500, 1000, 1500, 1800, 1900];
+  const ERAS: [number, number, string][] = cfg.scale ? cfg.scale.eras : [[BP[0][0], -1200, 'Bronze Age'], [-1200, -300, 'Axial Age'], [-300, 600, 'Late Antiquity'], [600, 1450, 'Medieval'], [1450, 1800, 'Early Modern'], [1800, 1960, 'Modern']];
+  const TICKS = cfg.scale ? cfg.scale.ticks : [-2000, -1000, -500, 0, 500, 1000, 1500, 1800, 1900];
 
   // density: traditions with many works get taller rows
   const perTrad: Record<string, number> = {}; W.forEach((w) => { perTrad[w.tr] = (perTrad[w.tr] || 0) + 1; });
@@ -187,7 +197,7 @@ export function mountTimeline(root: HTMLElement, D: ThemeData, cfg: TimelineConf
     return s;
   }
   const onSvgClick = (e: Event) => { const i = markAt(e as MouseEvent); if (i == null) return; select(i, true); };
-  const onSvgMove = (e: MouseEvent) => { const hit = markAt(e); svg.style.cursor = hit == null ? '' : 'pointer'; if (hit == null) { if (tip) { tip.remove(); tip = null; } return; } const w = W[hit]; if (!tip) { tip = document.createElement('div'); tip.className = 'tip'; box.appendChild(tip); } tip.innerHTML = `<b>${esc(w.n)}</b>${esc(w.tr)} · ${esc(w.dl || fmtY(w.d))}<br>${stat(w) === 'readable' ? 'Readable now' : stat(w) === 'held' ? 'Held, not yet readable' : 'Not held'} · ${w.eds.length} edition${w.eds.length === 1 ? '' : 's'}${claimsOf(w) ? `<br>Cited in ${nClaims(claimsOf(w)!.length)} of the history of ${esc(Ct!.title)}` : ''}${state.lens && attests(w) ? `<br><i>${esc(state.lens.c)}</i> on ${state.lens.works[wkey(w)][0]} page${state.lens.works[wkey(w)][0] === 1 ? '' : 's'}: ${esc(state.lens.works[wkey(w)][3])}${state.lens.works[wkey(w)][4] ? ' (' + esc(state.lens.works[wkey(w)][4]) + ')' : ''}` : ''}`; const bx = box.getBoundingClientRect(); let x = e.clientX - bx.left + box.scrollLeft + 14; const y = e.clientY - bx.top + box.scrollTop - 10; if (x + 310 > box.scrollWidth) x -= 330; tip.style.left = x + 'px'; tip.style.top = y + 'px'; };
+  const onSvgMove = (e: MouseEvent) => { const hit = markAt(e); svg.style.cursor = hit == null ? '' : 'pointer'; if (hit == null) { if (tip) { tip.remove(); tip = null; } return; } const w = W[hit]; if (!tip) { tip = document.createElement('div'); tip.className = 'tip'; box.appendChild(tip); } tip.innerHTML = `<b>${esc(w.n)}</b>${esc(w.tr)} · ${esc(w.dl || fmtY(w.d))}<br>${stat(w) === 'readable' ? 'Readable now' : stat(w) === 'held' ? (w.cp ? 'Held; the part the history cites is in English' : 'Held, not yet readable') : 'Not held'} · ${w.eds.length} edition${w.eds.length === 1 ? '' : 's'}${claimsOf(w) ? `<br>Cited in ${nClaims(claimsOf(w)!.length)} of the history of ${esc(Ct!.title)}` : ''}${state.lens && attests(w) ? `<br><i>${esc(state.lens.c)}</i> on ${state.lens.works[wkey(w)][0]} page${state.lens.works[wkey(w)][0] === 1 ? '' : 's'}: ${esc(state.lens.works[wkey(w)][3])}${state.lens.works[wkey(w)][4] ? ' (' + esc(state.lens.works[wkey(w)][4]) + ')' : ''}` : ''}`; const bx = box.getBoundingClientRect(); let x = e.clientX - bx.left + box.scrollLeft + 14; const y = e.clientY - bx.top + box.scrollTop - 10; if (x + 310 > box.scrollWidth) x -= 330; tip.style.left = x + 'px'; tip.style.top = y + 'px'; };
   const onSvgLeave = () => { if (tip) { tip.remove(); tip = null; } };
   svg.addEventListener('click', onSvgClick); svg.addEventListener('mousemove', onSvgMove); svg.addEventListener('mouseleave', onSvgLeave);
 
@@ -211,7 +221,7 @@ export function mountTimeline(root: HTMLElement, D: ThemeData, cfg: TimelineConf
   function l2Block(w: Work) {
     const x = l2?.works[wkey(w)]; if (!x || (!x.a && !x.q.length && !x.k.length && !x.kb)) return '';
     const terms = x.k.length ? `<div class="l2terms"><b>Key terms</b><ul>${x.k.map((k) => `<li>${pageLink(k.b, k.p, esc(k.t), 'term')} <span>${esc(k.g)}</span></li>`).join('')}</ul></div>` : '';
-    const qs = x.q.length ? `<div class="l2q"><b>Where to start reading</b>${x.q.map((q) => `<blockquote class="${q.c ? 'counter' : ''}"><p>${esc(q.t)}</p>${pageLink(q.b, q.p, `${esc(l2!.eds[q.b] || 'Read the page')}, p. ${q.p}`)}${q.v ? '<span class="qtag">checked by a reader</span>' : ''}${q.c ? '<span class="qtag ct">counter-text</span>' : ''}</blockquote>`).join('')}</div>` : '';
+    const qs = x.q.length ? `<div class="l2q"><b>Where to start reading</b>${x.q.map((q) => `<blockquote class="${q.c ? 'counter' : ''}"><p>${esc(q.t)}</p>${pageLink(q.b, q.p, `${esc(l2!.eds[q.b] || 'Read the page')}, p. ${q.p}`)}${q.v ? `<span class="qtag">${esc(cfg.checkedLabel || 'checked by a reader')}</span>` : ''}${q.c ? '<span class="qtag ct">counter-text</span>' : ''}</blockquote>`).join('')}</div>` : '';
     return `<div class="l2">${x.a ? `<p class="about">${esc(x.a)}</p>${x.src === 'ai' ? '<p class="l2note">Summary written by a language model from the pages below.</p>' : ''}` : ''}${kbBlock(x)}${terms}${qs}<p class="l2note">${esc(l2!.note)}</p></div>`;
   }
   const workBtn = (key: string) => { const i = idxByKey.get(key); return i == null ? '' : `<button class="wlink" data-i="${i}">${esc(W[i].n)}</button>`; };
@@ -230,6 +240,10 @@ export function mountTimeline(root: HTMLElement, D: ThemeData, cfg: TimelineConf
     if (sts.length) h += `<div class="argue"><b>In the stories</b><ul>${sts.map((s) => `<li><button class="storybtn" data-story="${s.id}">${esc(s.title)}</button>${s.tested ? ' ' + testedText(s.tested) : ''}</li>`).join('')}</ul></div>`;
     return h ? `<div class="layers-panel">${h}</div>` : '';
   }
+  function cpBlock(w: Work) {
+    const c = w.st !== 'readable' ? w.cp : undefined; if (!c) return '';
+    return `<div class="cited"><b>The cited part in English</b><span class="sub">${c.n} page${c.n === 1 ? '' : 's'} ${w.eds.find((e) => e.id === c.b)?.l === 'English' ? 'readable' : 'translated'}, around the passage the history cites</span><ul><li>${pageLink(c.b, c.p, `Read it from page ${c.p}`)}</li></ul></div>`;
+  }
   function citedBlock(w: Work) {
     const cs = claimsOf(w); if (!cs) return ''; const N = 8;
     const li = (c: [string, string, string]) => `<li><a href="${claimHref(c[1], c[0])}">${esc(c[2])}</a></li>`;
@@ -242,8 +256,9 @@ export function mountTimeline(root: HTMLElement, D: ThemeData, cfg: TimelineConf
   }
   function select(i: number, scroll: boolean) {
     state.sel = i; const w = W[i]; detail.className = 'detail'; const st = stat(w);
-    detail.innerHTML = `<h3>${esc(w.n)}</h3><div class="meta"><span>${esc(w.tr)}${w.rg ? ' · ' + esc(w.rg) : ''}</span><span>${esc(w.dl || fmtY(w.d))}</span><span>${esc(w.g)}</span><span class="pill ${st}">${st === 'readable' ? 'Readable' : st === 'held' ? 'Held, not yet readable' : 'Not held'}</span>${w.adj ? '<span class="pill absent">adjacent</span>' : ''}</div>
+    detail.innerHTML = `<h3>${esc(w.n)}</h3><div class="meta"><span>${esc(w.tr)}${w.rg ? ' · ' + esc(w.rg) : ''}</span><span>${esc(w.dl || fmtY(w.d))}</span><span>${esc(w.g)}</span><span class="pill ${st}">${st === 'readable' ? 'Readable' : st === 'held' ? (w.cp ? 'Cited part readable' : 'Held, not yet readable') : 'Not held'}</span>${w.adj ? '<span class="pill absent">adjacent</span>' : ''}</div>
       ${w.gl ? `<p>${esc(w.gl)}</p>` : ''}
+      ${cpBlock(w)}
       ${citedBlock(w)}
       ${layersBlock(w, 'top')}
       ${l2Block(w)}

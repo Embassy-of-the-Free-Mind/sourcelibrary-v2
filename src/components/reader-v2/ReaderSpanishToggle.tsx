@@ -51,15 +51,13 @@ export function spanishEligible(page: Pick<Page, 'translations' | 'translation_e
  */
 export type EditionLang = 'es' | 'zh';
 const EDITION_LANGS: EditionLang[] = ['es', 'zh'];
-const EDITION_INFO: Record<EditionLang, { name: string; language: string; empty: string; copy: string; draftNote?: string }> = {
+const EDITION_INFO: Record<EditionLang, { name: string; language: string; empty: string; copy: string }> = {
   es: { name: 'Español', language: 'Spanish', empty: 'No hay traducción al español para esta página.', copy: 'Copy the Spanish translation' },
   zh: {
     name: '中文',
     language: 'Chinese',
     empty: '本页暂无中文译文。',
     copy: 'Copy the Chinese translation',
-    // Said where the reader is looking, as the English pane's MachineDraftLine does.
-    draftNote: 'AI 译稿：据拉丁原文对照原书影像译出，尚未经人工审校。',
   },
 };
 
@@ -117,9 +115,6 @@ export function SpanishProse({
 
   return (
     <>
-    {info.draftNote && (
-      <p className="font-sans text-[12px] mb-4" style={{ color: 'var(--text-faint)' }}>{info.draftNote}</p>
-    )}
     <div
       className="prose-manuscript"
       data-reader-v2-typeface={settings.typeface}

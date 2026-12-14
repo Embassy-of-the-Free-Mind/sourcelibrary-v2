@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-29",
+  "kind": "new",
+  "topic": "explore",
+  "highlight": true,
+  "title": "Cut a picture out of its paper",
+  "text": "Pictures in the gallery have a Cut out button that lifts the ink off the paper and saves it as a transparent PNG, in its own colour or one you choose. It runs in your browser, and nothing is uploaded.",
+  "href": "/gallery",
+  "linkLabel": "Browse the gallery",
+  "image": "/updates/2026-11-29-gallery-cut-out.jpg",
+  "imageAlt": "The gallery: a search box above a row of coloured pictures from old books",
+  "pr": 1342
+}

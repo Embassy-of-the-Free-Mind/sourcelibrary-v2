@@ -56,6 +56,10 @@ vi.mock('@/lib/semantic-coverage', () => ({ semanticCoverage: async () => ({ sta
 vi.mock('@/lib/search/name-variants', () => ({ expandPersonNames: async () => [] }));
 vi.mock('@/lib/book-access', () => ({ isBookReadable: async () => true }));
 vi.mock('@/lib/search-event-log', () => ({ logSearchEvent: (e: Record<string, unknown>) => state.logged.push(e) }));
+// This test is about keyword-leg routing, not the sample wall, so it runs as a
+// caller who sees the whole book; the anonymous free-sample clamp (#1470) is
+// covered in inbook-search-anon-sample.test.ts.
+vi.mock('@/lib/metered-gate', () => ({ isAnonymousCaller: async () => false }));
 
 const LIVE = { id: 'bk', visible: true, pages_count: 40, pages_translated: 40 };
 

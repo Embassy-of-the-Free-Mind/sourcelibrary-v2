@@ -14,7 +14,7 @@ import a6 from '@/data/ocr-read-surface-6740-a6.json';
 // routing table, no prompt (#6740, trimmed 2026-11-09). Costs are shown relative to the setting in use.
 
 const SLUG = 'how-we-choose-the-cheapest-way-to-read-a-page';
-const HERO = 'https://images.sourcelibrary.org/archived/6a26c3beaad44c98627cb64a/25.jpg';
+const HERO = 'https://images.sourcelibrary.org/pages/6a26c3beaad44c98627cb64a/0025.jpg';
 const HERO_ALT =
   'Page 25 of Glauber’s Furni Novi Philosophici (1649), printed in Fraktur under the running head “Philosophischer Oefen”: a passage on Mercurius, gold and silver in the fire.';
 const TITLE = 'How we choose the cheapest way to read a page';

@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb0bc9442d702bccb910da",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16170,
+ "image_bytes": 1347519,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>mixed</script>\n<page-type>text</page-type>\n<page-num>3</page-num>\n<sig>A iij</sig>\n\n<margin>Fueillet 3</margin>\n\nLa premiere partie de ce\nPRESENT LIVRE CONTIENT\nles fondemens & commencemens de\nla Cosmographie, & Geogra-\nphie, auec diuers instru-\nmens appartenantz\na icelle science,\n\nLe premier Chapitre traicte quelle chose est Cosmographie, & de la difference qui est entre\nicelle, & la Geographie, &\nTopographie.\n\n<image-desc size=\"medium\" type=\"decorative\" significance=\"low\">Large ornamental initial C</image-desc>Cosmographie (comme il appert par la declaration\ndudict nom) est vne description vniuerselle du mon-\nde, contenat en soy les quatre elementz, comme la\nTerre, l'Eau, l'Air, le Feu: le Soleil, la Lune, & tou-\ntes les estoilles, & tout ce qui est enuironné & cou-\nuert du ciel. Premierement elle considere les Cercles,\ndesquelz est faicte la Sphere celeste. Apres par la\ndistinction desdictz cercles l'on peult facilemet scauoir la mesure & di-\nstance des terres & lieux gisans soubz lesdictz Cercles, & la proportion\ndes climatz, la diuersité des iours & nuictz, les quatre coings ou par-\nties du monde, le mouuement, le leuer & le coucher des estoilles, tant fer-\nmes & fixes, qu'erratiques. Et ausquelz ges lesdictes estoilles en leur mou-\nuement passent par dessus leur teste, & tout ce qui est appartenat au ciel,\ncomme eleuation ou haulteur des poles, lignes, paralleles, & cercles meri-\ndionaulx. Et toute autre chose demonstrée selon les enseignemens & de-\nmonstrations Mathematicques. Et est Cosmographie differente de la Geo\ngraphie, car elle determine seulement & partist la terre par les cercles du\nciel, & non par montaignes, mers, fleuues & riuieres, &c.\n\nDe ceste doctrine prendrez la figure qui ensuyt:\nCar elle vous demonstre la description\nde la Cosmographie.\n\n<vocab>Cosmographie, Geographie, Topographie, Sphere celeste, climatz, Mathematicques</vocab>\n<<<END>>>",
+   "input_tokens": 5137,
+   "output_tokens": 590,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00216925,
+   "secs": 4.505,
+   "unwrap_problem": null
+  }
+ ]
+}

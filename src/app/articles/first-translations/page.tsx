@@ -12,11 +12,11 @@ export const metadata: Metadata = withArticleMeta('first-translations', {
   openGraph: {
     title: 'Nearly 2,000 First English Translations, Over 900 Now Complete',
     description: 'Alchemical lab manuals, radical theology, women alchemists, Sanskrit astrology manuscripts, and founding texts of biblical criticism: over 900 now fully translated into English for the first time.',
-    images: [{ url: 'https://images.sourcelibrary.org/archived/4d4089b9-9227-4cc5-b0a2-9b06ee731061/2.jpg', width: 1200, height: 630 }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/4d4089b9-9227-4cc5-b0a2-9b06ee731061/0002.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
-    images: [{ url: 'https://images.sourcelibrary.org/archived/4d4089b9-9227-4cc5-b0a2-9b06ee731061/2.jpg' }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/4d4089b9-9227-4cc5-b0a2-9b06ee731061/0002.jpg' }],
   },
   alternates: {
     canonical: '/articles/first-translations',
@@ -32,14 +32,14 @@ export default function FirstTranslationsPage() {
         description="Nearly 2,000 books in Source Library are first-ever English translations, over 900 now fully translated."
         datePublished="2026-02-20"
         dateModified="2026-03-08"
-        image="https://images.sourcelibrary.org/archived/4d4089b9-9227-4cc5-b0a2-9b06ee731061/2.jpg"
+        image="https://images.sourcelibrary.org/pages/4d4089b9-9227-4cc5-b0a2-9b06ee731061/0002.jpg"
       />
     <ContentPageLayout
       header={
         <ContentHeader feature headerVariant="dark"
           title="First English Translations"
           subtitle="Nearly 2,000 books in Source Library have never been read in English before; over 900 are now fully translated"
-          image="https://images.sourcelibrary.org/archived/4d4089b9-9227-4cc5-b0a2-9b06ee731061/2.jpg"
+          image="https://images.sourcelibrary.org/pages/4d4089b9-9227-4cc5-b0a2-9b06ee731061/0002.jpg"
           imageAlt="Frontispiece of Kircher's Oedipus Aegyptiacus, 1653"
         >
           <p className="text-stone-400 text-sm mt-4">20 February 2026, updated 8 March 2026 &middot; 15 min read</p>
@@ -93,7 +93,7 @@ export default function FirstTranslationsPage() {
           </h2>
 
           <p className="text-secondary leading-relaxed mb-6 font-body">
-            To be clear about what we are claiming and what we are not: these are AI translations produced by Google&apos;s Gemini models, with the original language always preserved alongside for verification. They are working translations: the first time a modern English reader can sit down and read these texts from beginning to end. They are not critical scholarly editions. They have not been reviewed line-by-line by a specialist in Early Modern German or Neo-Latin.
+            To be clear about what we are claiming and what we are not: these are translations produced with Google&apos;s Gemini models, with the original language always preserved alongside for verification. They are working translations: the first time a modern English reader can sit down and read these texts from beginning to end. They are not critical scholarly editions. They have not been reviewed line-by-line by a specialist in Early Modern German or Neo-Latin.
           </p>
 
           <p className="text-secondary leading-relaxed font-body">
@@ -209,7 +209,7 @@ export default function FirstTranslationsPage() {
           <figure className="my-10">
             <div className="max-w-md mx-auto">
               <ArticleImage
-                src="https://images.sourcelibrary.org/archived/69905f4140bc3a0478efb47b/3.jpg"
+                src="https://images.sourcelibrary.org/pages/69905f4140bc3a0478efb47b/0003.jpg"
                 alt="Page from the Brihat Samhita, a Sanskrit astrological encyclopedia"
                 sizes="(max-width: 768px) 100vw, 448px"
               />
@@ -260,7 +260,7 @@ export default function FirstTranslationsPage() {
               <div className="md:w-48 shrink-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={optimisedSrc('https://images.sourcelibrary.org/archived/6952898bab34727b1f04d709/1.jpg')}
+                  src={optimisedSrc('https://images.sourcelibrary.org/pages/6952898bab34727b1f04d709/0001.jpg')}
                   alt="Title page of La chymie charitable et facile en faveur des dames by Marie Meurdrac, 1666"
                   className="w-full h-48 md:h-full object-cover"
                 />
@@ -306,7 +306,7 @@ export default function FirstTranslationsPage() {
                 <div className="md:w-40 shrink-0">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={optimisedSrc('https://images.sourcelibrary.org/archived/69529036b184004c526a17f8/6.jpg')}
+                    src={optimisedSrc('https://images.sourcelibrary.org/pages/69529036b184004c526a17f8/0006.jpg')}
                     alt="Page from De claris selectisque mulieribus by Jacopo Filippo Foresti, 1497"
                     className="w-full h-48 md:h-full object-cover"
                   />
@@ -347,7 +347,7 @@ export default function FirstTranslationsPage() {
               <div className="md:w-48 shrink-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={optimisedSrc('https://images.sourcelibrary.org/archived/4d4089b9-9227-4cc5-b0a2-9b06ee731061/2.jpg')}
+                  src={optimisedSrc('https://images.sourcelibrary.org/pages/4d4089b9-9227-4cc5-b0a2-9b06ee731061/0002.jpg')}
                   alt="Frontispiece of Athanasius Kircher's Oedipus Aegyptiacus, 1653"
                   className="w-full h-48 md:h-full object-cover"
                 />

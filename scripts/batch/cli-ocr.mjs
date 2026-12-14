@@ -58,6 +58,11 @@
  * and sets `engine.input.draft.check_flag` at >= 27% (Derek, 2026-10-28), which the lane-judge sampler always judges.
  * UNCHANGED leaves the page unread (a headerless draft is not what was judged); a page the corrector tags handwritten
  * or mixed is not written (the route is print only).
+ *
+ * PAID CORRECTOR READS (v3 #1962): scripts/batch/gpu-draft-api-correct.mjs reads GPU drafts with gemini-3.1-flash-lite on
+ * the paid Gemini API (realtime or Batch) and writes the same read files into DIR. This file never calls the API (it is a
+ * subscription lane's, tests/unit/lanes-registry.test.ts #7301); `apply` writes those reads with every guard unchanged
+ * and stamps them api 'realtime' or 'batch' with the generation settings they were sent, instead of api 'cli'.
  * `read --over-stored` (#7567 arm c): the same read for a page that HAS a stored draft (the lane sends Flash-Lite drafts
  * of Latin and Italian print); the read records the stored text it replaces (`draft.replaces`). `apply` writes it only
  * while the page still holds that exact text, through the plain read's 40% shared-words floor against it, and then the
@@ -439,6 +444,8 @@ if (STAGE === 'read') {
       while (Date.now() < quotaUntil) await new Promise((s) => setTimeout(s, 30_000));
       r = await agyCall(['-p', sent, '--model', MODEL, ...agentArgs, ...CLI_SAFE_ARGS], path.dirname(img));
       // A locked model is not called (agy-cli.mjs → model-limits.mjs): sleep to its quoted reset, not a fixed 30 min.
+      // #2182: an engine infrastructure/engines.json marks unavailable will not come back by waiting: stop, naming the file
+      if (r.engine_unavailable) await stopOnQuota(p, r.err);
       if (r.not_called && STOP_ON_QUOTA) await stopOnQuota(p, `locked until ${r.locked_until || '?'}: ${r.err}`);
       if (r.not_called) { quotaUntil = Math.max(Date.now() + 60_000, Date.parse(r.locked_until || '') || Date.now() + QUOTA_SLEEP_S * 1000); console.log(`  LOCKED at p.${p.page_number}: no call until ${new Date(quotaUntil).toISOString()}`); continue; }
       calls++; usage.push(agyUsage(r.usage));
@@ -526,6 +533,8 @@ if (STAGE === 'read') {
     for (;;) {
       while (Date.now() < quotaUntil) await new Promise((s) => setTimeout(s, 30_000));
       r = await agyCall(['-p', sent, '--model', MODEL, ...agentArgs, ...CLI_SAFE_ARGS], ws);
+      // #2182: an engine infrastructure/engines.json marks unavailable will not come back by waiting: stop, naming the file
+      if (r.engine_unavailable) await stopOnQuota(first, r.err);
       if (r.not_called && STOP_ON_QUOTA) await stopOnQuota(first, `locked until ${r.locked_until || '?'}: ${r.err}`);
       if (r.not_called) { quotaUntil = Math.max(Date.now() + 60_000, Date.parse(r.locked_until || '') || Date.now() + QUOTA_SLEEP_S * 1000); console.log(`  LOCKED at p.${first.page_number}: no call until ${new Date(quotaUntil).toISOString()}`); continue; }
       calls++; usage.push(agyUsage(r.usage));
@@ -973,12 +982,14 @@ for (const m of metas.sort((a, b) => a.page_number - b.page_number)) {
       if (r.kept) { text = r.text; englishLongs = { issue: 1188, letters: r.kept, words: r.det.length, letter: r.letter }; tally.english_longs = (tally.english_longs || 0) + r.kept; }
     } }
   const imageUrl = m.image_url || getPageSource(page);
+  // A paid corrector's read (v3 #1962, gpu-draft-api-correct.mjs) is the Gemini API, realtime or batch, with the settings it was sent.
+  const apiRead = m.api === 'realtime' || m.api === 'batch';
   const engine = geminiEngine({
     // `cli: 'claude'` is Anthropic's model through the Claude CLI on the subscription (scripts/batch/claude-ocr.mjs).
-    name: engineNameForCli(m.cli), call_site: CALL_SITE, api: 'cli', cli: { name: m.cli, version: m.cli_version }, model: m.model,
+    name: apiRead ? 'gemini' : engineNameForCli(m.cli), call_site: CALL_SITE, api: apiRead ? m.api : 'cli', ...(!apiRead && { cli: { name: m.cli, version: m.cli_version } }), model: m.model,
     prompt: { ...ref, text: sent },
-    generationConfig: notRecorded(`${m.cli} -p exposes no temperature, output cap or thinking setting; the model id names the tier`),
-    run: { job_id: runId, code_version: CODE_VERSION, host: host(), at: new Date(m.finished_at), read_started_at: m.started_at, ...(pairStampFor(page.id) && { experiment: pairStampFor(page.id) }), ...(m.agent && { agent: m.agent }), ...(m.read_site && { read_site: m.read_site, read_call: m.call_id }), ...(m.call_pages > 1 && { read_call: m.call_id, call_pages: m.call_pages, call_position: m.call_position }), reason: REASON },
+    generationConfig: apiRead ? m.generation_config : notRecorded(`${m.cli} -p exposes no temperature, output cap or thinking setting; the model id names the tier`),
+    run: { job_id: runId, code_version: CODE_VERSION, host: host(), at: new Date(m.finished_at), read_started_at: m.started_at, ...(pairStampFor(page.id) && { experiment: pairStampFor(page.id) }), ...(m.agent && { agent: m.agent }), ...(m.read_site && { read_site: m.read_site, read_call: m.call_id }), ...(m.api === 'batch' && { batch_job_id: m.call_id }), ...(m.call_pages > 1 && { read_call: m.call_id, call_pages: m.call_pages, call_position: m.call_position }), reason: REASON },
     input: { ...imageInput({ url: imageUrl, mime: 'image/jpeg', bytes: m.image_bytes }), image_sha256: m.image_sha256,
       ...(imageSetRecord(imageSet) && { image_set: imageSetRecord(imageSet) }),
       ...(correct && { draft: { ...m.draft, ...(yat && { yatags_guard: yat }), ...(change && change) } }),

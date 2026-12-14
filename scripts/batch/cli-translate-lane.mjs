@@ -99,6 +99,7 @@ import { claimBook, releaseAll as releaseClaims, holderId } from '../lib/book-cl
 import { stampGateRefusals, releaseStaleGateStamps, GATE_PROJECTION } from '../lib/translate-gate-stamp.mjs';
 import { recountBook } from '../lib/page-counts.mjs';
 import { queueRankOrder, readQueueRanks } from '../lib/priority-queue.mjs';
+import { skipIfEngineUnavailable, engineUnavailable } from '../lib/engines.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..', '..');
@@ -157,7 +158,7 @@ export async function gateBeforeRead(db, take, ocrChecked) {
   return ocrFirstGate((await gatePages(db, take)).map(({ id: _id, ...p }) => p), ocrChecked);
 }
 /** The gate's view of `take`: [{ id, ocr: { model, edited_by, source, data } }], data only a NO_TEXT marker or ''. */
-async function gatePages(db, take) {
+export async function gatePages(db, take) {
   const pages = await db.collection('pages').aggregate([
     { $match: { id: { $in: take.map((p) => p.id) } } },
     { $project: { _id: 0, id: 1, 'ocr.model': 1, 'ocr.edited_by': 1, 'ocr.source': 1,
@@ -607,6 +608,8 @@ async function finishMain(arg) {
 async function main() {
   const mode = process.argv[2];
   const arg = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split('=').slice(1).join('=');
+  // #2182 step 2: stale and finish read on agy; they end here when infrastructure/engines.json says agy cannot run.
+  if (mode === 'stale' || mode === 'finish') skipIfEngineUnavailable('agy', `cli-translate-lane ${mode}`);
   if (mode === 'stale') return staleMain(arg);
   if (mode === 'finish') return finishMain(arg);
   if (!['count', 'run'].includes(mode)) { console.error('usage: cli-translate-lane.mjs stale --stale-lane=L --row=R --out=DIR ... | count | run --out=DIR [--max-pages=60] [--engine=E] [--max-weekly-pct=70] [--agy-home=auto|default|DIR] [--apply]'); process.exit(2); }
@@ -622,6 +625,8 @@ async function main() {
   const LEDGER = arg('ledger') || (OUT ? path.join(path.dirname(OUT), 'cli-translate-ledger.jsonl') : null);
   if (mode === 'run') {
     if (!OUT) { console.error('run needs --out=DIR'); process.exit(2); }
+    // #2182 step 2: a run for the agy rows ends before its quota gate when the file says agy cannot run.
+    if (ENGINE === AGY_TRANSLATE_ENGINE) skipIfEngineUnavailable(ENGINE, 'cli-translate-lane run');
     // A cron spends the box account's subscription: the lane's quota gate (lane-quota.mjs, #7301) idles it at its
     // share of the week (70% for Opus) and opens it in the last stretch, when the quota would otherwise be lost: Opus
     // to 95% in the last 24 h (its `endOfWeek`, #7448), agy at the shared 90% in the last 48 h.
@@ -685,6 +690,9 @@ async function main() {
       continue;
     }
     if (ENGINE && lane.engine !== ENGINE) continue;
+    // #2182 step 2: a run with no --engine takes every CLI row; a row whose engine infrastructure/engines.json marks
+    // unavailable is passed over (its books wait on that row; no other engine takes them)
+    if (!ENGINE && engineUnavailable(lane.engine)) { console.log(`\n${label}: engine ${lane.engine} is unavailable in infrastructure/engines.json; the book waits on its row`); continue; }
     if (r.pages.length === 0) {
       console.log(`\n${label}: nothing left to translate; releasing`);
       if (APPLY) console.log(`  ${JSON.stringify(await releaseBook(db, book.id, { note: `every untranslated page written by the ${lane.engine} lane (#7075)`, source: 'cli-translate-lane' }))}`);

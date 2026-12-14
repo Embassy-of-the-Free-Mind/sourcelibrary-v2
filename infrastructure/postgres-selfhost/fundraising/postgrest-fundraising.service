@@ -1,0 +1,22 @@
+[Unit]
+Description=PostgREST for the fundraising database (v3 #2227)
+# Wants=, not Requires=, and no start limit: see ../systemd/postgrest.service (v3 #1179)
+After=postgresql@17-main.service
+Wants=postgresql@17-main.service
+StartLimitIntervalSec=0
+
+[Service]
+# Not User=postgres: that account is the superuser over the local socket. A throwaway user reads only its own config.
+DynamicUser=yes
+LoadCredential=postgrest.conf:/etc/sl-postgres/fundraising/postgrest.conf
+ExecStart=/usr/local/bin/postgrest ${CREDENTIALS_DIRECTORY}/postgrest.conf
+Restart=always
+RestartSec=5
+MemoryMax=512M
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

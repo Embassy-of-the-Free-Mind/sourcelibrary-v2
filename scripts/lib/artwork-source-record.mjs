@@ -26,7 +26,7 @@ export const COLLECTION = 'artwork_source_records';
  *  content_type that is 'artwork' or absent. */
 export const ARTWORK_QUERY = { resource_type: { $exists: true, $ne: null }, content_type: { $in: ['artwork', null] } };
 export const FETCHER_VERSION = 'artwork-source-v1';
-export const UA = 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org)';
+export const UA = 'SourceLibrary/1.0 (+https://sourcelibrary.org)';
 
 /** image_source.provider → the lane provider whose API we read. */
 const PROVIDER_ALIASES = {

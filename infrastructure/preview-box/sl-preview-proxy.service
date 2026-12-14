@@ -1,0 +1,26 @@
+# The preview proxy (#1988): a Caddy of its own on 127.0.0.1:8450, so the reader box's Caddy and its config are not
+# touched. Reload (new routes from the builder) goes through the admin socket, no restart.
+[Unit]
+Description=Source Library previews: proxy (Caddy, loopback only)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=caddy
+Group=caddy
+RuntimeDirectory=sl-preview-proxy
+StateDirectory=sl-preview-proxy
+Environment=XDG_DATA_HOME=/var/lib/sl-preview-proxy XDG_CONFIG_HOME=/var/lib/sl-preview-proxy
+# Talks to loopback only (the previews' ports).
+IPAddressDeny=any
+IPAddressAllow=localhost
+ExecStart=/usr/bin/caddy run --config /etc/sl-preview/Caddyfile --adapter caddyfile
+ExecReload=/usr/bin/caddy reload --config /etc/sl-preview/Caddyfile --adapter caddyfile --address unix//run/sl-preview-proxy/admin.sock
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

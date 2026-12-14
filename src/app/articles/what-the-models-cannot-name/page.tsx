@@ -398,7 +398,7 @@ export default function WhatTheModelsCannotNamePage() {
           model. Of seven Tibetan commentaries on them, five are not, but seven is too few to generalise from.
         </p>
         <PageFigure
-          src="https://images.sourcelibrary.org/archived/69e8b28a2ff2a8dc09e77ff4/2.jpg"
+          src="https://images.sourcelibrary.org/pages/69e8b28a2ff2a8dc09e77ff4/0002.jpg"
           alt="Facing English and Sanskrit title pages of the Madhyamakaśāstra of Nāgārjuna with Candrakīrti's commentary Prasannapadā, edited by P. L. Vaidya, Mithila Institute, Darbhanga, 1960."
           href={`${BOOK.mmk}?page=2`}
           source={<>Nāgārjuna, <em>Madhyamakaśāstra</em>, ed. P. L. Vaidya (Darbhanga, 1960)</>}

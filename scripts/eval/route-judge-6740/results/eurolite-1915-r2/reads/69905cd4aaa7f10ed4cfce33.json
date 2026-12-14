@@ -1,0 +1,25 @@
+{
+ "page_id": "69905cd4aaa7f10ed4cfce33",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16321,
+ "image_bytes": 1063564,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>73</page-num>\n<header>RETOUR A LA VIE SPIRITUELLE.</header>\n<meta>5</meta>\n\nl'improviste par la mort, l'Esprit est étourdi du brusque changement qui s'est opéré en lui; pour lui, la mort est encore synonyme de destruction, d'anéantissement; or, comme il pense, qu'il voit, qu'il entend, à son sens il n'est pas mort; ce qui augmente son illusion, c'est qu'il se voit un corps semblable au précédent pour la forme, mais dont il n'a pas encore eu le temps d'étudier la nature éthérée; il le croit solide et compacte comme le premier; et quand on appelle son attention sur ce point, il s'étonne de ne pas pouvoir se palper. Ce phénomène est analogue à celui des nouveaux somnambules qui ne croient pas dormir. Pour eux le sommeil est synonyme de suspension des facultés; or, comme ils pensent librement et qu'ils voient, pour eux ils ne dorment pas. Certains Esprits présentent cette particularité quoique la mort ne soit pas arrivée inopinément; mais elle est toujours plus générale chez ceux qui, quoique malades, ne pensaient pas à mourir. On voit alors le singulier spectacle d'un Esprit assistant à son convoi comme à celui d'un étranger, et en parlant comme d'une chose qui ne le regarde pas, jusqu'au moment où il comprend la vérité.\n\nLe trouble qui suit la mort n'a rien de pénible pour l'homme de bien; il est calme et en tout semblable à celui qui accompagne un réveil paisible. Pour celui dont la conscience n'est pas pure, il est plein d'anxiété et d'angoisses qui augmentent à mesure qu'il se reconnaît.\n\nDans les cas de mort collective, il a été observé que tous ceux qui périssent en même temps ne se revoient pas toujours immédiatement. Dans le trouble qui suit la mort, chacun va de son côté, ou ne se préoccupe que de ceux qui l'intéressent.\n\n<vocab>mort, Esprit, illusion, somnambules, sommeil, conscience, mort collective</vocab>\n<<<END>>>",
+   "input_tokens": 5151,
+   "output_tokens": 537,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00209325,
+   "secs": 4.133,
+   "unwrap_problem": null
+  }
+ ]
+}

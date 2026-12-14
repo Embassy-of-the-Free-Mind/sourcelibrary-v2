@@ -482,6 +482,7 @@ export async function performModernization(
       totalTokens: inputTokens + outputTokens,
       costUsd: calculateCost(inputTokens, outputTokens, modelId),
     },
+    call: { model: modelId, promptText: prompt, generationConfig: THINKING_OFF_CONFIG as unknown as Record<string, unknown>, modelVersion: modelVersionOf(result.response) },
   };
 }
 

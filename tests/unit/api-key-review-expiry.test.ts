@@ -45,6 +45,31 @@ describe('approving a key request', () => {
     expect(options.termsVersion).toBe('2026-11-08');
   });
 
+  it('mints a free key whatever tier the request named, and the paid tier only when the reviewer names it (#2223)', async () => {
+    const { reviewKeyRequest } = await import('@/lib/dataset/api-key-review');
+    const asked = { name: 'A Reader', email: 'reader@example.org', organization: null, use_case: 'fun' };
+    // The request named the top tier, or (as the public form does) none at all: stored as 'full' before the fix.
+    for (const requested_tier of ['full', 'enterprise', undefined]) {
+      minted.mockClear();
+      const res = await reviewKeyRequest(fakeDb({ ...asked, requested_tier }), REQUEST_ID, 'approve', 'admin');
+      expect(res).toMatchObject({ ok: true, status: 'approved', tier: 'explorer' });
+      expect(minted.mock.calls[0][1]).toBe('explorer');
+    }
+    minted.mockClear();
+    const res = await reviewKeyRequest(fakeDb({ ...asked, requested_tier: 'explorer' }), REQUEST_ID, 'approve', 'admin', { tier: 'full' });
+    expect(res).toMatchObject({ ok: true, status: 'approved', tier: 'full' });
+    expect(minted.mock.calls[0][1]).toBe('full');
+    // The address that asked is who to write to about the key.
+    expect((minted.mock.calls[0][3] as { contact?: string }).contact).toBe('reader@example.org');
+  });
+
+  it('refuses a reviewer-named paid tier when the request says nothing about what it is for', async () => {
+    const { reviewKeyRequest } = await import('@/lib/dataset/api-key-review');
+    const res = await reviewKeyRequest(fakeDb({ name: 'A Reader', email: 'reader@example.org', organization: null, use_case: '   ', requested_tier: 'full' }), REQUEST_ID, 'approve', 'admin', { tier: 'full' });
+    expect(res).toMatchObject({ ok: false, code: 400 });
+    expect(minted).not.toHaveBeenCalled();
+  });
+
   it('tells the holder the same date in the email that carries the key', async () => {
     const { reviewKeyRequest } = await import('@/lib/dataset/api-key-review');
     await reviewKeyRequest(fakeDb({ name: 'A Reader', email: 'reader@example.org', organization: null, use_case: 'x', requested_tier: 'explorer' }), REQUEST_ID, 'approve', 'admin');

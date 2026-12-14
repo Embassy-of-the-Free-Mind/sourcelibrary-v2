@@ -1,7 +1,7 @@
 'use client';
 
 import { useSearchParams } from 'next/navigation';
-import { Suspense, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { signIn } from 'next-auth/react';
 import Link from 'next/link';
 import { BookLoader } from '@/components/ui/BookLoader';
@@ -20,6 +20,11 @@ import SignInCodeEntry, {
   restartPendingCode,
   type SignInCodeStrings,
 } from '@/components/auth/SignInCodeEntry';
+import { passkeyButtonWanted, passkeyUsableInThisBrowser } from '@/lib/passkey-support';
+
+// Passkey sign-in (#1763). Loaded only when the page says the flag allows it AND
+// this browser can do it; with PASSKEY_MODE off the chunk is never requested.
+const PasskeySignIn = lazy(() => import('@/components/auth/PasskeySignIn'));
 
 // Page-specific copy. Funnel pages (sign-in, support) get native Spanish so the
 // acquisition front door reads in the visitor's language — Instagram/webview
@@ -196,6 +201,11 @@ interface SignInFormProps {
   defaultEmail?: string | null;
   /** Return path when the URL has no `?callbackUrl=` (the old link's, if known). */
   defaultCallbackUrl?: string | null;
+  /**
+   * PASSKEY_MODE as the page read it (#1763); absent when off. `allowlist` shows
+   * the button only with `?passkey=1` (the server still checks the address).
+   */
+  passkey?: 'allowlist' | 'on';
 }
 
 /**
@@ -256,7 +266,7 @@ function GoogleSignInButton({
   );
 }
 
-function SignInContent({ locale, variant = 'default', defaultEmail, defaultCallbackUrl }: Required<Pick<SignInFormProps, 'locale'>> & Omit<SignInFormProps, 'locale'>) {
+function SignInContent({ locale, variant = 'default', defaultEmail, defaultCallbackUrl, passkey }: Required<Pick<SignInFormProps, 'locale'>> & Omit<SignInFormProps, 'locale'>) {
   const s = STRINGS[locale];
   const expiredLink = variant === 'expiredLink';
   const interrupted = variant === 'interrupted';
@@ -345,6 +355,16 @@ function SignInContent({ locale, variant = 'default', defaultEmail, defaultCallb
       locale,
     });
   }, [reason, callbackUrl, locale]);
+
+  // Passkey button (#1763): decided after mount, since only the browser knows
+  // whether it can do WebAuthn and whether it is an in-app browser.
+  const [showPasskey, setShowPasskey] = useState(false);
+  useEffect(() => {
+    if (!passkeyButtonWanted(passkey, variant, searchParams.get('passkey'))) return;
+    // window exists only after mount; deciding in render would mismatch hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (passkeyUsableInThisBrowser()) setShowPasskey(true);
+  }, [passkey, variant, searchParams]);
 
   const handleEmailSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -604,6 +624,11 @@ function SignInContent({ locale, variant = 'default', defaultEmail, defaultCallb
         </div>
 
         <div className="space-y-3">
+          {showPasskey && (
+            <Suspense fallback={null}>
+              <PasskeySignIn locale={locale} callbackUrl={callbackUrl} />
+            </Suspense>
+          )}
           <GoogleSignInButton
             s={s}
             callbackUrl={callbackUrl}

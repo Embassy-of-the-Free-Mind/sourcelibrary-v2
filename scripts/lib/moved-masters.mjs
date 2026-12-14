@@ -9,9 +9,11 @@
  *
  * THE RECORD. One small JSON object per moved folder, in R2 itself:
  *   R2 unit `archived/<book>/`  →  marker `moved-masters/archived/<book>.json`
- * The unit is the folder the e2 and Storage Box ledgers use. Its body names the fingerprint (sha256 of the sorted
- * "key size etag" lines, object-copy-helpers.mjs fingerprintOf) of the bytes that left, and the stores that were
- * verified to hold exactly those bytes. A folder is moved whole or not at all.
+ * The unit is the folder the Storage Box ledgers use. Its body names the fingerprint (sha256 of the sorted
+ * "key size etag" lines, object-copy-helpers.mjs fingerprintOf) of the bytes that left, and the Storage Box(es)
+ * verified to hold exactly those bytes: at least one of STORES (`sl-masters-1`, `sl-masters-2`). A folder leaves R2
+ * with ONE checked Storage Box copy (the layout of #1832: IDrive e2 is cancelled, Glacier holds tier-0 only).
+ * A folder is moved whole or not at all.
  *
  * WHY R2 AND NOT MONGO. The two places that must consult it already hold an R2 client and nothing else:
  * master-freeze patches S3Client.send in every script and inside storagePut on Vercel, and the box read helper
@@ -27,8 +29,8 @@
  *     refuses the write, and an R2 404 there means "moved", never "empty".
  *   - master-read.mjs (our boxes): only after an R2 miss, to tell "moved" from "never had it".
  *   - scripts/audit/moved-masters-agree.mjs: lists every marker and checks the stores agree.
- *   Site readers never read it: they go through images.sourcelibrary.org/archived/*, which the archived-fallback
- *   Worker answers from R2 then e2.
+ *   Site readers never read it directly: they go through images.sourcelibrary.org/archived/*, which the
+ *   archived-fallback Worker answers from R2, then the Storage Box relay (scripts/workers/master-relay.mjs, #1966).
  *
  * Cost: one GET (Class B, $0.36/M) per folder per process; a hit is cached for good, a miss for NEGATIVE_TTL_MS.
  */
@@ -42,8 +44,12 @@ export const MOVED_PREFIX = 'moved-masters/';
  * under `moved-masters/pages/` that is found anyway.
  */
 export const MOVABLE_PREFIXES = ['archived/', 'archive/'];
-/** The store names a record may carry; the Storage Box is named, never addressed (its host is not in this repo). */
-export const STORES = ['sl-masters-1', 'e2'];
+/**
+ * The store names a record may carry: the two Hetzner Storage Boxes (#1614, #1818). They are named, never addressed
+ * (their hosts are not in this repo). IDrive e2 is not a store: it was cancelled on 2026-12-04 (#1832), and a marker
+ * naming it is refused. A record names at least one of these, each verified at the record's fingerprint.
+ */
+export const STORES = ['sl-masters-1', 'sl-masters-2'];
 /** How long a reader may believe "not moved". The delete tool waits longer than this after writing a marker. */
 export const NEGATIVE_TTL_MS = 10 * 60 * 1000;
 export const MOVE_SETTLE_MS = 15 * 60 * 1000;
@@ -92,13 +98,15 @@ export function validateMovedRecord(rec, { r2Fingerprint } = {}) {
   if (!(Number.isFinite(rec.bytes) && rec.bytes > 0)) fail('bytes must be positive');
   if (!rec.tool || typeof rec.tool !== 'string') fail('tool is required');
   if (Number.isNaN(Date.parse(rec.moved_at ?? ''))) fail('moved_at is not a date');
-  for (const s of STORES) {
-    const st = rec.stores?.[s];
-    if (!st) fail(`store ${s} is missing: a folder leaves R2 only when both other stores hold it`);
-    if (st.fingerprint !== rec.fingerprint) fail(`store ${s} verified fingerprint ${st.fingerprint}, not ${rec.fingerprint}`);
+  if (!rec.stores || typeof rec.stores !== 'object' || Array.isArray(rec.stores)) fail('stores is missing');
+  const named = Object.keys(rec.stores);
+  if (!named.length) fail(`names no store: a folder leaves R2 only when a Storage Box (${STORES.join(' or ')}) holds it`);
+  for (const s of named) {
+    if (!STORES.includes(s)) fail(`unknown store ${s} (stores: ${STORES.join(', ')}; e2 was cancelled, #1832)`);
+    const st = rec.stores[s];
+    if (st?.fingerprint !== rec.fingerprint) fail(`store ${s} verified fingerprint ${st?.fingerprint}, not ${rec.fingerprint}`);
     if (Number.isNaN(Date.parse(st.verified_at ?? ''))) fail(`store ${s} has no verified_at`);
   }
-  for (const s of Object.keys(rec.stores)) if (!STORES.includes(s)) fail(`unknown store ${s}`);
   if (r2Fingerprint !== undefined && r2Fingerprint !== rec.fingerprint) fail(`R2 now lists fingerprint ${r2Fingerprint}`);
   return rec;
 }

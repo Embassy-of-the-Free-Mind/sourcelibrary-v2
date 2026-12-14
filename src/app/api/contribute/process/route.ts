@@ -22,6 +22,7 @@ import { CLEAR_STALE_UNSET, hidesPageInMeta, recordRefusedTranslation, HIDDEN_ME
 import { guardTranslationText } from '@/lib/translation-write-guard';
 import { strayScriptVerdict, STRAY_SCRIPT_REASON } from '@/lib/stray-script';
 import { getPageSource, type PageImageFields } from '@/lib/page-image-url';
+import { modelVersionFields } from '@/lib/model-version';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 300; // 5 minutes max
@@ -34,6 +35,7 @@ function getImageUrl(page: PageImageFields): string {
 }
 
 interface ContributorAiResult {
+  version: ReturnType<typeof modelVersionFields>;
   text: string;
   inputTokens: number;
   outputTokens: number;
@@ -73,6 +75,7 @@ async function performOCRWithKey(
   const usageMetadata = result.response.usageMetadata;
   return {
     text: result.response.text(),
+    version: modelVersionFields(DEFAULT_MODEL, result.response),
     inputTokens: usageMetadata?.promptTokenCount || 0,
     outputTokens: outputTokensFrom(usageMetadata),
     durationMs,
@@ -106,6 +109,7 @@ async function performTranslationWithKey(
   const usageMetadata = result.response.usageMetadata;
   return {
     text: result.response.text(),
+    version: modelVersionFields(DEFAULT_MODEL, result.response),
     inputTokens: usageMetadata?.promptTokenCount || 0,
     outputTokens: outputTokensFrom(usageMetadata),
     durationMs,
@@ -240,6 +244,8 @@ export async function POST(request: NextRequest) {
                     'ocr.data': result.text,
                     'ocr.content_hash': contentHash(result.text),
                     'ocr.model': DEFAULT_MODEL,
+                    'ocr.model_version': result.version.model_version,
+                    'ocr.model_version_source': result.version.model_version_source,
                     'ocr.prompt_version': String(result.promptRef.version),
                     'ocr.prompt_id': result.promptRef.id,
                     'ocr.prompt_hash': result.promptRef.content_hash,
@@ -323,6 +329,7 @@ export async function POST(request: NextRequest) {
                         data: result.text,
                         content_hash: contentHash(result.text),
                         model: DEFAULT_MODEL,
+                        ...result.version,
                         prompt_version: String(result.promptRef.version),
                         prompt_id: result.promptRef.id,
                         prompt_hash: result.promptRef.content_hash,

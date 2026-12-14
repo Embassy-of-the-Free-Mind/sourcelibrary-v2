@@ -43,7 +43,7 @@ const OFFSET = parseInt(args.offset || '0');
 const SKIP_VIAF = args['skip-viaf'] === 'true';
 const PROVIDER = args.provider || null;
 
-const USER_AGENT = 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org)';
+const USER_AGENT = 'SourceLibrary/1.0 (+https://sourcelibrary.org)';
 const DELAY_MS = 400; // polite rate limit
 
 const ANON_PATTERNS = /^(unknown|anonymous|various|\[s\.n\.\]|anon\.?|none|n\/a)$/i;

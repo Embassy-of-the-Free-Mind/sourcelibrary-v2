@@ -1,0 +1,510 @@
+{
+ "drawn_at": "2026-12-07T22:31:58.045Z",
+ "live_books_with_es": 102,
+ "stats": {
+  "books_tried": 45,
+  "no_eligible_page": 5,
+  "image_failed": 0
+ },
+ "by_language": {
+  "Arabic": 2,
+  "Nahuatl": 5,
+  "Maya hieroglyphs": 1,
+  "German": 5,
+  "English": 5,
+  "Yucatec Maya": 1,
+  "Italian": 1,
+  "Mixtec": 1,
+  "French": 5,
+  "Latin": 4,
+  "Greek": 4,
+  "Hebrew": 3,
+  "Akkadian": 1,
+  "Spanish / Latin": 1,
+  "Sanskrit": 1
+ },
+ "items": [
+  {
+   "page_id": "6953b56577f38f6761bd986f",
+   "book_id": "6953b56577f38f6761bd979d",
+   "title": "Kitab al-Bulhan Bodleian Library MS. Bodl. Or. 133",
+   "lang": "Arabic",
+   "page_number": 210,
+   "en_model": "gemini-3-flash-preview",
+   "en_updated_at": "2026-03-02T20:57:37.248Z",
+   "es_updated_at": "2026-08-20T12:33:32.125Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "69dfdfb6fc46416d01ddf463",
+   "book_id": "69dfded48e5ccd1c891f0ce5",
+   "title": "Codex Telleriano-Remensis",
+   "lang": "Nahuatl",
+   "page_number": 112,
+   "en_model": "gemini-3.1-flash-lite-preview",
+   "en_updated_at": "2026-04-30T01:39:53.327Z",
+   "es_updated_at": "2026-08-20T16:00:27.311Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "69dfd9a6220eedf04e13b124",
+   "book_id": "69dfd9a3220eedf04e13b11a",
+   "title": "Codex Dresdensis (Maya)",
+   "lang": "Maya hieroglyphs",
+   "page_number": 10,
+   "en_model": "gemini-3.1-flash-lite-preview",
+   "en_updated_at": "2026-04-18T17:26:18.006Z",
+   "es_updated_at": "2026-08-20T14:19:59.332Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "6991c5853074a1745a4119bf",
+   "book_id": "6991c5853074a1745a41199b",
+   "title": "Buch der heiligen Dreifaltigkeit (Book of the Holy Trinity) (Rylands MS German 1)",
+   "lang": "German",
+   "page_number": 36,
+   "en_model": "gemini-3-flash-preview",
+   "en_updated_at": "2026-02-21T08:32:13.209Z",
+   "es_updated_at": "2026-08-20T12:51:13.154Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "69f6c15825f0ab0be3dac19a",
+   "book_id": "69c8972c6c6f3cc53c85c744",
+   "title": "The tarot of the Bohemians. Absolute key to occult science",
+   "lang": "English",
+   "page_number": 32,
+   "en_model": "gemini-3-flash-preview",
+   "en_updated_at": "2026-05-04T04:12:21.028Z",
+   "es_updated_at": "2026-08-20T17:34:45.270Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "6a87102131598d129803dea9",
+   "book_id": "6a87102131598d129803de7b",
+   "title": "Libro de Chilam Balam de Kaua",
+   "lang": "Yucatec Maya",
+   "page_number": 46,
+   "en_model": "gemini-3-flash-preview",
+   "en_updated_at": "2026-08-20T23:13:01.411Z",
+   "es_updated_at": "2026-08-21T00:43:33.676Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "6a16d2a3fde4b31eb16681b0",
+   "book_id": "6a16d2a3fde4b31eb16681ab",
+   "title": "Visconti-Sforza Tarot Cards",
+   "lang": "Italian",
+   "page_number": 5,
+   "en_model": "gemini-3-flash-preview",
+   "en_updated_at": "2026-05-30T11:05:29.274Z",
+   "es_updated_at": "2026-08-20T16:42:57.968Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "6953cbc877f38f6761be004d",
+   "book_id": "6953cbc877f38f6761be004a",
+   "title": "Codex Nuttall - Pre-Columbian Mexican Manuscript Facsimile",
+   "lang": "Mixtec",
+   "page_number": 3,
+   "en_model": "gemini-3-flash-preview",
+   "en_updated_at": "2026-03-09T01:43:23.437Z",
+   "es_updated_at": "2026-08-20T14:20:21.711Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "697ca0ed473beb50a4f97c71",
+   "book_id": "697c8e0f150e68b9f40701f0",
+   "title": "Les g\u00e9nies assistans et gnomes irr\u00e9conciliables, ou suite au Comte d\u00e9 Gabalis",
+   "lang": "French",
+   "page_number": 96,
+   "en_model": "gemini-3-flash-preview",
+   "en_updated_at": "2026-02-26T07:53:57.604Z",
+   "es_updated_at": "2026-08-20T14:02:14.926Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "6991e18a339ebc85099499a9",
+   "book_id": "6991e189339ebc85099497d9",
+   "title": "De Iustitia et Iure Opera Omnia",
+   "lang": "Latin",
+   "page_number": 464,
+   "en_model": "gemini-3-flash-preview",
+   "en_updated_at": "2026-03-05T03:52:59.876Z",
+   "es_updated_at": "2026-08-20T16:53:14.532Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "699389640f04c37dcfa60efd",
+   "book_id": "699389640f04c37dcfa60ef7",
+   "title": "Tetraevangelium (Greek Gospels, 8th-9th c.)",
+   "lang": "Greek",
+   "page_number": 6,
+   "en_model": "gemini-3.1-flash-lite-preview",
+   "en_updated_at": "2026-03-31T10:24:13.118Z",
+   "es_updated_at": "2026-08-20T13:43:21.148Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "6990633def12272ffdc90907",
+   "book_id": "6990633def12272ffdc907b0",
+   "title": "Sefer ha-Zohar (Mantua 1558)",
+   "lang": "Hebrew",
+   "page_number": 343,
+   "en_model": "gemini-3-flash-preview",
+   "en_updated_at": "2026-02-20T02:59:14.225Z",
+   "es_updated_at": "2026-08-20T13:01:28.086Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "6992540ed5d1c6dbb2bcbd4a",
+   "book_id": "6992540ed5d1c6dbb2bcbcb8",
+   "title": "Rituels Accadiens",
+   "lang": "Akkadian",
+   "page_number": 146,
+   "en_model": "gemini-3-flash-preview",
+   "en_updated_at": "2026-03-22T03:42:42.042Z",
+   "es_updated_at": "2026-08-20T17:14:49.360Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "69f8c1170c0c281d4bd32736",
+   "book_id": "69f8c1170c0c281d4bd32721",
+   "title": "Informe contra idolorum cultores del obispado de Yucat\u00e1n",
+   "lang": "Spanish / Latin",
+   "page_number": 21,
+   "en_model": "gemini-3.1-flash-lite-preview",
+   "en_updated_at": "2026-05-04T16:12:30.498Z",
+   "es_updated_at": "2026-08-20T14:27:52.787Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "6991d8a18c1030b12444c15e",
+   "book_id": "6991d8a08c1030b12444c14c",
+   "title": "Paramesvaratantra",
+   "lang": "Sanskrit",
+   "page_number": 18,
+   "en_model": "gemini-3-flash-preview",
+   "en_updated_at": "2026-02-21T09:01:55.094Z",
+   "es_updated_at": "2026-08-20T13:28:42.324Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "695361879c494f9f9f0425ca",
+   "book_id": "695361879c494f9f9f0424f4",
+   "title": "Picatrix (Gh\u0101yat al-\u1e24ak\u012bm)",
+   "lang": "Arabic",
+   "page_number": 214,
+   "en_model": "gemini-3-flash-preview",
+   "en_updated_at": "2026-03-03T11:24:31.659Z",
+   "es_updated_at": "2026-08-20T13:42:22.809Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "6a09fca0edaf0f8bef57b642",
+   "book_id": "6a09fca0edaf0f8bef57b633",
+   "title": "Florentine Codex, Book VIII: Kings and Lords (incl. patolli, tlachtli)",
+   "lang": "Nahuatl",
+   "page_number": 15,
+   "en_model": "gemini-3-flash-preview",
+   "en_updated_at": "2026-05-17T17:43:12.828Z",
+   "es_updated_at": "2026-08-21T07:19:16.564Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "697cac5c991754dfd75ca4e9",
+   "book_id": "697c8e0fbaa544415f85b6c8",
+   "title": "Geschichte der menschlichen Narrheit",
+   "lang": "German",
+   "page_number": 164,
+   "en_model": "gemini-3-flash-preview",
+   "en_updated_at": "2026-02-26T08:54:36.101Z",
+   "es_updated_at": "2026-06-26T21:20:12.536Z",
+   "es_prompt_version": "es-pivot-v1"
+  },
+  {
+   "page_id": "695906d94953388fe7ac75a7",
+   "book_id": "6952dbf977f38f6761bc7720",
+   "title": "Splendor Solis",
+   "lang": "English",
+   "page_number": 147,
+   "en_model": "gemini-3-flash-preview",
+   "en_updated_at": "2026-02-19T19:00:19.748Z",
+   "es_updated_at": "2026-08-20T17:13:13.285Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "69c87a6f6c6f3cc53c85869d",
+   "book_id": "69c8792d6c6f3cc53c858414",
+   "title": "Histoire de la magie avec une exposition claire et pr\u00e9cise de ses proc\u00e9d\u00e9s, de ses rites et de ses myst\u00e8res",
+   "lang": "French",
+   "page_number": -170,
+   "en_model": "gemini-3-flash-preview",
+   "en_updated_at": "2026-04-12T09:28:13.207Z",
+   "es_updated_at": "2026-08-20T12:36:09.108Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "6991e182339ebc8509949202",
+   "book_id": "6991e182339ebc8509949055",
+   "title": "Relectiones Theologicae XII",
+   "lang": "Latin",
+   "page_number": 429,
+   "en_model": "gemini-3-flash-preview",
+   "en_updated_at": "2026-03-04T01:27:33.710Z",
+   "es_updated_at": "2026-08-20T15:22:45.595Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "69906e718a353648e1ecffb2",
+   "book_id": "69906e708a353648e1ecfec8",
+   "title": "Greek Astrological and Divinatory Texts (Geomancy, Onomancy)",
+   "lang": "Greek",
+   "page_number": 234,
+   "en_model": "gemini-3-flash-preview",
+   "en_updated_at": "2026-03-26T21:48:55.415Z",
+   "es_updated_at": "2026-08-20T16:50:54.110Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "69c1bb9b8522835be846057e",
+   "book_id": "69c1bb9b8522835be846057c",
+   "title": "Amulet for protection",
+   "lang": "Hebrew",
+   "page_number": 2,
+   "en_model": null,
+   "en_updated_at": "2026-04-12T09:43:34.065Z",
+   "es_updated_at": "2026-08-20T17:02:32.085Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "699259a30a821b68631b1a20",
+   "book_id": "699259a20a821b68631b199e",
+   "title": "Ancient Nahuatl Poetry",
+   "lang": "Nahuatl",
+   "page_number": 130,
+   "en_model": "gemini-3-flash-preview",
+   "en_updated_at": "2026-03-26T21:45:07.327Z",
+   "es_updated_at": "2026-08-20T16:08:21.983Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "697b3d8498d6dccd9fd0defa",
+   "book_id": "697b0799093f320f0a302167",
+   "title": "Einige Originalschriften des Illuminatenordens",
+   "lang": "German",
+   "page_number": 241,
+   "en_model": "gemini-3-flash-preview",
+   "en_updated_at": "2026-02-25T16:21:29.803Z",
+   "es_updated_at": "2026-08-20T13:33:06.338Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "69c896e86c6f3cc53c85c682",
+   "book_id": "69c896cb6c6f3cc53c85c64a",
+   "title": "Some deeper aspects of masonic symbolism",
+   "lang": "English",
+   "page_number": -21,
+   "en_model": "gemini-3-flash-preview",
+   "en_updated_at": "2026-04-07T08:31:13.214Z",
+   "es_updated_at": "2026-08-20T17:04:51.925Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "69f5010492cee29950a42395",
+   "book_id": "69c7fea96c6f3cc53c8438b4",
+   "title": "Philosophie des hautes sciences",
+   "lang": "French",
+   "page_number": 104,
+   "en_model": "gemini-3-flash-preview",
+   "en_updated_at": "2026-05-01T22:16:10.099Z",
+   "es_updated_at": "2026-08-20T13:08:58.944Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "69dbc7d71040d1d5e2094b38",
+   "book_id": "69dbc7d71040d1d5e2094b24",
+   "title": "Flores astrologiae (Tr: Johannes Hispalensis)",
+   "lang": "Latin",
+   "page_number": 20,
+   "en_model": "gemini-3.1-flash-lite-preview",
+   "en_updated_at": "2026-05-01T12:18:41.004Z",
+   "es_updated_at": "2026-08-20T17:05:19.564Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "6952c9ca77f38f6761bc3171",
+   "book_id": "6952c9ca77f38f6761bc3062",
+   "title": "Plotini Enneades",
+   "lang": "Greek",
+   "page_number": 271,
+   "en_model": "gemini-2.5-flash",
+   "en_updated_at": "2026-01-02T08:34:30.344Z",
+   "es_updated_at": "2026-08-20T17:57:22.174Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "695285cdab34727b1f04c284",
+   "book_id": "695285cdab34727b1f04c25a",
+   "title": "Sepher Maphteah Shelomo",
+   "lang": "Hebrew",
+   "page_number": 42,
+   "en_model": "gemini-3-flash-preview",
+   "en_updated_at": "2026-02-10T11:53:26.443Z",
+   "es_updated_at": "2026-08-20T13:14:30.892Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "69dfdfbcfc46416d01ddf4a9",
+   "book_id": "69dfdeeb8e5ccd1c891f0d70",
+   "title": "Codex Borgia",
+   "lang": "Nahuatl",
+   "page_number": 44,
+   "en_model": "gemini-3.1-flash-lite-preview",
+   "en_updated_at": "2026-04-30T00:04:37.516Z",
+   "es_updated_at": "2026-08-20T15:59:14.127Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "69f65e2abcbd6da88681a95b",
+   "book_id": "69c86fc56c6f3cc53c85715c",
+   "title": "Chymische Hochzeit: Christiani Rosenkreutz",
+   "lang": "German",
+   "page_number": 66,
+   "en_model": "gemini-3-flash-preview",
+   "en_updated_at": "2026-05-03T20:29:09.420Z",
+   "es_updated_at": "2026-08-20T13:47:17.689Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "6958eb07d3a8928334817265",
+   "book_id": "6958eb06d3a8928334817227",
+   "title": "The De la Cruz-Badiano Aztec Herbal of 1552",
+   "lang": "English",
+   "page_number": 62,
+   "en_model": "gemini-3-flash-preview",
+   "en_updated_at": "2026-02-19T14:03:12.930Z",
+   "es_updated_at": "2026-08-20T15:59:52.640Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "6985e69ffee4bedf9e69de82",
+   "book_id": "6985ca7115d1f651b83cf3a4",
+   "title": "Reflexions sur les cinq livres de Moyse",
+   "lang": "French",
+   "page_number": 170,
+   "en_model": "gemini-3-flash-preview",
+   "en_updated_at": "2026-02-26T12:19:54.309Z",
+   "es_updated_at": "2026-08-20T17:22:33.067Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "69f6622aabe4c0f86621db2c",
+   "book_id": "69b4193f2b0edf3eaa2df265",
+   "title": "De Trinitatis Erroribus: Michael Servetus (PH474)",
+   "lang": "Latin",
+   "page_number": 135,
+   "en_model": "gemini-3-flash-preview",
+   "en_updated_at": "2026-05-03T14:55:08.148Z",
+   "es_updated_at": "2026-08-20T16:03:17.398Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "696925044fa3b04c6de8709c",
+   "book_id": "696925034fa3b04c6de86f6b",
+   "title": "Pluteus 71.33 (Corpus Hermeticum - Ficino Source)",
+   "lang": "Greek",
+   "page_number": 305,
+   "en_model": "gemini-3-flash-preview",
+   "en_updated_at": "2026-02-20T08:53:08.164Z",
+   "es_updated_at": "2026-08-20T17:08:35.681Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "69dfdfaefc46416d01ddf341",
+   "book_id": "69dfdea38e5ccd1c891f0c17",
+   "title": "Codex Mendoza",
+   "lang": "Nahuatl",
+   "page_number": 26,
+   "en_model": "gemini-3.1-flash-lite-preview",
+   "en_updated_at": "2026-04-18T16:22:29.364Z",
+   "es_updated_at": "2026-08-20T16:00:36.453Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "69f68bb005ebe79c516d638a",
+   "book_id": "69c88c706c6f3cc53c85ac11",
+   "title": "Theoretischer und praktischer Unterricht ueber das Buch Thot",
+   "lang": "German",
+   "page_number": 153,
+   "en_model": "gemini-3-flash-preview",
+   "en_updated_at": "2026-05-03T19:30:55.937Z",
+   "es_updated_at": "2026-08-20T13:07:11.248Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "6a87102c31598d129803dec1",
+   "book_id": "6a87102c31598d129803deba",
+   "title": "The Books of Chilan Balam: the prophetic and historic records of the Mayas of Yucatan",
+   "lang": "English",
+   "page_number": 7,
+   "en_model": "gemini-3.1-flash-lite",
+   "en_updated_at": "2026-08-21T00:26:16.266Z",
+   "es_updated_at": "2026-08-21T00:43:39.620Z",
+   "es_prompt_version": "es-pivot-v2"
+  },
+  {
+   "page_id": "697a436e2d026f879a8ff589",
+   "book_id": "697a305542fc94964b20316a",
+   "title": "Cours du livre de Thot",
+   "lang": "French",
+   "page_number": 84,
+   "en_model": "gemini-3-flash-preview",
+   "en_updated_at": "2026-02-26T08:10:33.429Z",
+   "es_updated_at": "2026-06-26T21:14:51.348Z",
+   "es_prompt_version": "es-pivot-v1"
+  }
+ ],
+ "controls": [
+  {
+   "host_page_id": "6953b56577f38f6761bd986f",
+   "donor_page_id": "6953b56577f38f6761bd97d5",
+   "donor_page_number": 56
+  },
+  {
+   "host_page_id": "69dfdfb6fc46416d01ddf463",
+   "donor_page_id": "69dfdfb6fc46416d01ddf437",
+   "donor_page_number": 68
+  },
+  {
+   "host_page_id": "69dfd9a6220eedf04e13b124",
+   "donor_page_id": "69dfd9a6220eedf04e13b14e",
+   "donor_page_number": 52
+  },
+  {
+   "host_page_id": "6991c5853074a1745a4119bf",
+   "donor_page_id": "6991c5853074a1745a4119a9",
+   "donor_page_number": 14
+  },
+  {
+   "host_page_id": "69f6c15825f0ab0be3dac19a",
+   "donor_page_id": "69f6c1b425f0ab0be3dac285",
+   "donor_page_number": 267
+  },
+  {
+   "host_page_id": "6a87102131598d129803dea9",
+   "donor_page_id": "6a87102131598d129803de8f",
+   "donor_page_number": 20
+  },
+  {
+   "host_page_id": "6a16d2a3fde4b31eb16681b0",
+   "donor_page_id": "6a16d2a3fde4b31eb16681bf",
+   "donor_page_number": 20
+  },
+  {
+   "host_page_id": "6953cbc877f38f6761be004d",
+   "donor_page_id": "6953cbc877f38f6761be0067",
+   "donor_page_number": 29
+  }
+ ]
+}

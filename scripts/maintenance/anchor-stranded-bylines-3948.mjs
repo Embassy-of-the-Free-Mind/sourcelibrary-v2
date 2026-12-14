@@ -60,7 +60,7 @@ import { MongoClient, ObjectId } from 'mongodb';
 const RUN = 'anchor-stranded-3948';
 const APPLY = process.argv.includes('--apply');
 const REVERT = process.argv.includes('--revert');
-const UA = 'SourceLibrary-author-reconcile/1.0 (https://sourcelibrary.org; admin@sourcelibrary.org)';
+const UA = 'SourceLibrary-author-reconcile/1.0 (+https://sourcelibrary.org)';
 
 // ANCHOR: existing unanchored doc → QID.
 const ANCHOR = {

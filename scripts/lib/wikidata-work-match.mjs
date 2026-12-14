@@ -25,7 +25,7 @@
  * The per-book script's own MEDIUM branch ("cont >= 0.8 and a single GENERIC token") is unreachable there: an
  * all-GENERIC label is skipped before scoring. MEDIUM here is therefore a new rule, not that one.
  */
-export const UA = 'SourceLibrary-work-resolver/1.0 (https://sourcelibrary.org; team@sourcelibrary.org)';
+export const UA = 'SourceLibrary-work-resolver/1.0 (+https://sourcelibrary.org)';
 
 // ---- verbatim from resolve-work-ids-wikidata.mjs ----
 export const deacc = (s) => (s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();

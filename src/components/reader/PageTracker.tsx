@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { viewportClass } from '@/lib/ua-summary';
+import { rememberVisitCampaign } from '@/lib/email-utm';
 
 export default function PageTracker() {
   const pathname = usePathname();
@@ -12,6 +13,9 @@ export default function PageTracker() {
     if (pathname?.includes('/api/') || pathname?.includes('/admin/')) {
       return;
     }
+
+    // Remember the letter's tag in memory, not in the browser's storage, so a later press of Donate can name it (#658).
+    rememberVisitCampaign(window.location.search);
 
     const timer = setTimeout(() => {
       try {

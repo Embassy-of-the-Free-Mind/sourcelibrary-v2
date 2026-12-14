@@ -1,0 +1,25 @@
+{
+ "page_id": "69e792459adaf7b110e3a7fa",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16226,
+ "image_bytes": 544982,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>printed</script>\n<page-type>text</page-type>\n<header>LE PÈRE GORIOT.</header>\n<page-num>272</page-num>\n\nte faire scier le cou dans huit jours. Je te pardonne, je suis chrétien. D'ailleurs, ce n'est pas toi qui m'as vendu. Mais qui? — Ah! ah! vous fouillez là-haut, s'écria-t-il en entendant les officiers de la police judiciaire qui ouvraient ses armoires et s'emparaient de ses effets. Dénichés les oiseaux, envolés d'hier. Et vous ne saurez rien. Mes livres de commerce sont là, dit-il en se frappant le front. Je sais qui m'a vendu maintenant. Ce ne peut être que ce gredin de Fil-de-Soie. Pas vrai, père l'empoigneur? dit-il au chef de police. Ça s'accorde trop bien avec le séjour de nos billets de banque là-haut. Plus rien, mes petits mouchards! Quand à Fil-de-Soie, il sera terré sous quinze jours, lors même que vous le feriez garder par toute votre gendarmerie. — Que lui avez-vous donné à cette Michonnette? dit-il aux gens de la police, quelque millier d'écus. Je valais mieux que ça, Ninon cariée, Pompadour en loques, Vénus du Père-Lachaise. Si tu m'avais prévenu, tu aurais eu six mille francs. Ah! tu ne t'en doutais pas, vieille vendeuse de chair; sans quoi j'aurais eu la préférence. Oui, je les aurais donnés pour éviter un voyage qui me contrarie et me fait perdre de l'argent, disait-il pendant qu'on lui mettait les menottes. Ces gens-là vont se faire un plaisir de me traîner un temps infini pour m'otolondrer. S'ils m'envoyaient tout de suite au bagne, je serais bientôt rendu à mes occupations, malgré nos petits badauds du quai des Orfèvres. Là-bas, ils vont tous se mettre l'âme à l'envers pour faire évader leur général, ce bon Trompe-la-Mort! Y a-t-il un de vous qui soit, comme\n\n<vocab>Vautrin, Trompe-la-Mort, Fil-de-Soie, Michonnette, police, bagne, quai des Orfèvres</vocab>\n<<<END>>>",
+   "input_tokens": 5193,
+   "output_tokens": 590,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00218325,
+   "secs": 5.395,
+   "unwrap_problem": null
+  }
+ ]
+}

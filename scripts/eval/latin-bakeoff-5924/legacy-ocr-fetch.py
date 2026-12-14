@@ -12,7 +12,7 @@ Writes <out>/X.jsonl (leaf k, the scored arm), Xm1.jsonl / Xp1.jsonl (leaves k-1
 import gzip, html, json, re, sys, time, urllib.request
 from html.parser import HTMLParser
 
-UA = {'User-Agent': 'Mozilla/5.0 (SourceLibrary eval #5924; derek@sourcelibrary.org)'}
+UA = {'User-Agent': 'SourceLibrary-eval/0.1 (+https://sourcelibrary.org; eval #5924)'}
 
 def get(url, tries=3):
     for i in range(tries):

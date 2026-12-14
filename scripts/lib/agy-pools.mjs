@@ -18,6 +18,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { dropAgyStopsFromBeforeThisWeek } from './model-limits.mjs';
+import { engineUnavailable } from './engines.mjs';
 
 /**
  * Other agy logins this box may carry (scripts/workers/agy-guard.sh AGY_HOME, #7517). The default login is
@@ -83,6 +84,8 @@ export function homeBusy(home) {
 
 /** Raw `agy -p /quota` stdout for a pool (null home = default login), or '' when the call failed. */
 export function readQuotaStdout(home, { model = null, env = {} } = {}) {
+  // #2182: no /quota read into an engine infrastructure/engines.json marks unavailable; the pool reads as unread
+  if (engineUnavailable('meter:agy')) return '';
   const r = spawnSync('agy', ['-p', '/quota', '--output-format', 'json', ...(model ? ['--model', model] : [])],
     { encoding: 'utf8', env: agyEnv(home, process.env, env), timeout: 120e3, cwd: os.tmpdir() });
   if (quotaError(`${r.stdout || ''}\n${r.stderr || ''}`) === 'auth') noteAuthLoss(home);

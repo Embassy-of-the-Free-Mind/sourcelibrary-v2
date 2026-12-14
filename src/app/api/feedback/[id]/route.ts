@@ -3,6 +3,7 @@ import { ObjectId } from 'mongodb';
 import { getDb } from '@/lib/mongodb';
 import { withAdminAuth } from '@/lib/auth-helpers';
 import { sendFeedbackReplyEmail } from '@/lib/feedback-reply-email';
+import { isPageOutcome } from '@/lib/page-report-status';
 
 const MAX_NOTE = 2000;
 
@@ -16,6 +17,8 @@ const MAX_NOTE = 2000;
 //   add_note        an internal note: never emailed; read by the team and by the
 //                   triage script, so it is how you tell the next job what to do (#7678)
 //   reply_draft     a saved, unsent message to the submitter ('' clears it)
+//   page_outcome    on a page report: confirmed | fixed | no_problem_found (null clears it). Readers
+//                   see it on the page as one line (v3#2307, src/lib/page-report-status.ts); never emails.
 //   send_reply      { message, link? } — email the submitter now without closing the
 //                   item; recorded in replies[] (#7678)
 export const PATCH = withAdminAuth(async (request: NextRequest, _session, context) => {
@@ -64,6 +67,18 @@ export const PATCH = withAdminAuth(async (request: NextRequest, _session, contex
       push.notes = { text: body.add_note.trim().slice(0, MAX_NOTE), by, at: new Date() };
       update.read = update.read ?? true;
     }
+    if (body.page_outcome === null) {
+      update.page_outcome = null;
+      update.page_outcome_at = null;
+    } else if (body.page_outcome !== undefined) {
+      if (!isPageOutcome(body.page_outcome)) {
+        return NextResponse.json({ error: 'page_outcome must be confirmed, fixed or no_problem_found' }, { status: 400 });
+      }
+      update.page_outcome = body.page_outcome;
+      update.page_outcome_at = new Date();
+      update.page_outcome_by = by;
+      update.read = update.read ?? true;
+    }
     if (typeof body.reply_draft === 'string') {
       update.reply_draft = body.reply_draft.trim() ? body.reply_draft.slice(0, MAX_NOTE) : null;
     }
@@ -82,6 +97,9 @@ export const PATCH = withAdminAuth(async (request: NextRequest, _session, contex
     const email = typeof existing.email === 'string' && existing.email.includes('@') ? existing.email : null;
     if (sendReply && !email) {
       return NextResponse.json({ error: 'This submitter left no email' }, { status: 400 });
+    }
+    if (update.page_outcome && typeof existing.page_report?.page_id !== 'string') {
+      return NextResponse.json({ error: 'page_outcome applies only to a page report' }, { status: 400 });
     }
 
     await db.collection('feedback').updateOne(

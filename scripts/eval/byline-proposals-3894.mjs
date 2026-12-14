@@ -198,7 +198,7 @@ function screen() {
 }
 
 // ── wikidata ────────────────────────────────────────────────────────────────
-const UA = { 'User-Agent': 'SourceLibrary/byline-3894 (derek@sourcelibrary.org)' };
+const UA = { 'User-Agent': 'SourceLibrary/byline-3894 (+https://sourcelibrary.org)' };
 async function getJson(u) {
   for (let i = 0; i < 5; i++) {
     const r = await fetch(u, { headers: UA }).catch(() => null);

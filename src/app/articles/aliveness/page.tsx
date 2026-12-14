@@ -38,7 +38,7 @@ export const metadata: Metadata = withArticleMeta('aliveness', {
 const pg = (book: string, page: number) => `${book}?page=${page}`;
 // The slug, for SourceQuote's book prop.
 const slug = (book: string) => book.replace('/book/', '');
-const IMG = (bookId: string, page: number) => `https://images.sourcelibrary.org/archived/${bookId}/${page}.jpg`;
+const IMG = (bookId: string, page: number) => `https://images.sourcelibrary.org/pages/${bookId}/${String(page).padStart(4, '0')}.jpg`;
 
 // The books cited, roughly in the order they first appear.
 const B = {

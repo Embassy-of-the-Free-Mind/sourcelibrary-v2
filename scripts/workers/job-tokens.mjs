@@ -60,7 +60,11 @@ export function sessionTokens(dirs) {
   return by;
 }
 
-/** claudeCall() rows (scripts/lib/claude-cli.mjs): {model, ok, input, cache_read, cache_create, output}. */
+/**
+ * claudeCall() rows (scripts/lib/claude-cli.mjs): {model, model_requested, ok, input, cache_read, cache_create, output}.
+ * `model` is the exact id that answered (the same key the session transcripts use); rows written before 2026-12-08,
+ * and calls that failed before answering, carry the alias ('haiku').
+ */
 export function callTokens(file) {
   const by = {};
   for (const d of file ? lines(file) : []) {

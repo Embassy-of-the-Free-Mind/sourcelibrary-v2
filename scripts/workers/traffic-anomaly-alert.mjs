@@ -40,7 +40,7 @@
  *   node scripts/workers/traffic-anomaly-alert.mjs --hours 24 --json
  */
 
-import { MongoClient } from 'mongodb';
+import { MongoClient, ObjectId } from 'mongodb';
 import blockedAsnPrefixes from '../../src/lib/blocked-asn-prefixes.json' with { type: 'json' };
 import { ntfyPost, ntfyUrl } from '../lib/ntfy-send.mjs';
 import { resolveTxt } from 'node:dns/promises';
@@ -53,16 +53,21 @@ const NTFY_TOPIC = ntfyUrl();
 const NO_PUSH = process.argv.includes('--no-push');
 
 async function pushNtfy(title, message, priority) {
-  if (NO_PUSH) { console.log('[traffic-anomaly] --no-push: skipping ntfy'); return; }
+  if (NO_PUSH) { console.log('[traffic-anomaly] --no-push: skipping ntfy'); return false; }
   try {
-    await ntfyPost(NTFY_TOPIC, {
+    const res = await ntfyPost(NTFY_TOPIC, {
       method: 'POST',
       headers: { Title: title, Priority: priority, Tags: 'rotating_light' },
       body: message,
     });
+    // ntfyPost hands back the raw Response and never throws on a 4xx/5xx: a
+    // rate-limited or refused push is not a sent one (#2041 review).
+    if (!res?.ok) { console.error(`[traffic-anomaly] ntfy push refused: HTTP ${res?.status ?? '?'}`); return false; }
     console.log('[traffic-anomaly] ntfy push sent');
+    return true;
   } catch (err) {
     console.error(`[traffic-anomaly] ntfy push failed: ${err.message}`);
+    return false;
   }
 }
 
@@ -213,6 +218,161 @@ export function accountFindings(accounts = [], addresses = [], {
   return { capped, heavy, shared };
 }
 
+// ── Per-ACCOUNT downloads (#2041, Derek 2026-12-09: "you didn't see people having accounts scraping?") ──
+// The checks above read api_usage, and the download routes write none: a whole-book
+// download leaves one row in `download_events` and nothing else. One free account
+// took 1,875 books as facsimile PDFs between 22 November and 1 December (1,101 in a
+// day, through a format the 20-book cap skipped), then exactly 20 a day once the cap
+// held, and no check read the collection. Three shapes, per account:
+//   over    more distinct books in 24h than the cap allows: a door is not capped
+//   streak  at the cap on several of the last 7 days: taking what the cap gives, daily
+//   heavy   many distinct books in 7 days, under both bars
+// Platform staff and members are exempt from the cap by design (download route).
+// They are never pushed, and are listed in the stored summary under
+// `exempt_account_downloads` so a member or staff account taking books is still visible.
+export const DOWNLOAD_DAILY_CAP = 20;          // DAILY_FREE_BOOK_CAP in src/lib/download-cap.ts; a test pins them equal
+export const DOWNLOAD_CAP_STREAK_DAYS = 3;     // UTC days at the cap, of the last 7
+export const DOWNLOAD_HEAVY_BOOKS_7D = 60;     // the heaviest account that never touched the cap took 36 in 30 days
+export const ACCOUNT_REALERT_DAYS = 7;         // an account still found at the same grade is pushed again after this long
+export const ACCOUNT_REALERT_DAYS_OVER = 1;    // ...and daily while it is past the cap: 1,101 books left in one day
+// Grades for the per-account push, worst highest. A higher grade than the one
+// last pushed is pushed at once.
+export const ACCOUNT_GRADE = { heavy: 1, capped: 2, over: 3 };
+// A failed renewal keeps a paid member for this long: PAID_GRACE_MS in src/lib/membership-status.ts (a test pins them equal).
+export const MEMBER_GRACE_MS = 3 * 24 * 60 * 60 * 1000;
+
+/** Pure: is this stored `users.membership` a paid member or a live student seat? Mirrors membershipState(). */
+export function hasMemberBenefitsAt(m, now = Date.now()) {
+  const ms = (v) => { const t = v ? new Date(v).getTime() : NaN; return Number.isNaN(t) ? null : t; };
+  if (m?.active) {
+    const expires = ms(m.expiresAt);
+    if (expires === null || expires + MEMBER_GRACE_MS > now) return true;
+  }
+  const seat = ms(m?.student?.expiresAt);
+  return seat !== null && seat > now;
+}
+
+/**
+ * Pure: per-account download findings.
+ *   accounts: [{ user_id, books_24h, books_7d, cap_days, exempt }]  (exempt: 'staff' | 'member' | null)
+ * Returns { over, streak, heavy, exempt }: each account in the first list it fits, worst first.
+ */
+export function downloadFindings(accounts = [], {
+  cap = DOWNLOAD_DAILY_CAP, streakDays = DOWNLOAD_CAP_STREAK_DAYS, heavyBooks = DOWNLOAD_HEAVY_BOOKS_7D,
+} = {}) {
+  const worstFirst = (a, b) => (b.books_7d || 0) - (a.books_7d || 0);
+  const fits = (a) => (a.books_24h || 0) > cap ? 'over' : (a.cap_days || 0) >= streakDays ? 'streak' : (a.books_7d || 0) >= heavyBooks ? 'heavy' : null;
+  const out = { over: [], streak: [], heavy: [], exempt: [] };
+  for (const a of accounts) {
+    const kind = fits(a);
+    if (kind) out[a.exempt ? 'exempt' : kind].push(a);
+  }
+  for (const list of Object.values(out)) list.sort(worstFirst);
+  return out;
+}
+
+/**
+ * Per account, from `download_events` over the 7 days before `now`: distinct books
+ * in 7 days and in the last 24h, and the number of UTC days at the daily cap.
+ * Always 7 days, whatever --hours says: the streak is the point. Anonymous embed
+ * keys (`anon-ip:…`) have their own smaller cap and are not accounts.
+ */
+export async function downloadAccountRows(db, now = Date.now()) {
+  const rows = await db.collection('download_events').aggregate([
+    { $match: { ts: { $gte: new Date(now - 7 * 86_400_000), $lte: new Date(now) }, user_id: { $type: 'string', $not: /^anon-ip:/ } } },
+    { $group: { _id: { u: '$user_id', b: '$book_id' }, last: { $max: '$ts' }, days: { $addToSet: { $dateToString: { date: '$ts', format: '%Y-%m-%d' } } } } },
+    { $group: { _id: '$_id.u', books: { $push: { last: '$last', days: '$days' } } } },
+  ], { allowDiskUse: true, maxTimeMS: 120000 }).toArray();
+  return rows.map((r) => {
+    const perDay = {};
+    for (const b of r.books) for (const d of b.days) perDay[d] = (perDay[d] || 0) + 1;
+    return {
+      user_id: r._id,
+      books_7d: r.books.length,
+      books_24h: r.books.filter((b) => now - new Date(b.last).getTime() <= 86_400_000).length,
+      cap_days: Object.values(perDay).filter((n) => n >= DOWNLOAD_DAILY_CAP).length,
+    };
+  });
+}
+
+/**
+ * Who among these accounts the download route exempts from the cap, and what else a
+ * reader of the alarm should know about them. Never throws: `known: false` means the
+ * lookup failed and nothing can be said about exemption this run.
+ *   exemptById  user_id -> 'staff' | 'member'
+ *   noteById    user_id -> "a partner room's editor", "3 purchased book(s)"
+ */
+export async function accountExemptions(db, ids = [], now = Date.now()) {
+  const exemptById = new Map();
+  const noteById = new Map();
+  if (!ids.length) return { exemptById, noteById, known: true };
+  try {
+    // The strict 24-hex test, as src/lib/user-id.ts: ObjectId.isValid also accepts 12-character strings on some drivers.
+    const oids = ids.filter((id) => /^[0-9a-f]{24}$/i.test(id)).map((id) => new ObjectId(id));
+    const [roles, members, bought] = await Promise.all([
+      db.collection('memberships').find({ userId: { $in: ids }, status: 'active', role: { $in: ['superadmin', 'admin', 'editor'] } }, { projection: { _id: 0, userId: 1, role: 1, tenantId: 1 } }).toArray(),
+      db.collection('users').find({ _id: { $in: oids } }, { projection: { 'membership.active': 1, 'membership.expiresAt': 1, 'membership.student.expiresAt': 1 } }).toArray(),
+      db.collection('purchases').aggregate([{ $match: { userId: { $in: ids }, type: 'book' } }, { $group: { _id: '$userId', n: { $sum: 1 } } }]).toArray(),
+    ]);
+    for (const m of members) if (hasMemberBenefitsAt(m.membership, now)) exemptById.set(String(m._id), 'member');
+    for (const r of roles) {
+      if (r.role === 'superadmin' && r.tenantId == null) exemptById.set(String(r.userId), 'staff');
+      else if (!noteById.has(String(r.userId))) noteById.set(String(r.userId), `a partner room's ${r.role}`);
+    }
+    for (const b of bought) noteById.set(String(b._id), [noteById.get(String(b._id)), `${b.n} purchased book(s)`].filter(Boolean).join(', '));
+    return { exemptById, noteById, known: true };
+  } catch (err) {
+    console.error(`[traffic-anomaly] exempt lookup failed: ${err.message}`);
+    return { exemptById: new Map(), noteById: new Map(), known: false };
+  }
+}
+
+/**
+ * Pure: which accounts get a push now. The main push below fires only when the SET
+ * of critical check names changes, so a second account tripping a check that is
+ * already firing was silent. Here each account is pushed the first time it is found,
+ * at once when it is found at a worse grade than the one last pushed, and again
+ * after `days` at the same grade (one day while past the cap).
+ *   found: [{ user_id, line, grade }]   (grade: ACCOUNT_GRADE; the first entry per account wins, so list worst first)
+ *   seen:  { [user_id]: { at: ISO time of the last push, grade } }
+ */
+export function accountsToPush(found = [], seen = {}, now = Date.now(), days = ACCOUNT_REALERT_DAYS) {
+  const due = (f) => {
+    const last = seen[f.user_id];
+    if (!last?.at) return true;
+    if ((f.grade || 0) > (last.grade || 0)) return true;
+    const wait = f.grade === ACCOUNT_GRADE.over ? ACCOUNT_REALERT_DAYS_OVER : days;
+    return now - new Date(last.at).getTime() >= wait * 86_400_000;
+  };
+  const ids = new Set();
+  const first = found.filter((f) => f.user_id && !ids.has(f.user_id) && ids.add(f.user_id));
+  return first.filter(due);
+}
+
+// ── Breadth through the API, per disguise (#1470 round 4, 2026-12-09) ──────
+// The walker check above (1e) reads JS pageviews per (UA, /24). A pool that never
+// runs our JavaScript reads through /book/<id>/read and the text routes instead,
+// thin enough per address that no per-address or per-/24 check sees it. Summed
+// per exact UA string across ALL addresses, it is plain: on 2026-12-07 one Linux
+// Chrome string opened 2,070 different books from 1,010 addresses at 1.01 calls
+// per book, and two Firefox/159 strings 351 and 159. On 2026-12-01..04 no string
+// passed 36 books a day this way. A crowd from one shared link is the opposite
+// shape (many people, few books), so this does not fire on a viral day.
+export const API_BREADTH_ROUTES = ['book_read', 'books.text', 'books.quote'];
+export const API_BREADTH_MIN_BOOKS = 200;          // 5x the busiest ordinary string
+export const API_BREADTH_MAX_CALLS_PER_BOOK = 1.5; // one look per book, never back
+
+/**
+ * Pure: anonymous API rows grouped per user-agent string,
+ *   [{ ua, books, calls, pages, addrs }]  (books = distinct book paths)
+ * -> the strings that read wide and shallow, widest first.
+ */
+export function apiBreadthFindings(rows = [], { minBooks = API_BREADTH_MIN_BOOKS, maxCallsPerBook = API_BREADTH_MAX_CALLS_PER_BOOK } = {}) {
+  return rows
+    .filter((r) => (r.books || 0) >= minBooks && r.calls / r.books <= maxCallsPerBook)
+    .sort((a, b) => b.books - a.books);
+}
+
 // Hostnames allowed to serve reader traffic. Anything else answering content
 // is either a new alias nobody scoped, or a bypass. Both want a human look.
 export const EXPECTED_HOSTS = new Set([
@@ -237,12 +397,31 @@ export const BLOCKED_CONSUMER_CIDRS = [
   '140.206.236.0/24', // China Unicom Shanghai (AS17621)
   '112.65.211.0/24', // China Unicom Shanghai (AS17621)
   '112.65.212.0/24', // China Unicom Shanghai (AS17621)
+  '23.230.49.0/24', // EGIHosting (AS18779): hosting, listed narrowly (v3#810)
 ];
 
 export const SHOULD_BE_BLOCKED = [
   ...blockedAsnPrefixes.groups.map((g) => ({ label: `AS${g.asn} ${g.name}`, cidrs: g.prefixes })),
   { label: 'consumer /24s reading as enumeration', cidrs: BLOCKED_CONSUMER_CIDRS },
 ];
+
+// When each refusal took effect in PRODUCTION, keyed by the CIDR exactly as listed above or in
+// blocked-asn-prefixes.json. A merge does not refuse anything, a release does, and this detector reads the list from
+// its checkout hours earlier: on 2026-12-10 it paged for a day about 273 reads 23.230.49.0/24 had made BEFORE it was
+// refused (v3#810). Only reads at or after the time count as a leak. When adding a prefix, write the next release
+// (07:00, 13:00, 19:00 UTC) plus ten minutes. Too early is loud (a false page); too late hides reads until then, so a
+// time further ahead than REFUSED_SINCE_MAX_AHEAD_MS is ignored. No time, or an unusable one, means every read in the
+// window counts: a missing entry can only make this check louder.
+export const REFUSED_SINCE = {
+  '23.230.49.0/24': '2026-12-10T19:10:00Z', // #2129, shipped in the 19:00Z release
+};
+export const REFUSED_SINCE_MAX_AHEAD_MS = 24 * 3600e3;
+
+/** Pure: epoch ms from which reads by this prefix are a leak; -Infinity when it has no usable time. */
+export function refusedFrom(cidr, now = Date.now(), table = REFUSED_SINCE) {
+  const t = Object.hasOwn(table, cidr) ? Date.parse(table[cidr]) : NaN;
+  return Number.isNaN(t) || t > now + REFUSED_SINCE_MAX_AHEAD_MS ? -Infinity : t;
+}
 
 // Cloudflare's published IPv4 egress ranges. Present because the concentration
 // check below is only meaningful if the stored address belongs to the CALLER.
@@ -279,7 +458,7 @@ function toRanges(cidrs) {
     const [base, bits] = cidr.split('/');
     const size = 2 ** (32 - Number(bits));
     const start = ipv4ToInt(base);
-    return { start, end: start + size - 1 };
+    return { cidr, start, end: start + size - 1 };
   });
 }
 
@@ -311,6 +490,31 @@ export function isUnexpectedHost(host) {
 /** Is this client IP in a network we believe is refused? */
 export function isSupposedlyBlocked(ip) {
   return Boolean(ip) && BLOCKED_RANGES.some((n) => inRanges(ip, n.ranges));
+}
+
+/**
+ * Pure: reads that got through a refusal already in effect, per refused network.
+ *   reads: [{ ip, host, timestamp }]
+ * Returns [{ label, n, hosts: [{ host, n }] }], only networks with a leak. A read inside two listed prefixes counts
+ * if either of them was in effect.
+ */
+export function blockedNetworkLeaks(reads = [], now = Date.now(), table = REFUSED_SINCE) {
+  const out = [];
+  for (const net of BLOCKED_RANGES) {
+    const ranges = net.ranges.map((r) => ({ ...r, from: refusedFrom(r.cidr, now, table) }));
+    const byHost = new Map();
+    let n = 0;
+    for (const read of reads) {
+      const at = new Date(read.timestamp).getTime();
+      // `!(at < from)`, so a read with an unreadable time is counted, not dropped.
+      if (!inRanges(read.ip, ranges.filter((r) => !(at < r.from)))) continue;
+      n += 1;
+      const host = read.host ?? '?';
+      byHost.set(host, (byHost.get(host) || 0) + 1);
+    }
+    if (n) out.push({ label: net.label, n, hosts: [...byHost].map(([host, count]) => ({ host, n: count })).sort((a, b) => b.n - a.n) });
+  }
+  return out;
 }
 
 /** The /16 an address sits in, as a display string ("116.204.x.x"). */
@@ -556,12 +760,11 @@ async function run() {
     });
   }
 
-  // One pass over every /24 that read anything, reused by the /24 check, the
-  // /16 check and the blocked-network leak check below. Grouping is done once
-  // because the fleet is only visible when you can look at the SAME numbers at
-  // more than one scale — the 2026-08-06 fleet was invisible per-/24 and
-  // obvious per-/16, and a second aggregation would have made that comparison
-  // expensive enough to skip.
+  // One pass over every /24 that read anything, reused by the /24 check and the
+  // /16 check below. Grouping is done once because the fleet is only visible
+  // when you can look at the SAME numbers at more than one scale — the
+  // 2026-08-06 fleet was invisible per-/24 and obvious per-/16, and a second
+  // aggregation would have made that comparison expensive enough to skip.
   const perNet = await ev.aggregate([
     { $match: { ...classified, traffic_class: 'human' } },
     { $group: { _id: '$ip', n: { $sum: 1 }, books: { $addToSet: '$book_id' }, hosts: { $addToSet: '$host' } } },
@@ -868,27 +1071,20 @@ async function run() {
   // ── 3. Edge/app disagreement ──────────────────────────────────────────────
   // Matched in JS against CIDR ranges rather than in Mongo: the blocked set is
   // now 74 prefixes across five operators, and a regex over dotted-quad text
-  // cannot express a /17. `allNets` is every /24 seen in the window, from one
-  // grouping — cheaper than 74 collection scans and, more importantly, it
-  // cannot silently disagree with what the checks above measured.
-  const allNets = await ev.aggregate([
-    { $match: base },
-    { $group: { _id: { ip: '$ip', host: '$host' }, n: { $sum: 1 } } },
-  ], { allowDiskUse: true }).toArray();
+  // cannot express a /17. One grouping finds the addresses, then only the
+  // refused ones are read event by event, because a refusal has a start time.
+  const seenIps = await ev.aggregate([{ $match: base }, { $group: { _id: '$ip' } }], { allowDiskUse: true }).toArray();
+  const refusedIps = seenIps.map((r) => r._id).filter(isSupposedlyBlocked);
+  const refusedReads = refusedIps.length
+    ? await ev.find({ ...base, ip: { $in: refusedIps } }, { projection: { _id: 0, ip: 1, host: 1, timestamp: 1 } }).toArray()
+    : [];
 
-  for (const net of BLOCKED_RANGES) {
-    const hits = allNets.filter((r) => inRanges(r._id.ip, net.ranges));
-    const n = hits.reduce((s, r) => s + r.n, 0);
-    const byHost = new Map();
-    for (const h of hits) byHost.set(h._id.host ?? '?', (byHost.get(h._id.host ?? '?') || 0) + h.n);
-    const leaked = [...byHost.entries()].map(([host, count]) => ({ _id: host, n: count })).sort((a, b) => b.n - a.n);
-    if (n > 0) {
-      alerts.push({
-        level: 'critical',
-        check: 'blocked_network_still_reaching_app',
-        message: `${net.label} is supposed to be refused, but produced ${n.toLocaleString()} read events in ${HOURS}h via ${leaked.map(r => `${r._id ?? '?'}=${r.n}`).join(' ')}. Either the app-layer block regressed (src/lib/blocked-networks.ts + the check at the top of src/proxy.ts), or traffic is arriving on a host that bypasses it. NOTE: a Cloudflare rule can read as "enabled" and never fire — a terminating action above it (managed_challenge) stops evaluation. Verify placement, don't trust the dashboard.`,
-      });
-    }
+  for (const leak of blockedNetworkLeaks(refusedReads)) {
+    alerts.push({
+      level: 'critical',
+      check: 'blocked_network_still_reaching_app',
+      message: `${leak.label} is supposed to be refused, but produced ${leak.n.toLocaleString()} read events in ${HOURS}h via ${leak.hosts.map((h) => `${h.host}=${h.n}`).join(' ')}. Either the app-layer block regressed (src/lib/blocked-networks.ts + the check at the top of src/proxy.ts), or traffic is arriving on a host that bypasses it. If a prefix was added in the last day, check that REFUSED_SINCE in this script carries the time its release went live: without it, reads from before the block are counted too. NOTE: a Cloudflare rule can read as "enabled" and never fire — a terminating action above it (managed_challenge) stops evaluation. Verify placement, don't trust the dashboard.`,
+    });
   }
 
   // ── 1e. Desktop surge — the audience that is not one (#8353) ─────────────
@@ -934,7 +1130,7 @@ async function run() {
       { $project: { _id: 0, user_id: '$_id', reader_pages: 1, text_pages: 1, capped_calls: 1, addresses: { $size: '$addresses' }, agents: { $slice: ['$agents', 3] } } },
     ], { allowDiskUse: true, maxTimeMS: 120000 }).toArray(),
     usage.aggregate([
-      { $match: { ts: { $gte: usageSince }, identity_kind: 'session', user_id: { $ne: null }, pages_served: { $gt: 0 }, route: { $ne: 'image' } } },
+      { $match: { ts: { $gte: usageSince }, identity_kind: 'session', user_id: { $ne: null }, pages_served: { $gt: 0 }, route: { $ne: 'image' }, reservation: { $ne: true } } },
       { $group: { _id: { ip: '$ip_hash', u: '$user_id' }, pages: { $sum: '$pages_served' } } },
       { $group: { _id: '$_id.ip', accounts: { $push: { user_id: '$_id.u', pages: '$pages' } } } },
       { $match: { [`accounts.${SHARED_ADDRESS_MIN_ACCOUNTS - 1}`]: { $exists: true } } },
@@ -962,6 +1158,94 @@ async function run() {
       level: 'warning',
       check: 'accounts_sharing_an_address',
       message: `${acct.shared.length} address(es) had ${SHARED_ADDRESS_MIN_ACCOUNTS}+ signed-in accounts each reading ${SHARED_ADDRESS_MIN_PAGES}+ pages in ${HOURS}h: the shape of free accounts farmed to multiply the cap, or a library or classroom behind one address. ${acct.shared.slice(0, 5).map((x) => `${x.ip_hash}: ${x.accounts.length} accounts (${x.accounts.map((u) => u.pages).sort((a, b) => b - a).slice(0, 5).join('/')} pages)`).join(' | ')}`,
+    });
+  }
+
+  // ── Per-account downloads (download_events; see downloadFindings) ────────
+  const dlNow = Date.now();
+  const dlAccounts = await downloadAccountRows(db, dlNow)
+    .catch((err) => { console.error(`[traffic-anomaly] download check failed: ${err.message}`); return []; });
+
+  // Who the download route exempts by design, looked up only for accounts over a bar:
+  //   staff      a platform superadmin (the only role the main site resolves, src/lib/auth.ts)
+  //   member     a paid subscription (with its renewal grace) or a live student seat
+  // A partner's editor is capped on the main site, so is NOT exempt: the line says so.
+  // A book the account bought is exempt too; the line carries the purchase count.
+  const flaggedIds = [...new Set([
+    ...Object.values(downloadFindings(dlAccounts)).flat().map((a) => a.user_id),
+    ...acct.capped.map((a) => a.user_id), ...acct.heavy.map((a) => a.user_id),
+  ])];
+  const { exemptById, noteById, known: exemptKnown } = await accountExemptions(db, flaggedIds, dlNow);
+  const dl = downloadFindings(dlAccounts.map((a) => ({ ...a, exempt: exemptById.get(a.user_id) || null })));
+  const fmtDl = (a) => `user ${String(a.user_id).slice(-8)}: ${a.books_24h} books in 24h, ${a.books_7d} in 7 days, ${a.cap_days} day(s) at the cap${[a.exempt, noteById.get(a.user_id)].filter(Boolean).map((x) => ` (${x})`).join('')}`;
+  const dlHow = 'Downloads: read download_events by user_id, newest first, and what the books are. Reading: api_usage by user_id. Nothing here blocks: whether to hold an account is a decision (#2041).';
+  const unknownNote = exemptKnown ? '' : ' THE STAFF/MEMBER LOOKUP FAILED THIS RUN: an account below may be exempt by design.';
+  if (dl.over.length) {
+    alerts.push({
+      level: 'critical',
+      check: 'download_account_over_cap',
+      message: `${dl.over.length} account(s) downloaded more than ${DOWNLOAD_DAILY_CAP} distinct books in 24h without being platform staff or a member. The daily cap (src/lib/download-cap.ts) allows that only for books the account bought, so unless the line shows purchases, a download door is not capped: find the format in the account's rows and the branch of the download route it took.${unknownNote} ${dlHow} ${dl.over.slice(0, 5).map(fmtDl).join(' | ')}`,
+    });
+  }
+  if (dl.streak.length) {
+    alerts.push({
+      level: 'warning',
+      check: 'download_account_at_cap_daily',
+      message: `${dl.streak.length} account(s) took the full ${DOWNLOAD_DAILY_CAP} books on ${DOWNLOAD_CAP_STREAK_DAYS}+ of the last 7 days. The cap has no memory, so this is ${DOWNLOAD_DAILY_CAP * 365} books a year for one free account. A day counts when 20 books were downloaded on it, re-downloads included: compare with the 7-day total.${unknownNote} ${dlHow} ${dl.streak.slice(0, 5).map(fmtDl).join(' | ')}`,
+    });
+  }
+  if (dl.heavy.length) {
+    alerts.push({
+      level: 'warning',
+      check: 'download_account_heavy',
+      message: `${dl.heavy.length} account(s) downloaded ${DOWNLOAD_HEAVY_BOOKS_7D}+ distinct books in 7 days.${unknownNote} ${dlHow} ${dl.heavy.slice(0, 5).map(fmtDl).join(' | ')}`,
+    });
+  }
+  if (dl.exempt.length) {
+    // Not a push, but stored with the summary: a member or a staff account taking books should not be invisible.
+    alerts.push({
+      level: 'warning',
+      check: 'exempt_account_downloads',
+      message: `${dl.exempt.length} account(s) exempt from the download cap (platform staff, or a member) are over one of the download bars. Expected for our own work; a member or a compromised staff login doing this is not. ${dl.exempt.slice(0, 5).map(fmtDl).join(' | ')}`,
+    });
+  }
+
+  // One line per account for the per-account push below, worst grade first.
+  // Platform staff are exempt from both caps by role and are never pushed. A
+  // member is exempt from the download cap only, so a member's reading still is.
+  // When the exempt lookup failed nothing is pushed per account this run: a
+  // push about our own staff would also use up that account's first alert.
+  const isStaff = (id) => exemptById.get(id) === 'staff';
+  const accountsFound = !exemptKnown ? [] : [
+    ...dl.over.map((a) => ({ user_id: a.user_id, grade: ACCOUNT_GRADE.over, line: `PAST THE DOWNLOAD CAP. ${fmtDl(a)}` })),
+    ...dl.streak.map((a) => ({ user_id: a.user_id, grade: ACCOUNT_GRADE.capped, line: `At the download cap daily. ${fmtDl(a)}` })),
+    ...acct.capped.filter((a) => !isStaff(a.user_id)).map((a) => ({ user_id: a.user_id, grade: ACCOUNT_GRADE.capped, line: `Hit the reader cap. ${fmtAcct(a)}` })),
+    ...dl.heavy.map((a) => ({ user_id: a.user_id, grade: ACCOUNT_GRADE.heavy, line: `Heavy downloads. ${fmtDl(a)}` })),
+    ...acct.heavy.filter((a) => !isStaff(a.user_id)).map((a) => ({ user_id: a.user_id, grade: ACCOUNT_GRADE.heavy, line: `Heavy reading, under the cap (may be one keen reader). ${fmtAcct(a)}` })),
+  ];
+  if (!exemptKnown) console.error('[traffic-anomaly] per-account push skipped this run: staff/member lookup failed');
+  // ── Breadth through the API, per disguise (see apiBreadthFindings) ────────
+  const breadthRows = await usage.aggregate([
+    // Reservation rows (#855) are a call's pages held in flight, not a call: counted, they would double calls per book.
+    { $match: { ts: { $gte: usageSince }, identity_kind: 'anon', pages_served: { $gt: 0 }, route: { $in: API_BREADTH_ROUTES }, reservation: { $ne: true } } },
+    { $group: {
+      _id: { $substrCP: [{ $ifNull: ['$user_agent', ''] }, 0, 200] },
+      books: { $addToSet: '$path' }, calls: { $sum: 1 }, pages: { $sum: '$pages_served' }, addrs: { $addToSet: '$ip_hash' },
+    } },
+    { $project: { _id: 0, ua: '$_id', books: { $size: '$books' }, calls: 1, pages: 1, addrs: { $size: '$addrs' } } },
+    { $match: { books: { $gte: API_BREADTH_MIN_BOOKS } } },
+  ], { allowDiskUse: true, maxTimeMS: 120000 }).toArray()
+    .catch((err) => {
+      // A failed query is not a quiet day: say so, or a timeout reads as "no pool".
+      alerts.push({ level: 'warning', check: 'api_breadth_unread', message: `The API breadth check could not read api_usage (${err.message}); it did not run this hour.` });
+      return [];
+    });
+  const wide = apiBreadthFindings(breadthRows);
+  if (wide.length) {
+    alerts.push({
+      level: 'critical',
+      check: 'api_breadth_pool',
+      message: `${wide.length} user-agent string(s) opened ${API_BREADTH_MIN_BOOKS}+ different books in ${HOURS}h through the API without signing in, at <=${API_BREADTH_MAX_CALLS_PER_BOOK} calls per book. People who arrive from one link read a few books; this is the whole shelf taken one book at a time, spread over many addresses so no per-address limit sees it. Nothing is blocked by this alarm. Check first that it is not a real audience (analytics_pageviews referrers for the same hours). If it is a pool, the lever is the one used on 2026-12-08: a Cloudflare rule on the EXACT string, and never on a string that is the current release of a mainstream browser, which real readers carry (real browsers carry current, complete strings; see scraper-fleets.md), not a network block. Expect it to come back under another string. ${wide.slice(0, 4).map((w) => `"${w.ua.slice(0, 90)}": ${w.books.toLocaleString()} books, ${w.calls.toLocaleString()} calls, ${w.pages.toLocaleString()} pages, ${w.addrs.toLocaleString()} addresses`).join(' | ')}`,
     });
   }
 
@@ -1002,6 +1286,30 @@ async function run() {
     await pushNtfy('Traffic anomaly cleared', `Resolved: ${prevFiring.join(', ')}. No anomalies in the last ${HOURS}h.`, 'low');
   } else if (firing.length) {
     console.log(`[traffic-anomaly] ${firing.length} critical still firing (unchanged) — no push`);
+  }
+
+  // Per-account push (#2041): see accountsToPush. Skipped whole under --no-push,
+  // so a dry run never uses up an account's first alert.
+  if (!NO_PUSH && accountsFound.length) {
+    const seenDoc = await db.collection('system_config').findOne({ _id: 'account_alarm_seen' }).catch(() => null);
+    const fresh = accountsToPush(accountsFound, seenDoc?.seen || {}).slice(0, 8); // the rest go out next hour
+    if (fresh.length) {
+      const worst = Math.max(...fresh.map((f) => f.grade));
+      const sent = await pushNtfy(
+        `${worst === ACCOUNT_GRADE.over ? 'Account past the download cap' : 'Accounts over a reading or download bar'}: ${fresh.length}`,
+        `${fresh.map((f) => `• ${f.line}`).join('\n')}\n\n${dlHow}`.slice(0, 3500),
+        worst >= ACCOUNT_GRADE.capped ? 'high' : 'default',
+      );
+      // Marked seen only once ntfy accepted the push: a refused or failed one is retried next hour.
+      const at = new Date().toISOString();
+      if (sent) await db.collection('system_config').updateOne(
+        { _id: 'account_alarm_seen' },
+        { $set: Object.fromEntries(fresh.map((f) => [`seen.${f.user_id}`, { at, grade: f.grade }])) },
+        { upsert: true },
+      ).catch(() => {});
+    }
+  } else if (accountsFound.length) {
+    console.log(`[traffic-anomaly] accounts found (no push): ${accountsFound.map((f) => f.line).join(' || ')}`);
   }
 
   await db.collection('system_config').updateOne(

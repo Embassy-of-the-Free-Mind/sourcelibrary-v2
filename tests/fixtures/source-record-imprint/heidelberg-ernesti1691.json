@@ -1,0 +1,53 @@
+{
+ "@id": "https://digi.ub.uni-heidelberg.de/diglit/iiif/ernesti1691/manifest",
+ "metadata": [
+  {
+   "label": "Author",
+   "value": [
+    "Ernesti, Johann Heinrich"
+   ]
+  },
+  {
+   "label": "Location",
+   "value": [
+    "[Leipzig]"
+   ]
+  },
+  {
+   "label": "Date",
+   "value": [
+    "1691"
+   ]
+  },
+  {
+   "label": "Published",
+   "value": [
+    "[Leipzig], 1691"
+   ]
+  },
+  {
+   "label": "Identifier (URN)",
+   "value": [
+    "http://nbn-resolving.de/urn:nbn:de:bsz:16-diglit-377522"
+   ]
+  },
+  {
+   "label": "Identifier (DOI)",
+   "value": [
+    "https://doi.org/10.11588/diglit.37752"
+   ]
+  },
+  {
+   "label": "Bibliographic Information",
+   "value": [
+    "http://katalog.ub.uni-heidelberg.de/cgi-bin/search.cgi?query=si:1657071049+-(teil:ezblf)&pos=1"
+   ]
+  },
+  {
+   "label": "Shelfmark",
+   "value": [
+    "Heidelberg, Universitätsbibliothek Heidelberg, UiE 941,3 RES"
+   ]
+  }
+ ]
+}

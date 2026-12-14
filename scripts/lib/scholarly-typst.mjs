@@ -20,7 +20,7 @@
  */
 
 import { execSync } from 'child_process';
-import { writeFileSync, readFileSync, mkdirSync, rmSync } from 'fs';
+import { writeFileSync, readFileSync, mkdirSync, rmSync, existsSync, copyFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { tmpdir } from 'os';
@@ -28,6 +28,9 @@ import crypto from 'crypto';
 import { cleanOcrArtifacts } from './strip-editorial-wrappers.mjs';
 import { repairLeakedMarkup } from './leaked-markup.mjs';
 import { stripMarkupTags } from './strip-markup-tags.mjs';
+import { withMasterFence } from './master-fence.mjs';
+
+const PRINTER_ORNAMENT = join(dirname(fileURLToPath(import.meta.url)), '../../src/assets/ornaments/sl-ornament-1.png');
 
 // ── Text processing ─────────────────────────────────────────────────
 
@@ -941,7 +944,7 @@ export function generateTypstSource(book, pages, options = {}) {
   // it there); absent, the cover falls back to the Source Library mark
   // illustrations: [{ page_number, file, type, width, height }] beside the .typ
   // (see fetchIllustrations); each is set as a figure at its source page
-  const { introduction, methodology, doi, version, frontispieceFile, credits = [], includeOriginal = true, dedication = resolveDedication(book), license = DEFAULT_EDITION_LICENSE, illustrations = [], ornaments = [] } = options;
+  const { introduction, methodology, doi, version, frontispieceFile, credits = [], includeOriginal = true, dedication = resolveDedication(book), license = DEFAULT_EDITION_LICENSE, illustrations = [], ornaments = [], printerOrnamentFile } = options;
   const lic = editionLicense(license);
   const bookTitle = book.display_title || book.title;
   const bookSlug = book.slug || book.id;
@@ -1164,7 +1167,9 @@ ${TYPST_PREAMBLE}
   #set par(first-line-indent: 0pt, justify: false, leading: 0.55em, spacing: 1.1em)
   #set text(size: 8.8pt, number-type: "lining")
   #v(1fr)
-  _${escapeTypst(bookTitle)}_ \\
+  ${printerOrnamentFile ? `#align(center, image(${typstString(printerOrnamentFile)}, width: 70mm))
+  #v(5mm)
+  ` : ''}  _${escapeTypst(bookTitle)}_ \\
   An English translation of ${escapeTypst(author)}, _${escapeTypst(book.title)}_${imprintLine ? ` (${escapeTypst(imprintLine)})` : ''}.
 
   ${holder || provider ? `Translated from the copy ${holder ? `held by ${escapeTypst(holder)}` : ''}${provider && provider !== holder ? `${holder ? ', ' : ''}digitized by ${escapeTypst(provider)}` : ''}${sourceUrl ? `: #link(${typstString(sourceUrl)})[${escapeTypst(urlDisplay(sourceUrl))}]` : ''}.` : ''}
@@ -1782,7 +1787,7 @@ export async function fetchFrontispiece(book) {
   const url = book.image_display || book.thumbnail;
   if (!url || !/^https:\/\//.test(url) || !url.includes(String(book.id))) return null;
   try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(30000), headers: { 'User-Agent': 'SourceLibrary-scholarly-pdf/1.0 (+https://sourcelibrary.org)' } });
+    const res = await fetch(url, withMasterFence(url, { signal: AbortSignal.timeout(30000), headers: { 'User-Agent': 'SourceLibrary-scholarly-pdf/1.0 (+https://sourcelibrary.org)' } }));
     if (!res.ok) return null;
     const raw = Buffer.from(await res.arrayBuffer());
     const { default: sharp } = await import('sharp');
@@ -2050,7 +2055,7 @@ export async function fetchIllustrations(db, book, { concurrency = 6, captions =
     if (!scans.has(url)) {
       // Full page scans run to several MB and arrive six at a time: the
       // timeout covers the body too, and 30s dropped a fifth of the plates
-      scans.set(url, fetch(url, { signal: AbortSignal.timeout(120000), headers: { 'User-Agent': 'SourceLibrary-scholarly-pdf/1.0 (+https://sourcelibrary.org)' } })
+      scans.set(url, fetch(url, withMasterFence(url, { signal: AbortSignal.timeout(120000), headers: { 'User-Agent': 'SourceLibrary-scholarly-pdf/1.0 (+https://sourcelibrary.org)' } }))
         .then(res => (res.ok ? res.arrayBuffer() : null)).then(b => (b ? Buffer.from(b) : null)));
     }
     return scans.get(url);
@@ -2107,7 +2112,7 @@ export async function fetchOrnaments(book, cache) {
     const verified = (p.ornaments || []).filter(o => o.verified);
     if (!verified.length || !p.scan_url?.includes(String(book.id))) continue;
     try {
-      const res = await fetch(p.scan_url, { signal: AbortSignal.timeout(120000) });
+      const res = await fetch(p.scan_url, withMasterFence(p.scan_url, { signal: AbortSignal.timeout(120000) }));
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const raw = Buffer.from(await res.arrayBuffer());
       const { width: W, height: H } = await sharp(raw).metadata();
@@ -2151,6 +2156,12 @@ export async function generateScholarlyPdf(book, pages, options = {}) {
     const ext = frontispiece[0] === 0x89 ? 'png' : 'jpg';
     writeFileSync(join(tmpDir, `frontispiece.${ext}`), frontispiece);
     rest.frontispieceFile = `frontispiece.${ext}`;
+  }
+  // The printer's ornament, its ink carrying the mark that says the file is ours (#2235). A missing asset
+  // leaves the imprint page as it was; this never touches a deposit, only what a build writes.
+  if (existsSync(PRINTER_ORNAMENT)) {
+    copyFileSync(PRINTER_ORNAMENT, join(tmpDir, 'printer-ornament.png'));
+    rest.printerOrnamentFile = 'printer-ornament.png';
   }
   rest.ornaments = (options.ornaments || []).map((o, i) => {
     const file = `ornament-${i + 1}.jpg`;

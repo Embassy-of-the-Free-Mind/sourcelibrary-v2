@@ -40,6 +40,10 @@ describe('priority-score', () => {
     expect(shelvesOf({ author: 'Fludd' })).toEqual([]);
     expect(shelvesOf({ author: 'Ficinus, Marsilius' })).toEqual(['florentine-neoplatonism']);
     expect(shelvesOf({ categories: ['Hermetica'] })).toEqual(['hermeticism']);
+    // book_ids: a named scan with no reader-facing tag (#2049); matches on id or _id, and only that scan
+    expect(shelvesOf({ id: '6adea559850d435075860207' })).toEqual(['invention-map']);
+    expect(shelvesOf({ _id: '6adea559850d435075860207' })).toEqual(['invention-map']);
+    expect(shelvesOf({ id: '6adea559850d435075860208' })).toEqual([]);
   });
   it('a shelf boosts one scan per work, and none once the work is readable (Derek 2026-12-04, "avoid dupes")', () => {
     const unread = { whole: 300, translatable: 300, unread: 300, owed: 300, english: false };

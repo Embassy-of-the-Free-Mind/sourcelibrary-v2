@@ -1,0 +1,31 @@
+{
+ "@id": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.166/manifest.json",
+ "metadata": [
+  {
+   "label": "Shelfmark",
+   "value": "Vat.ebr.166"
+  },
+  {
+   "label": "Author",
+   "value": [
+    "Nissim ben Reuven Gerondi, c. 1310-c. 1375"
+   ]
+  },
+  {
+   "label": "Title",
+   "value": [
+    "פירוש על הלכות הרי\"ף להר\"ן"
+   ]
+  },
+  {
+   "label": "Date",
+   "value": [
+    "1487"
+   ]
+  },
+  {
+   "label": "Contributor",
+   "value": "<a href='http://bav.bodleian.ox.ac.uk/' target='_blank'>Polonsky Foundation Digitization Project</a>"
+  }
+ ]
+}

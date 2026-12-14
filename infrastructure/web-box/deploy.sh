@@ -28,12 +28,20 @@ REPO="${SL_WEB_REPO:-https://github.com/Embassy-of-the-Free-Mind/sourcelibrary-v
 # SL_WEB_ROOT is for the tests (tests/unit/web-box-rollback.test.ts); a box never sets it.
 ROOT="${SL_WEB_ROOT:-/srv/sl-web}"
 PORTS="${SL_WEB_PORTS:-3101 3102 3103 3104}"
+# The app box (infrastructure/app-box, #1987) runs this same script with its own user, units, env file and build
+# guard. A reader box sets none of these, so the defaults below are the reader box's.
+WEB_USER="${SL_WEB_USER:-slweb}"
+UNIT="${SL_WEB_UNIT:-sl-web}"
+ENV_FILE="${SL_WEB_ENV_FILE:-/etc/sl-web/env}"
+# The reader box's env file preloads the guard in NODE_OPTIONS already. The app box's does not (it writes), so its
+# build names the guard here and the build still opens no data socket (GUARD_MODE=build below).
+BUILD_GUARD="${SL_WEB_BUILD_GUARD:-}"
 LOG="$ROOT/log/deploy.log"
 # While this file exists the timer's run does nothing: a rolled-back box must not be put
 # straight back on the release it was rolled back from (#903).
 HOLD="$ROOT/HOLD"
 log() { echo "$(date -u +%FT%TZ) $*" | tee -a "$LOG"; }
-as_web() { runuser -u slweb -- "$@"; }
+as_web() { runuser -u "$WEB_USER" -- "$@"; }
 live_sha() { [ -L "$ROOT/current" ] && basename "$(readlink -f "$ROOT/current")" || echo none; }
 # Built releases, newest build first.
 built() { ls -1t "$ROOT"/releases/*/.built 2>/dev/null | while read -r f; do basename "$(dirname "$f")"; done; }
@@ -60,11 +68,11 @@ switch_to() {
   # Every step is checked by hand: `set -e` does not apply inside a function called as `f || …`,
   # and a failed copy must stop here, before any process is restarted.
   # Cumulative static folder for /_box/_next/static (see header).
-  install -d -o slweb -g slweb "$ROOT/static/_next/static" || { log "could not make the static folder; nothing switched"; return 1; }
+  install -d -o "$WEB_USER" -g "$WEB_USER" "$ROOT/static/_next/static" || { log "could not make the static folder; nothing switched"; return 1; }
   as_web cp -a --update=none "$rel/.next/static/." "$ROOT/static/_next/static/" || { log "could not copy the static files of $1; nothing switched"; return 1; }
   { ln -sfn "$rel" "$ROOT/current.new" && mv -Tf "$ROOT/current.new" "$ROOT/current"; } || { log "could not point current at $1"; return 1; }
   for p in $PORTS; do
-    systemctl restart "sl-web@$p"
+    systemctl restart "$UNIT@$p"
     ok=0
     for _ in $(seq 1 60); do
       # A public file: proves the process serves without spending an Atlas read.
@@ -126,14 +134,15 @@ if [ ! -f "$REL/.built" ]; then
   # PATH and HOME stay the deploy's own (runuser lives in /usr/sbin).
   while IFS= read -r kv; do
     case "$kv" in ''|PATH=*|HOME=*) ;; *) export "$kv" ;; esac
-  done < /etc/sl-web/env
+  done < "$ENV_FILE"
+  [ -n "$BUILD_GUARD" ] && export NODE_OPTIONS="--require $BUILD_GUARD ${NODE_OPTIONS:-}"
   export GUARD_MODE=build GUARD_LOG="$ROOT/log/guard-build.jsonl" GUARD_APP_DIR="$REL"
   t0=$(date +%s)
   # Compile only, no prerender (`--experimental-build-mode=compile`): every route then
   # renders on demand. A full `next build` prerenders ~1,050 pages against production data;
   # with data sockets refused, 23+ of them throw and the build fails (measured 2026-11-07).
   # The prebuild step is `npm run build`'s: it generates src/lib/vendor/lamejs-bundle.js.
-  runuser -u slweb --preserve-environment -- sh -c \
+  runuser -u "$WEB_USER" --preserve-environment -- sh -c \
     'node scripts/build-lamejs-bundle.js && ./node_modules/.bin/next build --experimental-build-mode=compile' >>"$LOG" 2>&1 \
     || { log "BUILD FAILED for $SHA; live release unchanged"; exit 1; }
   log "built $SHA in $(( $(date +%s) - t0 ))s"

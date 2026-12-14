@@ -4,6 +4,7 @@ import AccountClient from './AccountClient';
 import { getDb } from '@/lib/mongodb';
 import { toUserId } from '@/lib/user-id';
 import { wantsDigest } from '@/lib/email-prefs';
+import { passkeyAllowedForEmail } from '@/lib/passkey-flag';
 
 export const metadata = {
   title: 'Account | Source Library',
@@ -32,8 +33,12 @@ export default async function AccountPage() {
     }
   }
 
+  // Passkeys (#1763): the prop is left out entirely with PASSKEY_MODE off.
+  const passkeyProps = passkeyAllowedForEmail(session.user.email) ? { passkeys: true } : {};
+
   return (
     <AccountClient
+      {...passkeyProps}
       emailDigest={emailDigest}
       user={{
         name: session.user.name || null,

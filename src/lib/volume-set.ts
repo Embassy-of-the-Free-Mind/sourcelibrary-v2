@@ -241,3 +241,58 @@ export function volumeTail(book: { title?: string | null; display_title?: string
   }
   return '';
 }
+
+/** A run of volume numbers inside 1..highest that the library does not hold. */
+export type VolumeGap = [from: number, to: number];
+
+export interface WorkVolumeSet<T> {
+  /** The held volumes, in volume order. */
+  volumes: Array<{ volume: number; book: T }>;
+  /** Highest volume number held. */
+  highest: number;
+  /** Runs of numbers in 1..highest with no held volume. Numbers above
+   *  `highest` are unknown, not missing: we never claim how many exist. */
+  gaps: VolumeGap[];
+  /** Ids of the books in the set; everything else in the work is another edition. */
+  memberIds: Set<string>;
+}
+
+/**
+ * The multi-volume set inside a whole WORK, for the work page (#2026).
+ *
+ * Same decision as the book page's strip, not a second one: each edition with a
+ * volume number is tried as the "current" book through buildVolumeSet(), so a
+ * volume belongs to the set here exactly when the strip on that volume's own page
+ * would list it. The largest set wins; books outside it are other editions.
+ * Returns null when no edition yields a set (and when a duplicated volume number
+ * makes the strip refuse — the page then keeps its editions list).
+ *
+ * `editions` must already be reader-safe (visible, pages_count > 0, no duplicate_of).
+ */
+export function buildWorkVolumeSet<T extends VolumeCandidate>(editions: T[]): WorkVolumeSet<T> | null {
+  let best: VolumeSet<T> | null = null;
+  const covered = new Set<T>();
+  for (const seed of editions) {
+    // A book already placed in a set would only rebuild the same set.
+    if (covered.has(seed)) continue;
+    const set = buildVolumeSet(seed, editions.filter((e) => e !== seed));
+    if (!set) continue;
+    for (const v of set.volumes) covered.add(v.book);
+    if (!best || set.volumes.length > best.volumes.length) best = set;
+  }
+  if (!best) return null;
+
+  const gaps: VolumeGap[] = [];
+  let expect = 1;
+  for (const v of best.volumes) {
+    if (v.volume > expect) gaps.push([expect, v.volume - 1]);
+    expect = v.volume + 1;
+  }
+  const memberIds = new Set(best.volumes.map((v) => v.book.id).filter((x): x is string => !!x));
+  return {
+    volumes: best.volumes.map(({ volume, book }) => ({ volume, book })),
+    highest: best.highest,
+    gaps,
+    memberIds,
+  };
+}

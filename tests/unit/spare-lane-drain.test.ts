@@ -36,6 +36,7 @@ m.DRY = True
 m.this_box_account = lambda: "a@x"
 m.account_limits = lambda: ("a@x", limits)
 m.lane_jobs = lambda: []
+m.last_hour_tick = lambda state: None  # v3 #1950: else it reads the real logins and poll, and may schedule a runner
 m.box_ready = lambda: "yes"  # the lane asks claude-job.sh where, which a CI runner or a laptop does not have
 m.pick_from_needs = lambda tried, area: ({"number": 1, "title": "an issue"}, "needs")
 m.pick_issue = lambda tried: {"number": 1, "title": "an issue"}
@@ -152,6 +153,7 @@ os.environ.pop("JOB_IGNORE_LIMIT", None)
 m.this_box_account = lambda: "a@x"
 m.account_limits = lambda: ("a@x", limits)
 m.lane_jobs = lambda: []
+m.last_hour_tick = lambda state: None  # v3 #1950: else it reads the real logins and poll, and may schedule a runner
 m.pick_from_needs = lambda tried, area: ({"number": 1, "title": "an issue"}, "needs")
 calls, seen = [], {}
 def sh(*cmd, timeout=60):
@@ -199,5 +201,50 @@ describe('the spare lane asks claude-job.sh where before it starts a job', () =>
     expect(r.limitOff).toBe(true);
     expect(verbs(r.calls)[0]).toBe('where');
     expect(verbs(r.calls).some((v) => v.startsWith('start spare-pf-'))).toBe(true);
+  });
+});
+
+/** The last-hour branch (v3 #1950): what last_hour_due() decides for logins whose resets are minutes_left away. */
+function lastHour(logins: Array<[string, string, number, number]>, done: string[] = []): Array<Record<string, unknown>> {
+  const code = `
+import importlib.util, json, datetime as dt
+spec = importlib.util.spec_from_file_location("spare_lane", "scripts/workers/spare-lane.py")
+m = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m)
+rows = json.loads(${JSON.stringify(JSON.stringify(logins))})
+poll = {"accounts": [{"email": e, "ok": True, "limits": [{"key": "weekly_all:all", "percent": pct, "resets_at": (m.NOW + dt.timedelta(minutes=mins)).isoformat()}]} for d, e, pct, mins in rows]}
+logins = [(d, e) for d, e, pct, mins in rows]
+done = {}
+for d, e, pct, mins in rows:
+    for k in ${JSON.stringify(done)}:
+        if k == e:
+            done[f"{e}|{m.NOW + dt.timedelta(minutes=mins) + dt.timedelta(minutes=30):%Y-%m-%dT%H}"] = {}
+print(json.dumps(m.last_hour_due(logins, poll, done)))
+`;
+  const r = spawnSync('python3', ['-c', code], { encoding: 'utf8' });
+  expect(r.stderr).toBe('');
+  return JSON.parse(r.stdout.trim().split('\n').pop()!);
+}
+
+describe('the last hour (v3 #1950)', () => {
+  it('schedules a runner at reset - 1 h for every login whose reset is 90 minutes away or less, not only the box\'s own', () => {
+    const r = lastHour([['/root/.claude', 'a@x', 60, 80], ['/root/.claude-teamacct', 't@x', 9, 45], ['/root/.claude-derek', 'd@x', 30, 600]]);
+    expect(r.map((x) => x.act)).toEqual(['schedule', 'schedule', 'wait']);
+    expect(r[0].delay_s).toBeGreaterThan(19 * 60);
+    expect(r[0].delay_s).toBeLessThanOrEqual(20 * 60);
+    expect(r[1].delay_s).toBe(0);  // already inside the last hour: start now
+    expect(String(r[1].dir)).toBe('/root/.claude-teamacct');
+  });
+  it('schedules once per account-week', () => {
+    expect(lastHour([['/root/.claude', 'a@x', 60, 40]], ['a@x'])[0].act).toBe('done');
+  });
+  it('skips a login at 99% of its week: nothing left to spend', () => {
+    expect(lastHour([['/root/.claude', 'a@x', 99, 40]])[0].act).toBe('skip');
+  });
+  it('does nothing for a reset already past', () => {
+    expect(lastHour([['/root/.claude', 'a@x', 50, -5]])[0].act).toBe('wait');
+  });
+  it('still starts no job SESSION in the final hour: that hour is the runner\'s', () => {
+    expect(decide(91, 0.5)).toBe('idle');
   });
 });

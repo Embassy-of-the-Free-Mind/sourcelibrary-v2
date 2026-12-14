@@ -1,0 +1,287 @@
+{
+ "note": "v3#1958: per arm@language, Opus judge (single-output, thinking on), every judged item; misleads and wrong_text are defect COUNTS per 1,000 words (denominator: the median word count of the page's outputs, as score.mjs). Built from key.json, packet.json.gz, verdicts-opus.jsonl.",
+ "study_cells": {
+  "flash-lite@Chinese": {
+   "n": 14,
+   "misleads_per_1k": 8.96,
+   "wrong_text_per_1k": 7.04,
+   "fidelity_mean": 2.64
+  },
+  "flash-lite@French": {
+   "n": 25,
+   "misleads_per_1k": 2.42,
+   "wrong_text_per_1k": 0.54,
+   "fidelity_mean": 4.08
+  },
+  "flash-lite@German": {
+   "n": 29,
+   "misleads_per_1k": 3.32,
+   "wrong_text_per_1k": 0.74,
+   "fidelity_mean": 3.9
+  },
+  "flash-lite@Greek": {
+   "n": 5,
+   "misleads_per_1k": 6.21,
+   "wrong_text_per_1k": 5.08,
+   "fidelity_mean": 3.2
+  },
+  "flash-lite@Italian": {
+   "n": 13,
+   "misleads_per_1k": 3.06,
+   "wrong_text_per_1k": 1.31,
+   "fidelity_mean": 3.69
+  },
+  "flash-lite@Latin": {
+   "n": 33,
+   "misleads_per_1k": 3.69,
+   "wrong_text_per_1k": 1.25,
+   "fidelity_mean": 3.64
+  },
+  "flash-lite@Pali": {
+   "n": 10,
+   "misleads_per_1k": 4.84,
+   "wrong_text_per_1k": 2.01,
+   "fidelity_mean": 3.1
+  },
+  "flash-lite@Spanish": {
+   "n": 5,
+   "misleads_per_1k": 2.01,
+   "wrong_text_per_1k": 2.52,
+   "fidelity_mean": 3.6
+  },
+  "flash-lite@pooled": {
+   "n": 134,
+   "misleads_per_1k": 4.14,
+   "wrong_text_per_1k": 1.99,
+   "fidelity_mean": 3.62
+  },
+  "haiku@Chinese": {
+   "n": 16,
+   "misleads_per_1k": 10.12,
+   "wrong_text_per_1k": 6.94,
+   "fidelity_mean": 2.69
+  },
+  "haiku@French": {
+   "n": 26,
+   "misleads_per_1k": 3.35,
+   "wrong_text_per_1k": 1.42,
+   "fidelity_mean": 3.81
+  },
+  "haiku@German": {
+   "n": 35,
+   "misleads_per_1k": 5.59,
+   "wrong_text_per_1k": 1.34,
+   "fidelity_mean": 3.51
+  },
+  "haiku@Greek": {
+   "n": 5,
+   "misleads_per_1k": 9.03,
+   "wrong_text_per_1k": 3.95,
+   "fidelity_mean": 3
+  },
+  "haiku@Italian": {
+   "n": 14,
+   "misleads_per_1k": 6.08,
+   "wrong_text_per_1k": 0.81,
+   "fidelity_mean": 3.29
+  },
+  "haiku@Latin": {
+   "n": 36,
+   "misleads_per_1k": 5.55,
+   "wrong_text_per_1k": 1.79,
+   "fidelity_mean": 3.33
+  },
+  "haiku@Pali": {
+   "n": 10,
+   "misleads_per_1k": 5.04,
+   "wrong_text_per_1k": 2.01,
+   "fidelity_mean": 3.1
+  },
+  "haiku@Spanish": {
+   "n": 5,
+   "misleads_per_1k": 6.54,
+   "wrong_text_per_1k": 3.02,
+   "fidelity_mean": 3.6
+  },
+  "haiku@pooled": {
+   "n": 147,
+   "misleads_per_1k": 5.96,
+   "wrong_text_per_1k": 2.3,
+   "fidelity_mean": 3.37
+  },
+  "hydrogen-low@French": {
+   "n": 10,
+   "misleads_per_1k": 1.32,
+   "wrong_text_per_1k": 0.33,
+   "fidelity_mean": 4.6
+  },
+  "hydrogen-low@German": {
+   "n": 14,
+   "misleads_per_1k": 2.86,
+   "wrong_text_per_1k": 0.0,
+   "fidelity_mean": 4.14
+  },
+  "hydrogen-low@Greek": {
+   "n": 5,
+   "misleads_per_1k": 3.39,
+   "wrong_text_per_1k": 3.95,
+   "fidelity_mean": 3.4
+  },
+  "hydrogen-low@Italian": {
+   "n": 10,
+   "misleads_per_1k": 2.04,
+   "wrong_text_per_1k": 0.0,
+   "fidelity_mean": 4.2
+  },
+  "hydrogen-low@Latin": {
+   "n": 15,
+   "misleads_per_1k": 2.02,
+   "wrong_text_per_1k": 1.25,
+   "fidelity_mean": 4.2
+  },
+  "hydrogen-low@Pali": {
+   "n": 10,
+   "misleads_per_1k": 0.6,
+   "wrong_text_per_1k": 1.41,
+   "fidelity_mean": 3.6
+  },
+  "hydrogen-low@Spanish": {
+   "n": 5,
+   "misleads_per_1k": 4.03,
+   "wrong_text_per_1k": 1.01,
+   "fidelity_mean": 4.4
+  },
+  "hydrogen-low@pooled": {
+   "n": 69,
+   "misleads_per_1k": 2.06,
+   "wrong_text_per_1k": 0.94,
+   "fidelity_mean": 4.12
+  },
+  "incumbent@Chinese": {
+   "n": 10,
+   "misleads_per_1k": 7.13,
+   "wrong_text_per_1k": 2.95,
+   "fidelity_mean": 3.3
+  },
+  "incumbent@French": {
+   "n": 10,
+   "misleads_per_1k": 3.54,
+   "wrong_text_per_1k": 0.0,
+   "fidelity_mean": 4.2
+  },
+  "incumbent@German": {
+   "n": 10,
+   "misleads_per_1k": 1.66,
+   "wrong_text_per_1k": 0.48,
+   "fidelity_mean": 4.1
+  },
+  "incumbent@Latin": {
+   "n": 10,
+   "misleads_per_1k": 3.16,
+   "wrong_text_per_1k": 0.23,
+   "fidelity_mean": 3.7
+  },
+  "incumbent@pooled": {
+   "n": 40,
+   "misleads_per_1k": 3.86,
+   "wrong_text_per_1k": 0.97,
+   "fidelity_mean": 3.83
+  },
+  "opus@French": {
+   "n": 10,
+   "misleads_per_1k": 0.0,
+   "wrong_text_per_1k": 0.0,
+   "fidelity_mean": 4.4
+  },
+  "opus@German": {
+   "n": 14,
+   "misleads_per_1k": 1.32,
+   "wrong_text_per_1k": 0.44,
+   "fidelity_mean": 4.5
+  },
+  "opus@Greek": {
+   "n": 5,
+   "misleads_per_1k": 3.95,
+   "wrong_text_per_1k": 3.39,
+   "fidelity_mean": 3.8
+  },
+  "opus@Italian": {
+   "n": 10,
+   "misleads_per_1k": 1.53,
+   "wrong_text_per_1k": 0.0,
+   "fidelity_mean": 4.4
+  },
+  "opus@Latin": {
+   "n": 15,
+   "misleads_per_1k": 1.4,
+   "wrong_text_per_1k": 1.4,
+   "fidelity_mean": 4.2
+  },
+  "opus@Pali": {
+   "n": 10,
+   "misleads_per_1k": 1.21,
+   "wrong_text_per_1k": 1.81,
+   "fidelity_mean": 3.7
+  },
+  "opus@Spanish": {
+   "n": 5,
+   "misleads_per_1k": 1.51,
+   "wrong_text_per_1k": 0.5,
+   "fidelity_mean": 4.2
+  },
+  "opus@pooled": {
+   "n": 69,
+   "misleads_per_1k": 1.39,
+   "wrong_text_per_1k": 1.01,
+   "fidelity_mean": 4.22
+  },
+  "sonnet@French": {
+   "n": 10,
+   "misleads_per_1k": 2.3,
+   "wrong_text_per_1k": 0.33,
+   "fidelity_mean": 4.4
+  },
+  "sonnet@German": {
+   "n": 14,
+   "misleads_per_1k": 3.95,
+   "wrong_text_per_1k": 1.1,
+   "fidelity_mean": 4.07
+  },
+  "sonnet@Greek": {
+   "n": 5,
+   "misleads_per_1k": 5.08,
+   "wrong_text_per_1k": 4.52,
+   "fidelity_mean": 3.2
+  },
+  "sonnet@Italian": {
+   "n": 9,
+   "misleads_per_1k": 3.48,
+   "wrong_text_per_1k": 0.0,
+   "fidelity_mean": 4
+  },
+  "sonnet@Latin": {
+   "n": 15,
+   "misleads_per_1k": 3.74,
+   "wrong_text_per_1k": 2.65,
+   "fidelity_mean": 3.67
+  },
+  "sonnet@Pali": {
+   "n": 10,
+   "misleads_per_1k": 2.62,
+   "wrong_text_per_1k": 1.21,
+   "fidelity_mean": 3.4
+  },
+  "sonnet@Spanish": {
+   "n": 5,
+   "misleads_per_1k": 4.53,
+   "wrong_text_per_1k": 0.0,
+   "fidelity_mean": 4
+  },
+  "sonnet@pooled": {
+   "n": 68,
+   "misleads_per_1k": 3.51,
+   "wrong_text_per_1k": 1.4,
+   "fidelity_mean": 3.85
+  }
+ }
+}

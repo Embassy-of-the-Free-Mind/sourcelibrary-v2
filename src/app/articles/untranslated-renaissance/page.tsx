@@ -349,7 +349,7 @@ export default function UntranslatedRenaissancePage() {
           </p>
 
           <p className="text-secondary leading-relaxed mb-4 font-body">
-            <strong className="text-stone-800">If you read Latin, German, French, Italian, Dutch, or Spanish:</strong> Our AI translations are first drafts. They are checkable: the original text is always on the same page. If you spot an error, you can improve a text that may never have been in English before.
+            <strong className="text-stone-800">If you read Latin, German, French, Italian, Dutch, or Spanish:</strong> Our translations are checkable: the original text is always on the same page. If you spot an error, you can improve a text that may never have been in English before.
           </p>
 
           <p className="text-secondary leading-relaxed font-body">

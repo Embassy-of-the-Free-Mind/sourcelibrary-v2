@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-03",
+  "kind": "fixed",
+  "topic": "reading",
+  "highlight": false,
+  "title": "Citations give a USTC number only when it fits",
+  "text": "Citations and book pages now print a Universal Short Title Catalogue number only where we have checked that it describes the edition we hold. In a sample, about a third of the other numbers pointed to another printing or another work.",
+  "pr": 1697
+}

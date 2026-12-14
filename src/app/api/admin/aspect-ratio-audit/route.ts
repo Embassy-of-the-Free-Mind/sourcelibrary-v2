@@ -16,7 +16,7 @@ export const maxDuration = 300;
  *   - limit: Max books to check (default 50)
  *   - uncheckedOnly: Only books without split_check (default true)
  *   - threshold: Aspect ratio threshold for spread detection (default 1.3)
- *   - update: Update book records with results (default false)
+ *   - update: Update book records with results (default false; POST only)
  *
  * Returns books sorted by aspect ratio descending (spreads first).
  */
@@ -38,7 +38,10 @@ interface AuditResult {
   error?: string;
 }
 
-export const GET = withAdminAuth(async (request, session) => {
+// A GET never writes here: a signed-in admin's browser sends a GET for any
+// link or image it is given, so a write behind a query flag can be triggered
+// by a page the admin merely opens. The flag is honoured on POST only.
+const handle = (canWrite: boolean) => withAdminAuth(async (request, session) => {
   try {
     const { searchParams } = new URL(request.url);
     const report = searchParams.get('report') === 'true';
@@ -83,7 +86,7 @@ export const GET = withAdminAuth(async (request, session) => {
     const offset = parseInt(searchParams.get('offset') || '0', 10);
     const uncheckedOnly = searchParams.get('uncheckedOnly') !== 'false';
     const threshold = parseFloat(searchParams.get('threshold') || String(DEFAULT_SPREAD_THRESHOLD));
-    const update = searchParams.get('update') === 'true';
+    const update = canWrite && searchParams.get('update') === 'true';
 
     // Find books to audit
     const bookQuery: Record<string, unknown> = {
@@ -330,3 +333,6 @@ export const GET = withAdminAuth(async (request, session) => {
     );
   }
 });
+
+export const GET = handle(false);
+export const POST = handle(true);

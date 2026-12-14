@@ -9,11 +9,11 @@ export const metadata: Metadata = withArticleMeta('fire-horse', {
   openGraph: {
     title: 'The Year of the Fire Horse',
     description: 'Double yang fire, a 17th-century arsonist, and the original texts behind Chinese astrology, from the sexagenary cycle to the I Ching.',
-    images: [{ url: 'https://images.sourcelibrary.org/archived/6992cac0d4d545ae73feea71/6.jpg', width: 1200, height: 630 }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/6992cac0d4d545ae73feea71/0006.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
-    images: [{ url: 'https://images.sourcelibrary.org/archived/6992cac0d4d545ae73feea71/6.jpg' }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/6992cac0d4d545ae73feea71/0006.jpg' }],
   },
   alternates: {
     canonical: '/articles/fire-horse',
@@ -27,7 +27,7 @@ export default function FireHorsePage() {
         <ContentHeader feature headerVariant="dark"
           title="The Year of the Fire Horse"
           subtitle="Double Yang Fire, a 17th-Century Arsonist, and the Original Texts Behind Chinese Astrology"
-          image="https://images.sourcelibrary.org/archived/6992cac0d4d545ae73feea71/6.jpg"
+          image="https://images.sourcelibrary.org/pages/6992cac0d4d545ae73feea71/0006.jpg"
           imageAlt="He Tu River Map diagram from Chinese cosmological tradition"
         >
           <p className="text-stone-400 text-sm mt-4">17 February 2026 &middot; 16 min read</p>
@@ -345,7 +345,7 @@ export default function FireHorsePage() {
         </p>
 
         <p className="text-secondary leading-relaxed mb-6">
-          Source Library&apos;s AI translation pipeline can make these texts accessible in English for the first time. The{' '}
+          Source Library&apos;s translation pipeline can make these texts accessible in English for the first time. The{' '}
           <Link href="/book/five-stars-three-fates-complete-guide-to-astrology-vol-1-tiangang" className="text-accent-rust hover:text-accent-rust underline">Five Stars Three Fates</Link>
           {' '}astrology manual, the{' '}
           <Link href="/book/great-meaning-of-the-five-elements-wuxing-dayi-ji" className="text-accent-rust hover:text-accent-rust underline">五行大義</Link>

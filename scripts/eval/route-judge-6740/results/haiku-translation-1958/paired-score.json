@@ -1,0 +1,889 @@
+{
+ "generated_by": "scripts/eval/route-judge-6740/paired-arm.mjs score (#6553)",
+ "recipe": {
+  "question": "model",
+  "issue": 1958,
+  "stage": "translation",
+  "languages": [
+   "la",
+   "de",
+   "fr",
+   "zh",
+   "it",
+   "grc",
+   "es",
+   "pi"
+  ],
+  "baseline": "flash-lite",
+  "arms": [
+   "haiku",
+   "sonnet",
+   "flash-lite",
+   "hydrogen-low",
+   "incumbent"
+  ],
+  "batch": {
+   "pages_per_call": 1,
+   "tested": null
+  },
+  "noise_floor": {
+   "repeat_kind": "repeat",
+   "from": null
+  },
+  "feeds": "route",
+  "router_evidence": "none — per-language n of 16 to 36 pages, one draw; the result is a DECISION per language, not a router cell",
+  "waive": {
+   "R1": "cell rr is the reader-request stratum: 5 pages from each of the 3 requested books by design (the brief asks for pages from those books); its intervals are by book. Cells panel and new are one page per book."
+  }
+ },
+ "judges": {
+  "opus": {
+   "cells": {
+    "new": {
+     "routes": {
+      "flash-lite": {
+       "n": 55,
+       "books": 55,
+       "unjudged": 0,
+       "accept": "30/55",
+       "accept_wilson": [
+        0.415,
+        0.67
+       ],
+       "accept_by_book": [
+        0.418,
+        0.673
+       ],
+       "wrong_text_pages": "15/55",
+       "wrong_text_wilson": [
+        0.173,
+        0.402
+       ],
+       "fidelity_mean": 3.64,
+       "counts": true,
+       "words": 22340,
+       "misleads_per_1k": 4.43,
+       "wrong_text_per_1k": 2.33
+      },
+      "haiku": {
+       "n": 64,
+       "books": 64,
+       "unjudged": 0,
+       "accept": "18/64",
+       "accept_wilson": [
+        0.186,
+        0.401
+       ],
+       "accept_by_book": [
+        0.172,
+        0.391
+       ],
+       "wrong_text_pages": "33/64",
+       "wrong_text_wilson": [
+        0.396,
+        0.634
+       ],
+       "fidelity_mean": 3.31,
+       "counts": true,
+       "words": 28001,
+       "misleads_per_1k": 5.86,
+       "wrong_text_per_1k": 2.64
+      },
+      "incumbent": {
+       "n": 40,
+       "books": 40,
+       "unjudged": 0,
+       "accept": "23/40",
+       "accept_wilson": [
+        0.422,
+        0.715
+       ],
+       "accept_by_book": [
+        0.425,
+        0.725
+       ],
+       "wrong_text_pages": "7/40",
+       "wrong_text_wilson": [
+        0.087,
+        0.319
+       ],
+       "fidelity_mean": 3.83,
+       "counts": true,
+       "words": 15535,
+       "misleads_per_1k": 3.86,
+       "wrong_text_per_1k": 0.97
+      }
+     },
+     "controls": {
+      "flash-lite": {
+       "n": 2,
+       "passed": true
+      },
+      "haiku": {
+       "n": 2,
+       "passed": true
+      },
+      "incumbent": {
+       "n": 2,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 8,
+      "accept_flips": "0/8",
+      "flip_rate": 0,
+      "fidelity_abs_diff": 0.25
+     },
+     "against_baseline": {
+      "flash-lite -> haiku": {
+       "shared_pages": 55,
+       "better": "3/55",
+       "worse": "21/55",
+       "accept_gained": 2,
+       "accept_lost": 16,
+       "accept_sign_test_p": 0,
+       "fidelity_diff": -0.36,
+       "within_margin": {
+        "diff_points": -25.45,
+        "ci95_points": [
+         -38.99,
+         -11.91
+        ],
+        "p_within": 0,
+        "margin_points": 5,
+        "verdict": "stop-fail"
+       }
+      },
+      "flash-lite -> incumbent": {
+       "shared_pages": 34,
+       "better": "6/34",
+       "worse": "5/34",
+       "accept_gained": 2,
+       "accept_lost": 2,
+       "accept_sign_test_p": 1,
+       "fidelity_diff": 0,
+       "within_margin": {
+        "diff_points": 0,
+        "ci95_points": [
+         -11.53,
+         11.53
+        ],
+        "p_within": 0.8,
+        "margin_points": 5,
+        "verdict": "stop-pass"
+       }
+      }
+     }
+    },
+    "panel": {
+     "routes": {
+      "haiku": {
+       "n": 68,
+       "books": 68,
+       "unjudged": 1,
+       "accept": "27/68",
+       "accept_wilson": [
+        0.289,
+        0.516
+       ],
+       "accept_by_book": [
+        0.279,
+        0.515
+       ],
+       "wrong_text_pages": "23/68",
+       "wrong_text_wilson": [
+        0.237,
+        0.457
+       ],
+       "fidelity_mean": 3.43,
+       "counts": true,
+       "words": 28468,
+       "misleads_per_1k": 5.16,
+       "wrong_text_per_1k": 1.83
+      },
+      "hydrogen-low": {
+       "n": 69,
+       "books": 69,
+       "unjudged": 1,
+       "accept": "54/69",
+       "accept_wilson": [
+        0.672,
+        0.864
+       ],
+       "accept_by_book": [
+        0.681,
+        0.884
+       ],
+       "wrong_text_pages": "10/69",
+       "wrong_text_wilson": [
+        0.081,
+        0.247
+       ],
+       "fidelity_mean": 4.12,
+       "counts": true,
+       "words": 27381,
+       "misleads_per_1k": 2.01,
+       "wrong_text_per_1k": 0.91
+      },
+      "flash-lite": {
+       "n": 69,
+       "books": 69,
+       "unjudged": 1,
+       "accept": "40/69",
+       "accept_wilson": [
+        0.462,
+        0.689
+       ],
+       "accept_by_book": [
+        0.464,
+        0.696
+       ],
+       "wrong_text_pages": "22/69",
+       "wrong_text_wilson": [
+        0.221,
+        0.436
+       ],
+       "fidelity_mean": 3.61,
+       "counts": true,
+       "words": 25941,
+       "misleads_per_1k": 3.97,
+       "wrong_text_per_1k": 1.77
+      },
+      "sonnet": {
+       "n": 68,
+       "books": 68,
+       "unjudged": 1,
+       "accept": "43/68",
+       "accept_wilson": [
+        0.514,
+        0.737
+       ],
+       "accept_by_book": [
+        0.515,
+        0.735
+       ],
+       "wrong_text_pages": "13/68",
+       "wrong_text_wilson": [
+        0.115,
+        0.3
+       ],
+       "fidelity_mean": 3.85,
+       "counts": true,
+       "words": 29877,
+       "misleads_per_1k": 3.11,
+       "wrong_text_per_1k": 1.24
+      },
+      "opus": {
+       "n": 69,
+       "books": 69,
+       "unjudged": 1,
+       "accept": "53/69",
+       "accept_wilson": [
+        0.656,
+        0.852
+       ],
+       "accept_by_book": [
+        0.667,
+        0.87
+       ],
+       "wrong_text_pages": "9/69",
+       "wrong_text_wilson": [
+        0.07,
+        0.23
+       ],
+       "fidelity_mean": 4.22,
+       "counts": true,
+       "words": 24302,
+       "misleads_per_1k": 1.52,
+       "wrong_text_per_1k": 1.11
+      }
+     },
+     "controls": {
+      "haiku": {
+       "n": 2,
+       "passed": true
+      },
+      "hydrogen-low": {
+       "n": 2,
+       "passed": true
+      },
+      "flash-lite": {
+       "n": 2,
+       "passed": true
+      },
+      "sonnet": {
+       "n": 2,
+       "passed": true
+      },
+      "opus": {
+       "n": 2,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 21,
+      "accept_flips": "1/21",
+      "flip_rate": 0.05,
+      "fidelity_abs_diff": 0
+     },
+     "against_baseline": {
+      "flash-lite -> haiku": {
+       "shared_pages": 68,
+       "better": "8/68",
+       "worse": "20/68",
+       "accept_gained": 8,
+       "accept_lost": 21,
+       "accept_sign_test_p": 0.02,
+       "fidelity_diff": -0.21,
+       "within_margin": {
+        "diff_points": -19.12,
+        "ci95_points": [
+         -33.96,
+         -4.28
+        ],
+        "p_within": 0.03,
+        "margin_points": 5,
+        "verdict": "stop-fail"
+       }
+      },
+      "flash-lite -> hydrogen-low": {
+       "shared_pages": 69,
+       "better": "34/69",
+       "worse": "2/69",
+       "accept_gained": 16,
+       "accept_lost": 2,
+       "accept_sign_test_p": 0,
+       "fidelity_diff": 0.51,
+       "within_margin": {
+        "diff_points": 20.29,
+        "ci95_points": [
+         9.23,
+         31.35
+        ],
+        "p_within": 1,
+        "margin_points": 5,
+        "verdict": "stop-pass"
+       }
+      },
+      "flash-lite -> sonnet": {
+       "shared_pages": 68,
+       "better": "19/68",
+       "worse": "4/68",
+       "accept_gained": 10,
+       "accept_lost": 7,
+       "accept_sign_test_p": 0.63,
+       "fidelity_diff": 0.22,
+       "within_margin": {
+        "diff_points": 4.41,
+        "ci95_points": [
+         -7.43,
+         16.25
+        ],
+        "p_within": 0.94,
+        "margin_points": 5,
+        "verdict": "stop-pass"
+       }
+      },
+      "flash-lite -> opus": {
+       "shared_pages": 69,
+       "better": "40/69",
+       "worse": "2/69",
+       "accept_gained": 16,
+       "accept_lost": 3,
+       "accept_sign_test_p": 0,
+       "fidelity_diff": 0.61,
+       "within_margin": {
+        "diff_points": 18.84,
+        "ci95_points": [
+         7.28,
+         30.4
+        ],
+        "p_within": 1,
+        "margin_points": 5,
+        "verdict": "stop-pass"
+       }
+      }
+     }
+    },
+    "rr": {
+     "routes": {
+      "haiku": {
+       "n": 15,
+       "books": 3,
+       "unjudged": 0,
+       "accept": "5/15",
+       "accept_wilson": [
+        0.152,
+        0.583
+       ],
+       "accept_by_book": [
+        0.2,
+        0.6
+       ],
+       "wrong_text_pages": "4/15",
+       "wrong_text_wilson": [
+        0.109,
+        0.52
+       ],
+       "fidelity_mean": 3.33,
+       "counts": true,
+       "words": 5478,
+       "misleads_per_1k": 5.66,
+       "wrong_text_per_1k": 1.1
+      },
+      "flash-lite": {
+       "n": 10,
+       "books": 3,
+       "unjudged": 0,
+       "accept": "5/10",
+       "accept_wilson": [
+        0.237,
+        0.763
+       ],
+       "accept_by_book": [
+        0.333,
+        0.667
+       ],
+       "wrong_text_pages": "2/10",
+       "wrong_text_wilson": [
+        0.057,
+        0.51
+       ],
+       "fidelity_mean": 3.6,
+       "counts": true,
+       "words": 3087,
+       "misleads_per_1k": 4.54,
+       "wrong_text_per_1k": 1.94
+      }
+     },
+     "controls": {
+      "haiku": {
+       "n": 2,
+       "passed": true
+      },
+      "flash-lite": {
+       "n": 2,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 1,
+      "accept_flips": "0/1",
+      "flip_rate": 0,
+      "fidelity_abs_diff": 0
+     },
+     "against_baseline": {
+      "flash-lite -> haiku": {
+       "shared_pages": 10,
+       "better": "0/10",
+       "worse": "3/10",
+       "accept_gained": 1,
+       "accept_lost": 3,
+       "accept_sign_test_p": 0.63,
+       "fidelity_diff": -0.4,
+       "within_margin": {
+        "diff_points": -20,
+        "ci95_points": [
+         -57.19,
+         17.19
+        ],
+        "p_within": 0.21,
+        "margin_points": 5,
+        "verdict": "extend to 60"
+       }
+      }
+     }
+    }
+   }
+  },
+  "sonnet": {
+   "cells": {
+    "new": {
+     "routes": {
+      "flash-lite": {
+       "n": 0,
+       "books": 0,
+       "unjudged": 55,
+       "accept": "0/0",
+       "accept_wilson": null,
+       "accept_by_book": null,
+       "wrong_text_pages": "0/0",
+       "wrong_text_wilson": null,
+       "fidelity_mean": null,
+       "counts": false
+      },
+      "haiku": {
+       "n": 0,
+       "books": 0,
+       "unjudged": 64,
+       "accept": "0/0",
+       "accept_wilson": null,
+       "accept_by_book": null,
+       "wrong_text_pages": "0/0",
+       "wrong_text_wilson": null,
+       "fidelity_mean": null,
+       "counts": false
+      },
+      "incumbent": {
+       "n": 0,
+       "books": 0,
+       "unjudged": 40,
+       "accept": "0/0",
+       "accept_wilson": null,
+       "accept_by_book": null,
+       "wrong_text_pages": "0/0",
+       "wrong_text_wilson": null,
+       "fidelity_mean": null,
+       "counts": false
+      }
+     },
+     "controls": {
+      "flash-lite": {
+       "n": 0,
+       "passed": false
+      },
+      "haiku": {
+       "n": 0,
+       "passed": false
+      },
+      "incumbent": {
+       "n": 0,
+       "passed": false
+      }
+     },
+     "noise_floor": null,
+     "against_baseline": {
+      "flash-lite -> haiku": {
+       "shared_pages": 0,
+       "better": "0/0",
+       "worse": "0/0",
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "accept_sign_test_p": null,
+       "fidelity_diff": null,
+       "within_margin": null
+      },
+      "flash-lite -> incumbent": {
+       "shared_pages": 0,
+       "better": "0/0",
+       "worse": "0/0",
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "accept_sign_test_p": null,
+       "fidelity_diff": null,
+       "within_margin": null
+      }
+     }
+    },
+    "panel": {
+     "routes": {
+      "haiku": {
+       "n": 15,
+       "books": 15,
+       "unjudged": 54,
+       "accept": "6/15",
+       "accept_wilson": [
+        0.198,
+        0.643
+       ],
+       "accept_by_book": [
+        0.133,
+        0.667
+       ],
+       "wrong_text_pages": "4/15",
+       "wrong_text_wilson": [
+        0.109,
+        0.52
+       ],
+       "fidelity_mean": 3.47,
+       "counts": false,
+       "words": 6485,
+       "misleads_per_1k": 4.32,
+       "wrong_text_per_1k": 1.7
+      },
+      "hydrogen-low": {
+       "n": 16,
+       "books": 16,
+       "unjudged": 54,
+       "accept": "8/16",
+       "accept_wilson": [
+        0.28,
+        0.72
+       ],
+       "accept_by_book": [
+        0.25,
+        0.75
+       ],
+       "wrong_text_pages": "5/16",
+       "wrong_text_wilson": [
+        0.142,
+        0.556
+       ],
+       "fidelity_mean": 3.88,
+       "counts": false,
+       "words": 6656,
+       "misleads_per_1k": 2.7,
+       "wrong_text_per_1k": 1.5
+      },
+      "flash-lite": {
+       "n": 16,
+       "books": 16,
+       "unjudged": 54,
+       "accept": "8/16",
+       "accept_wilson": [
+        0.28,
+        0.72
+       ],
+       "accept_by_book": [
+        0.25,
+        0.75
+       ],
+       "wrong_text_pages": "5/16",
+       "wrong_text_wilson": [
+        0.142,
+        0.556
+       ],
+       "fidelity_mean": 3.5,
+       "counts": false,
+       "words": 6079,
+       "misleads_per_1k": 4.11,
+       "wrong_text_per_1k": 1.97
+      },
+      "sonnet": {
+       "n": 16,
+       "books": 16,
+       "unjudged": 53,
+       "accept": "8/16",
+       "accept_wilson": [
+        0.28,
+        0.72
+       ],
+       "accept_by_book": [
+        0.25,
+        0.75
+       ],
+       "wrong_text_pages": "5/16",
+       "wrong_text_wilson": [
+        0.142,
+        0.556
+       ],
+       "fidelity_mean": 3.75,
+       "counts": false,
+       "words": 7092,
+       "misleads_per_1k": 3.38,
+       "wrong_text_per_1k": 1.41
+      },
+      "opus": {
+       "n": 16,
+       "books": 16,
+       "unjudged": 54,
+       "accept": "12/16",
+       "accept_wilson": [
+        0.505,
+        0.898
+       ],
+       "accept_by_book": [
+        0.5,
+        0.938
+       ],
+       "wrong_text_pages": "2/16",
+       "wrong_text_wilson": [
+        0.035,
+        0.36
+       ],
+       "fidelity_mean": 4.19,
+       "counts": false,
+       "words": 5347,
+       "misleads_per_1k": 1.68,
+       "wrong_text_per_1k": 1.12
+      }
+     },
+     "controls": {
+      "haiku": {
+       "n": 0,
+       "passed": false
+      },
+      "hydrogen-low": {
+       "n": 0,
+       "passed": false
+      },
+      "flash-lite": {
+       "n": 0,
+       "passed": false
+      },
+      "sonnet": {
+       "n": 0,
+       "passed": false
+      },
+      "opus": {
+       "n": 0,
+       "passed": false
+      }
+     },
+     "noise_floor": null,
+     "against_baseline": {
+      "flash-lite -> haiku": {
+       "shared_pages": 15,
+       "better": "4/15",
+       "worse": "4/15",
+       "accept_gained": 4,
+       "accept_lost": 5,
+       "accept_sign_test_p": 1,
+       "fidelity_diff": 0,
+       "within_margin": {
+        "diff_points": -6.67,
+        "ci95_points": [
+         -45.72,
+         32.39
+        ],
+        "p_within": 0.47,
+        "margin_points": 5,
+        "verdict": "extend to 60"
+       }
+      },
+      "flash-lite -> hydrogen-low": {
+       "shared_pages": 16,
+       "better": "8/16",
+       "worse": "2/16",
+       "accept_gained": 3,
+       "accept_lost": 3,
+       "accept_sign_test_p": 1,
+       "fidelity_diff": 0.38,
+       "within_margin": {
+        "diff_points": 0,
+        "ci95_points": [
+         -30.01,
+         30.01
+        ],
+        "p_within": 0.63,
+        "margin_points": 5,
+        "verdict": "extend to 60"
+       }
+      },
+      "flash-lite -> sonnet": {
+       "shared_pages": 16,
+       "better": "6/16",
+       "worse": "2/16",
+       "accept_gained": 1,
+       "accept_lost": 1,
+       "accept_sign_test_p": 1,
+       "fidelity_diff": 0.25,
+       "within_margin": {
+        "diff_points": 0,
+        "ci95_points": [
+         -17.32,
+         17.32
+        ],
+        "p_within": 0.71,
+        "margin_points": 5,
+        "verdict": "extend to 60"
+       }
+      },
+      "flash-lite -> opus": {
+       "shared_pages": 16,
+       "better": "11/16",
+       "worse": "1/16",
+       "accept_gained": 5,
+       "accept_lost": 1,
+       "accept_sign_test_p": 0.22,
+       "fidelity_diff": 0.69,
+       "within_margin": {
+        "diff_points": 25,
+        "ci95_points": [
+         -2.39,
+         52.39
+        ],
+        "p_within": 0.98,
+        "margin_points": 5,
+        "verdict": "stop-pass"
+       }
+      }
+     }
+    },
+    "rr": {
+     "routes": {
+      "haiku": {
+       "n": 0,
+       "books": 0,
+       "unjudged": 15,
+       "accept": "0/0",
+       "accept_wilson": null,
+       "accept_by_book": null,
+       "wrong_text_pages": "0/0",
+       "wrong_text_wilson": null,
+       "fidelity_mean": null,
+       "counts": false
+      },
+      "flash-lite": {
+       "n": 0,
+       "books": 0,
+       "unjudged": 10,
+       "accept": "0/0",
+       "accept_wilson": null,
+       "accept_by_book": null,
+       "wrong_text_pages": "0/0",
+       "wrong_text_wilson": null,
+       "fidelity_mean": null,
+       "counts": false
+      }
+     },
+     "controls": {
+      "haiku": {
+       "n": 0,
+       "passed": false
+      },
+      "flash-lite": {
+       "n": 0,
+       "passed": false
+      }
+     },
+     "noise_floor": null,
+     "against_baseline": {
+      "flash-lite -> haiku": {
+       "shared_pages": 0,
+       "better": "0/0",
+       "worse": "0/0",
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "accept_sign_test_p": null,
+       "fidelity_diff": null,
+       "within_margin": null
+      }
+     }
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "rule": "R1",
+   "ok": true,
+   "detail": "WAIVED: cell rr is the reader-request stratum: 5 pages from each of the 3 requested books by design (the brief asks for pages from those books); its intervals are by book. Cells panel and new are one page per book. (rr/haiku: 3 book(s) with more than one page (6a491646ae20621d947e73b4×5, 69b8745b13506fe62959a523×5, 6a42553b343d756d34e395ef×5); rr/flash-lite: 3 book(s) with more than one page (69b8745b13506fe62959a523×3, 6a42553b343d756d34e395ef×3, 6a491646ae20621d947e73b4×4))",
+   "waived": true
+  },
+  {
+   "rule": "R2",
+   "ok": true,
+   "detail": "ids opaque, packet fields carry no arm name",
+   "waived": false
+  },
+  {
+   "rule": "R3",
+   "ok": true,
+   "detail": "controls for all 10 arm(s)",
+   "waived": false
+  },
+  {
+   "rule": "R4",
+   "ok": true,
+   "detail": "30 same-arm repeat rows",
+   "waived": false
+  },
+  {
+   "rule": "R5",
+   "ok": true,
+   "detail": "1 page a call",
+   "waived": false
+  }
+ ]
+}

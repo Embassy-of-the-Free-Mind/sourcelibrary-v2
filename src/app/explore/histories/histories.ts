@@ -113,9 +113,13 @@ export type Pick = {
   word: string; translit: string;
   image: { src: string; book: string; page: number; alt: string; caption: string };
   quote: string;
+  /** The concept page's three key quotes, chosen by eye (claim id # source index), when its essays cannot supply them. */
+  key?: string[];
   opening: { essay: string; section: string };
   /** The site's own essay on the subject, with its book share page. */
   article?: { href: string; title: string; share?: string };
+  /** A sourcebook of the history's key passages, each beside its page (the progress sourcebook, /progress, #2113). */
+  sourcebook?: { href: string; title: string };
   /** More pictures from the books, chosen by eye; see Plate.tsx. */
   plates?: PlateImage[];
 };

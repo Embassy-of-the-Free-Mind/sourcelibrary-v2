@@ -34,6 +34,18 @@ export const pages = {
   },
 
   /**
+   * The STORED page document, for an editor about to edit it (`?full=true`).
+   *
+   * Same address as `update` on purpose: the server hands the stored form only to a caller the save would
+   * accept, and it decides that from the tenant this URL resolves to. A load that goes anywhere else can be
+   * refused for an editor whose save would succeed (#1470). Rejects on a refusal (403).
+   */
+  getStored: async (id: string): Promise<Page> => {
+    const tenant = getTenantSlug();
+    return await apiClient.get(`/api/${tenant}/pages/${encodeURIComponent(id)}`, { params: { full: 'true' } });
+  },
+
+  /**
    * Get multiple pages by ID in a single request.
    * Used by the reader to prefetch adjacent pages without triggering rate limits.
    */

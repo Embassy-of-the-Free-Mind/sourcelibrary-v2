@@ -10,7 +10,7 @@ export const metadata: Metadata = withArticleMeta('nine-models-forty-pages', {
   openGraph: {
     images: [
       {
-        url: 'https://images.sourcelibrary.org/archived/69a5e9bb787d6e9b8d42e183/120.jpg',
+        url: 'https://images.sourcelibrary.org/pages/69a5e9bb787d6e9b8d42e183/0120.jpg',
         alt: "Page 109 of Eznik of Kołb's Ełc ałandoc' in the 1826 Venice printing, the Armenian page most models in our benchmark could not read.",
       },
     ],
@@ -22,7 +22,7 @@ export const metadata: Metadata = withArticleMeta('nine-models-forty-pages', {
     card: 'summary_large_image',
     images: [
       {
-        url: 'https://images.sourcelibrary.org/archived/69a5e9bb787d6e9b8d42e183/120.jpg',
+        url: 'https://images.sourcelibrary.org/pages/69a5e9bb787d6e9b8d42e183/0120.jpg',
         alt: "Page 109 of Eznik of Kołb's Ełc ałandoc' in the 1826 Venice printing.",
       },
     ],
@@ -66,7 +66,7 @@ export default function NineModelsFortyPagesPage() {
         <ContentHeader feature headerVariant="dark"
           title="Nine Models, Forty Pages"
           subtitle="Google's newest budget model lost to its own predecessor on historical documents, and an open-weight model reached parity on the pages it can read"
-          image="https://images.sourcelibrary.org/archived/69a5e9bb787d6e9b8d42e183/120.jpg"
+          image="https://images.sourcelibrary.org/pages/69a5e9bb787d6e9b8d42e183/0120.jpg"
           imageAlt="Page 109 of Eznik of Kołb's Ełc ałandoc' in the 1826 Venice printing, the Armenian page most models in our benchmark could not read."
         >
           <p className="text-stone-400 text-sm mt-4">23 July 2026 &middot; 9 min read</p>

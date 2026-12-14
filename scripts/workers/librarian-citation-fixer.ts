@@ -42,6 +42,7 @@ import { getDb } from '@/lib/mongodb';
 import { findPageLinks } from '@/lib/embassy/citation-pages';
 import { FIXER_PROMPT, changesLink, fixerEdits, fixerPacket, parseFixerReply, readablePages, validateVerdicts } from '@/lib/embassy/citation-fixer';
 import { loadSupportPages, resolveBookIds } from '@/lib/embassy/librarian';
+import { cliReply } from '../lib/model-ids.mjs';
 
 const arg = (name: string, def?: string) => process.argv.find(a => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? def;
 const PRINT = process.argv.includes('--print');
@@ -67,16 +68,16 @@ function accountUsage(): { session: number | null; weekly: number } | null {
   } catch { return null; }
 }
 
-function callFixer(prompt: string): Promise<{ reply: string | null; limit: boolean; ms: number }> {
+function callFixer(prompt: string): Promise<{ reply: string | null; model: string | null; limit: boolean; ms: number }> {
   return new Promise(resolve => {
     const t0 = Date.now();
     const env = { ...process.env };
     delete env.ANTHROPIC_API_KEY; // the subscription, never the API
     // Clean call (#1863): no settings, hooks or global CLAUDE.md, and a one-line system prompt in place of Claude Code's.
-    const child = execFile(CLAUDE, ['-p', '--model', MODEL, '--restricted', '--tools', '', '--strict-mcp-config', '--setting-sources', '', '--system-prompt', 'You are a careful editor. Answer exactly as asked.', '--no-session-persistence'], { cwd: os.tmpdir(), env, timeout: 10 * 60e3, maxBuffer: 16 << 20 }, (err, stdout, stderr) => {
-      const out = String(stdout ?? '');
+    const child = execFile(CLAUDE, ['-p', '--model', MODEL, '--restricted', '--tools', '', '--strict-mcp-config', '--setting-sources', '', '--system-prompt', 'You are a careful editor. Answer exactly as asked.', '--no-session-persistence', '--output-format', 'json'], { cwd: os.tmpdir(), env, timeout: 10 * 60e3, maxBuffer: 16 << 20 }, (err, stdout, stderr) => {
+      const { text: out, model } = cliReply(stdout);
       const limit = /usage limit|hit your limit|limit reached/i.test(out + String(stderr ?? '') + String(err ?? ''));
-      resolve({ reply: parseFixerReply(out) ? out : null, limit, ms: Date.now() - t0 });
+      resolve({ reply: parseFixerReply(out) ? out : null, model, limit, ms: Date.now() - t0 });
     });
     child.stdin?.end(prompt);
   });
@@ -142,7 +143,7 @@ async function main() {
       ...base,
       status: verdicts ? (outcomes.some(changesLink) ? 'proposed' : 'no_change') : 'error',
       ...(verdicts ? {} : { reason: 'no parseable fixer reply' }),
-      model: MODEL, ms: r.ms, lang,
+      model: r.model, model_requested: MODEL, ms: r.ms, lang,
       pages: pages.map(p => `${p.bookSlug}:${p.page}`),
       outcomes: outcomes.map(o => ({ id: o.id, url: o.link.url, action: o.action, outcome: o.outcome, ...(o.to ? { to: `${o.to.bookSlug}:${o.to.page}` } : {}), span: o.span ?? null, claim: o.claim ?? null })),
       tally,

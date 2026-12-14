@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-03",
+  "kind": "fixed",
+  "topic": "explore",
+  "highlight": false,
+  "title": "Searching a surname finds the author's readable books",
+  "text": "A search for an author's surname now puts that author's readable books first, each in its readable edition, and suggests the author. A search for Alberti used to open on other people's books.",
+  "pr": 1758
+}

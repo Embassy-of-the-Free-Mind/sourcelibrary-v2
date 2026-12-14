@@ -24,6 +24,8 @@
  *   - POST /api/admin/revalidate-book/<id>.
  * SKIPS a book when any `expect` value has changed, or when a field already carries a human edit
  * (embedded stamp or collection row from curator / hand-adjudicated / admin, or `edited_by`).
+ * A fix that refines an earlier round of THIS script names it: `"supersedes_run": "<that run>"`. Only
+ * that round's own `edited_by` stamp is then let through; the `expect` check still applies.
  *
  * Dry run by default; the dry run writes nothing. The backup merges on book id and the earliest
  * `before` wins, so a second --apply cannot lose the original.
@@ -100,8 +102,11 @@ if (REVERT) {
     if (drift.length) { console.log(`skip ${e.book_id}: changed since apply (${drift.join(', ')})`); continue; }
     const set = {}, unset = {};
     for (const [k, v] of Object.entries(e.before)) { if (v == null) unset[k] = ''; else set[k] = v; }
-    if (Object.keys(e.before).some((k) => k.startsWith('source_work_dates_meta.'))) unset['source_work_dates_meta.edited_by'] = '';
-    console.log(`${APPLY ? 'REVERT' : 'would revert'} ${e.book_id} ${Object.keys(e.before).join(', ')}`);
+    // A round that superseded an earlier one puts that round's stamp back, so its values stay protected.
+    if (Object.keys(e.before).some((k) => k.startsWith('source_work_dates_meta.'))) {
+      if (e.edited_by_before) set['source_work_dates_meta.edited_by'] = e.edited_by_before; else unset['source_work_dates_meta.edited_by'] = '';
+    }
+    console.log(`${APPLY ? 'REVERT' : 'would revert'} ${e.book_id} ${Object.keys(e.before).join(', ')}${e.edited_by_before ? ` (edited_by back to "${e.edited_by_before}")` : ''}`);
     if (!APPLY) continue;
     await recordSweepAction(db, { sweep: `${RUN}-revert`, book_id: e.book_id, action: 'catalogue-field-correction-reverted', detail: { restored: e.before } });
     const r = await books.updateOne({ id: e.book_id }, { ...(Object.keys(set).length ? { $set: set } : {}), ...(Object.keys(unset).length ? { $unset: unset } : {}) });
@@ -124,15 +129,18 @@ for (const f of spec.fixes) {
   const missingExpect = fields.filter((k) => !(k in (f.expect || {})));
   if (missingExpect.length) throw new Error(`${f.book_id}: no expect value for ${missingExpect.join(', ')}`);
   const provRows = await db.collection('field_provenance').find({ book_id: f.book_id, field: { $in: fields } }).toArray();
+  // `edited_by` is also this script's own stamp. A fix may refine an earlier round of this script by
+  // naming it (`supersedes_run`); any other `edited_by` (a person's edit, another round) still skips.
+  const ownStamp = f.supersedes_run && b.source_work_dates_meta?.edited_by === `${spec.source} (${f.supersedes_run})`;
   const human = fields.filter((k) => HUMAN.test(String(b.field_provenance?.[k]?.source || '')) || provRows.some((r) => r.field === k && HUMAN.test(String(r.source || '')))
-    || (k.startsWith('source_work_dates_meta') && b.source_work_dates_meta?.edited_by));
+    || (k.startsWith('source_work_dates_meta') && b.source_work_dates_meta?.edited_by && !ownStamp));
   if (human.length) { skipped.push([f.book_id, `human edit on ${human.join(', ')}`]); continue; }
 
   const before = Object.fromEntries(fields.map((k) => [k, norm(get(b, k))]));
   const after = { ...Object.fromEntries((f.unset || []).map((k) => [k, null])), ...f.set };
   console.log(`${APPLY ? 'WRITE' : 'would write'}  ${f.book_id}  ${String(b.title).slice(0, 44)}`);
   for (const k of fields) console.log(`      ${k}: ${JSON.stringify(before[k])} -> ${JSON.stringify(after[k])}`);
-  backupRows.push({ book_id: f.book_id, before, after, at: new Date().toISOString() });
+  backupRows.push({ book_id: f.book_id, before, after, at: new Date().toISOString(), ...(ownStamp ? { edited_by_before: b.source_work_dates_meta.edited_by } : {}) });
   if (!APPLY) continue;
 
   const evidence = { ...f.evidence, class: f.class, method: spec.method, reader: spec.reader };

@@ -41,7 +41,7 @@ const THRESHOLD = thresholdIdx >= 0 ? parseFloat(process.argv[thresholdIdx + 1])
 const MONGODB_URI = process.env.MONGODB_URI;
 if (!MONGODB_URI) { console.error('MONGODB_URI not set'); process.exit(1); }
 
-const SUPABASE_URL = process.env.SUPABASE_URL || 'https://ykhxaecbbxaaqlujuzde.supabase.co';
+const SUPABASE_URL = process.env.SUPABASE_URL || 'https://pg-api.sourcelibrary.org';
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
 // ── Fuzzy matching (from enrich-efm-from-bph.mjs) ────────────────────

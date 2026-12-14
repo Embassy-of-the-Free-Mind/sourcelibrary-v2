@@ -41,7 +41,7 @@ describe('rendering credit — text we produced', () => {
     expect(c.bibliography).toContain('Translated by Source Library');
     expect(c.chicago).toContain('Translated by Source Library');
     expect(c.mla).toContain('Translated by Source Library');
-    expect(c.bibtex).toContain('translator = {Source Library}');
+    expect(c.bibtex).toContain('translator = {{Source Library}}');
   });
 
   it('names it INLINE too — the form people paste into prose', () => {
@@ -60,7 +60,7 @@ describe('rendering credit — text we did NOT produce', () => {
       expect(form).not.toContain('Translated by Source Library');
       expect(form).not.toContain('trans. Source Library');
     }
-    expect(c.bibtex).not.toContain('translator = {Source Library}');
+    expect(c.bibtex).not.toContain('translator = {{Source Library}}');
   });
 
   it('says instead what we did do', () => {

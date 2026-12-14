@@ -37,7 +37,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { readRegistry, standing } from '../lib/lane-stop.mjs';
 import { untriagedRows } from './ntfy-morning-digest.mjs';
-import { ntfyFetch, ntfyUrl } from '../lib/ntfy-send.mjs';
+import { ntfyPollText } from '../lib/ntfy-send.mjs';
 import { pushSelfHeartbeat } from './machines-heartbeat.mjs';
 
 export const REPO = 'Embassy-of-the-Free-Mind/sourcelibrary-v2';
@@ -49,7 +49,6 @@ export const RECENT_DECISION_HOURS = 48;
 const TRANSCRIPT_CAP_BYTES = 40 * 1024 * 1024;
 /** ntfy.sh keeps a topic about 12 h; main's board keeps this much so `situation` can tell a STANDING alarm (#368). */
 export const ALARM_LOG_HOURS = 48;
-const NTFY_TOPIC = ntfyUrl();
 
 // ───────────────────────────────────────────── pure helpers (unit-tested)
 
@@ -589,8 +588,8 @@ async function main() {
       const prev = db ? (await db.collection(COLLECTION).findOne({ _id: doc._id }, { projection: { alarm_log: 1 } }).catch(() => null))?.alarm_log : null;
       let jsonl = '';
       try {
-        const res = await ntfyFetch(`${NTFY_TOPIC}/json?poll=1&since=${ALARM_LOG_HOURS}h`, { signal: AbortSignal.timeout(15_000) });
-        if (res.ok) jsonl = await res.text(); else doc.alarm_log_error = `ntfy ${res.status}`;
+        // both topics (#1431): the quiet one carries every alarm that may not wake the phone
+        jsonl = await ntfyPollText(`/json?poll=1&since=${ALARM_LOG_HOURS}h`, { signal: AbortSignal.timeout(15_000) });
       } catch (e) { doc.alarm_log_error = redact(`ntfy unreachable: ${e.message}`, 120); }
       doc.alarm_log = mergeAlarmLog(prev, jsonl, doc.generated_at);
     }

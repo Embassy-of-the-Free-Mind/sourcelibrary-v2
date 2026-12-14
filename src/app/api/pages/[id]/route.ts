@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { primeHuntPayloads } from '@/lib/hunt-payloads';
 import { getDb } from '@/lib/mongodb';
 import { withdrawPageVectors } from '@/lib/withdraw-page-vectors';
-import { getTenantContextFromRequest } from '@/lib/tenant-context';
+import { getTenantContextFromRequest, tenantExemptsReaderGate } from '@/lib/tenant-context';
 import { findUntaggedPagesOfTenantBooks } from '@/lib/tenant-page-scope';
 import { z } from 'zod';
 import { logAuditEvent } from '@/lib/audit-logger';
@@ -12,11 +12,13 @@ import { recordCorrectionEvent } from '@/lib/correction-events';
 import { contentHash } from '@/lib/write-provenance'; // 16-hex, the repo convention (#4613)
 import { serveEnglishOriginalPages } from '@/lib/english-original-text';
 import { markPageForReader, stripProvenanceMarks } from '@/lib/provenance';
+import { isInternalPageCaller, forCaller, storedFormRefused } from '@/lib/page-master-fields'; // #1470: no masters to outsiders
 import { gatePagesForRequest } from '@/lib/metered-gate';
 import { checkPagesApiBudget, recordPagesApi, pagesWithText, pagesApiOverBudgetBody } from '@/lib/pages-api-meter';
 import { isScriptOnPartnerPages, SURFACE_REFUSED_RESPONSE } from '@/lib/partner-access';
 import { poolRefFor } from '@/lib/suspected-pool';
 import { verifyCitationToken } from '@/lib/citation-token';
+import { withoutHiddenBookPages } from '@/lib/book-access';
 import { CLEAR_STALE_UNSET } from '@/lib/translate-write';
 import { PAGE_API_LAYER_PROJECTION } from '@/lib/reader-page-projection'; // detected_images stays out
 import { takeReaderTextLayers, applyReaderTextLayer, type ReaderTextLayer } from '@/lib/reader-text-layer'; // #7965: the notes layer; text/text_from stripped here
@@ -52,10 +54,16 @@ export async function GET(
   try {
     const { id } = await params;
     const db = await getDb();
-    const { id: tenantId } = getTenantContextFromRequest(request);
+    const tenantCtx = getTenantContextFromRequest(request);
+    const tenantId = tenantCtx.id;
 
     const { searchParams } = new URL(request.url);
+    // `?full=true` (the whole stored document, what an editor loads) is for a verified internal caller.
+    // Anyone else is refused, not answered in the default shape: an editor tab without the stored-form
+    // check would save that shape over the stored translation (#1470).
+    const internal = await isInternalPageCaller(request);
     const full = searchParams.get('full') === 'true';
+    if (full && !internal) return storedFormRefused();
 
     // Default: exclude detected_images (large array unused by the reader)
     const projection = full ? undefined : PAGE_API_LAYER_PROJECTION;
@@ -94,13 +102,18 @@ export async function GET(
       return NextResponse.json({ error: 'Page not found' }, { status: 404 });
     }
 
+    // A page is its book's text and scan, so it follows the book's reader gate (ops #31).
+    if ((await withoutHiddenBookPages(db, [page], request)).length === 0) {
+      return NextResponse.json({ error: 'Page not found' }, { status: 404 });
+    }
+
     if (await isScriptOnPartnerPages(request, db, [page])) {
       return new NextResponse(SURFACE_REFUSED_RESPONSE, { status: 403, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } });
     }
 
     // Reader-page budget and usage row (pages-api-meter.ts): every call is logged; a signed-in
     // account past its daily reader budget gets a 429. Tenant reading rooms are logged, never capped.
-    const meter = await checkPagesApiBudget(request, { exempt: !!tenantId });
+    const meter = await checkPagesApiBudget(request, { exempt: tenantExemptsReaderGate(tenantCtx) });
     if (meter?.overBudget) {
       recordPagesApi(request, meter, { status: 429, pagesServed: 0 });
       return NextResponse.json(pagesApiOverBudgetBody(meter), { status: 429, headers: { 'Retry-After': '3600', 'Cache-Control': 'no-store' } });
@@ -117,7 +130,7 @@ export async function GET(
     // page (?cite=… from a /q/ shortlink — published citations must always
     // resolve). No-op unless METERED_READER=1.
     [page] = await gatePagesForRequest(db, request, [page], {
-      exempt: !!tenantId || verifyCitationToken(id, searchParams.get('cite')),
+      exempt: tenantExemptsReaderGate(tenantCtx) || verifyCitationToken(id, searchParams.get('cite')),
     });
 
     // English edition, English leaf: serve the transcription, never the stored
@@ -130,7 +143,7 @@ export async function GET(
     // ref (#6950), and that response is never cached.
     const ref = await poolRefFor(request);
     await primeHuntPayloads(); // #8150: riddle colophons, chosen by book
-    return NextResponse.json(markPageForReader(applyReaderTextLayer(page, layers), undefined, { ref }), {
+    return NextResponse.json(forCaller(markPageForReader(applyReaderTextLayer(page, layers), undefined, { ref }), internal, { full }), {
       headers: { 'Cache-Control': ref ? 'private, no-store' : 'private, max-age=30, stale-while-revalidate=60' }
     });
   } catch (error) {

@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-25",
+  "kind": "improved",
+  "topic": "explore",
+  "highlight": false,
+  "title": "BPH catalogue: an empty search suggests a wider one",
+  "text": "When a search of the Bibliotheca Philosophica Hermetica catalogue finds nothing, the page now offers the smallest change to the search that would find something, instead of only saying that no works were found.",
+  "pr": 986
+}

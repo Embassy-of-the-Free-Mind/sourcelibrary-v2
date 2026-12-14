@@ -48,7 +48,7 @@ const BOOK = {
 // Whole-page images, checked by eye on 2026-10-18. The archived scan number is the reader page,
 // except in the 1532 Basel copy, whose spreads the reader splits: its p. 159 is reader page 163,
 // served as a cropped single page.
-const IMG = (bookId: string, page: number) => `https://images.sourcelibrary.org/archived/${bookId}/${page}.jpg`;
+const IMG = (bookId: string, page: number) => `https://images.sourcelibrary.org/pages/${bookId}/${String(page).padStart(4, '0')}.jpg`;
 const ID = {
   scott: '69a97a1bf3f3d2fb7de26ca4',
   scottText: '6953a93977f38f6761bd58f4',
@@ -379,7 +379,7 @@ export default function OneSentenceOfHermesPage() {
           book="6a10090bf717292950967757"
           page={182}
           printedPage={175}
-          src="https://images.sourcelibrary.org/archived/6a10090bf717292950967757/182.jpg"
+          src="https://images.sourcelibrary.org/pages/6a10090bf717292950967757/0182.jpg"
           pageAlt="Page 175 of the 1778 Apuleius, a single column of Latin; the passage beginning 'Hoc autem differt intellectus a sensu' is near the foot of the page."
           source={SRC.apuleius}
         >

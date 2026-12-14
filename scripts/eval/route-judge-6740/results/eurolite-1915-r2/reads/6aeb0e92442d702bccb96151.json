@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb0e92442d702bccb96151",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 15885,
+ "image_bytes": 1488779,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Latin</language>\n<script>printed</script>\n<page-type>text</page-type>\n\nmuſam uocat: in oſtio ſinus Perſici ſitum: & Sophi\nſubditum in noſtram conceſſerint ditionem:admi\nrando diuinæ potentiæ miſterio ut loca Sophi qui\nſe cæteris orbis potentibus ac ingentibus uniuerſis\nterribilẽ & prope dominatorẽ ſuperbus oſtentat no\nſtris puſillo Christi gregi colla ſubmittant in maximi\nchristiani nominis laudem & auſpicatiſſimã futuri to\nto orbe:eccleſie:christi triumphi expectationẽ. Verum\nbeatiſſime pater cũ hæc imitatio ſit dextera excelſi:\nquis ambigere aut ignorare iam poteſt quod hæc om\nnia manus domini fecerit:qui omnia quæcunque uult fa\ncit in celo & in terra: quique facit uoluntatẽ ſuam in\nBabilone & brachiũ ſuũ in Caldeis:quapropter ma\nnũ eius extẽſam quis auertet? aut quod decreuit quis\npoterit infirmare? Pleraque certe alia relatu digna de\ndiuina pariter indulgẽtia noſtris in oriẽte præſtita\nob epiſtolare anguſtiã cõſulto præterimus: præſer\ntim cũ ſupraſcriptis ſatis appareat quantum iam exurgat\nomnipotẽs deus ad iudicandũ cauſam noſtrã : me\nmor improbrion & ſuperbiæ inimicorũ ſuorum adeo ut\nprocedente iam tantopere in prælium:christum dominum: &\nliberationẽ eccleſiæ:& populi ſui etiã ab extremis fi\nnibus tam mire initiantem nolle imitari:nolle iam\nſequi:eſſe uideatur non fidelis populi ſui non christia\nni: ſed nec deum nec ſeipſum reminiſcentis.Ex Al-\nchochete·xii·Iunii·M·d·viii·\n\n<vocab>Sophi, Persici, Babilone, Caldeis, Christi, ecclesia</vocab>\n<<<END>>>",
+   "input_tokens": 5223,
+   "output_tokens": 566,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00215475,
+   "secs": 5.379,
+   "unwrap_problem": null
+  }
+ ]
+}

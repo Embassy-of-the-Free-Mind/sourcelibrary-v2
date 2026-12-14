@@ -27,9 +27,12 @@
  *                  for both a Claude Max and an agy plan).
  * --catalogue      re-read Google's price catalogue (needs a Google token; see spend-reconcile.mjs) and compare.
  *
- * Pricing convention (the one the constants were fitted with, so prediction and constant agree): Gemini thinking
- * tokens billed at the output rate, cached input at the FULL input rate; Claude rows priced from their own usage
- * (cache write 2x input, cache read 0.1x input, output includes thinking) or taken from a stored `list_usd`.
+ * Pricing convention (the one the constants were fitted with, so prediction and constant agree): Gemini rows are agy's
+ * own usage, whose `output` ALREADY INCLUDES thinking (billed at the output rate, once; `thinking` is kept only to show
+ * how much of the output it was), cached input at the FULL input rate; Claude rows priced from their own usage (cache
+ * write 2x input, cache read 0.1x input, output includes thinking) or taken from a stored `list_usd`.
+ * Until #1924 a Gemini row was priced on output + thinking, which counted thinking twice: on the same 57 #1476 page
+ * reads Carbon Low (no thinking) writes a mean of 785 tokens and every other arm's output - thinking is 708 to 716.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -56,8 +59,8 @@ export function priceRecord(records, model) {
 /** List $ of one tokens-file row at `price` (USD per 1M). Returns null when the row cannot be priced. */
 export function listCostOfRow(row, price) {
   if (row.list_usd != null) return Number(row.list_usd);
-  if (row.input != null) { // Gemini rows (#1476 tokens.jsonl): thinking is billed as output
-    return (row.input * price.input + ((row.output ?? 0) + (row.thinking ?? 0)) * price.output) / 1e6;
+  if (row.input != null) { // Gemini rows (agy usage, #1476 tokens.jsonl): `output` already includes thinking (#1924)
+    return (row.input * price.input + (row.output ?? 0) * price.output) / 1e6;
   }
   if (row.in != null || row.cw != null) { // claude -p usage rows: output already includes thinking
     const i = price.input;

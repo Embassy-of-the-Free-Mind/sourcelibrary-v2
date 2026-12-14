@@ -1,0 +1,6 @@
+{
+  "date": "2026-07-17", "kind": "new", "topic": "explore", "highlight": true,
+  "title": "Ngram viewer: words across the library",
+  "text": "Chart how often a word or phrase appears in the library's books, year by year, in English translation or in the original languages. Click any point to search the passages behind it.",
+  "href": "/ngrams", "linkLabel": "Open the viewer"
+}

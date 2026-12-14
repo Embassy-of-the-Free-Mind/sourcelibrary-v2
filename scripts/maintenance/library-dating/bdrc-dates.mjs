@@ -45,7 +45,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function graph(id) {
   for (let t = 0; t < 4; t++) {
     try {
-      const r = await fetch(`https://purl.bdrc.io/resource/${id}.jsonld`, { headers: { Accept: 'application/ld+json', 'User-Agent': 'SourceLibrary-work-dating/1.0 (https://sourcelibrary.org; team@sourcelibrary.org)' }, signal: AbortSignal.timeout(30_000) });
+      const r = await fetch(`https://purl.bdrc.io/resource/${id}.jsonld`, { headers: { Accept: 'application/ld+json', 'User-Agent': 'SourceLibrary-work-dating/1.0 (+https://sourcelibrary.org)' }, signal: AbortSignal.timeout(30_000) });
       if (r.status === 404) return [];
       if (!r.ok) throw new Error(`BDRC ${r.status}`);
       const j = await r.json(); return j['@graph'] || [j];

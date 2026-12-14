@@ -65,7 +65,7 @@ async function fetchEntities(qids) {
 
   const res = await fetch(`${API_BASE}?${params}`, {
     headers: {
-      'User-Agent': 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org)',
+      'User-Agent': 'SourceLibrary/1.0 (+https://sourcelibrary.org)',
     },
     signal: AbortSignal.timeout(30000),
   });

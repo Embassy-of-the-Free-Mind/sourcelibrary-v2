@@ -1,0 +1,10 @@
+{
+  "date": "2026-04-25",
+  "kind": "new",
+  "topic": "explore",
+  "highlight": true,
+  "title": "A plain catalogue for scholars",
+  "text": "A plain table of catalogue records with permalinks, sorting, a language filter and CSV download.",
+  "href": "/catalog/scholar",
+  "linkLabel": "Open the catalogue"
+}

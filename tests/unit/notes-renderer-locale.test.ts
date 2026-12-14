@@ -17,27 +17,34 @@ const render = (path: string, showMetadata: boolean) => {
 };
 
 describe('NotesRenderer chrome follows the URL locale (#7098)', () => {
-  it('keeps the English notice and page chip at the root', () => {
-    const html = render('/book/x/page/1', true);
-    expect(html).toContain('Handwritten manuscript');
-    expect(html).toContain('transcription may contain uncertain readings');
-    expect(html).toContain('p. 12');
+  it('keeps the page chip at the root', () => {
+    expect(render('/book/x/page/1', true)).toContain('p. 12');
   });
 
-  it('renders the notice and page chip in Chinese under /zh', () => {
-    const html = render('/zh/book/x/page/1', true);
-    expect(html).toContain('手写稿');
-    expect(html).toContain('转录可能含有不确定的释读');
-    expect(html).toContain('第 12 页');
-    expect(html).not.toContain('Handwritten');
-    expect(html).not.toContain('uncertain readings');
+  it('renders the page chip in Chinese under /zh', () => {
+    expect(render('/zh/book/x/page/1', true)).toContain('第 12 页');
   });
+});
 
-  it('localizes the notice when the metadata panel is hidden too', () => {
-    for (const [path, word] of [['/es/book/x/page/1', 'lecturas inciertas'], ['/la/book/x/page/1', 'lectiones incertas'], ['/nl/book/x/page/1', 'onzekere lezingen']]) {
-      const html = render(path, false);
-      expect(html).toContain(word);
-      expect(html).not.toContain('uncertain readings');
+// #2095 — a handwritten page no longer carries a generic "may contain uncertain readings" banner, in any locale,
+// with the metadata panel shown or hidden.
+describe('NotesRenderer: no generic manuscript caveat (#2095)', () => {
+  it('shows no uncertain-readings banner', () => {
+    for (const path of ['/book/x/page/1', '/es/book/x/page/1', '/la/book/x/page/1', '/nl/book/x/page/1', '/zh/book/x/page/1']) {
+      for (const shown of [true, false]) {
+        const html = render(path, shown);
+        for (const word of ['uncertain readings', 'lecturas inciertas', 'lectiones incertas', 'onzekere lezingen', '不确定的释读']) {
+          expect(html, `${path} ${shown}`).not.toContain(word);
+        }
+      }
     }
+  });
+});
+
+describe('NotesRenderer: a page whose only metadata is its script draws no empty panel (#2095)', () => {
+  it('renders no metadata box for a handwritten page with nothing else to show', () => {
+    pathname = '/book/x/page/1';
+    const html = renderToStaticMarkup(React.createElement(NotesRenderer, { text: '<script>handwritten</script>\n\nVerum.', showMetadata: true, showNotes: true }));
+    expect(html).not.toContain('bg-stone-50/50');
   });
 });

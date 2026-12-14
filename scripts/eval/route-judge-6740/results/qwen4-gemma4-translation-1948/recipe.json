@@ -1,0 +1,20 @@
+{
+  "question": "model",
+  "issue": 1948,
+  "stage": "translation",
+  "languages": ["la", "de", "fr", "it", "grc", "es", "pi"],
+  "baseline": "hydrogen-low",
+  "arms": ["hydrogen-low", "flash-lite", "qwen4-35b", "gemma-4-31b", "gemma-4-26b", "qwen4-max"],
+  "batch": { "pages_per_call": 1, "tested": null },
+  "noise_floor": { "repeat_kind": "repeat", "from": null },
+  "feeds": "route",
+  "router_evidence": "none — 70 pages over 7 languages, one draw; no language reaches a router cell's n (the #1476 write-up's reason, same pages)",
+  "notes": {
+    "hydrogen-low": "stored #1476 reads (agy, 2026-12-01), not re-run",
+    "flash-lite": "stored #1923 reads (paid API, 2026-12-07), not re-run",
+    "new_arms": "OpenRouter, 2026-12-08, byte-identical #1476 prompt, one endpoint pinned per arm, reasoning off (scripts/eval/qwen4-gemma4-tr-1948/arm.mjs)",
+    "lenient": "replies refused twice by the strict one-tag split are judged from the reply and counted as failures in the headline",
+    "source_and_image": "the transcription and image the #1476 judge read (/root/jobs/gemini4-1476/tr-judge)"
+  },
+  "waive": {}
+}

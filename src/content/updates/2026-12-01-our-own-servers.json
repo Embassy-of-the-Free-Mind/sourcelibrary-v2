@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-01",
+  "kind": "improved",
+  "topic": "reading",
+  "highlight": false,
+  "title": "The library now runs on our own servers",
+  "text": "Book pages for signed-out readers, the library's databases and its scheduled work have moved from hosted services that bill by use to servers we rent and run ourselves. Readers see the same pages, and serving them costs less."
+}

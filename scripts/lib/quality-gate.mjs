@@ -40,7 +40,7 @@
 // the NO-GO brake: counting the window is an 18 s scan of translate_batch_runs, too slow for every tick.
 
 import { kindOfClass, kindProblems, exposureProblems } from './review-vocabulary.mjs';
-import { ntfyAuthHeaders, ntfyUrl } from './ntfy-send.mjs';
+import { ntfyAuthHeaders, ntfyRoute, ntfyUrl } from './ntfy-send.mjs';
 
 export const GATE_STEPS = Object.freeze(['ocr', 'translate']);
 export const DUE_BOOKS = 300;
@@ -237,7 +237,8 @@ export function driverGate({ state, enrol_paused: paused }) {
 /** POST one ntfy message. Never throws; returns { ok, status?, error? }. */
 export async function pushNtfy({ title, body, priority = 'default', tags = '', topic = ntfyUrl(), fetchImpl = globalThis.fetch }) {
   try {
-    const res = await fetchImpl(topic, { method: 'POST', headers: { Title: title, Priority: priority, ...(tags ? { Tags: tags } : {}), ...ntfyAuthHeaders(topic) }, body });
+    const url = ntfyRoute(topic, 'POST').url; // not a wake class: the quiet topic, which the morning digest reads (#1431)
+    const res = await fetchImpl(url, { method: 'POST', headers: { Title: title, Priority: priority, ...(tags ? { Tags: tags } : {}), ...ntfyAuthHeaders(url) }, body });
     return { ok: !!res?.ok, status: res?.status };
   } catch (e) {
     return { ok: false, error: e.message };

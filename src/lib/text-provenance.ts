@@ -6,12 +6,12 @@
  * ETCSL editions). The rows mark this as `ocr.source: 'corpus'` and/or a
  * model id ending in `-corpus`. Every reader surface that describes how a
  * page was made must branch on this — the default wording ("photographed…",
- * "read from the scan by…", "AI translated") is FALSE for these pages, in
+ * "read from the scan by…", "translation of the transcript") is FALSE for these pages, in
  * both directions: there is no scan, and (for ETCSL) the English is a human
- * scholarly translation, not machine output.
+ * scholarly translation, not ours.
  *
  * Registry note: ETCSL translations are the corpus's own (human). ORAEC
- * transliterations are corpus, but their English is our AI translation —
+ * transliterations are corpus, but their English is our translation —
  * which is why text and translation are inspected separately below.
  */
 import type { Page } from '@/lib/types';
@@ -145,10 +145,12 @@ export function pageTextSource(page: Pick<Page, 'ocr'>): TextSourceInfo | null {
 }
 
 /**
- * True when this page's English is a machine translation that no person has
- * reviewed or edited — the reader says so beside it. Corpus translations,
- * Sefaria's own English (`source: 'manual'`), hand edits and any provenance we do
- * not recognise are never called machine drafts (see `ContentSource`).
+ * True when this page's English is our own model translation that no person has
+ * reviewed or edited. A data predicate (Schema.org `reviewed`, the Tengyur note,
+ * the provenance date), never a reader-facing label: since Derek 2026-12-09 (#2070)
+ * no surface calls our translation machine- or AI-made or a draft. Corpus
+ * translations, Sefaria's own English (`source: 'manual'`), hand edits and any
+ * provenance we do not recognise are false here (see `ContentSource`).
  */
 export function isUnreviewedMachineTranslation(page: Pick<Page, 'translation'>): boolean {
   const tr = page.translation;

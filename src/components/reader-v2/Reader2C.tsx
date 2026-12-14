@@ -17,6 +17,7 @@ import { AuthCheck } from '@/components/auth/AuthCheck';
 import DownloadButton from '@/components/ui/DownloadButton';
 import { FeedbackPanel } from './FeedbackPanel';
 import { ReadCautionNote, PageProblemReport } from './PageProblem';
+import type { PageReportStatuses } from '@/lib/page-report-status';
 import type { OcrMeasure } from '@/lib/ocr-measure';
 import ReaderWebMCP from './ReaderWebMCP';
 import PageDeepZoomButton from '@/components/reader/PageDeepZoomButton';
@@ -26,6 +27,7 @@ import { useIsEmbedded } from '@/hooks/useEmbedContext';
 import { catalogueHref } from '@/lib/tenant-global-paths';
 import { useEmbedHref } from '@/lib/EmbedContext';
 import { getPageDisplayUrl, getPageThumbUrl, swapToFallback } from '@/lib/utils';
+import { isStoredFormResponse } from '@/lib/stored-form';
 import { framedThumbSourceWidth, pageImageFrame } from '@/lib/framed-image';
 import FramedImg from '@/components/FramedImg';
 import { pages as pagesApi, books as booksApi, analytics } from '@/lib/api-client';
@@ -33,7 +35,8 @@ import { stripEditorialWrappers } from '@/lib/strip-editorial-wrappers';
 import NotesRenderer from '@/components/reader/NotesRenderer';
 import type { Book, Page } from '@/lib/types';
 import { imageAccessFor } from '@/lib/types/image-source';
-import { resolveHoldingCopy } from '@/lib/holding-library';
+import { buildCitation, translationWrittenAt, type Citation } from '@/lib/citation';
+import CitationForms from '@/components/ui/CitationForms';
 import type { ReaderSettings } from './useReaderV2';
 import {
   ChevronLeft, ChevronRight, ChevronRight as ChevronRightSmall,
@@ -56,11 +59,11 @@ import { spanishEligible, editionLangsFor, editionName, SpanishProse, Translatio
 import { useBlockPairing } from './useBlockPairing';
 import { usePairedEdition, PairedBadgeRow, PairedTranscriptionProse, PairedTranslationProse } from './PairedEdition';
 import {
-  CapsLabel, AiChip, CorpusChip, WitnessCaption, ReaderProse, ScanViewer, SCAN_ZOOM_STEPS, SCAN_ZOOM_MAX,
+  CapsLabel, CorpusChip, WitnessCaption, ReaderProse, ScanViewer, SCAN_ZOOM_STEPS, SCAN_ZOOM_MAX,
   resolveScanUrls, ViewToggleGroup, onInk, hasBlockquote, BAR_CONTROL, barControlStyle, useDialogFocus,
-  SURFACE, themeAttr, bookByline, TranscriptProvenanceChip, TextSourceLine, MachineDraftLine, QualityWarningLine, MissingPagesLine, PrintedPageBox,
+  SURFACE, themeAttr, bookByline, TranscriptProvenanceChip, TextSourceLine, TengyurNoteLine, QualityWarningLine, MissingPagesLine, PrintedPageBox,
 } from './ReaderV2Bits';
-import { pageTextCorpus, pageTextSource, translationCorpus, transcriptProvenance, transcriptProvenanceLabel, textProducedAt, datedProvenanceLabel, isUnreviewedMachineTranslation, KRAKEN_EVIDENCE_URL } from '@/lib/text-provenance';
+import { pageTextCorpus, pageTextSource, translationCorpus, transcriptProvenance, transcriptProvenanceLabel, textProducedAt, datedProvenanceLabel, KRAKEN_EVIDENCE_URL } from '@/lib/text-provenance';
 import { isEnglishBook as isEnglishBookFn } from '@/lib/translation-pane-state';
 import type { QualityWarnings } from '@/lib/book-warnings';
 import type { ScanGaps } from '@/lib/scan-gaps';
@@ -206,6 +209,8 @@ interface Reader2CProps {
   /** The measured accuracy of the engine we use on this book's script, for the line beside the page-report
    *  control (#6278); the server passes it on `/la` Latin books only. */
   ocrMeasure?: OcrMeasure | null;
+  /** What became of reader reports on this book's pages, by page id (v3#2307); the whole book's, like scanGaps. */
+  pageReports?: PageReportStatuses;
   /** A facing-page edition (#8321): the leaf opposite the first page, served the same way, for the first paint. */
   initialFacingPage?: Page | null;
 }
@@ -1678,8 +1683,8 @@ function InfoPanel({ page, book }: { page: Page; book: Book }) {
         </p>
       )}
 
-      {/* Provenance. A library that publishes machine-made text owes the
-          reader the record of how it was made, in the same place as the rest
+      {/* Provenance. A library owes the reader the record of how each
+          page's text was made, in the same place as the rest
           of the bibliographic record — not tucked in a pane menu. Corpus
           editions (#4350) branch on every row: there is no scan behind them,
           and an ETCSL translation is the corpus editors' scholarly work — the
@@ -1726,16 +1731,16 @@ function InfoPanel({ page, book }: { page: Page; book: Book }) {
                 <dd style={{ color: 'var(--text-secondary)' }}>
                   {trCorpus
                     ? t.corpusTranslation(trCorpus.name)
-                    : datedProvenanceLabel(page.translation.edited_by || page.translation.edited_at ? t.machineTranslationEdited : t.machineTranslation, textProducedAt(page, 'translation'), t)}
-                  {isUnreviewedMachineTranslation(page) && (
-                    <span className="block mt-0.5" style={{ color: 'var(--accent-gold-dark)' }}>{t.machineDraftNotice}</span>
-                  )}
+                    : datedProvenanceLabel(page.translation.edited_by || page.translation.edited_at ? t.ourTranslationEdited : t.ourTranslation, textProducedAt(page, 'translation'), t)}
                 </dd>
               </div>
             )}
           </dl>
+          {/* A notice only where there is something specific to say (#2095): a corpus edition, or a measured
+              Syriac route. A generic "every text carries errors" line is not one. */}
+          {(trCorpus || ocrCorpus || krakenRoute) && (
           <p className="mt-2.5 font-sans text-[11.5px] leading-relaxed" style={{ color: 'var(--text-faint)' }}>
-            {trCorpus ? t.corpusNotice : ocrCorpus ? t.corpusAiNotice(ocrCorpus.name) : krakenRoute ? t.krakenNotice(krakenRoute) : t.machineNotice}
+            {trCorpus ? t.corpusNotice : ocrCorpus ? t.corpusOurEnglishNotice(ocrCorpus.name) : t.krakenNotice(krakenRoute!)}
             {/* The notice cites a by-eye check; the reader can open it (#4883). */}
             {!trCorpus && !ocrCorpus && krakenRoute && (
               <>
@@ -1746,6 +1751,7 @@ function InfoPanel({ page, book }: { page: Page; book: Book }) {
               </>
             )}
           </p>
+          )}
         </>
         );
       })()}
@@ -2517,14 +2523,15 @@ type ReaderState = ReturnType<typeof useReaderV2>;
  * breakpoints can never drift apart.
  */
 function PanelContent({
-  panel, r, citationParts, copied, onCopyCitation, librarianMessages, onLibrarianMessages, onClose, onSelectPanel,
+  panel, r, citation, copied, onCopyCitation, librarianMessages, onLibrarianMessages, onClose, onSelectPanel,
   shareUrl,
 }: {
   panel: Exclude<LeftPanel, null>;
   r: ReaderState;
-  citationParts: { author: string; title: string; year: string; locator: string; copy: string; source: string; url: string };
-  copied: boolean;
-  onCopyCitation: () => void;
+  citation: Citation;
+  /** The citation form just copied (a CITE_FORMATS id), or null. */
+  copied: string | null;
+  onCopyCitation: (format: string, text: string) => void;
   librarianMessages: LibrarianMessage[];
   onLibrarianMessages: (m: LibrarianMessage[]) => void;
   onClose: () => void;
@@ -2700,32 +2707,12 @@ function PanelContent({
   if (panel === 'cite') {
     return (
       <div className="flex-1 min-h-0 overflow-y-auto px-4 pt-3 pb-4" style={{ overscrollBehavior: 'contain' }}>
-        <div className="mb-3 pl-3 border-l-2" style={{ borderColor: 'var(--border-medium)' }}>
-          {citationParts.author && (
-            <p className="font-body text-[14px] leading-snug" style={{ color: 'var(--text-primary)' }}>
-              {citationParts.author}
-            </p>
-          )}
-          <p className="font-body text-[14.5px] leading-snug" style={{ color: 'var(--text-primary)' }}>
-            <em>{citationParts.title}</em>
-            {citationParts.year && <span style={{ color: 'var(--text-muted)' }}> {citationParts.year}</span>}
-          </p>
-          <p className="font-sans text-[12px] mt-1" style={{ color: 'var(--text-secondary)' }}>
-            {[citationParts.locator, citationParts.copy.replace(/\.$/, ''), citationParts.source].filter(Boolean).join(' · ')}
-          </p>
-          <p className="font-sans text-[11.5px] mt-1.5 break-all" style={{ color: 'var(--text-faint)' }}>
-            {citationParts.url}
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={onCopyCitation}
-          className={PANEL_BTN}
-          style={PANEL_BTN_STYLE}
-        >
-          {copied ? <Check size={13} /> : null}
-          {copied ? t.cite.copied : t.cite.copyCitation}
-        </button>
+        <CitationForms
+          citation={citation}
+          copied={copied}
+          onCopy={onCopyCitation}
+          onDownload={format => trackEvent('cite', readerCitePayload('download_citation', { bookId: r.book.id, page: r.currentPage?.page_number, format }))}
+        />
       </div>
     );
   }
@@ -2737,7 +2724,7 @@ function PanelContent({
   );
 }
 
-export default function Reader2C({ initialBook, initialPage, initialPageList, qualityWarnings, scanGaps, printedNumbers, ocrMeasure, initialFacingPage }: Reader2CProps) {
+export default function Reader2C({ initialBook, initialPage, initialPageList, qualityWarnings, scanGaps, printedNumbers, ocrMeasure, pageReports, initialFacingPage }: Reader2CProps) {
   const siteLocale = useLocale();
   // On the Latin site the Latin text is what the reader came for: open on the
   // scan and the transcription, with the English translation off until asked
@@ -2785,7 +2772,7 @@ export default function Reader2C({ initialBook, initialPage, initialPageList, qu
   // instead of sharing the frame with the page you are reading.
   const [siteMenuOpen, setSiteMenuOpen] = useState(false);
 
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState<string | null>(null);
 
   // Which breakpoint's panel to mount. Both layouts exist in the DOM (one
   // hidden by CSS), so without this the open panel would mount TWICE and
@@ -2929,9 +2916,11 @@ export default function Reader2C({ initialBook, initialPage, initialPageList, qu
     if (!editing || !fromLayer || storedTr?.id === r.currentPageId) return;
     let live = true;
     const id = r.currentPageId;
-    fetch(`/api/pages/${encodeURIComponent(id)}?full=true`)
-      .then(res => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
+    // Through pagesApi, so the load goes to the same room-aware address as the save (#1470).
+    pagesApi.getStored(id)
       .then((p: { translation?: { data?: unknown } }) => {
+        // A 200 in the reader's composed shape is not the stored text: editing it would save markup over the translation (#1470).
+        if (!isStoredFormResponse(p)) throw new Error('not the stored form');
         if (live) setStoredTr({ id, data: typeof p?.translation?.data === 'string' ? p.translation.data : '' });
       })
       .catch(() => { if (live) setSaveError('Could not load the stored translation to edit. Reload and try again.'); });
@@ -3522,41 +3511,33 @@ export default function Reader2C({ initialBook, initialPage, initialPageList, qu
     swipeRef.current = null;
     dragFollow(null);
   };
-  // One string to copy, and its parts to show. A citation read as a wall of
-  // text on screen while being perfectly correct on the clipboard; setting the
-  // title, the locator and the URL apart makes it checkable at a glance
-  // without changing a character of what gets pasted.
-  // The copy clause (#4360): the scan shows one library's physical object, and
-  // a citation of the image is a claim about that copy — marginalia and
-  // provenance marks exist nowhere else. Null when no genuine holder is known
-  // (aggregators like Internet Archive are filtered), and then the citation
-  // reads as before.
-  const holdingCopy = resolveHoldingCopy(r.book);
-  const citationParts = {
-    author: r.book.author ? `${r.book.author}.` : '',
-    title: r.book.display_title || r.book.title,
-    year: displayPublished(r.book.published) ? `(${displayPublished(r.book.published)})` : '',
-    locator: r.currentPage?.page_number != null ? `p. ${r.currentPage.page_number}` : '',
-    copy: holdingCopy ? `${holdingCopy.statement}.` : '',
-    source: 'Source Library',
-    url: `https://sourcelibrary.org/book/${r.bookPath}/page/${r.currentPageId}`,
-  };
-  const citation = [
-    citationParts.author,
-    `${citationParts.title}${citationParts.year ? ` ${citationParts.year}` : ''},`,
-    `${citationParts.locator}.`,
-    citationParts.copy,
-    `${citationParts.source}.`,
-    citationParts.url,
-  ].filter(Boolean).join(' ');
+  // Written by src/lib/citation.ts, like every other citation on the site. The link is the
+  // sourcelibrary.org one on every host, partner frames included: BPH/EFM settled on it
+  // as the citation on 2026-10-29. A partner's room keeps the long form there, because
+  // /q/ is a redirect out of the room (readerShareLink).
+  // A page gated behind sign-in arrives without its text; its book is still translated.
+  const citedPage = r.currentPage as Page & { gated?: boolean };
+  const citation = buildCitation({
+    book: r.book,
+    page: citedPage,
+    transcription: !citedPage.translation?.data && !citedPage.gated,
+    translatedAt: translationWrittenAt(citedPage),
+    link: readerShareLink({
+      longUrl: `https://sourcelibrary.org/book/${r.bookPath}/page/${r.currentPageId}`,
+      bookId: r.book.id,
+      pageNumber: citedPage.page_number,
+      origin: 'https://sourcelibrary.org',
+      embedded: isEmbedded,
+    }),
+  });
 
-  const copyCitation = useCallback(() => {
-    navigator.clipboard?.writeText(citation).then(() => {
-      trackEvent('cite', readerCitePayload('copy_citation', { bookId: r.book.id, page: r.currentPage?.page_number }));
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1600);
+  const copyCitation = useCallback((format: string, text: string) => {
+    navigator.clipboard?.writeText(text).then(() => {
+      trackEvent('cite', readerCitePayload('copy_citation', { bookId: r.book.id, page: r.currentPage?.page_number, format }));
+      setCopied(format);
+      setTimeout(() => setCopied(null), 1600);
     });
-  }, [citation, r.book.id, r.currentPage?.page_number]);
+  }, [r.book.id, r.currentPage?.page_number]);
 
   const pageNum = r.currentPage?.page_number ?? '–';
   const printedHere = r.currentPage ? printedNumbers?.[r.currentPage.id] : undefined;
@@ -3839,7 +3820,7 @@ export default function Reader2C({ initialBook, initialPage, initialPageList, qu
     && hasBlockquote(ocrText) !== hasBlockquote(transText);
 
   const panelProps = {
-    r, citationParts, copied,
+    r, citation, copied,
     onCopyCitation: copyCitation,
     librarianMessages,
     onLibrarianMessages: setLibrarianMessages,
@@ -4275,7 +4256,7 @@ export default function Reader2C({ initialBook, initialPage, initialPageList, qu
                       : <ReaderProse suppressBlockquote={quotesDisagree} page={r.currentPage} book={r.book} kind="ocr" settings={r.settings} baseSize={17.5} />}
                     {/* With the English pane closed (the /la default, #6254) the report control
                         would otherwise be off screen: it follows the text being read (#6278). */}
-                    {!r.views.en && <PageProblemReport page={r.currentPage} book={r.book} measure={ocrMeasure} />}
+                    {!r.views.en && <PageProblemReport page={r.currentPage} book={r.book} measure={ocrMeasure} reportStatus={pageReports?.[r.currentPage.id]} />}
                   </div>
                 </div>
               )}
@@ -4298,7 +4279,6 @@ export default function Reader2C({ initialBook, initialPage, initialPageList, qu
                 </div>
               }>
                 <CapsLabel as="h2" style={{ color: 'var(--text-muted)', letterSpacing: '0.16em' }}>{t.panes.romanisedHeader}</CapsLabel>
-                <AiChip short />
               </PaneHeader>
               {traceActive && <TraceStatusLine status={traceStatus} showHint={!tracedOnce} />}
               <div
@@ -4359,7 +4339,7 @@ export default function Reader2C({ initialBook, initialPage, initialPageList, qu
                   style={{ overscrollBehavior: 'contain' }}
                 >
                   <div key={r.currentPage.id} className="rv2-page-in" data-page-pending={pagePending ? '' : undefined}>
-                    {!paired && !showingSpanish && !loebShown && facing?.role !== 'translation' && <MachineDraftLine page={displayPage} book={r.book} />}
+                    {!paired && !showingSpanish && !loebShown && facing?.role !== 'translation' && <TengyurNoteLine page={displayPage} book={r.book} />}
                     {!paired && !showingSpanish && facing?.role === 'original' && !loebShown && <SourceLibraryTranslationNote />}
                     {!paired && !showingSpanish && <QualityWarningLine warnings={qualityWarnings} pageNumber={r.currentPage.page_number} bookPath={r.book.slug || r.book.id} />}
                     <MissingPagesLine gaps={scanGaps} pageNumber={r.currentPage.page_number} />
@@ -4373,7 +4353,7 @@ export default function Reader2C({ initialBook, initialPage, initialPageList, qu
                         {facing?.role === 'translation' && <FacingEnglishLeafNote facing={facing} onGo={() => r.goToPage(facing.page.id)} />}
                         <ReaderProse suppressBlockquote={quotesDisagree} page={displayPage} book={facing?.role === 'translation' ? { ...r.book, language: 'English' } : r.book} kind="translation" settings={r.settings} baseSize={18.5} />
                       </>}
-                    <PageProblemReport page={r.currentPage} book={r.book} measure={ocrMeasure} />
+                    <PageProblemReport page={r.currentPage} book={r.book} measure={ocrMeasure} reportStatus={pageReports?.[r.currentPage.id]} />
                   </div>
                 </div>
               )}
@@ -4705,7 +4685,7 @@ export default function Reader2C({ initialBook, initialPage, initialPageList, qu
                 {paired
                       ? <PairedTranscriptionProse paired={paired} page={r.currentPage} settings={r.settings} baseSize={16} />
                       : <ReaderProse suppressBlockquote={quotesDisagree} page={r.currentPage} book={r.book} kind="ocr" settings={r.settings} baseSize={16} />}
-                {!r.views.en && <PageProblemReport key={r.currentPageId} page={r.currentPage} book={r.book} measure={ocrMeasure} />}
+                {!r.views.en && <PageProblemReport key={r.currentPageId} page={r.currentPage} book={r.book} measure={ocrMeasure} reportStatus={pageReports?.[r.currentPage.id]} />}
               </div>
             </section>
           )}
@@ -4714,7 +4694,6 @@ export default function Reader2C({ initialBook, initialPage, initialPageList, qu
               <div className="h-[34px] flex items-center justify-between px-4 border-b" style={{ borderColor: 'var(--border-medium)' }}>
                 <div className="flex items-center gap-2">
                   <CapsLabel style={{ color: 'var(--text-muted)' }}>{t.panes.romanisedHeader}</CapsLabel>
-                  <AiChip short />
                 </div>
                 <CopyPlainButton text={translit} label={t.panes.copyTransliteration} />
               </div>
@@ -4776,7 +4755,7 @@ export default function Reader2C({ initialBook, initialPage, initialPageList, qu
                     )}
                   </p>
                 )}
-                {!paired && !showingSpanish && !loebShown && facing?.role !== 'translation' && <MachineDraftLine page={displayPage} book={r.book} />}
+                {!paired && !showingSpanish && !loebShown && facing?.role !== 'translation' && <TengyurNoteLine page={displayPage} book={r.book} />}
                 {!paired && !showingSpanish && facing?.role === 'original' && !loebShown && <SourceLibraryTranslationNote />}
                     {!paired && !showingSpanish && <QualityWarningLine warnings={qualityWarnings} pageNumber={r.currentPage.page_number} bookPath={r.book.slug || r.book.id} />}
                     <MissingPagesLine gaps={scanGaps} pageNumber={r.currentPage.page_number} />
@@ -4790,7 +4769,7 @@ export default function Reader2C({ initialBook, initialPage, initialPageList, qu
                         {facing?.role === 'translation' && <FacingEnglishLeafNote facing={facing} onGo={() => r.goToPage(facing.page.id)} />}
                         <ReaderProse suppressBlockquote={quotesDisagree} page={displayPage} book={facing?.role === 'translation' ? { ...r.book, language: 'English' } : r.book} kind="translation" settings={r.settings} baseSize={16} />
                       </>}
-                <PageProblemReport key={r.currentPageId} page={r.currentPage} book={r.book} measure={ocrMeasure} />
+                <PageProblemReport key={r.currentPageId} page={r.currentPage} book={r.book} measure={ocrMeasure} reportStatus={pageReports?.[r.currentPage.id]} />
               </div>
             </section>
           )}

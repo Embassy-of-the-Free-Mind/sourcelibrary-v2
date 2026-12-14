@@ -317,7 +317,7 @@ export const LINE_STAGES: StageSpec[] = [
     inside: 'A reader asks with "Request a reading guide". The agy enrichment lane takes books with an open request first (v3#408).',
     more: [NOW] },
   { key: 'doi', label: 'DOI edition', onRequest: true, what: 'A fixed, citable edition of a translated book, with front matter, deposited for a DOI.',
-    inside: 'By hand, one book at a time (scripts/batch/batch-mint-doi.mjs).',
+    inside: 'By hand, one book at a time (/api/books/[id]/editions/mint-doi). scripts/batch/batch-mint-doi.mjs lists the books that are ready.',
     more: [] },
   { key: 'deepzoom', label: 'Deep-zoom tiles', onRequest: true, what: 'An illustrated page gets a tile pyramid from its full-size master, so a reader can zoom far in.',
     lines: (s) => DEEPZOOM.test(s),

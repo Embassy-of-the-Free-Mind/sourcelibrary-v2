@@ -88,6 +88,8 @@ export interface BookStrings {
   volumeHeld: (n: number, held: number) => string;
   volumeShort: (n: number) => string;
   allVolumes: (n: number) => string;
+  /** Link to the set's own page, /work/[id] (#2026). */
+  wholeSet: string;
   /** Per-volume English readability: pct is 1-100. */
   volumeTranslated: (pct: number) => string;
 
@@ -196,6 +198,7 @@ export const BOOK_STRINGS: Record<Locale, BookStrings> = {
     volumeHeld: (n, held) => `Volume ${n} · ${held} volumes of this set in the library`,
     volumeShort: (n) => `Vol. ${n}`,
     allVolumes: (n) => `All ${n} volumes`,
+    wholeSet: 'The whole set',
     volumeTranslated: (pct) => (pct >= 99 ? 'translated' : `${pct}% translated`),
 
     pagesHeading: 'Pages',
@@ -295,6 +298,7 @@ export const BOOK_STRINGS: Record<Locale, BookStrings> = {
     volumeHeld: (n, held) => `Volumen ${n} · ${held} volúmenes de esta obra en la biblioteca`,
     volumeShort: (n) => `Vol. ${n}`,
     allVolumes: (n) => `Los ${n} volúmenes`,
+    wholeSet: 'La obra completa',
     volumeTranslated: (pct) => (pct >= 99 ? 'traducido al inglés' : `${pct}% traducido al inglés`),
 
     pagesHeading: 'Páginas',
@@ -397,6 +401,7 @@ export const BOOK_STRINGS: Record<Locale, BookStrings> = {
     volumeHeld: (n, held) => `Volumen ${n} · ${held} volumina huius operis in bibliotheca`,
     volumeShort: (n) => `Vol. ${n}`,
     allVolumes: (n) => `Omnia ${n} volumina`,
+    wholeSet: 'Opus totum',
     volumeTranslated: (pct) => (pct >= 99 ? 'Anglice conversum' : `${pct}% Anglice conversum`),
 
     pagesHeading: 'Paginae',
@@ -499,6 +504,7 @@ export const BOOK_STRINGS: Record<Locale, BookStrings> = {
     volumeHeld: (n, held) => `Deel ${n} · ${held} delen van deze reeks in de bibliotheek`,
     volumeShort: (n) => `Dl. ${n}`,
     allVolumes: (n) => `Alle ${n} delen`,
+    wholeSet: 'De hele reeks',
     volumeTranslated: (pct) => (pct >= 99 ? 'in het Engels vertaald' : `${pct}% in het Engels vertaald`),
 
     pagesHeading: 'Pagina’s',
@@ -601,6 +607,7 @@ export const BOOK_STRINGS: Record<Locale, BookStrings> = {
     volumeHeld: (n, held) => `第${n}册 · 本馆藏有本套${held}册`,
     volumeShort: (n) => `第${n}册`,
     allVolumes: (n) => `全部${n}册`,
+    wholeSet: '全套概览',
     volumeTranslated: (pct) => (pct >= 99 ? '已译成英文' : `已译成英文${pct}%`),
 
     pagesHeading: '页面',

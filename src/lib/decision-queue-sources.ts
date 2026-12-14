@@ -113,7 +113,7 @@ export async function fetchPendingKeyRequests(db: Db): Promise<PendingKeyRequest
     email: String(r.email ?? ''),
     organization: r.organization ? String(r.organization) : null,
     use_case: String(r.use_case ?? ''),
-    requested_tier: String(r.requested_tier ?? 'full'),
+    requested_tier: String(r.requested_tier ?? 'explorer'),
     created_at: r.created_at ? new Date(r.created_at).toISOString() : null,
   }));
 }

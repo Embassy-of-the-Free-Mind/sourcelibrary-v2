@@ -8,7 +8,7 @@ const LANGUAGES = [
 ];
 
 const INTERESTS = [
-  { id: 'translation_review', label: 'Review AI translations', description: 'Red-team our Latin, Greek, or other translations for accuracy' },
+  { id: 'translation_review', label: 'Review translations', description: 'Red-team our Latin, Greek, or other translations for accuracy' },
   { id: 'annotation', label: 'Annotate texts', description: 'Add scholarly context, cross-references, and notes' },
   { id: 'suggest_books', label: 'Suggest books for the collection', description: 'Recommend texts from digital archives we should import' },
   { id: 'research', label: 'Write or contribute research', description: 'Essays, close readings, or thematic explorations for the blog' },

@@ -14,15 +14,17 @@
 // list the pathological pages.
 //
 // Source of truth is Mongo `pages` (NOT Supabase page_translations, which is a
-// partial ~74% mirror used for embeddings/snippets). Estimates are $sample
-// extrapolations — expect a few percent of sampling noise.
+// partial ~74% mirror used for embeddings/snippets). Words per page come from a
+// PAGE-UNIFORM draw (book weighted by its counter, then a random page in it),
+// not from $sample, which overstates long pages — see the comment at the draw.
+// Log rows before 2026-12-09 (no `method` field) used $sample and read 25-45% high.
 //
 // Run:  set -a; source .env.production.local; set +a; \
-//       node scripts/analytics/corpus-size.mjs [--sample N] [--outliers] [--log]
+//       node scripts/analytics/corpus-size.mjs [--draws N] [--sample N] [--outliers] [--log]
 //
 // --log appends one JSON row to scripts/analytics/corpus-size-log.jsonl so runs
-// can be compared over time (June 2026 and Oct 2026 both ≈ 1× English
-// Wikipedia; see the log and .claude/docs/invariants/visibility-and-stats.md
+// can be compared over time (only rows with method 'uniform-draw' are comparable
+// with each other; see the log and .claude/docs/invariants/visibility-and-stats.md
 // § Corpus size in words). A run takes about two minutes. Page COUNTS come from
 // the book counters, not the sample — see the COVERAGE comment below.
 
@@ -106,52 +108,87 @@ if (OUTLIERS) {
   process.exit(0);
 }
 
-// --- main: sample pages, measure OCR + translation + per-page enrichment ---
+// --- main: per-page words from a PAGE-UNIFORM draw, page counts from the book counters ---
+//
+// WHY NOT $sample for the per-page mean (measured 2026-12-09): `$sample` uses a
+// WiredTiger random cursor that lands on LARGE documents more often, so it
+// overstates words per page, and by an amount that depends on the storage
+// layout. Atlas (Oct 2026) read ~650 translated words/page, the self-hosted set
+// (Dec 2026) read 564, and a page-uniform draw read 449 (OCR: $sample 355 vs
+// uniform 246). Untouched pre-October text read the same 565 as new text, so the
+// pages had not changed; the instrument had. Earlier totals in the log were
+// overstated by ~25-45% and are not comparable with uniform-draw rows.
+//
+// The draw: pick a book with probability proportional to its counter
+// (pages_ocr / pages_translated), then a uniformly random page among that
+// book's text-bearing pages. Every counted page is equally likely. `miss`
+// counts draws whose offset found no page (counter above the real count).
+const DRAWS = Number(arg('--draws', 1500));
+async function uniformDraw(counterField, textField, extra = {}) {
+  const bs = await books.find({ pages_count: { $gt: 0 }, [counterField]: { $gt: 0 } },
+    { projection: { id: 1, [counterField]: 1 } }).toArray();
+  const cum = []; let acc = 0;
+  for (const b of bs) { acc += b[counterField]; cum.push(acc); }
+  const pick = () => {
+    const r = Math.random() * acc; let lo = 0, hi = cum.length - 1;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (cum[m] > r) hi = m; else lo = m + 1; }
+    return bs[lo];
+  };
+  const out = []; let miss = 0, i = 0;
+  await Promise.all(Array.from({ length: 25 }, async () => {
+    while (i++ < DRAWS) {
+      const b = pick(); const k = Math.floor(Math.random() * b[counterField]);
+      const d = await pages.find({ book_id: b.id, [textField]: { $type: 'string', $ne: '' } },
+        { projection: { [textField]: 1, ...extra } }).sort({ page_number: 1 }).skip(k).limit(1).next();
+      if (d) out.push(d); else miss++;
+    }
+  }));
+  return { docs: out, miss };
+}
+const ocrDraw = await uniformDraw('pages_ocr', 'ocr.data');
+const trDraw = await uniformDraw('pages_translated', 'translation.data', { translation_summary: 1, translation_keywords: 1 });
+const ocrS = stats(ocrDraw.docs.map(p => cleanWords(p.ocr?.data)));
+const trS = stats(trDraw.docs.map(p => cleanWords(p.translation?.data)));
+let psWords = 0, kwWords = 0;
+for (const p of trDraw.docs) { psWords += cleanWords(p.translation_summary); kwWords += cleanWords(p.translation_keywords); }
+
+// For comparison only: what the biased $sample says per page.
 const samp = await pages.aggregate([
   { $sample: { size: SAMPLE } },
-  { $project: { 'ocr.data': 1, 'translation.data': 1, translation_summary: 1, translation_keywords: 1 } },
+  { $project: { 'ocr.data': 1, 'translation.data': 1 } },
 ], { allowDiskUse: true }).toArray();
-
-const ocr = [], tr = [];
-let psWords = 0, kwWords = 0;
-for (const p of samp) {
-  if (p.ocr?.data) ocr.push(cleanWords(p.ocr.data));
-  if (p.translation?.data) tr.push(cleanWords(p.translation.data));
-  psWords += cleanWords(p.translation_summary);
-  kwWords += cleanWords(p.translation_keywords);
-}
-const ocrS = stats(ocr), trS = stats(tr);
+const ocrBiased = stats(samp.filter(p => p.ocr?.data).map(p => cleanWords(p.ocr.data)));
+const trBiased = stats(samp.filter(p => p.translation?.data).map(p => cleanWords(p.translation.data)));
 
 // COVERAGE COMES FROM THE BOOK COUNTERS, NOT FROM THE SAMPLE. Measured
 // 2026-10-01: `$sample` over 22.6M page docs returned 48% with translation
-// text, but the exact book-level counters sum to 4.87M translated pages = 22%.
-// A WiredTiger random-cursor sample is biased toward large documents, i.e. the
-// text-bearing pages, so sample coverage over-projects the corpus by ~2x once
-// the collection is mostly empty import stubs (it was ~6.5M mostly-filled docs
-// in June, so the bias was small then). Per-page word statistics from the
-// sample are fine; the PAGE COUNTS must be exact. Per-book spot check (25
-// visible books): page docs = 1.03 x pages_count, translated docs = 1.05 x
-// pages_translated, so the counters are the honest denominator.
+// text, but the exact book-level counters sum to 4.87M translated pages = 22%
+// (same large-document bias as above). Per-book spot check (25 visible books):
+// page docs = 1.03 x pages_count, translated docs = 1.05 x pages_translated,
+// so the counters are the honest denominator. The uniform draw re-checks them:
+// a draw that finds no page at its offset is reported as a miss.
 const [counters] = await books.aggregate([
   { $match: { pages_count: { $gt: 0 } } },
   { $group: { _id: null, ocr: { $sum: { $ifNull: ['$pages_ocr', 0] } }, tr: { $sum: { $ifNull: ['$pages_translated', 0] } } } },
 ]).toArray();
 const ocrPagesExact = counters?.ocr ?? 0, trPagesExact = counters?.tr ?? 0;
 const ocrCov = ocrPagesExact / totalPages, trCov = trPagesExact / totalPages;
-const ocrCovSample = ocr.length / samp.length, trCovSample = tr.length / samp.length;
+const ocrCovSample = ocrBiased.n / samp.length, trCovSample = trBiased.n / samp.length;
 console.log(`COVERAGE (exact, from books.pages_ocr / pages_translated): OCR ${(ocrCov * 100).toFixed(1)}% (${ocrPagesExact.toLocaleString()} pages) | TRANS ${(trCov * 100).toFixed(1)}% (${trPagesExact.toLocaleString()} pages)`);
-console.log(`  ($sample said OCR ${(ocrCovSample * 100).toFixed(1)}% / TRANS ${(trCovSample * 100).toFixed(1)}% — the sample is biased toward text-bearing docs; not used for totals)\n`);
+console.log(`  ($sample said OCR ${(ocrCovSample * 100).toFixed(1)}% / TRANS ${(trCovSample * 100).toFixed(1)}% — the sample is biased toward text-bearing docs; not used for totals)`);
+console.log(`  uniform draws: OCR ${ocrS.n} (miss ${ocrDraw.miss}) | TRANS ${trS.n} (miss ${trDraw.miss})\n`);
 
 const project = (perPage, cov) => perPage * cov * totalPages;
 const ocrWords = project(ocrS.winsor, ocrCov);
 const trWords = project(trS.winsor, trCov);
-const psTotal = (psWords / samp.length) * totalPages;
-const kwTotal = (kwWords / samp.length) * totalPages;
+const psTotal = (psWords / Math.max(1, trS.n)) * trPagesExact;
+const kwTotal = (kwWords / Math.max(1, trS.n)) * trPagesExact;
 
 console.log(`PER-PAGE (clean words, editorial wrappers stripped; winsorized at ${WINSOR}):`);
 console.log(`  OCR  : ${(ocrCov * 100).toFixed(1)}% of pages | median ${ocrS.median} | winsor-mean ${ocrS.winsor.toFixed(0)} | raw-mean ${ocrS.mean.toFixed(0)} | p99 ${ocrS.p99} | max ${ocrS.max}`);
 console.log(`  TRANS: ${(trCov * 100).toFixed(1)}% of pages | median ${trS.median} | winsor-mean ${trS.winsor.toFixed(0)} | raw-mean ${trS.mean.toFixed(0)} | p99 ${trS.p99} | max ${trS.max}`);
 console.log(`  (capped ${ocrS.capped} OCR + ${trS.capped} TRANS pages above ${WINSOR}w as junk; raw-mean is the inflated ceiling)`);
+console.log(`  ($sample per page, biased toward long pages, for comparison: OCR winsor-mean ${ocrBiased.winsor.toFixed(0)} | TRANS ${trBiased.winsor.toFixed(0)})`);
 if (trS.max > 15000) console.log(`  ⚠  translation max ${trS.max.toLocaleString()} words on one page — outlier ingest bug. Run --outliers.`);
 
 // --- gallery image descriptions ---
@@ -187,14 +224,14 @@ console.log(`  OCR (originals)     ${B(ocrWords)}`);
 console.log(`  Translations        ${B(trWords)}`);
 console.log(`  Enrichment          ${B(enrich)}  (page-sum ${M(psTotal)} + kw ${M(kwTotal)} + image ${M(giTotalWords)} (${giTotal.toLocaleString()} imgs) + book ${M(bkWords)} over ${nb.toLocaleString()} books)`);
 console.log(`  ─────────────────────────────`);
-console.log(`  TOTAL               ${B(grand)} words  |  ~${B(grand * 1.4)} tokens (~1.4x, mixed scripts)`);
+console.log(`  TOTAL               ${B(grand)} words  |  ~${B(grand * 1.4)} tokens at 1.4x (rough: understates Latin/Chinese/Sanskrit; o200k measured 2.2x on 2026-12-09)`);
 console.log('\nvs WIKIPEDIA:');
 console.log(`  English Wikipedia (~5B words): ${(grand / WIKI_EN * 100).toFixed(0)}%`);
 console.log(`  Originals only vs EN-Wiki:     ${(ocrWords / WIKI_EN * 100).toFixed(0)}%`);
 console.log(`  All Wikipedias (~30B words):   ${(grand / WIKI_ALL * 100).toFixed(0)}%`);
 console.log('\nFor reference, MEDIAN-basis totals (conservative floor):');
 console.log(`  OCR ${B(project(ocrS.median, ocrCov))} + TRANS ${B(project(trS.median, trCov))} = ${B(project(ocrS.median, ocrCov) + project(trS.median, trCov) + enrich)}`);
-console.log('\nNote: estimates are $sample extrapolations (±few %). Winsorized-mean is the');
+console.log(`\nNote: per-page figures come from ${DRAWS} page-uniform draws per layer (±~4%). Winsorized-mean is the`);
 console.log(`headline (caps junk pages at ${WINSOR}w); median is the floor; raw-mean the inflated`);
 console.log('ceiling. Run --outliers to inspect the junk pages.\n');
 
@@ -209,7 +246,10 @@ if (LOG) {
     page_docs: totalPages, ocr_pages: ocrPagesExact, tr_pages: trPagesExact,
     ocr_coverage: +ocrCov.toFixed(3), tr_coverage: +trCov.toFixed(3),
     ocr_coverage_sample: +ocrCovSample.toFixed(3), tr_coverage_sample: +trCovSample.toFixed(3),
+    method: 'uniform-draw', draws: DRAWS,
     ocr_median_words: ocrS.median, tr_median_words: trS.median,
+    ocr_winsor_mean: Math.round(ocrS.winsor), tr_winsor_mean: Math.round(trS.winsor),
+    ocr_winsor_mean_sample: Math.round(ocrBiased.winsor), tr_winsor_mean_sample: Math.round(trBiased.winsor),
     ocr_words: Math.round(ocrWords), tr_words: Math.round(trWords), enrich_words: Math.round(enrich),
     total_words: Math.round(grand), floor_words: Math.round(floor),
     en_wiki_pct: Math.round(grand / WIKI_EN * 100), note: '',

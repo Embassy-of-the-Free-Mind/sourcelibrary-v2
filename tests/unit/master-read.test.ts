@@ -51,7 +51,7 @@ const MISSING = 'archived/_e2-control/absent-everywhere.jpg';
 const R2_BYTES = Buffer.from('r2-bytes'), BOX_BYTES = Buffer.from('box-bytes'), E2_BYTES = Buffer.from('e2-bytes');
 
 let r2: FakeBucket, e2: FakeBucket, dir: string, pages: string[];
-const stores = (box: any) => ({ r2: s3Store('r2', r2, 'sl'), box, e2: s3Store('e2', e2, 'e2b') });
+const stores = (box: any) => ({ r2: s3Store('r2', r2, 'sl'), box, box2: s3Store('sl-masters-2', e2, 'e2b') });
 
 beforeEach(() => {
   r2 = new FakeBucket(); e2 = new FakeBucket();
@@ -62,12 +62,12 @@ beforeEach(() => {
 });
 const opts = (box: any) => ({ stores: stores(box), dir, notify: async (b: string) => { pages.push(b); } });
 const UNIT = 'archived/_e2-control/';
-/** Record UNIT as moved off R2: only then may the box and e2 be asked (#1665 finding 3). */
-function markMoved(unit = UNIT) {
+/** Record UNIT as moved off R2, held on `names`: only then may the boxes be asked (#1665 finding 3). */
+function markMoved(unit = UNIT, names = ['sl-masters-1', 'sl-masters-2']) {
   const fp = 'a'.repeat(64), at = '2026-12-03T00:00:00Z';
   r2.objects.set(markerKeyFor(unit), Buffer.from(JSON.stringify({
     unit, fingerprint: fp, objects: 2, bytes: 10, tool: 'test', moved_at: at,
-    stores: { 'sl-masters-1': { fingerprint: fp, verified_at: at }, e2: { fingerprint: fp, verified_at: at } },
+    stores: Object.fromEntries(names.map((n) => [n, { fingerprint: fp, verified_at: at }])),
   })));
 }
 
@@ -96,22 +96,22 @@ describe('readMaster: each store in turn', () => {
     expect(masterDay(undefined, { dir }).fallback).toEqual({ 'sl-masters-1': 1 });
   });
 
-  it('e2 when R2 and the box lack it', async () => {
+  it('the second box when R2 and the first box lack it', async () => {
     markMoved();
     e2.objects.set(KEY, E2_BYTES);
     const box = fakeBox({});
     const got = await readMaster(KEY, opts(box.store));
-    expect(got.store).toBe('e2');
+    expect(got.store).toBe('sl-masters-2');
     expect(got.bytes.equals(E2_BYTES)).toBe(true);
     expect(got.tried.map((t: any) => t.outcome)).toEqual(['absent', 'absent']);
     expect(r2.calls).toEqual([KEY, markerKeyFor(UNIT)]);
   });
 
-  it('a box without the env file degrades to R2 then e2, naming the skipped store', async () => {
+  it('a box without the env file degrades to R2 then the second box, naming the skipped store', async () => {
     markMoved();
     e2.objects.set(KEY, E2_BYTES);
     const got = await readMaster(KEY, opts({ name: 'sl-masters-1', skip: 'not configured on this box (no /root/.storage-box-masters.env)' }));
-    expect(got.store).toBe('e2');
+    expect(got.store).toBe('sl-masters-2');
     expect(got.tried[1]).toEqual({ store: 'sl-masters-1', outcome: 'not configured on this box (no /root/.storage-box-masters.env)' });
   });
 
@@ -126,7 +126,7 @@ describe('readMaster: each store in turn', () => {
     const dead = fakeBox({}, { failTimes: 99 });
     e2.objects.set(KEY, E2_BYTES);
     const got = await readMaster(KEY, opts(dead.store));
-    expect(got.store).toBe('e2');
+    expect(got.store).toBe('sl-masters-2');
     const said = got.tried[1].outcome;
     expect(said).toMatch(/^error: ssh exit 255/);
     expect(said).not.toContain('box.example');
@@ -145,7 +145,7 @@ describe('readMaster: absent everywhere', () => {
     const e = await readMaster(MISSING, opts(box.store)).catch((x) => x);
     expect(isMasterUnreadable(e)).toBe(true);
     expect(e.message).toContain(MISSING);
-    expect(e.message).toContain('r2: absent; moved-masters: folder not recorded as moved: sl-masters-1 and e2 not asked');
+    expect(e.message).toContain('r2: absent; moved-masters: folder not recorded as moved: the Storage Boxes not asked');
     expect(e.moved).toBeNull();
     // #1665 finding 3: no marker, so no Storage Box session and no e2 request.
     expect(box.calls).toEqual([]);
@@ -180,7 +180,7 @@ describe('readMaster: absent everywhere', () => {
     markMoved();
     e2.failWith = err(500, 'InternalError');
     const e = await readMaster(MISSING, opts(fakeBox({}).store)).catch((x) => x);
-    expect(e.message).toContain('e2: error: InternalError');
+    expect(e.message).toContain('sl-masters-2: error: InternalError');
   });
 });
 
@@ -298,6 +298,13 @@ describe('fetchPageImage', () => {
     expect(res.headers.get('x-sl-store')).toBe('sl-masters-1');
     expect(Buffer.from(await res.arrayBuffer()).equals(BOX_BYTES)).toBe(true);
     expect(r2.calls).toEqual([markerKeyFor(UNIT)]);
+  });  it("the Worker's 502 box-error (#1613 relay) for a master in a moved folder is answered from the box", async () => {
+    markMoved();
+    const res = await fetchPageImage(url, {}, { ...opts(fakeBox({ [`r2/${KEY}`]: BOX_BYTES }).store), fetchImpl: fetch502('box-error') });
+    expect(res.status).toBe(200);
+    expect(res.headers.get('x-sl-store')).toBe('sl-masters-1');
+    expect(Buffer.from(await res.arrayBuffer()).equals(BOX_BYTES)).toBe(true);
+    expect(r2.calls).toEqual([markerKeyFor(UNIT)]);
   });
 
   it("the Worker's 502 e2-error with no marker: the 502 comes back as it was, no box session", async () => {
@@ -333,7 +340,7 @@ describe('bounded: every store call has a deadline (#1665 finding 3)', () => {
     const t0 = Date.now();
     const e = await readMaster(MISSING, { ...opts(fakeBox({}).store), deadlineMs: 150 }).catch((x) => x);
     expect(isMasterUnreadable(e)).toBe(true);
-    expect(e.message).toContain('e2: error: the read deadline passed');
+    expect(e.message).toContain('sl-masters-2: error: the read deadline passed');
     expect(Date.now() - t0).toBeLessThan(2000);
   }, 3000);
 
@@ -342,7 +349,7 @@ describe('bounded: every store call has a deadline (#1665 finding 3)', () => {
     const box = fakeBox({ [`r2/${KEY}`]: BOX_BYTES });
     const e = await readMaster(KEY, { ...opts(box.store), skipR2: 'absent (404)', deadlineMs: 150 }).catch((x) => x);
     expect(isMasterUnreadable(e)).toBe(true);
-    expect(e.message).toMatch(/moved-masters: error: .*sl-masters-1 and e2 not asked/);
+    expect(e.message).toMatch(/moved-masters: error: .*the Storage Boxes not asked/);
     expect(box.calls).toEqual([]);
     expect(e2.calls).toEqual([]);
   }, 3000);
@@ -419,15 +426,69 @@ describe('the box readers from the #1613 table read through master-read', () => 
 });
 
 describe('loadStores', () => {
+  const none = { env: {}, boxEnvFile: '/nonexistent/box.env', box2EnvFile: '/nonexistent/box2.env', roEnvFile: '/nonexistent/ro.env' };
   it('names each missing store and never throws', () => {
-    const s = loadStores({ env: {}, boxEnvFile: '/nonexistent/box.env', e2EnvFile: '/nonexistent/e2.env' });
+    const s = loadStores(none);
     expect(s.r2.skip).toMatch(/R2_/);
     expect(s.box.skip).toMatch(/no \/nonexistent\/box.env/);
-    expect(s.e2.skip).toMatch(/no \/nonexistent\/e2.env/);
+    expect(s.box2.skip).toMatch(/no \/nonexistent\/box2.env/);
+  });
+  it('never loads IDrive e2: it was cancelled on 2026-12-04 (#1832)', () => {
+    expect(loadStores(none).e2).toBeUndefined();
+  });
+  it('a read-only sub-account file wins, for both boxes, with its own key (#1637)', () => {
+    const f = path.join(dir, 'ro.env');
+    fs.writeFileSync(f, 'STORAGE_BOX_RO_KEY_FILE=/k\nSTORAGE_BOX_RO_1_USER=u1\nSTORAGE_BOX_RO_1_HOST=h1\nSTORAGE_BOX_RO_2_USER=u2\nSTORAGE_BOX_RO_2_HOST=h2\n');
+    const s = loadStores({ ...none, roEnvFile: f });
+    expect([s.box.name, s.box.skip, s.box2.name, s.box2.skip]).toEqual(['sl-masters-1', undefined, 'sl-masters-2', undefined]);
+    fs.writeFileSync(f, 'STORAGE_BOX_RO_KEY_FILE=/k\nSTORAGE_BOX_RO_1_USER=u1\nSTORAGE_BOX_RO_1_HOST=h1\n');
+    expect(loadStores({ ...none, roEnvFile: f }).box2.skip).toMatch(/STORAGE_BOX_RO_2_USER/);
   });
   it('takes a control box root and refuses any other root before connecting', () => {
     expect(() => loadStores({ env: {}, boxEnvFile: '/nonexistent/box.env', boxRoot: 'r2/_control' })).not.toThrow();
     expect(() => loadStores({ env: {}, boxEnvFile: '/nonexistent/box.env', boxRoot: 'masters' })).toThrow(/box root/);
+  });
+});
+
+describe('a read-only sub-account whose home is r2/ (#1637)', () => {
+  it('asks for <key>, not r2/<key>, uses its own key file, and lists keys back as R2 keys', async () => {
+    const asked: string[] = [];
+    const exec = async (cmd: string) => {
+      asked.push(cmd);
+      if (cmd.startsWith('stat')) return { code: 0, stdout: Buffer.from('5|archived/b/1.jpg\n'), stderr: '' };
+      return { code: 0, stdout: Buffer.from('x'), stderr: '' };
+    };
+    const ro = boxStore({ user: 'u', host: 'h', home: 'r2', keyFile: '/k', name: 'sl-masters-2', exec });
+    await ro.get('archived/b/1.jpg');
+    await boxStore({ user: 'u', host: 'h', home: 'r2', root: 'r2/_control', exec }).get('archived/c/2.jpg');
+    expect(asked).toEqual(["cat 'archived/b/1.jpg'", "cat '_control/archived/c/2.jpg'"]);
+    expect(await ro.list('archived/b/')).toEqual([{ key: 'archived/b/1.jpg', size: 5 }]);
+    expect(ro.name).toBe('sl-masters-2');
+    expect(() => boxStore({ user: 'u', host: 'h', home: 'elsewhere', exec })).toThrow(/box home/);
+  });
+});
+
+describe('two Storage Boxes', () => {
+  it('a moved master that box 1 lacks is read from box 2', async () => {
+    markMoved();
+    const b1 = fakeBox({});
+    const b2 = fakeBox({ [`r2/${KEY}`]: BOX_BYTES });
+    const two = { r2: s3Store('r2', r2, 'sl'), box: b1.store, box2: boxStore({ user: 'u2', host: 'box2.example', name: 'sl-masters-2', exec: async (c: string) => {
+      const m = c.match(/^cat '(.+)'$/); return m && m[1] === `r2/${KEY}` ? { code: 0, stdout: BOX_BYTES, stderr: '' } : { code: 1, stdout: Buffer.alloc(0), stderr: 'No such file' };
+    } }) };
+    const got = await readMaster(KEY, { stores: two, dir, notify: async (b: string) => { pages.push(b); } });
+    expect(got.store).toBe('sl-masters-2');
+    expect(b1.calls.length).toBe(1);
+    void b2;
+  });
+  it('pages only when R2 and every store the marker names answered absent; an unnamed store does not matter', async () => {
+    markMoved(UNIT, ['sl-masters-1']); // a folder leaves R2 with one checked box copy (#1832)
+    const hung = { name: 'sl-masters-2', get: async () => { throw new Error('box 2 down'); } };
+    const st = { r2: s3Store('r2', r2, 'sl'), box: fakeBox({}).store, box2: hung };
+    const e = await readMaster(MISSING, { stores: st, dir, notify: async (b: string) => { pages.push(b); } }).catch((x) => x);
+    expect(isMasterUnreadable(e)).toBe(true);
+    expect(e.unsure).toBe(false);
+    expect(pages.length).toBe(1);
   });
 });
 

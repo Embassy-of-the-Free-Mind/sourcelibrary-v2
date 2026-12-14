@@ -98,6 +98,7 @@ import { SIKU_LANE_HOLDS } from '../lib/hold-reasons.mjs';
 import { judgeRequests, requestedFirst } from './reader-request-lane.mjs';
 import { claudeEnv } from '../lib/claude-cli-env.mjs';  // allowlist, not a strip (#636)
 import { AGY_BULK_MODEL } from '../lib/agy-bulk-model.mjs';
+import { skipIfEngineUnavailable } from '../lib/engines.mjs';
 
 export { POOL_HOMES, parseQuota, poolName };
 
@@ -650,6 +651,7 @@ async function count(db) {
 async function main() {
   const mode = process.argv[2];
   if (!['pools', 'count', 'run', 'spot-check', 'record-spot'].includes(mode)) { console.error('usage: siku-translate-lane.mjs pools | count | run [--apply] [--max-pages=1500] [--parallel=3] [--per-call=1] | spot-check [--force] | record-spot --dir=D [--evidence=PATH] [--apply]'); process.exit(2); }
+  if (mode === 'run' || mode === 'pools') skipIfEngineUnavailable('agy', `siku-translate-lane ${mode}`);
   fs.mkdirSync(STATE_DIR, { recursive: true });
   if (mode === 'pools') { for (const p of readPools()) console.log(JSON.stringify({ pool: poolName(p), busy: p.busy, ...p.reading, gate: p.reading ? poolGate(p.reading) : null })); return; }
   const client = new MongoClient(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 60000 });

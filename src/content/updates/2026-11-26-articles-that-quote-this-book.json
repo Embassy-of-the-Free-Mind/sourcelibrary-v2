@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-26",
+  "kind": "new",
+  "topic": "collections",
+  "highlight": false,
+  "title": "Book pages list the articles that quote them",
+  "text": "A book quoted in one of our articles now lists those articles on its page, under Articles that quote this book. The related articles under an article now put first the essays that draw on the same books.",
+  "pr": 1098
+}

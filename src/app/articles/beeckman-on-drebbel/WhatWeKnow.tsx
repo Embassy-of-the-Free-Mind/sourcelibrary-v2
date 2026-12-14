@@ -40,7 +40,7 @@ export default function WhatWeKnow() {
         book={MERSENNE}
         page={309}
         printedPage={207}
-        src={`https://images.sourcelibrary.org/archived/${MERSENNE}/309.jpg`}
+        src={`https://images.sourcelibrary.org/pages/${MERSENNE}/0309.jpg`}
         source={<>Marin Mersenne, <em>Cogitata physico-mathematica</em> (Paris, 1644)</>}
         original={<span lang="la">Notum est naviculam &agrave; Cornelio Drebellio in Anglia constructam, qu&aelig; sub aquis depressa natabat</span>}
       >
@@ -57,7 +57,7 @@ export default function WhatWeKnow() {
         book={WILKINS}
         page={207}
         printedPage={179}
-        src={`https://images.sourcelibrary.org/archived/${WILKINS}/207.jpg`}
+        src={`https://images.sourcelibrary.org/pages/${WILKINS}/0207.jpg`}
         source={<>John Wilkins, <em>Mathematicall Magick</em> (London, 1648)</>}
       >
         [&hellip;] already experimented here in England by Cornelius Dreble, but how to improve it
@@ -138,7 +138,7 @@ export default function WhatWeKnow() {
         book={MONCONYS}
         page={50}
         printedPage={40}
-        src={`https://images.sourcelibrary.org/archived/${MONCONYS}/50.jpg`}
+        src={`https://images.sourcelibrary.org/pages/${MONCONYS}/0050.jpg`}
         source={<>Balthasar de Monconys, <em>Journal des voyages</em>, part 2 (Lyon, 1666), &ldquo;Voyage d&rsquo;Angleterre&rdquo;, 2 June 1663</>}
         original={<span lang="fr">Il auoit fait aussi vn vaisseau qui se plongeoit dans l&rsquo;eau quand on vouloit, &amp; par le moyen des rames qu&rsquo;il y auoit attach&eacute;es par dehors auec des m&acirc;ches aussi qu&rsquo;on vestissoit, pour manier ces rames, il alloit entre deux eaux; mais il ne pouuoit pas descendre plus bas que douze ou quinze pieds</span>}
       >

@@ -117,3 +117,8 @@
 # Claude transcripts -> restic (Hetzner Object Storage), never pruned; sourcelibrary #7673 (2026-10-29). Tags snapshots
 # `transcripts` --host $(hostname), which disk-steward step 1i checks before it moves a finished job's transcripts to R2 (v3#367).
 0 3 * * * f=/data/scratch/sl/sourcelibrary/scripts/workers/restic-transcripts.sh; [ -x $f ] || f=/root/restic-transcripts.sh; $f  # v3#367: the repo copy once on main, else the hand copy
+
+# Critical activity, second copy (v3 #1934): the rows l7a can read itself (release, the alarm topic, newest page writes)
+# and main's watcher heartbeat (ops_reports critical-activity:main), so a dead main does not silence the watch.
+# Main's copy reads this one's heartbeat back. Same script as main's; off: touch /var/lib/sourcelibrary/critical-activity-watch.off
+11-59/15 * * * * f=/data/scratch/sl/sourcelibrary/scripts/audit/critical-activity-watch.mjs; [ -f $f ] && cd /data/scratch/sl/sourcelibrary && flock -n /tmp/sl-critical-activity-watch.lock timeout 10m systemd-run --quiet --scope --slice=sourcelibrary.slice /usr/bin/node --env-file=/root/sourcelibrary/.env.production.local $f --box l7a >> /var/log/sourcelibrary/critical-activity-watch.log 2>&1

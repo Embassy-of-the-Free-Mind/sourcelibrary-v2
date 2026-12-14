@@ -1,0 +1,25 @@
+{
+ "page_id": "69ac5f6f7f20875486da5076",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 15962,
+ "image_bytes": 160077,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Latin</language>\n<script>printed</script>\n<page-type>text</page-type>\n\n->XVII. ¹)<-\n\n->[1650].<-\n\n*Datis positione linea AB et puncto C, invenire punctum D, unde si ducatur recta DCA per punctum C in datam lineam AB, sit rectangulum DCA aequale ECB rectangulo dato.* ²)\n\n<image-desc size=\"medium\" type=\"diagram\" significance=\"high\">[Fig. 1.] A geometric diagram showing a line AB, a point C above it, and a line segment DCA intersecting AB at A. A vertical line segment FD is shown with F on AB and D above it. A point G is on the vertical line segment FD such that CG is horizontal.</image-desc>\n\nSit CB ∞ *a*, CE ∞ *b*, FD ∞ *y*, BF ∞ *x*\n\na[dde]. $\\begin{cases} \\square \\text{DG } yy - 2ay + aa \\\\ \\square \\text{GC } xx \\end{cases}$\n\nDC $\\sqrt{xx + yy - 2ay + aa}$\n\nDG (*y* - *a*) ——— DC $\\sqrt{xx + yy - 2ay + aa}$ ——— CB *a* ———\n\nAC $\\frac{a\\sqrt{xx + yy - 2ay + aa}}{y - a}$\n\nm[ult]. $\\begin{cases} \\text{DC } \\sqrt{xx + yy - 2ay + aa} \\end{cases}$\n\n$\\square$ BCE *ab* ∞ $\\frac{axx + ayy - 2aay + a^3}{y - a}$ $\\square$ DCA\n\n---\n\n¹) La pièce occupe la page 171 du manuscrit N°. 12.\n\n²) La solution du problème se trouve déjà indiquée dans l'aperçu des „lieux plans” d'Apollonius par Pappus, où l'on lit à la page 162 recto de la traduction de Commandin : „Si duae lineae” [CA, CD] „agantur, . . . ab vno dato puncto” [C] . . . „in rectam lineam” [ACD] . . . „datum comprehendentes spacium” [ECB = DCA] : „contingat autem terminus unius” [A] „locum planum” [c'est-à-dire une droite ou un cercle] „positione datum, & alterius terminus” [D] „locum planum positione datum continget, interdum quidem eiusdem generis” [deux cercles ou deux droites] „interdum vero diuersum.” Comparez les ouvrages de van Schooten et Fermat, cités dans les notes 9 et 11, p. 214 du Tome présent aux pages 206 et 6 (éd. de Tannery et Henry).\n\n<vocab>Geometria, Apollonius, Pappus, rectangulum, locus planus, van Schooten, Fermat</vocab>\n<<<END>>>",
+   "input_tokens": 5229,
+   "output_tokens": 692,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00234525,
+   "secs": 3.668,
+   "unwrap_problem": null
+  }
+ ]
+}

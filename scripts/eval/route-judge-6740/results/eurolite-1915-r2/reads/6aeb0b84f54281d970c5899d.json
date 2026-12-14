@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb0b84f54281d970c5899d",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 18366,
+ "image_bytes": 1767811,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>407</page-num>\n<header>De A. Theuet. Liure XI.</header>\n<sig>zz</sig>\n\n& où le fleuue espand ses branches, pour l'embrasser & se diuiser, qui est vers le Nort, elle est poinctue en forme Pyramidale: vers l'Ouest, elle regarde le Royaume de Cospedir, en l'Inde deça le Gange: & vers le Leuant, elle confine à la bouche qui la separe de l'isle de Bengala: vers le Su, elle voit la mer & sein Gangetique, estant en mesme eleuation que Bengala. Le port de ceste isle s'appelle Asedegan, où la ville est bône & marchande, & de facile abordee, à cause qu'en toute l'entree la mer n'y est pas si basse, qu'il n'y ayt tousiours de trois à quatre brasses d'eau. En ceste isle on fait de beaux tapis raz à parer les chambres, de riches ciels, & tours de liēt, bizerres & fantastiques, où il n'apparoist gueres que des oyseaux du païs, & du fueillage, & autres de belles plumes. Souuēt me suis esbahi, d'où ils auoient appris choses si rares : mais ils sont fort subtils, & prennent plaisir à se monstrer singuliers en toute chose. Ils vendent tout au poids, & vsent au lieu de balances d'vne certaine piece de bois, à chacun bout duquel ils mettent les choses qu'ils veulent troquer: & selon que le poids de l'vne surpasse l'autre, ils vous satisfont & payent ce qui est de reste. Mais donnez vous garde de leur fraude, veu qu'ils vous tromperont, si n'aduissez de pres à leur poids, à cause qu'ils sont adextres à changer & faire baïsser leur bois ou balance la part qu'ils veulent, à la Iudaïque.\n\n->De la belle isle de PALIMBOTRE, qui est sur le fleuue de GANGEZ.<-\n->CHAP. XXI.<-\n\n<image-desc size=\"small\" type=\"decorative\" significance=\"low\">Decorative initial letter E</image-desc>E M'ESTOIS vn peu oublié, suyuant le cours du Gangez, de vous descrire vne isle, qui est en celle riuiere fort hault, & tirant vers la source, plus de cent cinquante lieuës loing de l'entree que fait ledit fleuue en la mer : & pource aucuns Arabes & Persiens, ie dis de ceux qui y ont esté, l'ont estimee estre la derniere isle de tout l'Orient. Or pource que ie scay que plusieurs s'esbahiront, comme il est possible, que moy Theuet ay plustost obserué ceste isle, que pas vn des Pilotes modernes, il faut que ie leur satisface auec ce petit mot, que i'ay esté si curieux recercheur, & icy & ailleurs, sur tout lors que i'allois descouurant les raritez des quatre parties du monde, que ie n'ay laissé homme, que ie sceusse auoir visité quelque contree incogneue, & fust elle en icelles deserté & deshabitee, sans l'accoster, & m'enquerir si auant de ce qu'il auoit veu, & auec tel deuoit, que i'en tirois le meilleur & plus digne de memoire. Si noz faiseurs d'histoires Cosmographiques auoient veu la centieme partie de ce que i'ay apperceu & veu de mes propres yeux, Dieu sçait comme ils en feroient leur profit: vrayement ils auroient lors bien dequoy icy haranguer: & encor qu'ils n'ayent iamais veu ne mer, terre, goulfe, ne riuiere salee, ils ne laissent pourtant à gazouiller & bauer, cōme le Geay en cage, voire & d'aussi bône grace. En cela donc me suis fort aydé de la diligēce des Esclaues de diuerses nations, qui auoient presque couru tout le monde, & de la curiosité des marchans, soit Iuifs, Persans, Turcs, Ethiopiēs, Indiens, Arabes, Sauuages, & d'autres, lesquels n'espargnent ny vie ny labeur, qui ne soit employé à recercher les moyens d'accumuler thresors, & faire amas de richesses. D'entre ces hommes i'en ay trouué tels qui auoient veu seulement les Prouinces, & ne m'aydoient que de l'assiette du lieu: les autres me descriuoient les singularitez des païs, les mœurs & façons des hommes, & ce qui estoit fertil, abondant, ou rare, & de quelque estime en chacune des regions. C'est par ce moyen que i'ay eu la cognoissance de ceste isle Gangetique, laquelle se nomme Palimbotre, & d'autres Iadason, & gist vers la Prouince de Catay au Royaume de Camut, quarante degrez deça l'Equateur, & seize pardeça le Tropique\n\n<vocab>Gange, Asedegan, Bengala, Palimbotre, Iadason, Catay, Camut, Cosmographie, commerce, poids et mesures</vocab>\n<<<END>>>",
+   "input_tokens": 5862,
+   "output_tokens": 1283,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00339,
+   "secs": 8.102,
+   "unwrap_problem": null
+  }
+ ]
+}

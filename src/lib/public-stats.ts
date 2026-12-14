@@ -60,14 +60,17 @@ export const IMAGE_CORPUS_STATS = {
  * thousand. On 2026-10-29 the same definition gave 131,547 and 20,278. Re-measure all three
  * together, never one alone.
  *
+ * Re-measured 2026-12-11 for the year-end letter (#658): 164,773 with scans; 161,648 held
+ * (the same 3,125 duplicates and takedowns out); 29,734 readable; so 131,914 waiting.
+ *
  * Not covered: /ai-partners still carries the 29 October set (131,000 books, with page and
  * word counts measured the same day), and /give's storage and word figures are from that
  * day too. They need the corpus-size log re-run, not a find-and-replace.
  */
 export const GIVE_CORPUS_STATS = {
-  held: '158,000',
-  readable: '26,000',
-  waiting: '132,000',
+  held: '161,000',
+  readable: '29,000',
+  waiting: '131,000',
 } as const;
 
 /**

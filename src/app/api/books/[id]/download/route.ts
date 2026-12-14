@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { ornamentEpubHtml, ornamentEpubPackage } from '@/lib/printers-ornament';
 import { NOT_REPEAT_CAPTURE } from '@/lib/reader-pages';
 import { getDb } from '@/lib/mongodb';
 import { auth } from '@/lib/auth';
@@ -8,7 +9,7 @@ import { sessionHasMemberBenefits } from '@/lib/membership-status';
 import { isBookReadable } from '@/lib/book-access';
 import { isInnerCircle } from '@/lib/auth-helpers';
 import { isPremiumFormat, isValidDownloadFormat } from '@/lib/download-formats';
-import { checkAndRecordDownload, DAILY_FREE_BOOK_CAP, recordUncappedDownload } from '@/lib/download-cap';
+import { checkAndRecordDownload, DAILY_FREE_BOOK_CAP, downloadRefusalMessage, recordUncappedDownload } from '@/lib/download-cap';
 import { ANON_EMBED_DAILY_BOOK_CAP } from '@/lib/partner-embed-download';
 import { anonymousDownloadCapKey, ANON_EMBED_LIMIT_MESSAGE, isPartnerEmbedDownload } from '@/lib/partner-embed-download-server';
 import { partnerTermsRefusal } from '@/lib/partner-terms';
@@ -377,6 +378,7 @@ async function generateEpubDownload(
   // Add front matter chapter
   const frontMatter = `
     <h1>${bookTitle}</h1>
+    ${ornamentEpubHtml()}
     <p><strong>Author:</strong> ${book.author}</p>
     <p><strong>Original Language:</strong> ${book.language}</p>
     ${book.published ? `<p><strong>Published:</strong> ${book.published}</p>` : ''}
@@ -500,6 +502,7 @@ async function generateParallelFlowEpubDownload(
   // Front matter
   const frontMatter = `
     <h1>${bookTitle}</h1>
+    ${ornamentEpubHtml()}
     <p><strong>Author:</strong> ${book.author}</p>
     <p><strong>Original Language:</strong> ${book.language}</p>
     ${book.published ? `<p><strong>Published:</strong> ${book.published}</p>` : ''}
@@ -615,6 +618,8 @@ async function generateLoebEpubDownload(
 
     // Title page
     manifestItems.push(`<item id="title" href="title.xhtml" media-type="application/xhtml+xml" properties="svg"/>`);
+    const orn = ornamentEpubPackage();
+    if (orn) { archive.append(orn.buffer, { name: `OEBPS/${orn.href}` }); manifestItems.push(orn.manifestItem); }
     spineItems.push(`<itemref idref="title" properties="page-spread-right"/>`);
     navItems.push(`<li><a href="title.xhtml">Title Page</a></li>`);
 
@@ -829,6 +834,7 @@ p:first-of-type {
     const titlePage = createFixedPage(`
       <div class="title-page">
         <h1>${escapeXml(bookTitle)}</h1>
+    ${orn?.html ?? ''}
         <p style="text-indent:0;text-align:center;margin-top:20px;"><strong>${escapeXml(book.author)}</strong></p>
         ${book.published ? `<p style="text-indent:0;text-align:center;">${escapeXml(book.published)}</p>` : ''}
         <div class="loeb-intro">
@@ -963,6 +969,8 @@ async function generateFacsimileEpubDownload(
 
     // Title page
     manifestItems.push(`<item id="title" href="title.xhtml" media-type="application/xhtml+xml"/>`);
+    const orn = ornamentEpubPackage();
+    if (orn) { archive.append(orn.buffer, { name: `OEBPS/${orn.href}` }); manifestItems.push(orn.manifestItem); }
     spineItems.push(`<itemref idref="title" properties="page-spread-right"/>`);
     navItems.push(`<li><a href="title.xhtml">Title Page</a></li>`);
 
@@ -1094,6 +1102,7 @@ p:first-of-type { text-indent: 0; }
     const titlePage = createFixedPage(`
       <div class="title-page">
         <h1>${escapeXml(bookTitle)}</h1>
+    ${orn?.html ?? ''}
         <p style="text-indent:0;text-align:center;margin-top:20px;"><strong>${escapeXml(book.author)}</strong></p>
         ${book.published ? `<p style="text-indent:0;text-align:center;">${escapeXml(book.published)}</p>` : ''}
         <div class="loeb-intro">
@@ -1223,6 +1232,8 @@ async function generateImagesOnlyEpubDownload(
 
     // Title page
     manifestItems.push(`<item id="title" href="title.xhtml" media-type="application/xhtml+xml"/>`);
+    const orn = ornamentEpubPackage();
+    if (orn) { archive.append(orn.buffer, { name: `OEBPS/${orn.href}` }); manifestItems.push(orn.manifestItem); }
     spineItems.push(`<itemref idref="title"/>`);
     navItems.push(`<li><a href="title.xhtml">Title Page</a></li>`);
 
@@ -1301,6 +1312,7 @@ body { background: #1a1a1a; display: flex; align-items: center; justify-content:
 <body>
   <div class="title-page">
     <h1>${escapeXml(bookTitle)}</h1>
+    ${orn?.html ?? ''}
     <p>${escapeXml(book.author)}</p>
     ${book.published ? `<p>${escapeXml(book.published)}</p>` : ''}
     <p style="margin-top:40px;font-size:12px;color:#888;">Source Library · ${now}</p>
@@ -1740,7 +1752,6 @@ async function generateDesignedCover(
 
 /**
  * Group pages into chapters using book.chapters or auto-generated sections.
- * Pattern adapted from kdp-epub.ts buildChapterGroups().
  */
 function buildScholarlyChapterGroups(
   validPages: Page[],
@@ -1887,6 +1898,8 @@ async function generateScholarlyEpubDownload(
 
     // Title Page
     manifestItems.push(`<item id="title-page" href="title-page.xhtml" media-type="application/xhtml+xml"/>`);
+    const orn = ornamentEpubPackage();
+    if (orn) { archive.append(orn.buffer, { name: `OEBPS/${orn.href}` }); manifestItems.push(orn.manifestItem); }
     spineItems.push(`<itemref idref="title-page"/>`);
     navItems.push(`<li><a href="title-page.xhtml">Title Page</a></li>`);
 
@@ -2097,6 +2110,7 @@ async function generateScholarlyEpubDownload(
   <div class="title-page">
     ${titlePageScanBuffer ? `<div class="title-page-scan"><img src="images/title-page-scan.jpg" alt="Original title page"/></div>` : ''}
     <h1>${escapeXml(bookTitle)}</h1>
+    ${orn?.html ?? ''}
     <p class="subtitle">${bilingual ? `Bilingual Edition · ${escapeXml(book.language)} &amp; English` : 'English Translation'}</p>
     <p class="author">by ${escapeXml(book.author)}</p>
     ${book.published ? `<p>(${escapeXml(book.published)})</p>` : ''}
@@ -2520,7 +2534,7 @@ async function downloadGET(request: NextRequest, { params }: RouteParams) {
         if (!cap.allowed) {
           return NextResponse.json(
             {
-              error: 'Daily download limit reached (20 books/24h). For bulk or programmatic access, see https://sourcelibrary.org/licensing',
+              error: cap.message ?? downloadRefusalMessage('daily'),
               limit_reached: true,
             },
             { status: 429 },

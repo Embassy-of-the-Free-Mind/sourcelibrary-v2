@@ -45,6 +45,10 @@
 import { readerPageListFilter, isReaderListedPage } from '@/lib/reader-pages';
 import { primeHuntPayloads } from '@/lib/hunt-payloads';
 import type { Metadata } from 'next';
+import { CITATION_PROJECTION } from '@/lib/citation';
+import { citationTags } from '@/lib/citation-tags';
+import { getCitedBook } from '@/lib/cited-book';
+import type { Book } from '@/lib/types';
 import { Fragment, type ReactNode } from 'react';
 import Link from 'next/link';
 import { headers } from 'next/headers';
@@ -133,18 +137,36 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const ctx = await getTenantContext();
   const db = await getReadDb();
-  const found = await findBookForTenant(db, id, { _id: 0, title: 1, display_title: 1, visible: 1, hidden_reason: 1 }, ctx);
-  const book = found?.book as BookDoc | undefined;
+  const found = await findBookForTenant(db, id, {
+    _id: 0, ...CITATION_PROJECTION, editor: 1, 'dublin_core.dc_rights': 1, visible: 1, hidden_reason: 1,
+  }, ctx);
+  const book = found?.book as unknown as Book | undefined;
   if (!book || isHiddenBook(book)) {
     return { title: 'Book Not Found - Source Library', robots: { index: false, follow: true } };
   }
   const title = book.display_title || book.title || 'Book';
+  const description = `${title}, the whole book as one continuous text with the original beside each page.`;
+  const url = `/book/${id}/read`;
+  // A save from this view is the book (#2252 item 4): the Cite menu's facts as tags, as
+  // on the book page. A partner's frame off its own host gets none, as on a reader page,
+  // so no tag in it links out to the main site (tenant-lockdown.md, invariant 4).
+  const inRoomOffHost = !!ctx && ctx.source !== 'subdomain';
+  const { scholar, dublinCore } = inRoomOffHost ? { scholar: {}, dublinCore: {} } : citationTags({
+    book: await getCitedBook(book),
+    editor: book.editor,
+    rights: book.dublin_core?.dc_rights,
+    room: ctx?.source === 'subdomain' ? ctx.slug : null,
+  });
   return {
     title: `${title}: read as one document - Source Library`,
-    description: `${title}, the whole book as one continuous text with the original beside each page.`,
+    description,
     // The per-page reader is the indexed surface; this is a reading mode of it.
     robots: { index: false, follow: true },
-    alternates: { canonical: `/book/${id}/read` },
+    alternates: { canonical: url },
+    other: { ...scholar, ...dublinCore },
+    // Without its own, the view inherited the home page's og:url, and a save from it
+    // was the home page.
+    openGraph: { title, description, type: 'article', siteName: 'Source Library', locale: 'en_US', url },
   };
 }
 
@@ -279,7 +301,7 @@ export default async function LinearReadPage({ params, searchParams }: Props) {
   // An English leaf of a flagged book is the published translation: its own words are the text.
   const isPrintedEnglish = (p: { ocr?: { data?: string } }) => !!facingFlag && leafRole(p.ocr?.data) === 'translation';
   // One text per lane on a Loeb, so no passage reads twice: the translation lane
-  // skips the original leaves (their AI translation restates the English opposite),
+  // skips the original leaves (our translation of them restates the English opposite),
   // the original lane skips the English leaves. Leaves that are neither (title,
   // blank, plate) stay in both. Only `?text=both` shows the two together.
   const outOfLane = (p: { ocr?: { data?: string } }) => !!facingFlag && mode !== 'both'
@@ -379,7 +401,10 @@ export default async function LinearReadPage({ params, searchParams }: Props) {
     // The printed number, so the book's own references ("see p. 279", its index) can be followed in the flow.
     const printed = typeof p.printed_page?.label === 'string' && p.printed_page.label.trim() ? p.printed_page.label.trim() : undefined;
     // A Loeb (#8321): a leaf outside this lane keeps only its linked number, which joins the next page's.
-    if (outOfLane(p)) return { n, html: null, href: pageHref, label: printed };
+    if (outOfLane(p)) return { n, html: null, href: pageHref, label: printed, keepMarker: true };
+    // A digitizer's insert (a library's scanning slip, a colour card) is the scan's furniture, not the book's text:
+    // continuous reading passes over it. The page and its stored text stay, in the page-by-page view and the scan.
+    if (p.page_type === 'digitizer-insert') return { n, html: null, href: pageHref, label: printed };
     const originalHtml = pageHtml(p.ocr?.data, flowLevel);
     if (mode === 'original') return { n, html: originalHtml, href: pageHref, label: printed };
     // The published English runs on in the translator's words.
@@ -427,7 +452,7 @@ export default async function LinearReadPage({ params, searchParams }: Props) {
         : <div className="prose-manuscript" lang={originalLang} dir={originalDir} dangerouslySetInnerHTML={{ __html: originalHtml }} />)
       : <p className="text-muted italic">Not transcribed.</p>;
     // `?text=both` on a Loeb leaf with no facing page (#8321): an English leaf IS the
-    // translation, and an original leaf's AI translation folds away as ours, so a
+    // translation, and an original leaf's translation folds away as ours, so a
     // passage the English leaf beside it prints is never read twice.
     const loebLeaf = facingFlag && mode === 'both' ? leafRole(p.ocr?.data) : null;
 
@@ -469,7 +494,7 @@ export default async function LinearReadPage({ params, searchParams }: Props) {
             {loebLeaf === 'original' && translationHtml && (
               <details className="mt-3">
                 <summary className="cursor-pointer text-sm text-muted hover:text-accent-rust">Source Library translation</summary>
-                <p className="font-sans text-xs text-muted mt-3 mb-2">Our AI translation of the {languageLabel} on page {n}, not the published one.</p>
+                <p className="font-sans text-xs text-muted mt-3 mb-2">Our translation of the {languageLabel} on page {n}, not the published one.</p>
                 {translationBlock}
               </details>
             )}
@@ -515,7 +540,7 @@ export default async function LinearReadPage({ params, searchParams }: Props) {
           {view === 'facing'
             ? ` Each page of the original sits beside the published English translation printed facing it (${facingTranslationLabel(book)}); pages without a facing translation read on their own.`
             : facingFlag && mode !== 'both'
-            ? ` ${mode === 'original' ? `The ${languageLabel} runs on by itself` : `The published English (${facingTranslationLabel(book)}) runs on by itself, without our AI translation`}, so no passage reads twice. The small numbers mark where each page begins and open it beside the scan.`
+            ? ` ${mode === 'original' ? `The ${languageLabel} runs on by itself` : `The published English (${facingTranslationLabel(book)}) runs on by itself, without our translation`}, so no passage reads twice. The small numbers mark where each page begins and open it beside the scan.`
             : view === 'flow'
             ? ' The text runs on across pages. The small numbers after a thin rule mark where each page begins: the number printed on it where the book has one, otherwise the scan; each opens that page beside the scan.'
             : ` Each page is a heading; the ${mode === 'original' ? 'translation' : 'original'} sits under it, folded, and opens on request.`}
@@ -679,7 +704,7 @@ export default async function LinearReadPage({ params, searchParams }: Props) {
               {ourHtml && (
                 <details className="mt-3">
                   <summary className="cursor-pointer text-sm text-muted hover:text-accent-rust">Source Library translation</summary>
-                  <p className="font-sans text-xs text-muted mt-3 mb-2">Our AI translation of the {languageLabel} on page {label(p)}, not the published one.</p>
+                  <p className="font-sans text-xs text-muted mt-3 mb-2">Our translation of the {languageLabel} on page {label(p)}, not the published one.</p>
                   <div className="prose-manuscript" lang="en" dangerouslySetInnerHTML={{ __html: ourHtml }} />
                 </details>
               )}

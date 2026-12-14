@@ -1,6 +1,6 @@
 /**
  * PRIOR ART: src/lib/book-checks.ts reads book_checks for the editor API (latest row per method, stale pages) and
- * src/lib/text-provenance.ts decides the "AI translation, not yet reviewed" line from the page itself. Neither turns a
+ * src/lib/text-provenance.ts decides from the page itself whether its English is our unreviewed translation. Neither turns a
  * stored check into something a reader is told. This does (#6199): a quality finding becomes a warning that links to
  * its evidence; nothing here hides a book or a page.
  *

@@ -73,26 +73,8 @@ export function CapsLabel({ children, className = '', style, as, id }: {
 }
 
 /**
- * A label, not a control. It used to wear a border and sit in a row of
- * bordered chips, where it read as a button you could press.
- */
-export function AiChip({ short = false }: { short?: boolean }) {
-  const t = getReaderStrings(useLocale()).panes;
-  return (
-    <span
-      className="font-sans text-[10px] font-medium uppercase tracking-[0.12em]"
-      style={{ color: 'var(--text-faint)' }}
-      title={t.aiTitle}
-    >
-      {short ? t.aiShort : t.aiTranslated}
-    </span>
-  );
-}
-
-/**
- * The corpus counterpart of AiChip (#4350): this translation is the corpus
- * editors' scholarly work — labelling it "AI" (or leaving it unlabelled next
- * to panes that are) misattributes a human translation to a machine.
+ * Corpus editions (#4350): this translation is the corpus editors' scholarly
+ * work, and the pane says whose it is.
  */
 export function CorpusChip({ corpus }: { corpus: CorpusInfo }) {
   const t = getReaderStrings(useLocale()).panes;
@@ -163,38 +145,33 @@ export function TextSourceLine({ page }: { page: Pick<Page, 'ocr'> }) {
 }
 
 /**
- * First line of the translation pane when the English is a machine translation
- * nobody has reviewed (#5571). Toned like the Archive-OCR caution; absent on
- * corpus, Sefaria and hand-edited translations.
+ * In a Derge Tengyur volume, the first line of the translation pane says how good
+ * that section measured and what goes wrong there, with a link to the method (#6120).
+ * The numbers come from src/data/tengyur-section-quality.json, generated from the
+ * #5829 review. Only on pages whose English is ours and unedited.
  *
- * In a Derge Tengyur volume it also says how good that section measured and what
- * goes wrong there, with a link to the method (#6120). The numbers come from
- * src/data/tengyur-section-quality.json, generated from the #5829 review.
+ * There is no general notice above our translation (Derek 2026-12-09, #2070): the
+ * English reads as a translation, like any edition's; provenance stays in the record
+ * and in the "How this page was made" drawer.
  */
-export function MachineDraftLine({ page, book }: { page: Pick<Page, 'ocr' | 'translation' | 'split_from'>; book?: Pick<Book, 'title'> }) {
+export function TengyurNoteLine({ page, book }: { page: Pick<Page, 'ocr' | 'translation' | 'split_from'>; book?: Pick<Book, 'title'> }) {
   const locale = useLocale();
   const strings = getReaderStrings(locale);
-  const t = strings.info;
   if (!isUnreviewedMachineTranslation(page)) return null;
   const note = tengyurNoteSentences(book, strings.tengyurNote, locale);
-  const at = textProducedAt(page, 'translation');
+  if (!note) return null;
   return (
-    <p data-machine-draft="" className="font-sans text-[11.5px] leading-snug mb-3" style={{ color: 'var(--accent-gold-dark)' }}>
-      {at ? t.machineDraftNoticeDated(t.producedMonth(at)) : t.machineDraftNotice}
-      {note && (
-        <span data-tengyur-note="" className="block mt-1" style={{ color: 'var(--text-secondary)' }}>
-          {note.join(' ')}{' '}
-          <a href={TENGYUR_METHOD_HREF} className="underline underline-offset-2 whitespace-nowrap" style={{ color: 'var(--text-muted)' }}>
-            {strings.tengyurNote.methodLink}
-          </a>
-        </span>
-      )}
+    <p data-tengyur-note="" className="font-sans text-[11.5px] leading-snug mb-3" style={{ color: 'var(--text-secondary)' }}>
+      {note.join(' ')}{' '}
+      <a href={TENGYUR_METHOD_HREF} className="underline underline-offset-2 whitespace-nowrap" style={{ color: 'var(--text-muted)' }}>
+        {strings.tengyurNote.methodLink}
+      </a>
     </p>
   );
 }
 
 /**
- * One line under MachineDraftLine when a stored check found something on THIS page (#6199): what was found, by whom,
+ * One line at the top of the translation pane when a stored check found something on THIS page (#6199): what was found, by whom,
  * when, and a link that lands on the record itself. Nothing here withholds text: the warning sits above the page it
  * describes. The book-wide verdict is not repeated above every page of the book ("too much", Derek, 2026-11-04); its
  * one line is on the book page, and the record on /book/<id>/checks.

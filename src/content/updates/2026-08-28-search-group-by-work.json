@@ -1,0 +1,10 @@
+{
+  "date": "2026-08-28",
+  "kind": "improved",
+  "topic": "explore",
+  "highlight": true,
+  "title": "Search groups copies of a work together",
+  "text": "Search no longer lists several copies of one book as unrelated results. Copies are gathered under the work, with a link to see all the copies we hold.",
+  "href": "/search",
+  "linkLabel": "Search the library"
+}

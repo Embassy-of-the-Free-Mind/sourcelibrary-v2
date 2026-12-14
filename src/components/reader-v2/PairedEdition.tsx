@@ -135,7 +135,7 @@ export function PairedTranscriptionProse({
 
 /**
  * Translation pane content when a paired edition is active: Berthelot's
- * English (AI-translated from his clean printed Greek, not from the
+ * English (our translation of his clean printed Greek, not from the
  * manuscript OCR) as the text of record, with the canonical
  * `page.translation` demoted the same way. Replaces ReaderProse
  * kind="translation" for this one book's aligned folios only.

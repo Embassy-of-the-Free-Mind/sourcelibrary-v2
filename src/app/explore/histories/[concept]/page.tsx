@@ -127,6 +127,12 @@ export default async function ConceptPage({ params }: { params: Promise<{ concep
               is held but not yet readable, and what is missing, with the works this history quotes marked.{' '}
               <Link href={c.map}>The sources on {c.title.toLowerCase()}</Link>.
             </p>
+            {pick.sourcebook && (
+              <p className="mt-3 font-body text-lg leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                Passages on progress and invention often quoted at second hand, each beside its printed page:{' '}
+                <Link href={pick.sourcebook.href}>{pick.sourcebook.title}</Link>.
+              </p>
+            )}
           </section>
         )}
 

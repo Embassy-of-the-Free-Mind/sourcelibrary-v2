@@ -111,15 +111,30 @@ function thumbs(){
 }
 
 // ---- input ----
+// Zoom by factor k (<1 zooms in) about a screen point, keeping that point fixed under the finger/cursor.
+function zoomAt(sx, sy, k){
+  const m = toMap(sx, sy), w = Math.min(wideW()*1.5, Math.max(0.0008, cam.w*k));
+  cam = {x: m.x - (sx/iw() - 0.5)*w, y: m.y - (sy/ih() - 0.5)*w*ih()/iw(), w};
+  $('hint').style.opacity = 0;
+}
 canvas.addEventListener('wheel', ev => {
   ev.preventDefault(); anim = null;
-  const m = toMap(ev.clientX, ev.clientY), k = Math.exp(Math.max(-0.5, Math.min(0.5, ev.deltaY*(ev.ctrlKey ? 0.01 : 0.0018))));
-  const w = Math.min(wideW()*1.5, Math.max(0.0008, cam.w*k));
-  cam = {x: m.x - (ev.clientX/iw() - 0.5)*w, y: m.y - (ev.clientY/ih() - 0.5)*w*ih()/iw(), w};
-  $('hint').style.opacity = 0;
+  zoomAt(ev.clientX, ev.clientY, Math.exp(Math.max(-0.5, Math.min(0.5, ev.deltaY*(ev.ctrlKey ? 0.01 : 0.0018)))));
 }, {passive: false});
-canvas.addEventListener('pointerdown', ev => { drag = {x: ev.clientX, y: ev.clientY, cam: {...cam}, moved: false}; canvas.setPointerCapture(ev.pointerId); });
+// Two fingers = pinch (the hint on touch screens promises it). `touches` tracks live pointers.
+const touches = new Map();
+let pinch = null;
+canvas.addEventListener('pointerdown', ev => {
+  touches.set(ev.pointerId, {x: ev.clientX, y: ev.clientY}); canvas.setPointerCapture(ev.pointerId);
+  if (touches.size === 2) { const [a, b] = [...touches.values()]; pinch = {d: Math.hypot(a.x - b.x, a.y - b.y) || 1}; drag = null; return; }
+  drag = {x: ev.clientX, y: ev.clientY, cam: {...cam}, moved: false};
+});
 canvas.addEventListener('pointermove', ev => {
+  if (touches.has(ev.pointerId)) touches.set(ev.pointerId, {x: ev.clientX, y: ev.clientY});
+  if (pinch && touches.size === 2) {
+    const [a, b] = [...touches.values()], d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+    anim = null; zoomAt((a.x + b.x)/2, (a.y + b.y)/2, pinch.d/d); pinch.d = d; return;
+  }
   hover = {x: ev.clientX, y: ev.clientY};
   if (drag && (drag.moved || Math.hypot(ev.clientX - drag.x, ev.clientY - drag.y) > 5)) {
     drag.moved = true; anim = null; canvas.classList.add('drag');
@@ -127,7 +142,9 @@ canvas.addEventListener('pointermove', ev => {
   }
   tip(ev);
 });
-canvas.addEventListener('pointerup', ev => { const d = drag; drag = null; canvas.classList.remove('drag');
+canvas.addEventListener('pointercancel', ev => { touches.delete(ev.pointerId); pinch = null; drag = null; canvas.classList.remove('drag'); });
+canvas.addEventListener('pointerup', ev => { touches.delete(ev.pointerId); if (touches.size < 2) pinch = null;
+  const d = drag; drag = null; canvas.classList.remove('drag');
   if (d && !d.moved) { const i = nearest(ev.clientX, ev.clientY); if (i != null) open(i); else closePanel(); } });
 canvas.addEventListener('pointerleave', () => { $('tip').style.opacity = 0; });
 

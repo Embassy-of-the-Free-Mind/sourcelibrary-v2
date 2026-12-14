@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { normalizeText, isUsableImageUrl, isArchiveFailed, getPageImageUrl, getBookThumbnailUrl, getCoverImageCandidates } from '@/lib/utils';
+import { isFencedMasterUrl } from '@/lib/master-fence';
+import { fenceSafeImageUrl } from '@/lib/fenced-image-url';
 
 describe('normalizeText', () => {
   it('lowercases text', () => {
@@ -273,5 +275,43 @@ describe('getBookThumbnailUrl — browser-renderability screen', () => {
   it('trims stray whitespace from stored cover URLs', () => {
     const book = { thumbnail: 'https://images.sourcelibrary.org/pages/abc/0001.jpg\n' };
     expect(getBookThumbnailUrl(book, 'display')).toBe('https://images.sourcelibrary.org/pages/abc/0001.jpg');
+  });
+});
+
+describe('master fence: covers never hand a browser a master', () => {
+  const H = 'https://images.sourcelibrary.org';
+  const proxied = (u: string, w: number) => `/api/image?url=${encodeURIComponent(u)}&w=${w}&q=85`;
+
+  it('isFencedMasterUrl names archived/, books/, uploads/ only', () => {
+    expect(isFencedMasterUrl(`${H}/books/b1/pages/0000.jpg`)).toBe(true);
+    expect(isFencedMasterUrl(`${H}/uploads/x.jpg`)).toBe(true);
+    expect(isFencedMasterUrl(`${H}/archived/b1/cover.jpg`)).toBe(true);
+    expect(isFencedMasterUrl(`${H}/pages/b1/0001.jpg`)).toBe(false);
+    expect(isFencedMasterUrl('https://gallica.bnf.fr/x.jpg')).toBe(false);
+    expect(isFencedMasterUrl(null)).toBe(false);
+  });
+
+  it('fenceSafeImageUrl wraps a master and leaves everything else alone', () => {
+    const m = `${H}/books/b1/pages/0000.jpg`;
+    expect(fenceSafeImageUrl(m, 1200)).toBe(proxied(m, 1200));
+    const open = `${H}/pages/b1/0001.jpg`;
+    expect(fenceSafeImageUrl(open)).toBe(open);
+  });
+
+  it('a books/ cover goes through the image proxy at the size asked', () => {
+    const m = `${H}/books/b1/pages/0000.jpg`;
+    expect(getBookThumbnailUrl({ image_display: m }, 'display')).toBe(proxied(m, 1200));
+    expect(getBookThumbnailUrl({ image_thumb: m }, 'thumb')).toBe(proxied(m, 400));
+  });
+
+  it('uploads/ and non-numeric archived/ covers are proxied too', () => {
+    const u = `${H}/uploads/cover.jpg`;
+    const a = `${H}/archived/b1/title.jpg`;
+    expect(getBookThumbnailUrl({ image_display: u }, 'display')).toBe(proxied(u, 1200));
+    expect(getBookThumbnailUrl({ image_display: a }, 'display')).toBe(proxied(a, 1200));
+  });
+
+  it('numeric archived/ still maps to the pages/ display copy, not the proxy', () => {
+    expect(getBookThumbnailUrl({ image_display: `${H}/archived/b1/5.jpg` }, 'display')).toBe(`${H}/pages/b1/0005.jpg`);
   });
 });

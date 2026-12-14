@@ -1,0 +1,24 @@
+{
+ "question": "model",
+ "issue": 1950,
+ "stage": "translation",
+ "languages": [
+  "de"
+ ],
+ "baseline": "hydrogen-low",
+ "arms": [
+  "opus",
+  "hydrogen-low"
+ ],
+ "batch": {
+  "pages_per_call": 1,
+  "tested": null
+ },
+ "noise_floor": {
+  "repeat_kind": "repeat",
+  "from": null
+ },
+ "feeds": "route",
+ "router_evidence": "none \u2014 the translation routes live in scripts/lib/translation-routing-table.json, not in an OCR cell of rules.json; the k/n goes beside the Latin row there",
+ "waive": {}
+}

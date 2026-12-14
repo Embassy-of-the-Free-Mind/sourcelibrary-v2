@@ -98,12 +98,12 @@ line "cleared: a cleared line on the page channel and the shared topic; history 
 ENVF="$S/broken.env"
 for m in 90 95 100 105 110 115 120 125 130; do run_at $m; done
 line "unreadable control topic (both boxes 60 min quiet): no page" '[ "$(msgs "$PG")" = 2 ]'
-line "30 min of failed reads: one line on the shared topic, said once" \
-  '[ "$(msgs "m[\"topic\"]==\"shared\" and \"cannot read\" in m[\"title\"]")" = 1 ]'
+line "30 min of failed reads: one line on the quiet topic (#1431), said once" \
+  '[ "$(msgs "m[\"topic\"]==\"shared-quiet\" and \"cannot read\" in m[\"title\"]")" = 1 ]'
 ENVF=""
 beat 134 sl-pg-1; run_at 135
-line "reads again: one line on the shared topic, and the pair judged again (a fresh beat, no page)" \
-  '[ "$(msgs "m[\"topic\"]==\"shared\" and \"reads the database heartbeats again\" in m[\"title\"]")" = 1 ] && [ "$(msgs "$PG")" = 2 ]'
+line "reads again: one line on the quiet topic, and the pair judged again (a fresh beat, no page)" \
+  '[ "$(msgs "m[\"topic\"]==\"shared-quiet\" and \"reads the database heartbeats again\" in m[\"title\"]")" = 1 ] && [ "$(msgs "$PG")" = 2 ]'
 
 # 8. a new outage pages again (the old acknowledgement does not carry over); a hand ack stops it
 run_at 151

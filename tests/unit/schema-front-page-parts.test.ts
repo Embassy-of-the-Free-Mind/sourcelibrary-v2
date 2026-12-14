@@ -61,7 +61,7 @@ describe('front-page JSON-LD parts (#1329)', () => {
     ]);
   });
 
-  it('quotes passages on the translation, with page URL, original and machine provenance', () => {
+  it('quotes passages on the translation, with page URL, original and provenance', () => {
     const quotations = schemaQuotationsFromPassages([passage()], (p) => `/book/de-occulta-philosophia-1533/page/${p.pageId}`);
     const g = graphOf(SchemaOrgMetadata({ book: BOOK, pageCount: 10, translatedCount: 5, quotations }));
     const tr = g.find((n) => n['@type'] === 'CreativeWork')!;
@@ -70,8 +70,10 @@ describe('front-page JSON-LD parts (#1329)', () => {
     expect(q.text).toBe('Magic is the highest science.');
     expect(q.name).toBe('Page 42');
     expect(q.url).toBe('https://sourcelibrary.org/book/de-occulta-philosophia-1533/page/p42');
-    expect(q.translator).toEqual({ '@type': 'SoftwareApplication', name: 'Source Library AI' });
-    expect(q.creativeWorkStatus).toBe('Machine translation, not reviewed by a person');
+    expect(q.translator).toEqual({ '@type': 'SoftwareApplication', name: 'Source Library' });
+    // No machine/AI label and no draft status (#2070).
+    expect(q.creativeWorkStatus).toBeUndefined();
+    expect(JSON.stringify(q)).not.toMatch(/machine|\bAI\b/i);
     expect(q.isBasedOn).toEqual({ '@type': 'Quotation', text: 'Magia est scientia summa.', inLanguage: 'la', url: q.url });
   });
 

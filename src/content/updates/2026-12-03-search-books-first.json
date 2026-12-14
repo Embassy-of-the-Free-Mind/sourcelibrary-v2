@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-03",
+  "kind": "improved",
+  "topic": "explore",
+  "highlight": false,
+  "title": "Search shows books first",
+  "text": "In the All view of search results, books now come first, above essays, site pages and pictures. Results that arrive a moment later appear below what is already on screen instead of pushing it down.",
+  "pr": 148
+}

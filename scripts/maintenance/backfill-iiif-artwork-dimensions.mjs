@@ -19,7 +19,7 @@
 import { MongoClient } from 'mongodb';
 
 const DRY_RUN = process.argv.includes('--dry-run');
-const UA = 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org)';
+const UA = 'SourceLibrary/1.0 (+https://sourcelibrary.org)';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function infoJsonUrl(imageUrl) {

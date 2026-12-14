@@ -7,6 +7,8 @@ import { semanticPageSearchScoped, lexicalPageSearchLang } from '@/lib/semantic-
 import { getTenantContextFromRequest } from '@/lib/tenant-context';
 import { pageWordsForSnippet } from '@/lib/strip-editorial-wrappers';
 import { isBookReadable } from '@/lib/book-access';
+import { isAnonymousCaller } from '@/lib/metered-gate';
+import { filterToFreeSample } from '@/lib/free-preview';
 import { logSearchEvent } from '@/lib/search-event-log';
 import { bookTextState, wordsAbsent, BOOK_TEXT_STATE_PROJECTION } from '@/lib/book-search-empty';
 import { frontMatterVerdict } from '@/lib/front-matter';
@@ -629,6 +631,20 @@ export async function GET(
       ...results.filter((r) => !r.is_front_matter).sort(byScore),
       ...results.filter((r) => r.is_front_matter).sort(byScore),
     ];
+    // Anonymous callers (no session, API key or cron) search only the free
+    // sample: hits on pages past it, and seo_indexable pages aside, are dropped
+    // from the WHOLE ranked pool before `offset` slices it, so paging past the
+    // sample returns nothing and `total` does not count what is withheld (#1470).
+    // Filtered after retrieval, not in the query: the keyword, semantic and
+    // localized legs each retrieve differently. Partner rooms keep full search.
+    if (!tenantContext.id && (await isAnonymousCaller(request))) {
+      const seoDocs = await db.collection('pages')
+        .find({ book_id: bookId, seo_indexable: true }, { projection: { page_number: 1 } })
+        .toArray();
+      const seoPages = new Set<number>(seoDocs.map((d) => d.page_number as number));
+      const free = new Set(filterToFreeSample(ranked, gateBook?.pages_count as number | undefined, seoPages));
+      for (let i = ranked.length - 1; i >= 0; i--) if (!free.has(ranked[i])) ranked.splice(i, 1);
+    }
     const RESULT_CAP = 50;
     const totalMatched = ranked.length;
     // `offset` pages through the ranked set (#7624). Without it a book with 382

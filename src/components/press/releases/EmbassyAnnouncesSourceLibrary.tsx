@@ -238,10 +238,10 @@ export default function EmbassyAnnouncesSourceLibrary() {
 
       <hr className="border-border-light my-12" />
 
-      {/* AI translation */}
+      {/* Translation */}
       <section className="mb-16">
         <h2 className="font-serif text-2xl md:text-3xl text-primary mb-6">
-          AI translation as a tool for access
+          Translation as a tool for access
         </h2>
 
         <p className="text-secondary leading-relaxed mb-6 font-body">
@@ -265,7 +265,7 @@ export default function EmbassyAnnouncesSourceLibrary() {
         </p>
 
         <p className="text-secondary leading-relaxed mb-6 font-body">
-          The Embassy views AI translation as a complement to, not a replacement for, expert human
+          The Embassy views these translations as a complement to, not a replacement for, expert human
           scholarship. These are working translations: the first time a modern reader can sit
           down and read many of these texts from beginning to end. The Loeb Classical Library has been
           publishing for over a century and has produced 540 volumes. At that rate, translating the

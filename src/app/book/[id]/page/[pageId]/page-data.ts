@@ -2,6 +2,7 @@ import { cache } from 'react';
 import { getReadDb } from '@/lib/mongodb';
 import { findBookForTenant } from '@/lib/tenant-catalog-books';
 import { Book, Page } from '@/lib/types';
+import { CITATION_PROJECTION } from '@/lib/citation';
 import { serveEnglishOriginalPage } from '@/lib/english-original-text';
 import { resolveRepeatKeeper, REPEAT_KEEPER_PROJECTION } from '@/lib/reader-pages';
 
@@ -17,6 +18,8 @@ import { resolveRepeatKeeper, REPEAT_KEEPER_PROJECTION } from '@/lib/reader-page
 // Only the fields the shells need — metadata, existence, visibility. Skip
 // index, reading_summary, etc.
 export const BOOK_META_PROJECTION = {
+  // The citation_* and DC tags say what the Cite panel says (#2181).
+  ...CITATION_PROJECTION, editor: 1, 'dublin_core.dc_rights': 1,
   _id: 0, id: 1, slug: 1, title: 1, display_title: 1, localized: 1, author: 1, published: 1, language: 1,
   // `visible` powers the (reader) group's hidden-book gate (isHiddenBook).
   visible: 1,
@@ -35,6 +38,8 @@ export const BOOK_META_PROJECTION = {
 export const PAGE_META_PROJECTION = {
   _id: 0, id: 1, book_id: 1, page_number: 1, photo: 1,
   'translation.data': 1, 'ocr.data': 1, seo_indexable: 1,
+  // Our edition's year in those tags.
+  'translation.updated_at': 1,
   // citation_firstpage in the metadata (#8161).
   printed_page: 1,
   // An archived split parent (negative page_number) names its leaves here;

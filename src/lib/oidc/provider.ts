@@ -132,8 +132,13 @@ export async function createIdToken(userId: string, email: string, name: string)
   return `${signingInput}.${signature}`;
 }
 
+// No literal fallback: a token signed with a string anyone can read in the
+// source is a token anyone can mint. With no secret set, minting throws and
+// decodeAccessToken (which catches) answers null.
 function getTokenSecret(): string {
-  return process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET || 'dev-only-secret';
+  const secret = process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET;
+  if (!secret) throw new Error('AUTH_SECRET is not set');
+  return secret;
 }
 
 export function createAccessToken(userId: string): string {

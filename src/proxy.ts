@@ -5,6 +5,7 @@ import { getProviderPrefixRedirect, TENANT_ROOT_PATHS } from '@/lib/provider-pre
 import { getRoomSlugFromPathname } from '@/lib/reading-rooms-paths';
 import { getRoomEmbedOrigins } from '@/lib/reading-rooms';
 import { isGlobalOnlyTenantPath } from '@/lib/tenant-global-paths';
+import { TENANT_SUBDOMAINS } from '@/lib/tenant-subdomains';
 import { PREFIXED_LOCALES } from '@/lib/locale-path';
 import { retiredCollectionMessage } from '@/lib/retired-collections';
 import { tenantCatalogReferencesBook } from '@/lib/tenant-catalog-books';
@@ -283,15 +284,8 @@ function logBotAccess(request: NextRequest, action: string) {
 
 // --- Tenant subdomain → embed rewrite ---
 // Maps tenant subdomains (e.g. bph.sourcelibrary.org) to their embed routes.
-// Adding a new tenant: insert a row here and create the DNS record.
-const TENANT_SUBDOMAINS: Record<string, string> = {
-  'bph.sourcelibrary.org': 'bph',
-  // 'kloss.sourcelibrary.org' removed 2026-07-08 — CMC/Museum of Freemasonry
-  // takedown request; tenant soft-disabled (status: 'deleted'), re-add both
-  // together if the partnership is formalized.
-  'bhutan.sourcelibrary.org': 'bhutan',
-  // 'ritman.sourcelibrary.org': 'ritman',
-};
+// Adding a new tenant: insert a row in src/lib/tenant-subdomains.ts and create the DNS
+// record. The map lives in src/lib/tenant-subdomains.ts so pages can name a partner's host.
 
 // Global-only surfaces (the list, and why, live in src/lib/tenant-global-paths.ts).
 // Enforced here rather than in the pages because those routes are ISR
@@ -841,6 +835,18 @@ export async function proxy(request: NextRequest) {
     }
   }
 
+  // --- Alias-host scoping (the redirect; rationale at "Alias-host scoping" below) ---
+  // Before the embed-CORS branch for the same reason as the preview gate: that
+  // branch passes /api/books/* through on a forgeable Origin header, and on an
+  // alias host it ran first, so `Origin: <partner>` read book text off
+  // sourcelibrary-v2.vercel.app and the release alias (#1470 round 4, #2005).
+  {
+    const aliasPolicy = aliasPolicyForHost(request.headers.get('host') || '');
+    if (aliasPolicy && shouldRedirectToCanonical(pathname, aliasPolicy)) {
+      return NextResponse.redirect(canonicalUrl(pathname, request.nextUrl.search), 308);
+    }
+  }
+
   // Rewrite /og-image.jpg → /og-image-{variant}.jpg (and the Spanish twin
   // /og-image-es.jpg → /og-image-es-{variant}.jpg) based on day of year.
   // Must come before any DB work since this fires on every OG crawl.
@@ -908,10 +914,10 @@ export async function proxy(request: NextRequest) {
   // The bare Vercel production alias (`sourcelibrary-v2.vercel.app`) is the
   // same hole and is scoped here too, with its own narrower allowlist — see
   // alias-host-scope.ts for why it cannot just 308 everything.
-  const aliasPolicy = aliasPolicyForHost(host);
-  if (aliasPolicy && shouldRedirectToCanonical(pathname, aliasPolicy)) {
-    return NextResponse.redirect(canonicalUrl(pathname, request.nextUrl.search), 308);
-  }
+  //
+  // The redirect itself now runs earlier, beside the preview gate and before the
+  // embed-CORS branch (#2005): here it came after that branch, so a forged partner
+  // Origin on /api/books/* passed straight through on every alias host.
 
   // --- BPH books answer on the BPH host, behind its challenge (Derek, 2026-11-26) ---
   // Main host only. `/book/<bph slug-or-id>/…` and the locale forms 308 to the same

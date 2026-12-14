@@ -15,7 +15,7 @@ const SLUG = 'agrippa-against-himself';
 const TITLE = 'Agrippa Against Himself';
 const DESCRIPTION =
   'Cornelius Agrippa wrote the textbook of Renaissance magic, then a book calling all learning vain. His books, and the woman he saved from an inquisitor.';
-const HERO = 'https://images.sourcelibrary.org/archived/69bd9ca46120d54bd037001f/6.jpg';
+const HERO = 'https://images.sourcelibrary.org/pages/69bd9ca46120d54bd037001f/0006.jpg';
 const HERO_ALT =
   'Title page of De occulta philosophia libri tres (Cologne, 1533), with a woodcut portrait of Agrippa in a cap and fur collar and a verse from Matthew below.';
 
@@ -39,7 +39,7 @@ const BOOK = {
   bodin: '/book/de-la-demonomanie-des-sorciers-bodin',
 };
 
-const IMG = (book: string, page: number) => `https://images.sourcelibrary.org/archived/${book}/${page}.jpg`;
+const IMG = (book: string, page: number) => `https://images.sourcelibrary.org/pages/${book}/${String(page).padStart(4, '0')}.jpg`;
 const OCC = '69bd9ca46120d54bd037001f';
 const VAN = '69520717ab34727b1f0436db';
 

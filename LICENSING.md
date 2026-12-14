@@ -13,7 +13,7 @@ application code, scripts, API routes, worker processes, and
 infrastructure configuration — is licensed under the GNU Affero General
 Public License, version 3 or later.
 
-    Copyright (C) 2025–2026 PlayPower Labs, Inc.
+    Copyright (C) 2025–2026 Playpower Investments B.V.
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU Affero General Public License as

@@ -19,7 +19,7 @@ import { apiTermsRequiredBody } from '@/lib/api-terms-version';
 import { API_LIMITS } from '@/lib/api-limits';
 import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
 import { provableClaimIn, verifyCrawlerClaim } from '@/lib/crawler-verify';
-import { logApiUsage } from '@/lib/api-usage';
+import { logApiUsage, pagesRecorded } from '@/lib/api-usage';
 import { verifiedAssistantFetcher, type AssistantOperator } from '@/lib/assistant-fetchers';
 import type { ApiKeyDoc } from '@/lib/dataset/types';
 import { apiKeyIdentity, mcpAccountIdentity } from '@/lib/api-limits';
@@ -407,7 +407,10 @@ export function withApiAuth<C = unknown>(
 
     // Bulk endpoints (e.g. /api/books/[id]/text) set X-Pages-Served so the
     // budget check on the next call sees the running total.
-    const pagesServed = parseInt(response.headers.get('x-pages-served') || '0') || undefined;
+    // A handler that reserved its pages (#855) already wrote the row that counts them.
+    const pagesServed = pagesRecorded(request)
+      ? undefined
+      : parseInt(response.headers.get('x-pages-served') || '0') || undefined;
 
     logApiUsage({
       request, identity: decision.identity, route: opts.route,

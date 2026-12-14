@@ -1,0 +1,10 @@
+{
+  "date": "2026-09-30",
+  "kind": "new",
+  "topic": "assistants",
+  "highlight": true,
+  "title": "Connect Source Library to Claude or ChatGPT",
+  "text": "A step-by-step guide, with a short video, to adding the library to Claude or ChatGPT so it can answer from the original books and link to each page. It also covers Claude Code and other tools.",
+  "href": "/connect",
+  "linkLabel": "See how to connect"
+}

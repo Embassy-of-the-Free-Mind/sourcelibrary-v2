@@ -1137,8 +1137,10 @@ export function describeBroken(stages) {
  * collector, aging batches) and instrument problems (broken probes) never share
  * a push or a count.
  */
-export function buildAlertPushes({ stages, stalled, collectorAgeHours, agingUncollected }) {
+export function buildAlertPushes({ stages, stalled, collectorAgeHours, agingUncollected, routeGapPush = null }) {
   const pushes = [];
+  // #2182: a route gap (an undeclared engine + prompt, or a declared stage that fired 0 times), new this week.
+  if (routeGapPush) pushes.push(routeGapPush);
   const pipeline = [];
   if (stalled?.length) pipeline.push(`STALLED (queue>0, no progress since last snapshot): ${stalled.join(', ')}`);
   if (collectorAgeHours === Infinity) pipeline.push('Batch collector last ran NEVER (cron is every 30min)');

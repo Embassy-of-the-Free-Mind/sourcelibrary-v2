@@ -74,7 +74,12 @@ export function singlePageFrontPage(pathname: string, searchParams?: URLSearchPa
 
 // Clients that fetch one address because a person asked for it, or that check a
 // link someone else published. Open on every address.
-const LINK_CHECKERS = ['iabot', 'internetarchivebot', 'archive.org_bot', 'wikidata'];
+// Citoid is Wikipedia's citation tool (#2247): an editor pastes one address and it
+// reads that page's citation tags, once under its own name and once through
+// Wikimedia's Zotero server. Both were already open here, because nothing in their
+// user agents reads as a crawler; naming them keeps a later change to the generic
+// test from closing them unnoticed.
+const LINK_CHECKERS = ['iabot', 'internetarchivebot', 'archive.org_bot', 'wikidata', 'citoid/', 'zoterotranslationserver/'];
 const SOCIAL_CARD_SCRAPERS = [
   'facebookexternalhit', 'twitterbot', 'linkedinbot', 'slackbot',
   'discordbot', 'whatsapp', 'telegrambot', 'pinterest', 'redditbot',

@@ -542,6 +542,20 @@ on Supabase; the forward subscription `sl_from_supabase` (if still there) keeps 
   any later fresh `copy_data` needs the 64 GB box for the HNSW again.
 - **Supabase:** after the month, drop the compute add-on to what Albert, SmartPaper and YAM need, and revoke the
   `sb_secret_`/`sb_publishable_` keys Source Library used, if they are not the ones those apps use (not checked).
+- **The "tables left on Supabase" (2026-12-11, #943):** `bph_works*`, `feedback`, `api_keys`, `translation_jobs`,
+  the ISTC/USTC/catalogue tables and the other small tables that the 2026-12-04 drop left on Supabase were
+  **already served from ours since 13:13Z on 28 Nov.** They were in the switch (the `sl_move_*` publications listed
+  them), and every SL caller reaches them through `SUPABASE_URL` / `SUPABASE_DB_URL`, which name ours. What stayed
+  on Supabase is a copy frozen at 4 Dec 00:28Z (the subscription drop). Checked row by row over PostgREST, 45 tables:
+  no primary key exists on Supabase that is missing on ours; ours has the newer rows (`bph_works` 29,914 vs 29,902,
+  `bph_works_revisions` 20,274 vs 20,248, newest revision on ours 10 Dec, on Supabase 26 Nov; `volunteer_ratings`
+  973 vs 491). The rows that differ are later edits on ours (9 of 12 `bph_works` rows have a newer revision
+  on ours, the other 3 are `sl_book_id` links from the sync cron; 2 `translation_catalogs` rows were set to
+  `partial` by `ft-search/recheck-credits.mjs`), or the same float printed to fewer digits (`match_validations`).
+  The scripts and `src/lib/supabase.ts` that still had the Supabase project's address as a constant or as a
+  fallback now fall back to `https://pg-api.sourcelibrary.org` (the bare constants only ever failed: they sent
+  ours' key to Supabase). Scripts that open SQL to a fixed host now require `PGHOST` instead. Left as they are:
+  `scripts/_archived/`, the decoy `scripts/migration/verify-pages-archive.mjs`, and docs that describe history.
 - **Docs:** `.claude/docs/embeddings.md`, `.claude/docs/system-map.md` and the `supabase-js` 1,000-row note in
   `CLAUDE.md` still hold (our `db-max-rows` keeps the cap); update where they name Supabase as the host.
 

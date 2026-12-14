@@ -2,8 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getReadDb } from '@/lib/mongodb';
 import { getTenantContextFromRequest } from '@/lib/tenant-context';
 import { Document } from 'mongodb';
-import { dcRightsForBook } from '@/lib/license-info';
-import { citableUstcUrl } from '@/lib/ustc-citation';
+import { bookToOaiDc, type OaiBook } from '@/lib/oai-dc';
 
 /**
  * OAI-PMH 2.0 endpoint — exposes Source Library catalog for harvesting
@@ -61,69 +60,8 @@ function oaiError(code: string, message: string, verb?: string): NextResponse {
 }
 
 // ─── Dublin Core mapping ───
-
-function bookToOaiDc(book: Document): string {
-  const dc: string[] = [];
-  const add = (field: string, value: string | undefined | null) => {
-    if (value) dc.push(`    <dc:${field}>${escXml(value)}</dc:${field}>`);
-  };
-
-  add('title', book.display_title || book.title);
-  if (book.display_title && book.title !== book.display_title) {
-    add('title', book.title); // original title as alternate
-  }
-  add('creator', book.author);
-  add('date', book.year_published?.toString());
-  add('language', book.language);
-  add('description', book.ai_metadata?.description);
-  add('type', 'Text');
-  add('publisher', book.dublin_core?.dc_publisher || book.image_source?.provider_name);
-  add('source', book.image_source?.source_url);
-  add('rights', dcRightsForBook(book.dublin_core?.dc_rights));
-  add('identifier', `https://sourcelibrary.org/book/${book.slug || book.id}`);
-
-  // Subjects from categories and faceted tags
-  if (book.categories) {
-    for (const cat of book.categories) add('subject', cat);
-  }
-  if (book.subject_keywords) {
-    for (const kw of book.subject_keywords) add('subject', kw);
-  }
-
-  // Additional identifiers
-  if (book.dublin_core?.dc_identifier) {
-    for (const id of book.dublin_core.dc_identifier) add('identifier', id);
-  }
-  // The edition's USTC record, as a resolvable URI. The field is `ustc_id`
-  // (books-known-fields.json); an earlier `ustc_sn` read matched no live book.
-  // Emitted only when verified as THIS edition (#1685): an unverified number
-  // names another printing or another work in about a third of cases.
-  const ustcUrl = citableUstcUrl(book);
-  if (ustcUrl) add('identifier', ustcUrl);
-  if (book.doi) add('identifier', `doi:${book.doi}`);
-
-  // Contributors
-  add('contributor', 'Source Library (AI translation)');
-  if (book.dublin_core?.dc_contributor) {
-    for (const c of book.dublin_core.dc_contributor) add('contributor', c);
-  }
-
-  // Format
-  if (book.pages_count) add('format', `${book.pages_count} pages`);
-  add('coverage', book.dublin_core?.dc_coverage);
-
-  // Relations
-  if (book.dublin_core?.dc_relation) {
-    for (const r of book.dublin_core.dc_relation) add('relation', r);
-  }
-
-  return `      <oai_dc:dc xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/"
-                  xmlns:dc="http://purl.org/dc/elements/1.1/"
-                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-                  xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd">
-${dc.join('\n')}
-      </oai_dc:dc>`;
-}
+// The record is the Cite menu's facts (`src/lib/oai-dc.ts`, #2265). It reads only the
+// book document this route already fetched: no further query per record.
 
 function bookToRecord(book: Document, headersOnly = false): string {
   const identifier = `oai:sourcelibrary.org:${book.id}`;
@@ -141,7 +79,7 @@ ${sets}
       </header>`;
 
   if (!headersOnly) {
-    xml += `\n      <metadata>\n${bookToOaiDc(book)}\n      </metadata>`;
+    xml += `\n      <metadata>\n${bookToOaiDc(book as unknown as OaiBook)}\n      </metadata>`;
   }
 
   xml += '\n    </record>';

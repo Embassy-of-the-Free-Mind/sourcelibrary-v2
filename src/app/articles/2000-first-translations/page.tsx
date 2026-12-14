@@ -255,7 +255,7 @@ const FEATURED_BOOKS = [
     lang: 'Latin',
     pages: 1036,
     slug: 'history-of-both-worlds-macrocosm-fludd',
-    thumb: 'https://images.sourcelibrary.org/archived/69593413b282844d7b277aaf/1.jpg',
+    thumb: 'https://images.sourcelibrary.org/pages/69593413b282844d7b277aaf/0001.jpg',
     summary:
       'The pinnacle of Paracelsian cosmology: Fludd\'s encyclopedic vision of the universe as a living organism, illustrated with 60+ engravings mapping the correspondences between macrocosm and microcosm.',
   },

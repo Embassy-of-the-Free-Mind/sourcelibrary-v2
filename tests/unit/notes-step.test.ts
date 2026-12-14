@@ -1,7 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import {
   NOTES_STEP_PROMPT, NOTES_STEP_MD5, NOTES_STEP_SOURCE, md5, parseNotesStep, runNotesStep, notesStepRequest, promptWritesNoNotes,
+  NOTES_STEP_ENGINES, NOTES_STEP_ENGINE_DEFAULT, notesStepEngine, engineForPage,
 } from '../../scripts/lib/notes-step.mjs';
+import { claudeGatedTextCall, CLAUDE_USAGE_LIMIT } from '../../scripts/lib/claude-cli.mjs';
 import { NOTES_STEP_V3, NOTES_STEP_V3_MD5 } from '../../scripts/eval/notes-step-7965/lib.mjs';
 import { translationLayers, layerMarkup, annotationsInsertOp } from '../../scripts/lib/translation-text.mjs';
 import { resolveAnchor } from '../../scripts/lib/annotation-layer.mjs';
@@ -178,6 +180,21 @@ describe('owed pages', () => {
   });
 });
 
+describe('engines.json (#2182)', () => {
+  it('an engine the file marks unavailable is owed its pages and never called', async () => {
+    const { loadEngines } = await import('../../scripts/lib/engines.mjs');
+    // a fixture: agy unavailable whatever the committed file says, so turning agy back on turns nothing here red
+    const agyOff = loadEngines(); agyOff.engines = agyOff.engines.map((e: { id: string }) => (e.id === 'agy' ? { ...e, status: 'unavailable', since: '2026-12-05', issue: 182, review_by: '2026-12-18' } : e));
+    const db = fakeDb({ pages: [page(1, 'The opus begins here.'), page(2, 'The opus ends. Hermes speaks.')], books: [{ id: 'b1', language: 'Latin' }] });
+    let n = 0;
+    const logs: string[] = [];
+    const t = await runNotesStep(db, ['p1', 'p2'], { runId: 'r1', apply: true, engine: 'agy', engines: agyOff, call: async () => { n++; return { cls: 'quota' }; }, log: (l: string) => logs.push(l) });
+    expect(n).toBe(0);
+    expect(t.left).toEqual(['p1', 'p2']);
+    expect(logs[0]).toMatch(/notes-step: engine agy is unavailable since .* in infrastructure\/engines\.json; .* Its pages are owed\./);
+  });
+});
+
 describe('review fixes (#1439)', () => {
   it('the notes doc carries the page\'s own marks, so the reader keeps a printed image description and margin', async () => {
     const data = '<margin>Cap. I</margin> The opus begins here.\n\n<image-desc>A woodcut of a furnace</image-desc>';
@@ -199,5 +216,111 @@ describe('review fixes (#1439)', () => {
     const t = await runNotesStep(db, ['p1', 'p2'], { runId: 'r1', apply: true, call: async () => (n++ === 0 ? { answer: 'not json at all' } : { cls: 'quota' }), log: () => {} });
     expect(t.left).toEqual(['p1', 'p2']);
     expect(t.failed).toEqual({ 'not JSON': 1 });
+  });
+});
+
+// #2166: the step could only call agy, so a page Opus translated while agy was away got no notes at all.
+describe('engines (#2166)', () => {
+  const pages = () => {
+    const by = (p: ReturnType<typeof page>, model: string) => ({ ...p, translation: { ...p.translation, model } });
+    return fakeDb({ pages: [by(page(1, 'The opus begins here.'), 'claude-opus-5-5'), by(page(2, 'The opus ends. Hermes speaks.'), 'gemini-3.8-flash-low')], books: [{ id: 'b1', language: 'Latin' }] });
+  };
+  const ok = async (_p: string, o: { model: string }) => ({ answer: reply([]), calls: 1, model: o.model === 'sonnet' ? 'claude-sonnet-5-5' : undefined, effort: o.model === 'sonnet' ? 'low' : undefined });
+
+  it('names its engines, defaults to auto (#2245), and refuses a name it does not know', () => {
+    expect(Object.keys(NOTES_STEP_ENGINES)).toEqual(['agy', 'claude']);
+    // #2245: auto was tested against NO notes (not against agy) and passed; undo is this line or NOTES_STEP_ENGINE=agy.
+    expect(NOTES_STEP_ENGINE_DEFAULT).toBe('auto');
+    expect(NOTES_STEP_ENGINES.claude.model).toBe('sonnet');
+    expect(notesStepEngine('claude')).toBe('claude');
+    expect(notesStepEngine('auto')).toBe('auto');
+    expect(() => notesStepEngine('gpt')).toThrow(/unknown engine/);
+  });
+  it("auto gives a page the engine family that translated it", () => {
+    expect(engineForPage({ translation: { model: 'claude-opus-5-5' } }, 'auto')).toBe('claude');
+    expect(engineForPage({ translation: { model: 'gemini-4-hydrogen-low' } }, 'auto')).toBe('agy');
+    expect(engineForPage({ translation: {} }, 'auto')).toBe('agy');
+    expect(engineForPage({ translation: { model: 'gemini-4-hydrogen-low' } }, 'claude')).toBe('claude');
+  });
+  it('asks each engine for its own model and records the engine and the model that answered', async () => {
+    const db = pages(); const asked: string[] = [];
+    await runNotesStep(db, ['p1', 'p2'], { runId: 'r1', apply: true, engine: 'auto', call: async (p: string, o: { model: string }) => { asked.push(o.model); return ok(p, o); }, log: () => {} });
+    expect(asked).toEqual(['sonnet', NOTES_STEP_ENGINES.agy.model]);
+    const [a, b] = db.data.page_annotations;
+    expect(a).toMatchObject({ page_id: 'p1', model: 'claude-sonnet-5-5', call: { engine: 'claude', model_requested: 'sonnet', effort: 'low' } });
+    expect(b).toMatchObject({ page_id: 'p2', model: NOTES_STEP_ENGINES.agy.model, call: { engine: 'agy' } });
+    expect(b.call).not.toHaveProperty('model_requested');
+  });
+  it('with no engine named (as cli-translate apply calls it), a Claude page goes to Sonnet and an agy page stays on agy', async () => {
+    const saved = process.env.NOTES_STEP_ENGINE;
+    delete process.env.NOTES_STEP_ENGINE;
+    try {
+      expect(notesStepEngine()).toBe('auto');
+      const db = pages(); const asked: string[] = [];
+      await runNotesStep(db, ['p1', 'p2'], { runId: 'r1', apply: true, call: async (p: string, o: { model: string }) => { asked.push(o.model); return ok(p, o); }, log: () => {} });
+      expect(asked).toEqual(['sonnet', NOTES_STEP_ENGINES.agy.model]);
+      expect(db.data.page_annotations.map((d: { call: { engine: string } }) => d.call.engine)).toEqual(['claude', 'agy']);
+      // The undo: NOTES_STEP_ENGINE=agy in the box environment puts every page back on agy.
+      process.env.NOTES_STEP_ENGINE = 'agy';
+      expect(notesStepEngine()).toBe('agy');
+    } finally {
+      if (saved === undefined) delete process.env.NOTES_STEP_ENGINE; else process.env.NOTES_STEP_ENGINE = saved;
+    }
+  });
+  it('under the default, a usage limit on the Claude call leaves the pages owed', async () => {
+    const saved = process.env.NOTES_STEP_ENGINE;
+    delete process.env.NOTES_STEP_ENGINE;
+    try {
+      const t = await runNotesStep(pages(), ['p1', 'p2'], { runId: 'r1', apply: true, call: async () => ({ answer: '', cls: 'quota' }), log: () => {} });
+      expect(t.stopped).toMatch(/^quota at p1/);
+      expect(t.left).toEqual(['p1', 'p2']);
+    } finally {
+      if (saved !== undefined) process.env.NOTES_STEP_ENGINE = saved;
+    }
+  });
+  it('a quota on agy does not stop the Claude pages after it; the agy pages stay owed', async () => {
+    const by = (p: ReturnType<typeof page>, model: string) => ({ ...p, translation: { ...p.translation, model } });
+    const db = fakeDb({ pages: [by(page(1, 'The opus begins here.'), 'gemini-4-hydrogen-low'), by(page(2, 'The opus ends. Hermes speaks.'), 'claude-opus-5-5'), by(page(3, 'Hermes again.'), 'gemini-4-hydrogen-low')], books: [{ id: 'b1', language: 'Latin' }] });
+    const asked: string[] = [];
+    const t = await runNotesStep(db, ['p1', 'p2', 'p3'], { runId: 'r1', apply: true, engine: 'auto', call: async (p: string, o: { model: string }) => { asked.push(o.model); return o.model === 'sonnet' ? ok(p, o) : { answer: '', cls: 'quota' }; }, log: () => {} });
+    expect(asked).toEqual([NOTES_STEP_ENGINES.agy.model, 'sonnet']); // agy is not asked again after its quota
+    expect(t.stopped).toMatch(/^quota at p1/);
+    expect(t.left).toEqual(['p1', 'p3']);
+    expect(db.data.page_annotations.map((d: { page_id: string }) => d.page_id)).toEqual(['p2']);
+  });
+  it('one engine for every page when it is named, and --model replaces the engine\'s own', async () => {
+    const db = pages(); const asked: string[] = [];
+    await runNotesStep(db, ['p1', 'p2'], { runId: 'r1', apply: false, engine: 'claude', model: 'opus', call: async (p: string, o: { model: string }) => { asked.push(o.model); return ok(p, o); }, log: () => {} });
+    expect(asked).toEqual(['opus', 'opus']);
+  });
+});
+
+describe('claudeGatedTextCall: the Claude twin of the agy text call', () => {
+  const env = { PATH: '/bin' };
+  const res = (o: object) => ({ ok: true, text: '', usage: { input: 1, output: 2 }, costUsd: 0.01, ms: 1200, model: 'claude-sonnet-5-5', effort: 'low', error: null, ...o });
+  it('returns the text between the markers in the fields a lane reads', async () => {
+    const r = await claudeGatedTextCall('p', { env, call: async () => res({ text: '<<<BEGIN>>>\n{"annotations": []}\n<<<END>>>' }) });
+    expect(r).toMatchObject({ answer: '{"annotations": []}', problem: null, cls: null, calls: 1, model: 'claude-sonnet-5-5', effort: 'low' });
+  });
+  it('says why a reply is not a clean one', async () => {
+    const r = await claudeGatedTextCall('p', { env, call: async () => res({ text: 'Here you go:\n<<<BEGIN>>>\n{}\n<<<END>>>' }) });
+    expect(r.cls).toBeNull();
+    expect(r.problem).toBe('text outside the markers');
+  });
+  it('a usage limit is quota, and is not tried again', async () => {
+    let n = 0;
+    const r = await claudeGatedTextCall('p', { env, call: async () => { n++; return res({ ok: false, error: 'Claude AI usage limit reached|1765500000' }); } });
+    expect(r.cls).toBe('quota');
+    expect(n).toBe(1);
+    expect(CLAUDE_USAGE_LIMIT.test("You've hit your limit")).toBe(true);
+  });
+  it('tries a failed or empty call again, then reports it', async () => {
+    let n = 0;
+    const r = await claudeGatedTextCall('p', { env, call: async () => (n++ === 0 ? res({ ok: false, error: 'exit 1' }) : res({ text: '<<<BEGIN>>>\nx\n<<<END>>>' })) });
+    expect(r).toMatchObject({ answer: 'x', cls: null, calls: 2 });
+    const dead = await claudeGatedTextCall('p', { env, attempts: 2, call: async () => res({ ok: false, error: 'exit 1' }) });
+    expect(dead).toMatchObject({ cls: 'error', answer: '', calls: 2 });
+    const blank = await claudeGatedTextCall('p', { env, attempts: 1, call: async () => res({ text: '  ' }) });
+    expect(blank.cls).toBe('empty');
   });
 });

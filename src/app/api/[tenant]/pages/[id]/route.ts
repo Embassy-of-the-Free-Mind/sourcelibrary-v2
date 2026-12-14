@@ -11,9 +11,11 @@ import { recordCorrectionEvent } from '@/lib/correction-events';
 import { contentHash } from '@/lib/write-provenance'; // 16-hex, the repo convention (#4613)
 import { serveEnglishOriginalPages } from '@/lib/english-original-text';
 import { markPageForReader, stripProvenanceMarks } from '@/lib/provenance';
+import { isInternalPageCaller, forCaller, storedFormRefused } from '@/lib/page-master-fields'; // #1470: no masters to outsiders
 import { gatePagesForRequest } from '@/lib/metered-gate';
 import { checkPagesApiBudget, recordPagesApi, pagesWithText, pagesApiOverBudgetBody } from '@/lib/pages-api-meter';
 import { verifyCitationToken } from '@/lib/citation-token';
+import { withoutHiddenBookPages } from '@/lib/book-access';
 import { CLEAR_STALE_UNSET } from '@/lib/translate-write';
 import { PAGE_API_LAYER_PROJECTION } from '@/lib/reader-page-projection'; // detected_images stays out
 import { takeReaderTextLayers, applyReaderTextLayer, type ReaderTextLayer } from '@/lib/reader-text-layer'; // #7965: the notes layer; text/text_from stripped here
@@ -57,7 +59,10 @@ export async function GET(
     }
 
     const { searchParams } = new URL(request.url);
+    // `?full=true` is for a verified internal caller; anyone else is refused (#1470, see the global twin).
+    const internal = await isInternalPageCaller(request);
     const full = searchParams.get('full') === 'true';
+    if (full && !internal) return storedFormRefused();
 
     // Default tenant = the main library: untagged (global) pages ARE in scope,
     // alongside any explicitly tagged with the default-tenant UUID. Subdomain
@@ -94,6 +99,11 @@ export async function GET(
       return NextResponse.json({ error: 'Page not found' }, { status: 404 });
     }
 
+    // A page is its book's text and scan, so it follows the book's reader gate (ops #31).
+    if ((await withoutHiddenBookPages(db, [page], request)).length === 0) {
+      return NextResponse.json({ error: 'Page not found' }, { status: 404 });
+    }
+
     // Reader-page budget and usage row (pages-api-meter.ts). 'default' is the main library, so it is
     // capped like the global twin; named tenants (partner reading rooms) are logged, never capped.
     const meter = await checkPagesApiBudget(request, { exempt: tenant !== 'default' });
@@ -123,7 +133,7 @@ export async function GET(
 
     // Reader-path provenance: translation carries the invisible imprimatur
     // (deterministic, no ref — cache-safe). Mirrors the global twin.
-    return NextResponse.json(markPageForReader(applyReaderTextLayer(page, layers)), {
+    return NextResponse.json(forCaller(markPageForReader(applyReaderTextLayer(page, layers)), internal, { full }), {
       headers: { 'Cache-Control': 'private, max-age=30, stale-while-revalidate=60' }
     });
   } catch (error) {

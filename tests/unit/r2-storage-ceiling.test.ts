@@ -44,9 +44,9 @@ describe('r2-storage-ceiling', () => {
     expect(c).toBe(23e12);
   });
 
-  it('the checked-in config parses and lands between the baseline and 100 TB', () => {
+  it('the checked-in config parses and lands between the baseline and 100 TB, inclusive (Derek asked for 100 TB, 2026-12-03)', () => {
     const c = ceilingBytes();
     expect(c).toBeGreaterThan(21.7e12);
-    expect(c).toBeLessThan(100e12);
+    expect(c).toBeLessThanOrEqual(100e12);
   });
 });

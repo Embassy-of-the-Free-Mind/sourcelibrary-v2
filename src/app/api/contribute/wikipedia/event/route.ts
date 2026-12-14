@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase';
 import { isValidRating } from '@/lib/review-queue';
+import { guardPublicSubmission, jsonFitsWithin } from '@/lib/public-submission-guard';
 
 export const maxDuration = 5;
 
@@ -15,6 +16,9 @@ export const maxDuration = 5;
  * Valid events: claimed | released | posted | responded | merged | declined | abandoned
  */
 export async function POST(request: NextRequest) {
+  const limited = await guardPublicSubmission(request, 'wikipedia-event');
+  if (limited) return limited;
+
   let body: Record<string, unknown>;
   try {
     body = await request.json();
@@ -35,6 +39,10 @@ export async function POST(request: NextRequest) {
   }
   if (!/^[0-9a-f-]{36}$/i.test(volunteerId)) {
     return NextResponse.json({ error: 'invalid volunteer_id' }, { status: 400 });
+  }
+  // The playbook sends no detail today; the column is kept for a short note.
+  if (!jsonFitsWithin(detail, 2_000)) {
+    return NextResponse.json({ error: 'detail too large' }, { status: 400 });
   }
 
   if (!supabaseAdmin) {

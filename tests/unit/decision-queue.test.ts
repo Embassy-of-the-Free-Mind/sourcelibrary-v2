@@ -208,13 +208,18 @@ describe('keyRequestCard', () => {
     use_case: 'Corpus\n  study of   alchemical terms', requested_tier: 'explorer', created_at: '2026-10-01T09:00:00.000Z', ...o,
   });
 
-  it('asks about the requester, defaults to approving the requested tier, and keys the card to the request', () => {
+  it('asks about the requester, defaults to approving with a free key, and keys the card to the request', () => {
     const c = keyRequestCard(req());
     expect(c.source).toBe('apikey');
     expect(c.id).toMatch(/^apikey:[0-9a-f]{16}$/);
     expect(c.id).toBe(keyRequestCard(req({ use_case: 'edited' })).id);
     expect(c.question).toBe('Give Ada Reader (Example Lab) an API key?');
-    expect(c.defaultLabel).toBe('Approve, explorer tier');
+    expect(c.defaultLabel).toBe('Approve, free key');
+    // Whatever tier was asked for, the card never offers it: a paid tier has no daily cap (#2223).
+    const paid = keyRequestCard(req({ requested_tier: 'full' }));
+    expect(paid.defaultLabel).toBe('Approve, free key');
+    expect(paid.defaultDoes).toMatch(/free key/);
+    expect(paid.details[0]).toBe('ada@example.org · asked for full');
     expect(c.defaultDoes).toMatch(/emails it to ada@example\.org/);
     expect(c.otherDoes).toMatch(/Denies/);
     expect(c.details[1]).toBe('Use: Corpus study of alchemical terms');

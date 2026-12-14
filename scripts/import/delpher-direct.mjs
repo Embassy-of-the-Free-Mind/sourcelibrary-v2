@@ -81,7 +81,7 @@ if (!MANIFEST) { console.error('Required: --manifest <json>'); process.exit(1); 
 const manifest = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'));
 const IMPORTER = manifest.campaign || path.basename(MANIFEST, '.json');
 const COLLECTIONS = manifest.collections || [];
-const UA = 'SourceLibrary acquisition (contact: derek@sourcelibrary.org)';
+const UA = 'SourceLibrary acquisition (+https://sourcelibrary.org)';
 const KB = 'Koninklijke Bibliotheek';
 const R2_BUCKET = process.env.R2_BUCKET_NAME || 'sourcelibrary';
 const R2_PUBLIC = process.env.R2_PUBLIC_URL || 'https://images.sourcelibrary.org';

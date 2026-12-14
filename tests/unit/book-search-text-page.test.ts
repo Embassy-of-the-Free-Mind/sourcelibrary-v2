@@ -137,7 +137,7 @@ describe('/book/<slug>/search/text', () => {
 
   it('says what kind of words each snippet is', async () => {
     const html = await (await call('archeus')).text();
-    expect(html).toMatch(/stomach\.\.\. <small>\[machine translation\]<\/small>/);
+    expect(html).toMatch(/stomach\.\.\. <small>\[Source Library translation\]<\/small>/);
     expect(html).toMatch(/stomacho\.\.\. <small>\[transcription of the original\]<\/small>/);
   });
 

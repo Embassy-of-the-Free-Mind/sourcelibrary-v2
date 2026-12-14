@@ -10,7 +10,8 @@ import { withApiAuth, isSiteBrowserRequest, type ApiIdentity } from '@/lib/api-a
 import { inProcessCaller } from '@/lib/inprocess-caller';
 import { resolveKeptEdition } from '@/lib/kept-edition';
 import { findBookByIdOrSlug } from '@/lib/book-lookup';
-import { checkPageBudget, bulkBudgetExceededBody } from '@/lib/api-budget';
+import { anonFulltextCeilingReached, ANON_CEILING_MESSAGE, checkPageBudget, bulkBudgetExceededBody, reservePageBudget, textDoorReserves, type PageReservation } from '@/lib/api-budget';
+import { markPagesRecorded } from '@/lib/api-usage';
 import { keyOutOfScope, keyScopeRefusalBody } from '@/lib/api-limits';
 import { isBookReadable, canReadHiddenBook, hasCronAuth } from '@/lib/book-access';
 import { isProtectedPartnerBook, partnerTextAccess } from '@/lib/partner-access';
@@ -69,7 +70,7 @@ function facingEditionTextNote(book: object): string {
   return `Facing-page edition (${facingTranslationLabel(book)}): its English leaves print the published `
     + 'translation opposite the original, served as `ocr` (an AI transcription of the scan) with no `translation`; '
     + 'request content=both or content=ocr to read it, and attribute those words to the translator. '
-    + 'The original-language leaves carry Source Library\'s own AI translation.';
+    + 'The original-language leaves carry Source Library\'s own translation.';
 }
 
 /**
@@ -89,9 +90,28 @@ function facingEditionTextNote(book: object): string {
  */
 export const GET = withApiAuth(async (
   request: NextRequest,
-  { params }: { params: Promise<{ id: string }> },
+  ctx: { params: Promise<{ id: string }> },
   identity: ApiIdentity
 ) => {
+  // The pages this call took from the caller's allowance before reading (#855).
+  // Settled here, to what the response says it served, so every return path
+  // below settles alike; an error serves nothing and settles to 0.
+  const held: { reservation: PageReservation | null } = { reservation: null };
+  const response = await serveText(request, ctx, identity, held);
+  if (held.reservation) {
+    const served = response.ok ? parseInt(response.headers.get('x-pages-served') || '0', 10) || 0 : 0;
+    // The pages are already in the response; a failed write must not turn it into a 500.
+    await held.reservation.settle(served).catch((err) => console.error('[text] reservation settle failed:', err));
+  }
+  return response;
+}, { route: 'books.text' });
+
+async function serveText(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> },
+  identity: ApiIdentity,
+  held: { reservation: PageReservation | null },
+): Promise<Response> {
   try {
     const { id: bookId } = await params;
     const { searchParams } = new URL(request.url);
@@ -241,7 +261,11 @@ export const GET = withApiAuth(async (
     // sets it for an anonymous get_book_text while MCP_ACCOUNT_SIGNIN=1 (#1699).
     // A self-restriction, so anyone may send it; it changes nothing else (no
     // notice, no campaign ref: those stay keyed on clampedCaller).
-    const sampleOnly = searchParams.get('sample') === '1';
+    // The day's shared anonymous allowance (all addresses together, api-budget.ts) spent:
+    // an anonymous caller is held to the free sample, whichever door it came in by. The
+    // pipeline (CRON_SECRET) is internal and never asked.
+    const anonCeilingHit = !hasCronAuth(request) && await anonFulltextCeilingReached(identity);
+    const sampleOnly = searchParams.get('sample') === '1' || anonCeilingHit;
     const botPageLimit = clampedCaller || meteredAnon || sampleOnly ? botMaxPage(book.pages_count || 0) : undefined;
     if (isBot(request)) {
       // Chapter mode resolves its span later; the log keeps the requested span,
@@ -313,6 +337,24 @@ export const GET = withApiAuth(async (
     // far past the cap in ONE call. Clamp this request to the remaining budget for
     // limited tiers; apikey/bot are unlimited (limit < 0 → no cap).
     const budgetPageCap = (enforce && budget.limit > 0) ? Math.max(1, budget.remaining) : undefined;
+    // That cap is the remainder as THIS call read it; calls sent together each read
+    // the same remainder. So the pages are reserved before they are read (#855): the
+    // grant, not the remainder, is what this call may serve. The MCP connector's
+    // get_book_text runs here in-process, so its row carries the tool's route and
+    // the MCP route does not log the pages again (textDoorReserves).
+    const reserve = async (want: number): Promise<number> => {
+      if (budgetPageCap === undefined || !textDoorReserves() || want <= 0) return want;
+      held.reservation = await reservePageBudget({
+        identity, request, want,
+        route: inProcessCaller(request) ? 'mcp:get_book_text' : 'books.text',
+      });
+      markPagesRecorded(request);
+      return held.reservation.granted;
+    };
+    const reservationRefusal = () => NextResponse.json(
+      bulkBudgetExceededBody(held.reservation!.check, `https://sourcelibrary.org/book/${encodeURIComponent(resolvedBookId)}`),
+      { status: 429, headers: { 'Retry-After': held.reservation!.check.busy ? '5' : '3600', 'Cache-Control': 'private, no-store' } },
+    );
 
     // Chapter mode: return pre-materialized chapter text
     //
@@ -345,8 +387,9 @@ export const GET = withApiAuth(async (
       if (typeof chStart !== 'number') return NextResponse.json({ error: 'Chapter not found' }, { status: 404 });
       // Bot page limit: block chapters that start beyond the accessible range
       if (botPageLimit !== undefined && chStart > botPageLimit) {
+        const gate = botGateResponse({ ...book, ...withChapters, id: resolvedBookId });
         return NextResponse.json(
-          botGateResponse({ ...book, ...withChapters, id: resolvedBookId }),
+          anonCeilingHit ? { ...gate, anonymous_allowance_used_up: ANON_CEILING_MESSAGE } : gate,
           { status: 200, headers: { 'Cache-Control': NO_SHARED_CACHE } }
         );
       }
@@ -389,6 +432,10 @@ export const GET = withApiAuth(async (
 
       // Page-equivalent count for the budget: number of underlying pages in this chapter.
       const chapterPageCount = Math.max(1, (ct.pageEnd ?? ct.pageStart) - ct.pageStart + 1);
+      // A stored chapter cannot be cut, so it is served whole once any of it is
+      // granted, as it was before #855: one call can still run past the limit by
+      // the rest of one chapter, but calls sent together see each other's chapters.
+      if (await reserve(chapterPageCount) === 0) return reservationRefusal();
 
       if (format === 'plain') {
         const partLabel = ct.parts_total ? ` (part ${ct.part} of ${ct.parts_total})` : '';
@@ -447,9 +494,19 @@ export const GET = withApiAuth(async (
     // cap (counted from the start page). budgetMaxPage closes the granularity gap
     // where one big range would otherwise serve past the daily cap in a single call.
     const startPage = localizedChapterRange?.from ?? fromPage ?? 1;
-    const budgetMaxPage = budgetPageCap !== undefined ? startPage + budgetPageCap - 1 : undefined;
     const windowMaxPage = partnerWindow !== undefined ? Math.max(startPage, 1) + partnerWindow - 1 : undefined;
-    const pageCaps = [localizedChapterRange?.to ?? toPage, botPageLimit, budgetMaxPage, windowMaxPage].filter((v): v is number => v !== undefined);
+    const otherCaps = [localizedChapterRange?.to ?? toPage, botPageLimit, windowMaxPage].filter((v): v is number => v !== undefined);
+    // The span the other caps allow, reserved as the budget's share (#855). Leaves
+    // are counted by number, so a span with gaps reserves more than it serves;
+    // settling to what was served gives the rest back.
+    const spanEnd = Math.min(...otherCaps, book.pages_count || Number.MAX_SAFE_INTEGER, startPage + (budgetPageCap ?? 0) - 1);
+    const budgetWant = Math.max(0, spanEnd - Math.max(startPage, 1) + 1);
+    const budgetGrant = budgetPageCap !== undefined ? await reserve(budgetWant) : undefined;
+    if (budgetGrant === 0 && budgetWant > 0) return reservationRefusal();
+    const budgetMaxPage = budgetPageCap !== undefined && budgetGrant !== undefined
+      ? startPage + Math.max(1, Math.min(budgetPageCap, budgetGrant)) - 1
+      : undefined;
+    const pageCaps = [...otherCaps, ...(budgetMaxPage !== undefined ? [budgetMaxPage] : [])];
     const effectiveToPage = pageCaps.length ? Math.min(...pageCaps) : undefined;
 
     const effectiveFromPage = localizedChapterRange?.from ?? fromPage;
@@ -547,6 +604,7 @@ export const GET = withApiAuth(async (
       if (windowNote) lines.push(`# ${windowNote}`);
       if (partnerTermsNote) lines.push(`# ${partnerTermsNote}`);
       if (sampleTruncated) lines.push(samplePlainHeader(botPageLimit!, book.pages_count || 0));
+      if (sampleTruncated && anonCeilingHit) lines.push(`# ${ANON_CEILING_MESSAGE}`);
       lines.push('');
 
       // Notice once at the head, fenced so it can never read as page text.
@@ -648,7 +706,8 @@ export const GET = withApiAuth(async (
       } : {}),
       total_pages: book.pages_count || pages.length,
       pages_returned: pagesWithContent.length,
-      ...(botPageLimit !== undefined ? {
+      // Not for a caller held to the sample only by the day's shared allowance: "install the MCP server" is no answer to it.
+      ...(botPageLimit !== undefined && !(anonCeilingHit && !clampedCaller && !meteredAnon) ? {
         bot_access: {
           truncated: true,
           pages_accessible: botPageLimit,
@@ -660,6 +719,7 @@ export const GET = withApiAuth(async (
       ...(sampleOnly && botPageLimit !== undefined ? {
         sample: { truncated: sampleTruncated, pages_accessible: botPageLimit, pages_total: book.pages_count || pages.length },
       } : {}),
+      ...(sampleTruncated && anonCeilingHit ? { anonymous_allowance_used_up: ANON_CEILING_MESSAGE } : {}),
       ...(partnerTermsNote ? { terms_of_use: partnerTermsNote } : {}),
       ...(windowTruncated ? {
         reading_window: {
@@ -738,4 +798,4 @@ export const GET = withApiAuth(async (
     console.error('Bulk text error:', error);
     return NextResponse.json({ error: 'Failed to fetch text' }, { status: 500 });
   }
-}, { route: 'books.text' });
+}

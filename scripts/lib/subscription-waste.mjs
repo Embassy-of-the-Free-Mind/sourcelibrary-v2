@@ -393,3 +393,248 @@ export function markSameAccountReads(rows) {
     ? { ...r, status: 'blind', err: 'same reset as another home: one account read twice? (#1476)', remaining_seen: r.remaining_pct, remaining_pct: null }
     : r));
 }
+
+// ── looking forward: what each Claude week will leave unused at the present pace (v3 #1488, 2026-12-12) ──
+//
+// Derek, 2026-12-12: "more awareness and more capacity to spend last minute". The records above look back; this looks
+// ahead, one line per account: % left, hours to reset, recent pace, the forecast unused at reset beyond his reserve
+// (#1952: the last 10% of a week is his), and the translation work lined up for the last-hour lane (#1950).
+
+/** Derek's reserve: the last 10% of each week is his to release (#1952); unused inside it is not a loss. */
+export const RESERVE_PCT = 10;
+/** Alert when an account inside ALERT_STAGES_H[0] hours of its reset is forecast to lose more than this past the reserve. */
+export const ALERT_LOSS_PTS = 15;
+/** The two alerts per account per week: at 72 h, and at 24 h if still true. */
+export const ALERT_STAGES_H = Object.freeze([72, 24]);
+/** Pace = points used over the last PACE_LOOKBACK_H hours of the window (whole-point meter: a day is too short). */
+export const PACE_LOOKBACK_H = 48;
+/** Under this much reading in the window, the pace is unknown (said, never guessed). */
+export const PACE_MIN_SPAN_H = 6;
+/** A reading older than this is stale: the line says so and no alert is sent on it. */
+export const STALE_READ_H = 3;
+
+/**
+ * Every Claude login Source Library pays for, with the short label the public topic may carry (climits' own labels)
+ * and its plan. A Max 5x week is a quarter of a 20x week, so its points weigh 0.25 when losses are added or compared
+ * with ALERT_LOSS_PTS (Derek's brief: "do not weigh its points like the 20x accounts"). `box: null` = no box holds the
+ * login (security@, ops DECIDED 2026-12-08), so no box lane can spend it. An account here that the recorder has no
+ * reading for is reported NOT MEASURED, never left out.
+ */
+export const CLAUDE_ACCOUNTS = Object.freeze([
+  { account: 'team@sourcelibrary.org', label: 'SLt', plan: 'max20', weight: 1, box: 'l7a' },
+  { account: 'account@example.com', label: 'GM', plan: 'max20', weight: 1, box: 'laptop' },
+  { account: 'account@example.com', label: 'PP', plan: 'max20', weight: 1, box: 'cloudlayer' },
+  { account: 'derek@sourcelibrary.org', label: 'SLd', plan: 'max20', weight: 1, box: 'gex45' },
+  { account: 'account@example.com', label: 'ML', plan: 'max20', weight: 1, box: 'main' },
+  { account: 'security@sourcelibrary.org', label: 'SEC', plan: 'max5', weight: 0.25, box: null },
+]);
+const accountInfo = (account) => CLAUDE_ACCOUNTS.find((a) => a.account === String(account).toLowerCase())
+  // An account not in the table: two letters only, since the label goes to a topic that is not private.
+  ?? { account, label: `new:${String(account).slice(0, 2)}`, plan: 'unknown', weight: 1, box: undefined };
+
+const CLAUDE_WEEK = 'weekly_all:all';
+
+/**
+ * One account's forward line from its ok weekly_all rows (sorted by time, any windows), as of `now`.
+ * Only rows read at or before `now` count (the replay asks the same question at past hours).
+ */
+export function forecastOf(list, { now = Date.now(), reserve = RESERVE_PCT } = {}) {
+  let i = list.length - 1;
+  while (i >= 0 && !(okRow(list[i]) && ms(list[i].t) <= now)) i--;
+  if (i < 0) return { status: 'not-measured' };
+  const last = list[i];
+  const R = ms(last.resets_at);
+  const read_age_h = (now - ms(last.t)) / H;
+  if (R == null) return { status: 'no-reset', left_pct: last.remaining_pct, read_at: last.t, read_age_h: r1(read_age_h) };
+  const hours_left = (R - now) / H;
+  if (hours_left <= 0) return { status: 'reset-passed', resets_at: iso(R), read_at: last.t, read_age_h: r1(read_age_h) };
+  // The anchor: the earliest ok read of THIS window inside the lookback.
+  let anchor = last;
+  for (let j = i - 1; j >= 0; j--) {
+    const r = list[j];
+    if (!okRow(r)) continue;
+    const t = ms(r.t);
+    if (ms(last.t) - t > PACE_LOOKBACK_H * H) break;
+    const Rj = ms(r.resets_at);
+    if (Rj != null && Math.abs(Rj - R) > NEW_WINDOW_H * H) break;
+    anchor = r;
+  }
+  const span_h = (ms(last.t) - ms(anchor.t)) / H;
+  const pace = span_h >= PACE_MIN_SPAN_H ? Math.max(0, (anchor.remaining_pct - last.remaining_pct) / span_h) : null;
+  const left = last.remaining_pct;
+  const forecast_left = Math.max(0, left - (pace ?? 0) * hours_left);
+  return {
+    status: read_age_h > STALE_READ_H ? 'stale' : 'ok',
+    used_pct: r1(100 - left), left_pct: r1(left), resets_at: iso(R), hours_left: r1(hours_left),
+    pace_pct_per_day: pace == null ? null : r1(pace * 24), pace_span_h: r1(span_h),
+    forecast_left_pct: r1(forecast_left), forecast_lost_pct: r1(Math.max(0, forecast_left - reserve)),
+    read_at: last.t, read_age_h: r1(read_age_h),
+  };
+}
+
+/** Which alert stage is due for a forward line (72, 24 or null). An unknown pace or a stale read is never alerted on. */
+export function alertStageOf(f, { weight = 1, lossPts = ALERT_LOSS_PTS } = {}) {
+  if (!f || f.status !== 'ok' || f.pace_pct_per_day == null) return null;
+  if ((f.forecast_lost_pct || 0) * weight <= lossPts) return null;
+  const due = ALERT_STAGES_H.filter((h) => f.hours_left <= h);
+  return due.length ? Math.min(...due) : null;
+}
+
+/**
+ * The alerts to send now, given what was already sent. sent: { [account|reset-day]: [stages] }. A stage is sent once;
+ * the 24 h stage covers the 72 h one when both are due (a single message), so a week gets at most two.
+ * Returns { send: [{ key, stage, line }], sent } (sent updated).
+ */
+export function alertsDue(lines, sent = {}, { now = Date.now() } = {}) {
+  const next = JSON.parse(JSON.stringify(sent || {}));
+  const send = [];
+  for (const l of lines) {
+    if (!l.alert_stage) continue;
+    // The meter's reset time drifts by seconds to minutes between reads: the same week is any key of this account
+    // within NEW_WINDOW_H of it (as the records treat a reset), never a new week because the hour changed.
+    const R = Date.parse(l.resets_at);
+    const key = Object.keys(next).find((k) => k.split('|')[0] === l.account && Math.abs(Date.parse(k.split('|')[1]) - R) <= NEW_WINDOW_H * H)
+      ?? `${l.account}|${new Date(R).toISOString()}`;
+    const had = next[key] || [];
+    if (had.includes(l.alert_stage) || had.some((s) => s < l.alert_stage)) continue;
+    next[key] = [...had, l.alert_stage, ...ALERT_STAGES_H.filter((h) => h > l.alert_stage && !had.includes(h))];
+    send.push({ key, stage: l.alert_stage, line: l });
+  }
+  // Forget weeks more than 10 days past their reset.
+  for (const k of Object.keys(next)) { const R = Date.parse(k.split('|')[1]); if (!Number.isFinite(R) || now - R > 10 * 24 * H) delete next[k]; }
+  return { send, sent: next };
+}
+
+/**
+ * Why the week will go unused, in Derek's words: the first that holds.
+ * ctx: { translate_pages, worklist_age_h, last_hour: { line } | null }.
+ */
+export function causeOf(l, ctx = {}) {
+  if (l.box === null) return 'no box holds this login, so no lane can spend it';
+  if (ctx.translate_pages == null) return 'translation work list unreadable';
+  if (ctx.worklist_age_h != null && ctx.worklist_age_h > 36) return `translation work list is stale (${Math.round(ctx.worklist_age_h)} h old)`;
+  if (!ctx.translate_pages) return 'no translation work lined up';
+  if (l.used_pct >= 90 - 0.5) return 'at the 90% box cap; the rest is the reserve';
+  return `work is lined up but the lanes run below pace (${l.pace_pct_per_day ?? '?'} pts/day)`;
+}
+
+/** What happens next without anyone acting. */
+export function doingOf(l, ctx = {}) {
+  if (l.box === null) return 'nothing runs on it; only a laptop session can spend it';
+  const pages = ctx.translate_pages ? `${Number(ctx.translate_pages).toLocaleString('en-US')} pages lined up` : 'nothing lined up';
+  return `the last-hour lane (#1950) spends the final hour (${pages}); drain-week.sh on <account> releases the reserve (#1952)`;
+}
+
+const hrs = (h) => (h == null ? '?' : h >= 48 ? `${r1(h / 24)}d` : `${Math.round(h)}h`);
+const whenZ = (s) => { const d = new Date(s); return `${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getUTCDay()]} ${String(d.getUTCHours()).padStart(2, '0')}Z`; };
+
+/**
+ * Every known account's forward line. rows: history rows (any meters); known: extra account emails climits reads
+ * (main's poll and the laptop's share); ctx: causeOf's. Lines carry labels only, never addresses, in `text`.
+ */
+export function forwardLines(rows, { now = Date.now(), known = [], ctx = {} } = {}) {
+  return forwardLinesOf(claudeWeekSeries(rows), { now, known, ctx });
+}
+
+/** Claude weekly_all rows by account (lower case), sorted by read time. */
+export function claudeWeekSeries(rows) {
+  const by = new Map();
+  for (const r of rows) {
+    if (r.meter !== 'claude' || r.bucket !== CLAUDE_WEEK || !ms(r.t)) continue;
+    const a = String(r.account).toLowerCase();
+    if (!by.has(a)) by.set(a, []);
+    by.get(a).push(r);
+  }
+  for (const list of by.values()) list.sort((a, b) => ms(a.t) - ms(b.t));
+  return by;
+}
+
+/** forwardLines over series already grouped by claudeWeekSeries (the replay builds them once). */
+export function forwardLinesOf(by, { now = Date.now(), known = [], ctx = {} } = {}) {
+  const accounts = [...new Set([...CLAUDE_ACCOUNTS.map((a) => a.account), ...known.map((k) => String(k).toLowerCase()), ...by.keys()])];
+  const lines = accounts.map((account) => {
+    const info = accountInfo(account);
+    const f = forecastOf(by.get(account) || [], { now });
+    const l = { account, label: info.label, plan: info.plan, weight: info.weight, box: info.box, ...f };
+    l.alert_stage = alertStageOf(l, { weight: info.weight });
+    l.lost_20x_pts = l.forecast_lost_pct == null ? null : r1(l.forecast_lost_pct * info.weight);
+    l.text = forwardText(l, ctx);
+    if (l.alert_stage) { l.cause = causeOf(l, ctx); l.doing = doingOf(l, ctx); }
+    return l;
+  });
+  const order = { ok: 0, stale: 1, 'no-reset': 2, 'reset-passed': 2, 'not-measured': 3 };
+  lines.sort((a, b) => (order[a.status] - order[b.status]) || ((a.hours_left ?? 1e9) - (b.hours_left ?? 1e9)));
+  return lines;
+}
+
+/** One account in one phone-width line. */
+export function forwardText(l, ctx = {}) {
+  const plan = l.plan === 'max5' ? ' (5x)' : '';
+  if (l.status === 'not-measured') return `${l.label}${plan} NOT MEASURED: no reading in the meter history${l.box === null ? '; no box holds its login' : ''}`;
+  if (l.status === 'no-reset') return `${l.label}${plan} ${Math.round(l.left_pct)}% left, reset time unknown (read ${hrs(l.read_age_h)} ago)`;
+  if (l.status === 'reset-passed') return `${l.label}${plan} reset at ${whenZ(l.resets_at)}, no reading since (read ${hrs(l.read_age_h)} ago)`;
+  const pace = l.pace_pct_per_day == null ? 'pace unknown (under 6 h read)' : `pace ${l.pace_pct_per_day}/day`;
+  const lost = l.pace_pct_per_day == null ? `${Math.round(l.left_pct)} left if idle` : l.forecast_lost_pct > 0
+    ? `~${Math.round(l.forecast_lost_pct)} pts lost past the reserve${l.weight !== 1 ? ` (=${l.lost_20x_pts} of a 20x)` : ''}`
+    : 'on course';
+  return `${l.label}${plan} ${Math.round(l.left_pct)}% left, resets ${whenZ(l.resets_at)} (${hrs(l.hours_left)}), ${pace} → ${lost}${l.status === 'stale' ? ` [STALE: read ${hrs(l.read_age_h)} ago]` : ''}`;
+}
+
+/** The block for situation, the brief and the waste report: a head line, then one line per account. */
+export function forwardBlock(lines, ctx = {}) {
+  const lost = lines.filter((l) => l.status === 'ok' && l.pace_pct_per_day != null && (l.lost_20x_pts || 0) > 0);
+  const sum = lost.reduce((s, l) => s + l.lost_20x_pts, 0);
+  const nm = lines.filter((l) => l.status === 'not-measured').map((l) => l.label);
+  const work = ctx.translate_pages == null ? 'translation lined up: unreadable'
+    : `translation lined up: ${Number(ctx.translate_pages).toLocaleString('en-US')} pages${ctx.worklist_age_h != null ? ` (list ${Math.round(ctx.worklist_age_h)} h old)` : ''}`;
+  const head = `Claude weeks ahead: ${lost.length ? `~${r1(sum / 100)} account-weeks forecast lost past the ${RESERVE_PCT}% reserve (${lost.map((l) => l.label).join(', ')})` : 'none forecast lost past the reserve'}${nm.length ? `; NOT MEASURED: ${nm.join(', ')}` : ''}; ${work}`;
+  return [head, ...lines.map((l) => `  ${l.text}`)].join('\n');
+}
+
+/** The phone alert for one account (labels only: the topic is not private). */
+export function alertMessage(a, { test = false } = {}) {
+  const l = a.line;
+  const title = `${test ? 'TEST ' : ''}Claude ${l.label}: ~${Math.round(l.forecast_lost_pct)} pts of the week will go unused (${a.stage} h alert)`;
+  const body = [
+    `${l.label}${l.plan === 'max5' ? ' (Max 5x)' : ''}: ${Math.round(l.left_pct)}% left, resets ${whenZ(l.resets_at)} in ${hrs(l.hours_left)}; pace ${l.pace_pct_per_day}/day over the last ${hrs(l.pace_span_h)}.`,
+    `Forecast: ${Math.round(l.forecast_left_pct)}% unused at reset, ${Math.round(l.forecast_lost_pct)} past your ${RESERVE_PCT}% reserve.`,
+    `Cause: ${l.cause}.`,
+    `Being done: ${l.doing}.`,
+    test ? 'TEST of the expiry alert (v3 #1488): nothing to do.' : 'At most two of these per account per week (72 h, 24 h). v3 #1488',
+  ].join('\n');
+  return { title, body };
+}
+
+/**
+ * Replay the alert rule over stored history: step through [from, to) every `stepH` hours, build the forward lines
+ * from the rows read by then, send what alertsDue would have sent, and set each alert beside what the window actually
+ * left (analyse's end-of-window records). Rows with no reported reset (the backfill) take the reset the records found
+ * (a week's reset time is fixed in advance, so this is knowable, not hindsight).
+ */
+export function replayAlerts(rows, { from, to, stepH = 1 } = {}) {
+  const claude = rows.filter((r) => r.meter === 'claude' && r.bucket === CLAUDE_WEEK);
+  const ends = analyse(claude, { now: to }).ends;
+  const endsBy = new Map();
+  for (const e of ends) { const a = String(e.account).toLowerCase(); if (!endsBy.has(a)) endsBy.set(a, []); endsBy.get(a).push(e); }
+  const filled = claude.map((r) => {
+    if (r.resets_at || !okRow(r)) return r;
+    const e = (endsBy.get(String(r.account).toLowerCase()) || []).find((x) => Date.parse(x.window_end) > ms(r.t));
+    return e ? { ...r, resets_at: e.window_end, resets_inferred: true } : r;
+  });
+  let sent = {};
+  const fired = [];
+  const by = claudeWeekSeries(filled);
+  for (let t = from; t < to; t += stepH * H) {
+    const lines = forwardLinesOf(by, { now: t, known: [] }).filter((l) => l.status !== 'not-measured');
+    const d = alertsDue(lines, sent, { now: t });
+    sent = d.sent;
+    for (const a of d.send) fired.push({ at: iso(t), account: a.line.account, label: a.line.label, stage: a.stage, resets_at: a.line.resets_at, forecast_lost_pct: a.line.forecast_lost_pct, left_pct: a.line.left_pct, pace_pct_per_day: a.line.pace_pct_per_day });
+  }
+  // Each window that ended in [from, to): what it left, and whether an alert came before it.
+  const windows = ends.filter((e) => { const x = Date.parse(e.window_end); return x >= from && x < to; }).map((e) => {
+    const end = Date.parse(e.window_end);
+    const al = fired.filter((f) => f.account === String(e.account).toLowerCase() && Math.abs(Date.parse(f.resets_at) - end) <= NEW_WINDOW_H * H);
+    return { account: e.account, label: accountInfo(e.account).label, window_end: e.window_end, unused_pct: e.unused_pct, lost_pct: Math.max(0, e.unused_pct - RESERVE_PCT), confidence: e.confidence, alerts: al.map((f) => `${f.stage}h@${f.at.slice(5, 13)}`) };
+  });
+  return { from: iso(from), to: iso(to), fired, windows };
+}

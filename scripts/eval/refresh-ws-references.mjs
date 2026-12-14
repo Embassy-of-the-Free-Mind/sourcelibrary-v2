@@ -32,7 +32,7 @@ const argOf = (n, d) => { const a = process.argv.find(x => x.startsWith(`--${n}=
 const WRITE = process.argv.includes('--write');
 const DIR = path.join(__dirname, argOf('gt-dir', 'ground-truth-ws'));
 const MAX_CHARS = parseInt(argOf('max-chars', '2000'), 10);   // the harvester's own reference cap
-const UA = 'SourceLibrary-GT-Refresh/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org) node-fetch';
+const UA = 'SourceLibrary-GT-Refresh/1.0 (+https://sourcelibrary.org) node-fetch';
 
 const files = fs.readdirSync(DIR).filter(f => f.endsWith('.json') && f !== '_manifest.json').sort();
 const pages = [];

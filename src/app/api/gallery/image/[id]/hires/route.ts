@@ -1,11 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/mongodb';
 import sharp from 'sharp';
-import { storagePut } from '@/lib/storage';
+import { storagePut, r2Url } from '@/lib/storage';
+import { assertBookScopedKey } from '@/lib/r2-key';
 import { images } from '@/lib/api-client/images';
 import { getPageImageUrl } from '@/lib/utils';
 import { finalizeMarkedJpeg } from '@/lib/image-marks';
-import { HIRES_MAX_PX } from '@/lib/image-gate';
+import { HIRES_MAX_PX, READING_MAX_PX } from '@/lib/image-gate';
 import { auth } from '@/lib/auth';
 
 /**
@@ -24,6 +25,8 @@ import { auth } from '@/lib/auth';
 const HIRES_WIDTH = 4000; // Max width for high-res IIIF fetch
 const HIRES_MAX_DIM = HIRES_MAX_PX; // Cap before cropping: memory, and the high-res policy (#1464)
 const HIRES_JPEG_QUALITY = 92;
+// The answer differs by who asks (reading size vs high-res): no shared cache may keep it.
+const PRIVATE_NO_STORE = { 'Cache-Control': 'private, no-store' };
 
 function upgradeIiifUrl(url: string, width: number): string {
   if (!url.includes('full/')) return url;
@@ -35,6 +38,11 @@ function hiresStorageKey(bookId: string, pageId: string, detectionIndex: number)
   // `-marked`: before #1464 this wrote unmarked files under `-hires.jpg`; a new key makes every
   // download regenerate through the marks instead of returning an old unmarked file.
   return `gallery/${bookId}/${pageId}-${detectionIndex}-hires-marked.jpg`;
+}
+
+/** What an anonymous reader is served: a separate file, so it never replaces (or is replaced by) the signed-in one. */
+function readingStorageKey(bookId: string, pageId: string, detectionIndex: number): string {
+  return `gallery/${bookId}/${pageId}-${detectionIndex}-reading-marked.jpg`;
 }
 
 export async function GET(
@@ -78,26 +86,37 @@ export async function GET(
     // before the cache, so a file someone else generated is not handed out
     // either. Crops of an illustration stay open, like the rest of the gallery.
     // The gallery page falls back to its standard download on a refusal.
-    if (!detection.bbox) {
-      const session = await auth().catch(() => null);
-      if (!session?.user?.id) {
-        return NextResponse.json(
-          { error: 'Sign in (free) to download a whole page in high resolution.', sign_in: 'https://sourcelibrary.org/auth/signin' },
-          { status: 401, headers: { 'Cache-Control': 'no-store' } },
-        );
-      }
+    const session = await auth().catch(() => null);
+    const signedIn = !!session?.user?.id;
+    if (!detection.bbox && !signedIn) {
+      return NextResponse.json(
+        { error: 'Sign in (free) to download a whole page in high resolution.', sign_in: 'https://sourcelibrary.org/auth/signin' },
+        { status: 401, headers: { 'Cache-Control': 'no-store' } },
+      );
     }
 
-    // Check if already cached in R2
-    const storageKey = hiresStorageKey(page.book_id, pageId, detectionIndex);
-    const existingUrl = detection.hires_url;
+    // Red team round 3, finding 4 (v3 #1470): a bbox covering nearly the whole
+    // page is a whole page in all but name. Whatever the box, an anonymous
+    // reader gets at most reading size (#1464); larger is for signed-in readers.
+    // Same cap as gallery-crop (#1486). The anonymous file has its own key and
+    // is not recorded as the detection's hires_url, which is the signed-in cache.
+    const outputCap = signedIn ? null : READING_MAX_PX;
 
-    if (existingUrl && existingUrl.endsWith('-hires-marked.jpg')) {
+    // Check if already cached in R2
+    const storageKey = signedIn
+      ? hiresStorageKey(page.book_id, pageId, detectionIndex)
+      : readingStorageKey(page.book_id, pageId, detectionIndex);
+    if (!signedIn) assertBookScopedKey(storageKey, String(page.book_id), 'gallery hires (reading size)');
+    // Signed-in: the URL recorded on the detection. Anonymous: no recorded field;
+    // the deterministic key is the cache, so a HEAD on its public URL decides.
+    const existingUrl = signedIn ? detection.hires_url : r2Url(storageKey);
+
+    if (existingUrl && (existingUrl.endsWith('-hires-marked.jpg') || existingUrl.endsWith('-reading-marked.jpg'))) {
       // Verify it's still accessible (quick HEAD check)
       try {
         const head = await fetch(existingUrl, { method: 'HEAD' });
         if (head.ok) {
-          return NextResponse.json({ url: existingUrl, cached: true });
+          return NextResponse.json({ url: existingUrl, cached: true }, { headers: PRIVATE_NO_STORE });
         }
       } catch {
         // Cache miss or stale — regenerate
@@ -162,7 +181,7 @@ export async function GET(
 
       const hiresUrl = uploaded.url;
       await saveHiresUrl(db, pageId, detectionIndex, hiresUrl);
-      return NextResponse.json({ url: hiresUrl, cached: false });
+      return NextResponse.json({ url: hiresUrl, cached: false }, { headers: PRIVATE_NO_STORE });
     }
 
     const isPixels = bbox.x > 1 || bbox.y > 1 || bbox.width > 1 || bbox.height > 1;
@@ -196,7 +215,13 @@ export async function GET(
       pipeline = pipeline.rotate(detection.rotation);
     }
 
-    const hiresBuffer = await finalizeMarkedJpeg(await pipeline.toBuffer(), { quality: HIRES_JPEG_QUALITY, progressive: true });
+    let cropBuffer = await pipeline.toBuffer();
+    if (outputCap) {
+      cropBuffer = await sharp(cropBuffer)
+        .resize(outputCap, outputCap, { fit: 'inside', withoutEnlargement: true })
+        .toBuffer();
+    }
+    const hiresBuffer = await finalizeMarkedJpeg(cropBuffer, { quality: HIRES_JPEG_QUALITY, progressive: true });
 
     // Upload to R2
     const uploaded = await storagePut(storageKey, hiresBuffer, {
@@ -206,10 +231,10 @@ export async function GET(
 
     const hiresUrl = uploaded.url;
 
-    // Cache the URL on the detection for fast future lookups
-    await saveHiresUrl(db, pageId, detectionIndex, hiresUrl);
+    // Cache the URL on the detection for fast future lookups (signed-in file only)
+    if (signedIn) await saveHiresUrl(db, pageId, detectionIndex, hiresUrl);
 
-    return NextResponse.json({ url: hiresUrl, cached: false });
+    return NextResponse.json({ url: hiresUrl, cached: false }, { headers: PRIVATE_NO_STORE });
   } catch (error) {
     console.error('High-res generation error:', error);
     return NextResponse.json(

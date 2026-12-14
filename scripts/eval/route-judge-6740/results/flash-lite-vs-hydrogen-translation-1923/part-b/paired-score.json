@@ -1,0 +1,110 @@
+{
+ "generated_by": "scripts/eval/route-judge-6740/paired-arm.mjs score (#6553)",
+ "recipe": {
+  "question": "model",
+  "issue": 1923,
+  "stage": "translation",
+  "languages": [
+   "es"
+  ],
+  "baseline": null,
+  "arms": [
+   "flash-lite-es"
+  ],
+  "batch": {
+   "pages_per_call": 1,
+   "tested": null
+  },
+  "noise_floor": {
+   "repeat_kind": "repeat",
+   "from": null
+  },
+  "feeds": "route",
+  "router_evidence": "none — one arm (the served Spanish), no comparison: Hydrogen is not run for Spanish (its Google plans are suspended; the paid API needs Derek's word, #1923)",
+  "notes": {
+   "flash-lite-es": "translations.es as served: source ai-pivot-en, model gemini-3.1-flash-lite, written 2026-06 and 2026-08 by scripts/workers/es-translate-worker.mjs from pages.translation.data",
+   "draw": "one page per live book, round-robin over books.language; only pages whose English was not updated after the Spanish (5 of 45 books tried had none)",
+   "judge_prompt": "judgePromptEs in scripts/eval/lite-vs-hydrogen-1923/judge.mjs: the #1380 rubric, taxonomy and JSON answer, with the English as the source and the brief's Spanish defects named"
+  },
+  "waive": {}
+ },
+ "judges": {
+  "opus": {
+   "cells": {
+    "es-from-en": {
+     "routes": {
+      "flash-lite-es": {
+       "n": 40,
+       "books": 40,
+       "unjudged": 0,
+       "accept": "35/40",
+       "accept_wilson": [
+        0.739,
+        0.945
+       ],
+       "accept_by_book": [
+        0.775,
+        0.975
+       ],
+       "wrong_text_pages": "1/40",
+       "wrong_text_wilson": [
+        0.004,
+        0.129
+       ],
+       "fidelity_mean": 4.53,
+       "counts": true,
+       "words": 18542,
+       "misleads_per_1k": 0.32,
+       "wrong_text_per_1k": 0.05
+      }
+     },
+     "controls": {
+      "flash-lite-es": {
+       "n": 8,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 5,
+      "accept_flips": "0/5",
+      "flip_rate": 0,
+      "fidelity_abs_diff": 0.2
+     },
+     "against_baseline": {}
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "rule": "R1",
+   "ok": true,
+   "detail": "1 arm(s), one page per book each",
+   "waived": false
+  },
+  {
+   "rule": "R2",
+   "ok": true,
+   "detail": "ids opaque, packet fields carry no arm name",
+   "waived": false
+  },
+  {
+   "rule": "R3",
+   "ok": true,
+   "detail": "controls for all 1 arm(s)",
+   "waived": false
+  },
+  {
+   "rule": "R4",
+   "ok": true,
+   "detail": "5 same-arm repeat rows",
+   "waived": false
+  },
+  {
+   "rule": "R5",
+   "ok": true,
+   "detail": "1 page a call",
+   "waived": false
+  }
+ ]
+}

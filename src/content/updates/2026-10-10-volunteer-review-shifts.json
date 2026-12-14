@@ -1,0 +1,10 @@
+{
+  "date": "2026-10-10",
+  "kind": "new",
+  "topic": "assistants",
+  "highlight": true,
+  "title": "Lend your Claude for a review shift",
+  "text": "Anyone who has connected Claude can ask it to start a review shift. Claude checks translated pages against the original and proposes fixes, and no text changes until a second reader has checked them. You need not read the language.",
+  "href": "/connect",
+  "linkLabel": "Connect Claude first"
+}

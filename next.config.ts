@@ -65,15 +65,17 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     // Gated static deck served from outside public/ (see src/app/talks/ai-case-study).
     '/talks/ai-case-study/[[...path]]': ['./src/content/talks/ai-case-study/**'],
-    '/api/books/[id]/download': ['./src/assets/fonts/**', './node_modules/pdfkit/js/data/**'],
-    '/api/[tenant]/books/[id]/download': ['./src/assets/fonts/**', './node_modules/pdfkit/js/data/**'],
+    '/api/books/[id]/download': ['./src/assets/fonts/**', './src/assets/ornaments/**', './node_modules/pdfkit/js/data/**'],
+    '/api/[tenant]/books/[id]/download': ['./src/assets/fonts/**', './src/assets/ornaments/**', './node_modules/pdfkit/js/data/**'],
   },
   // /api/image serves files from public/ by path (route.ts reads process.cwd()/public),
   // so it traces the whole folder and sits at the 220 MB size guard. The AI-partners
   // page's images are served statically and never through it: keep them out (#7710).
   // Article heroes are pre-sized AVIFs, served statically too (26 MB; #7956).
+  // The Household Book's pictures go through next/image (ArticleImage), never /api/image (#2054).
+  // What's new pictures go through next/image or are linked directly, never /api/image (#593).
   outputFileTracingExcludes: {
-    '/api/image': ['./public/ai-partners/img/**', './public/articles/heroes/**'],
+    '/api/image': ['./public/ai-partners/img/**', './public/articles/heroes/**', './public/articles/the-household-book/**', './public/updates/**'],
   },
   images: {
     formats: ['image/avif', 'image/webp'],
@@ -175,7 +177,8 @@ const nextConfig: NextConfig = {
               // DOWNLOAD reads the bytes with fetch() — that is connect-src, and
               // its absence here silently killed both gallery download buttons
               // (with the R2 bucket's missing CORS header, #4630).
-              "connect-src 'self' https://images.sourcelibrary.org https://*.supabase.co https://generativelanguage.googleapis.com https://translate.googleapis.com wss://*.supabase.co https://api.elevenlabs.io wss://*.elevenlabs.io",
+              // No *.supabase.co: no browser code calls Supabase, and our Postgres replaced it on 2026-11-28 (#943).
+              "connect-src 'self' https://images.sourcelibrary.org https://generativelanguage.googleapis.com https://translate.googleapis.com https://api.elevenlabs.io wss://*.elevenlabs.io",
               "media-src 'self' blob: https://api.elevenlabs.io https://images.sourcelibrary.org",
               // YouTube: the IFrame API script and its player, for the podcast read-along
               // (/articles/solve-et-coagula), which falls back to our own MP4 when they fail.
@@ -558,6 +561,9 @@ const nextConfig: NextConfig = {
       { source: '/articles/2000-first-translations', destination: '/articles/counting-first-translations', permanent: true },
       { source: '/blog/worlds-largest-collection', destination: '/articles/how-big-is-the-library', permanent: true },
       { source: '/articles/worlds-largest-collection', destination: '/articles/how-big-is-the-library', permanent: true },
+      { source: '/articles/english-translation-over-time', destination: '/articles/what-has-reached-english', permanent: true },
+      // Withdrawn 2026-12-13 for a rewrite at the same address, so the redirect is temporary.
+      { source: '/articles/the-household-book', destination: '/articles', permanent: false },
       { source: '/articles/ledgers-and-heavens', destination: '/articles/harmonic-justice', permanent: true },
       // The five-part "What the Bath Does" became one article (2026-11-16).
       { source: '/articles/what-the-bath-does-water-is-someone', destination: '/articles/what-the-bath-does', permanent: true },

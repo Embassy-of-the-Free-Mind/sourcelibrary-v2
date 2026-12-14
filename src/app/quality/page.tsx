@@ -657,11 +657,14 @@ export default function QualityCenterPage() {
               </li>
             ))}
           </ul>
+          {/* English figure: major_per_1k_english_words_weighted (0.52) in record/page.tsx englishOn7866, from
+              scripts/eval/results/translation-on-7866-draw/summary.json. Per words, not a page share (Derek 2026-12-08:
+              the page share read as unfair; feedback rule in .claude/docs/quality-statements.md). */}
           <p className="text-sm text-stone-600">
             On {longDate(drawDate)} we drew {n(servedGrades.books)} books at random from the {n(frameBooks)} with a
             transcription, took five pages from each, and had an AI reviewer compare each of the{' '}
             {n(servedGrades.pages)} pages with its photograph. Shares are weighted back to the whole library; intervals are
-            in <A href={RECORD}>the full record</A>. This measures the transcription. On the same pages, 15% of translated pages carry a major error in the English itself, and about a third of pages are wrong somewhere once a misread transcription is counted too (<A href={`${RECORD}`}>the record</A>).
+            in <A href={RECORD}>the full record</A>. This measures the transcription. On the same pages the reviewer also read the English, and found about one error that may change the meaning in every 2,000 words (0.5 per 1,000); most pages had none (<A href={`${RECORD}`}>the record</A>).
           </p>
         </Section>
 

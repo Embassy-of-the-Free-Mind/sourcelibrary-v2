@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-20",
+  "kind": "improved",
+  "topic": "collections",
+  "highlight": false,
+  "title": "Article books open on a clean contents page",
+  "text": "The EPUBs of our articles now open on a contents page that lists only the chapters, and the first chapter starts with the article's own picture. The long list of source books has moved to the e-reader's own menu.",
+  "href": "/shelf",
+  "linkLabel": "See the shelf",
+  "pr": 646
+}

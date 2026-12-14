@@ -9,6 +9,9 @@ import { remapBboxToMaster } from '@/lib/gallery-deepzoom-bbox';
 import { VALID_IMAGE_TYPES } from '@/lib/gallery-image-types';
 import { allmapsEditorUrl } from '@/lib/allmaps';
 import { galleryPageWithBookPipeline } from '@/lib/gallery-page-lookup';
+import { publicHiresUrl } from '@/lib/image-gate';
+import { getPageImageUrl as getSizedPageImageUrl } from '@/lib/page-image-url';
+import { fenceSafeImageUrl } from '@/lib/fenced-image-url';
 
 /**
  * Upgrade IIIF image URLs to higher resolution
@@ -104,9 +107,9 @@ export async function GET(
           id,
           pageId,
           detectionIndex,
-          imageUrl: galleryDoc.hires_url || galleryDoc.extracted_url || galleryDoc.thumbnail_url || galleryDoc.image_url,
+          imageUrl: publicHiresUrl(galleryDoc.hires_url) || galleryDoc.extracted_url || galleryDoc.thumbnail_url || fenceSafeImageUrl(galleryDoc.image_url, 1200),
           fullPageUrl: galleryDoc.image_url,
-          highResUrl: galleryDoc.hires_url || galleryDoc.extracted_url || galleryDoc.image_url,
+          highResUrl: publicHiresUrl(galleryDoc.hires_url) || galleryDoc.extracted_url || fenceSafeImageUrl(galleryDoc.image_url, 4000),
           extractedUrl: galleryDoc.extracted_url ?? null,
           thumbnailUrl: galleryDoc.thumbnail_url ?? null,
           rotation: galleryDoc.rotation ?? 0,
@@ -158,9 +161,9 @@ export async function GET(
           id,
           pageId,
           detectionIndex,
-          imageUrl: galleryDoc.hires_url || galleryDoc.extracted_url || galleryDoc.thumbnail_url || galleryDoc.image_url,
+          imageUrl: publicHiresUrl(galleryDoc.hires_url) || galleryDoc.extracted_url || galleryDoc.thumbnail_url || fenceSafeImageUrl(galleryDoc.image_url, 1200),
           fullPageUrl: galleryDoc.image_url,
-          highResUrl: galleryDoc.hires_url || galleryDoc.extracted_url || galleryDoc.image_url,
+          highResUrl: publicHiresUrl(galleryDoc.hires_url) || galleryDoc.extracted_url || fenceSafeImageUrl(galleryDoc.image_url, 4000),
           extractedUrl: galleryDoc.extracted_url ?? null,
           thumbnailUrl: galleryDoc.thumbnail_url ?? null,
           rotation: galleryDoc.rotation ?? 0,
@@ -207,9 +210,9 @@ export async function GET(
           id,
           pageId,
           detectionIndex,
-          imageUrl: galleryDoc.hires_url || galleryDoc.extracted_url || galleryDoc.thumbnail_url || galleryDoc.image_url,
+          imageUrl: publicHiresUrl(galleryDoc.hires_url) || galleryDoc.extracted_url || galleryDoc.thumbnail_url || fenceSafeImageUrl(galleryDoc.image_url, 1200),
           fullPageUrl: galleryDoc.image_url,
-          highResUrl: galleryDoc.hires_url || galleryDoc.extracted_url || galleryDoc.image_url,
+          highResUrl: publicHiresUrl(galleryDoc.hires_url) || galleryDoc.extracted_url || fenceSafeImageUrl(galleryDoc.image_url, 4000),
           extractedUrl: galleryDoc.extracted_url ?? null,
           thumbnailUrl: galleryDoc.thumbnail_url ?? null,
           rotation: galleryDoc.rotation ?? 0,
@@ -270,11 +273,14 @@ export async function GET(
     // be in the same coordinate space as the detection. If cropped_photo exists (split page),
     // archived_photo is the full spread — bbox coordinates won't map correctly to it.
     // Only use archived_photo for high-res when there's no bbox (full-page images).
+    // No bbox (a full-page image): the bounded hires tier — a page's marked display copy or an /api/image
+    // URL (reading size for anonymous readers, high-res when signed in) — never the master itself, which
+    // answers 403 to a browser once the master fence is on (#1464). `hires` already does the IIIF upgrade.
     const magnifierBaseUrl = detection.bbox
       ? imageUrl  // Same coordinate space as the bbox
-      : (pageData.archived_photo || pageData.cropped_photo || pageData.photo_original || pageData.photo);
-    const isIiif = magnifierBaseUrl?.includes('/iiif/');
-    const fullResUrl = isIiif ? upgradeIiifUrl(magnifierBaseUrl, 'high') : magnifierBaseUrl;
+      : (getSizedPageImageUrl(pageData, 'hires') || imageUrl);
+    const isIiif = detection.bbox && magnifierBaseUrl?.includes('/iiif/');
+    const fullResUrl = (isIiif ? upgradeIiifUrl(magnifierBaseUrl as string, 'high') : magnifierBaseUrl) as string;
 
     // Build on-the-fly crop URL (always available as fallback)
     let cropUrl: string | null = null;
@@ -307,7 +313,7 @@ export async function GET(
     // hires_url is higher resolution but may be stale — the hires backfill generates crops
     // from archived_photo which can be a bleed-through page if the detection landed on the
     // wrong side of a spread. extracted_url is the authoritative crop.
-    const croppedUrl = detection.extracted_url || detection.hires_url || cropUrl || imageUrl;
+    const croppedUrl = detection.extracted_url || publicHiresUrl(detection.hires_url) || cropUrl || imageUrl;
 
     // Deep-zoom focus (#2714). When this page has a tile pyramid, the gallery
     // can drop the reader into it zoomed onto the illustration instead of the
@@ -348,10 +354,10 @@ export async function GET(
       // Image URLs
       imageUrl: croppedUrl,
       fullPageUrl: imageUrl,
-      highResUrl: detection.hires_url || highResUrl, // For magnifier/high-resolution viewing
+      highResUrl: publicHiresUrl(detection.hires_url) || highResUrl, // For magnifier/high-resolution viewing
       extractedUrl: detection.extracted_url ?? null,
       thumbnailUrl: detection.thumbnail_url ?? null,
-      hiresUrl: detection.hires_url ?? null, // Cached high-res download (4000px crop in R2)
+      hiresUrl: publicHiresUrl(detection.hires_url), // Cached high-res download (4000px crop in R2)
       cropUrl, // On-the-fly crop fallback (always works even if Blob is stale/broken)
       rotation: detection.rotation ?? 0,
 

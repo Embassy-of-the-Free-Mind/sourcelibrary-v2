@@ -5,8 +5,8 @@ import ContentPageLayout, { ContentHeader } from '@/components/layout/ContentPag
 import { FolioFigure, FolioPair } from '@/components/blog/lab/FolioFigure';
 import { withArticleMeta } from '@/lib/article-metadata';
 
-const IMG = 'https://images.sourcelibrary.org/archived';
-const HERO = `${IMG}/695573e7f63a757109172b1d/293.jpg`;
+const IMG = 'https://images.sourcelibrary.org/pages';
+const HERO = `${IMG}/695573e7f63a757109172b1d/0293.jpg`;
 
 export const metadata: Metadata = withArticleMeta('atlas-of-lost-instruments', {
   title: 'An Atlas of Lost Instruments - Source Library',
@@ -35,15 +35,15 @@ const P = 'text-secondary leading-relaxed mb-6 font-body';
  * top and the eyebrow line on every section so the two cannot drift apart.
  */
 const PLATES = [
-  { id: 'keyed-fiddle', n: 'I', year: 1619, place: 'Wolfenbüttel', title: 'The keyed fiddle', img: `${IMG}/695573e7f63a757109172b1d/293.jpg` },
-  { id: 'cat-organ', n: 'II', year: 1650, place: 'Rome', title: 'The cat organ', img: `${IMG}/69b6b0fa96dc15d4a16cfb67/438.jpg` },
-  { id: 'aeolian-harp', n: 'III', year: 1650, place: 'Rome', title: 'A harp the wind plays', img: `${IMG}/695592747bd6d2cd1d61a5c3/380.jpg` },
-  { id: 'composing-box', n: 'IV', year: 1650, place: 'Rome', title: 'A box that composes', img: `${IMG}/695592747bd6d2cd1d61a5c3/198.jpg` },
-  { id: 'megaphone', n: 'V', year: 1671, place: 'London and Rome', title: 'The quarrel over the megaphone', img: `${IMG}/69aebe60c0472fef6455a8f2/10.jpg` },
-  { id: 'third-sound', n: 'VI', year: 1754, place: 'Padua', title: 'The note nobody played', img: `${IMG}/6990585617295890441358e0/28.jpg` },
-  { id: 'sand-figures', n: 'VII', year: 1787, place: 'Wittenberg', title: 'Sand that draws a sound', img: `${IMG}/69905808172958904413516a/111.jpg` },
-  { id: 'thirty-one', n: 'VIII', year: 1577, place: 'Salamanca', title: 'Thirty-one notes to the octave', img: `${IMG}/695573bdf63a7571091726c0/159.jpg` },
-  { id: 'baghdad-osuna', n: 'IX', year: 950, place: 'Baghdad and Osuna', title: 'Before Europe, and beside it', img: `${IMG}/69557dd157e3b773024f4041/237.jpg` },
+  { id: 'keyed-fiddle', n: 'I', year: 1619, place: 'Wolfenbüttel', title: 'The keyed fiddle', img: `${IMG}/695573e7f63a757109172b1d/0293.jpg` },
+  { id: 'cat-organ', n: 'II', year: 1650, place: 'Rome', title: 'The cat organ', img: `${IMG}/69b6b0fa96dc15d4a16cfb67/0438.jpg` },
+  { id: 'aeolian-harp', n: 'III', year: 1650, place: 'Rome', title: 'A harp the wind plays', img: `${IMG}/695592747bd6d2cd1d61a5c3/0380.jpg` },
+  { id: 'composing-box', n: 'IV', year: 1650, place: 'Rome', title: 'A box that composes', img: `${IMG}/695592747bd6d2cd1d61a5c3/0198.jpg` },
+  { id: 'megaphone', n: 'V', year: 1671, place: 'London and Rome', title: 'The quarrel over the megaphone', img: `${IMG}/69aebe60c0472fef6455a8f2/0010.jpg` },
+  { id: 'third-sound', n: 'VI', year: 1754, place: 'Padua', title: 'The note nobody played', img: `${IMG}/6990585617295890441358e0/0028.jpg` },
+  { id: 'sand-figures', n: 'VII', year: 1787, place: 'Wittenberg', title: 'Sand that draws a sound', img: `${IMG}/69905808172958904413516a/0111.jpg` },
+  { id: 'thirty-one', n: 'VIII', year: 1577, place: 'Salamanca', title: 'Thirty-one notes to the octave', img: `${IMG}/695573bdf63a7571091726c0/0159.jpg` },
+  { id: 'baghdad-osuna', n: 'IX', year: 950, place: 'Baghdad and Osuna', title: 'Before Europe, and beside it', img: `${IMG}/69557dd157e3b773024f4041/0237.jpg` },
 ] as const;
 
 type Plate = (typeof PLATES)[number];
@@ -166,7 +166,7 @@ export default function AtlasOfLostInstrumentsPage() {
           pictures of the instrument anywhere, and the first in a printed catalogue of instruments.
         </p>
         <FolioFigure
-          src={`${IMG}/695573e7f63a757109172b1d/293.jpg`}
+          src={`${IMG}/695573e7f63a757109172b1d/0293.jpg`}
           alt="Plate XXII of the Theatrum Instrumentorum: a keyed fiddle, a straw fiddle, bells, a hurdy-gurdy and a tambourine"
           caption="Plate XXII. The keyed fiddle lies horizontally in the foreground; below it a xylophone of wooden bars laid across bundles of straw, which Praetorius names, without affection, the straw fiddle."
           href="/book/syntagma-musicum-ii-de-organographia-praetorius?page=293"
@@ -196,7 +196,7 @@ export default function AtlasOfLostInstrumentsPage() {
           moved the listeners to loud laughter; indeed, it could have moved the mice themselves to dance.
         </Quote>
         <FolioFigure
-          src={`${IMG}/69b6b0fa96dc15d4a16cfb67/438.jpg`}
+          src={`${IMG}/69b6b0fa96dc15d4a16cfb67/0438.jpg`}
           alt="Engraving from Schott's Magia Universalis, 1674: a man holds a scroll of music before four donkeys; below, a keyboard with a row of cat heads above the keys"
           caption="Kircher's student Kaspar Schott engraved it twenty-four years later, above a man conducting four donkeys. Figure II is the cat organ, nine heads in a row."
           href="/book/p-gasparis-schotti-magiae-universalis-naturae-et-artis-pars-schott?page=438"
@@ -246,7 +246,7 @@ export default function AtlasOfLostInstrumentsPage() {
           &ldquo;algorithmic composition&rdquo; existed, and the book explains how to operate it.
         </p>
         <FolioFigure
-          src={`${IMG}/695592747bd6d2cd1d61a5c3/198.jpg`}
+          src={`${IMG}/695592747bd6d2cd1d61a5c3/0198.jpg`}
           alt="Page of Kircher's Musurgia showing three combinations of numbered columns for composing"
           caption="What a slat carries: three combinations of columns, each column a voice, each number a scale degree. A layperson who could count syllables could produce a motet."
           href="/book/universal-musical-work-volume-ii-musurgia-universalis-kircher?page=202"
@@ -285,14 +285,14 @@ export default function AtlasOfLostInstrumentsPage() {
         </Quote>
         <FolioPair>
           <FolioFigure
-            src={`${IMG}/69aebe60c0472fef6455a8f2/10.jpg`}
+            src={`${IMG}/69aebe60c0472fef6455a8f2/0010.jpg`}
             alt="Engraving of a man in profile blowing into a long flared speaking trumpet, with lines showing the spread of the sound"
             caption="Morland's Iconismus II: the voice leaves the bell in straight lines."
             href="/book/tuba-stentoro-phonica-morland?page=10"
             sourceLabel="Morland, 1671"
           />
           <FolioFigure
-            src={`${IMG}/695575b757e3b773024f22ad/156.jpg`}
+            src={`${IMG}/695575b757e3b773024f22ad/0156.jpg`}
             alt="Page of Kircher's Phonurgia Nova opening the section on the construction of the conical tube"
             caption="Kircher's answer: the section on building the conical tube, fifteen palms long."
             href="/book/phonurgia-nova-kircher?page=156"
@@ -342,7 +342,7 @@ export default function AtlasOfLostInstrumentsPage() {
           copperplates are the first pictures of the shape of a vibration.
         </p>
         <FolioFigure
-          src={`${IMG}/69905808172958904413516a/111.jpg`}
+          src={`${IMG}/69905808172958904413516a/0111.jpg`}
           alt="Copperplate of twenty square diagrams, numbered 127 to 146, each showing a symmetrical pattern of nodal lines"
           caption="Table X: twenty figures from a square plate. Chladni numbered every one and recorded the pitch that produced it."
           href="/book/entdeckungen-uber-die-theorie-des-klanges-chladni-2?page=111"
@@ -390,7 +390,7 @@ export default function AtlasOfLostInstrumentsPage() {
         </p>
 
         <FolioFigure
-          src={`${IMG}/695573bdf63a7571091726c0/159.jpg`}
+          src={`${IMG}/695573bdf63a7571091726c0/0159.jpg`}
           alt="Woodcut of a harpsichord with split keys, from Zarlino's Istitutioni Harmoniche, 1558"
           caption={<>Zarlino&apos;s instrument for all three Greek genera, with the keys split to reach the extra notes. The epigraph above it, from Alciato: &ldquo;it is hard, unless for a learned man, to keep so many strings in tune.&rdquo;</>}
           href="/book/le-istitutioni-harmoniche-zarlino?page=159"
@@ -423,14 +423,14 @@ export default function AtlasOfLostInstrumentsPage() {
         </p>
         <FolioPair>
           <FolioFigure
-            src={`${IMG}/69dea2514d19ec2e9ba762be/12.jpg`}
+            src={`${IMG}/69dea2514d19ec2e9ba762be/0012.jpg`}
             alt="A page of the printed Arabic text of al-Farabi's Grand Book of Music"
             caption="The editor's summary of al-Farabi's plan: strings, genera, melodies, and the rhythms of the ancient Arabs. Our copy is the Cairo edition of the text."
             href="/book/kitab-al-musiqa-al-kabir-grand-book-of-music?page=12"
             sourceLabel="al-Farabi, Kitab al-Musiqa al-Kabir, c. 950"
           />
           <FolioFigure
-            src={`${IMG}/69557dd157e3b773024f4041/237.jpg`}
+            src={`${IMG}/69557dd157e3b773024f4041/0237.jpg`}
             alt="Woodcut of a seven-course vihuela with every fret marked, from Bermudo's Declaración, 1555"
             caption="Bermudo's seven-course vihuela, with every semitone marked on the fingerboard."
             href="/book/declaracion-de-instrumentos-musicales-bermudo?page=237"

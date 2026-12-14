@@ -1,0 +1,25 @@
+{
+ "page_id": "69ac5f6f7f20875486da4fa6",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16103,
+ "image_bytes": 209340,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Latin</language>\n<script>printed</script>\n<page-type>text</page-type>\n\n->XII. ¹)<-\n\n->[1646].<-\n\n->DE TACTIONIBUS. ²)<-\n\n->PROBL. 1.<-\n\n*Linea AB et punctum D sunt datae: Oportet circulum describere qui tangat lineam et transeat per punctum.*\n\nEx puncto D ducatur DA perpend. AB, dividatur DA bifariam in E, describaturque parabola EC, cujus latus rectum sit quadruplum ED et vertex sit E, axis EP: dico quodcunque punctum in hac sumptum esse centrum quaesiti circuli.\n\n<image-desc size=\"medium\" type=\"diagram\" significance=\"high\">A geometric diagram showing a line AB, a point D, and a parabola with vertex E and axis EP. A circle is shown tangent to line AB at point F, passing through point D, with center C on the parabola.</image-desc>\n\nSumatur punctum C in dicta parabola ex quo, radio CD describatur circulus DB dico hunc tangere lineam AB; Demonstrandum ergo est CB perpend. super AB aequalem esse CD. Fiat itaque GD aequalis DC et erit GC contingens in C ³), unde si demittatur perpend. CF erit FE aequalis GE, et GD aequalis AF, quia AE est aequalis ED; itaque cum FA sit aequalis DG, erit etiam BC aequalis CD quod erat demonstrandum.\n\n---\n\n¹) Cette pièce traite les coniques considérées comme lieux géométriques du centre d’un cercle passant par un point donné et touchant à une droite ou à un cercle donné,\n\n²) Ce titre, sans doute, fait allusion à celui d’un des ouvrages perdus d’Apollonius, décrits par Pappus dans l’Introduction au Livre septième des „Mathematicae collectiones,” (voir, à la page 159 recto, l’ouvrage cité dans la note 3 de la Lettre N°. 538, p. 259 du T. II). Toutefois chez Apollonius il s’agissait de la construction des cercles déterminés par *trois* conditions d’attouchement et ici il s’agit des lieux géométriques des centres des cercles satisfaisant à deux de ces conditions.\n\n³) Voir le § 8 de la Pièce N°. IV (p. 33).\n\n<vocab>Tactionibus, Apollonius, Pappus, Mathematicae collectiones, parabola, circulus, geometric locus</vocab>\n<<<END>>>",
+   "input_tokens": 5157,
+   "output_tokens": 586,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00216825,
+   "secs": 3.706,
+   "unwrap_problem": null
+  }
+ ]
+}

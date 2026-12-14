@@ -13,7 +13,13 @@ vi.mock('@/lib/mcp-usage', async (importOriginal) => ({
   logMcpToolCall: vi.fn(),
   logMcpInitialize: vi.fn(),
 }));
-vi.mock('@/lib/api-usage', () => ({ getPagesServedLast24h: vi.fn(async () => 0), logApiUsage: vi.fn() }));
+vi.mock('@/lib/api-usage', () => ({
+  getPagesServedLast24h: vi.fn(async () => 0), logApiUsage: vi.fn(),
+  // The page reservation (#855) the MCP route now takes before a quote tool runs.
+  SEPARATE_BUDGET_ROUTES: ['image', 'pages_api'], freeKeyHolder: () => null,
+  writeReservationRow: vi.fn(async () => {}), writeApiUsage: vi.fn(async () => {}),
+  markPagesRecorded: vi.fn(), pagesRecorded: () => false,
+}));
 vi.mock('@/lib/rate-limit', () => ({
   getClientIp: (r: Request) => r.headers.get('x-forwarded-for') || 'unknown',
   peekRateLimit: () => ({ count: 0, limit: 60, remaining: 60, resetAt: 0 }),

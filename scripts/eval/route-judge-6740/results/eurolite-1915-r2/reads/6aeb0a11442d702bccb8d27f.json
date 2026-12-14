@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb0a11442d702bccb8d27f",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16995,
+ "image_bytes": 2098924,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Latin</language>\n<script>printed</script>\n<page-type>text</page-type>\n\nIn mucronem attenuatu figunt: neq ijs audet iugiter vti na se\npe euenit cu miserim duos vel tris hoies ex meis ad aliquas vil\nlas vt cu eaz loqretur incolis: exijsse agmen glomeratu ex In\ndis: z vbi nfos appropinquare videbat fuga celeriter arripuis\nse despretis a patre liberis z ecotra z hoc no q cuipiam eoz di\nna aliqs vel iniuria illata fuerit: imo ad quoscus appuli z qui\nbus cu verbifacere potui: quicquid habeba su elargitus: pan\nni aliaq pmulta nulla michi facta versura: sed sunt natura pa\nuidi ac timidi. Ceter vbi se cernut tutos oi metu repulso: sunt\nadmodu simplices ac bone fidei z in oibus que habet liberalissi\nmi: rogati qo possidet inficiat nemo: quin ipsi nos ad id poscen\ndu inuitat. Maximu erga oes amore pre se ferut: dat queq ma\ngna pro paruis: minima lz re nichiloue pteti. ego att pbibui ne\nta minia z nulli9 precij bisce darent: vt sut lancis parapfidum.\nvitricq fragmenta. ite claui ligule: quanq si hoc poterat adtipisci\nvidebat eis pulcherrima mudi possidere iocalia Accidit. n.que\nda nauitam tm auri ponduo habuisse pro vna ligula quati sunt\ntres aurei solidi. z sic alios pro alijs mioris preciq presertim p\nblaqis nouis: quibusda numis aureis: pro quibus habedis da\nbat quicquid petebat veditor: puta vnciam cu dimidia et duas\nauri vel triginta a quadraginta bombicis pondo: qua ipsi iam\nnouerat. itez arcuum. amphore. hydre. dolijcq fragmeta bom\nbice z auro tanq bestie coparabat, quod q iniquum sane erat\nvetui: dediq eis mlta pulche z grata q mecu tulera nullo in er\nueniete premio: vt eos michi facilius conciliarez flerctos xpicole\net vt sint proni in amore erga Regem Reginam principeq no\nstros z vniuersas geres hispanie ac studeat perquirere: coacer\nuare esq nobis tradere qbus ipsi affluunt z nos magnopere in\ndigemus. Nulla ij nozunt bydolatriam: imo firmissime credut\noem vim: oem potenciam: omia deniq bona esse in celo: meq\ninde cu bis nauibus z nautis descendisse: atq hoc animo vbiq\nfui susceptus postq metum repulerat. Nec sunt segnes aut ru\ndes: quin summi ac perspicacis ingenij: z homines qui trasfre\ntant mare illud no sine admiratione vniuscuiusq rei ronem red\ndunt: sed nunq viderunt getes vestitas neqz naues hmõi. Ego\nstatim atq ad mare illud perueni e prima insula quosda Indos\nviolenter arripui: qui discerent a nobis z nos pariter docerent\nea: quoz ipsi in ijsce partibus cognitionem habebat. zervoto\nsuccessit: nam breui hos ipsos z ij nos tum gestu ac signis tum\n\n<vocab>Columbus, Indos, Hispaniam, aurum, bombice, bydolatriam</vocab>\n<<<END>>>",
+   "input_tokens": 5636,
+   "output_tokens": 887,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.0027395,
+   "secs": 10.917,
+   "unwrap_problem": null
+  }
+ ]
+}

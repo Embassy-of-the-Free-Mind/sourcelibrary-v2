@@ -65,6 +65,17 @@ function logGateHit(request: Request, pagesGated: number): void {
  */
 export async function isMeteredAnonRequest(request: Request): Promise<boolean> {
   if (!meteredReaderEnabled()) return false;
+  return isAnonymousCaller(request);
+}
+
+/**
+ * Is this caller anonymous: no signed-in session, no cron secret, not a
+ * trusted bot (which covers API-key holders and our MCP server)? Unlike
+ * isMeteredAnonRequest this does NOT consult the METERED_READER switch: it is
+ * for doors that are closed to anonymous callers by decision, not by the
+ * metering rollout (in-book search, #1470).
+ */
+export async function isAnonymousCaller(request: Request): Promise<boolean> {
   if (hasCronAuth(request)) return false;
   const session = await auth().catch(() => null);
   if (session?.user) return false;
@@ -92,7 +103,7 @@ export async function gatePagesForRequest<T extends PageDoc>(
   db: Db,
   request: Request,
   pages: T[],
-  { exempt = false }: { exempt?: boolean } = {},
+  { exempt = false, asAnon = false }: { exempt?: boolean; asAnon?: boolean } = {},
 ): Promise<T[]> {
   if (pages.length === 0) return pages;
   // Every page-content door passes through here, so this is where a signed-in
@@ -103,11 +114,15 @@ export async function gatePagesForRequest<T extends PageDoc>(
     shadowWall(db, request, pages);
     return pages;
   }
-  if (hasCronAuth(request)) return pages;
+  // `asAnon`: the caller is a signed-out MCP client whose request reached us as
+  // our own trusted self-call, so the ladder below would wave it through. Skip it.
+  if (!asAnon) {
+    if (hasCronAuth(request)) return pages;
 
-  const session = await auth().catch(() => null);
-  if (session?.user) return pages;
-  if (await isTrustedBot(request)) return pages;
+    const session = await auth().catch(() => null);
+    if (session?.user) return pages;
+    if (await isTrustedBot(request)) return pages;
+  }
 
   // pages_count per distinct book (usually exactly one — the reader batches
   // within a single book).
@@ -147,7 +162,7 @@ export async function pageGateForRequest(
   db: Db,
   request: Request,
   page: PageDoc,
-  opts: { exempt?: boolean } = {},
+  opts: { exempt?: boolean; asAnon?: boolean } = {},
 ): Promise<GateInfo | null> {
   const [out] = await gatePagesForRequest(db, request, [page], opts);
   const gated = out as PageDoc & { gated?: boolean; gate?: GateInfo };

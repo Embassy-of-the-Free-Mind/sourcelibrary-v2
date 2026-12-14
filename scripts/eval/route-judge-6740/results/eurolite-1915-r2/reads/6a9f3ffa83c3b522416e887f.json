@@ -1,0 +1,25 @@
+{
+ "page_id": "6a9f3ffa83c3b522416e887f",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 15769,
+ "image_bytes": 626617,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Spanish</language>\n<script>printed</script>\n<page-type>text</page-type>\n<header>DEL PERÚ. 231</header>\n\nel corazon y poníanlo en un palo alto.\nY acabado de llorar, que lloraban cuatro\nó cinco dias más, ó más ó menos, se-\ngun acostumbraban, conforme á la cali-\ndad de la persona, llevábanlo á enterrar\ncomunmente á las sepolturas que usaban\ntener en el campo, llevando sus armas é\ninsignias en palos altos con gran lloro y\nprocesion.\n\nDespues de sepultado, volvian todos á\ncomer, donde tenian de los bienes del di-\nfuncto y de lo que habian traido éllos,\ngrandes comidas aparejadas. Allí se jun-\ntaban á comer todos los deudos y todo el\npueblo y cuantos pobres habia y se po-\ndian hallar, y si era gran Señor, de otros\npueblos; y ponian la racion del muerto\nante su silla ó asiento donde se solia asen-\ntar, y allí comian y bebian todos en abun-\ndancia, y de cuando en cuando tornaban\ná llantear.\n\nEn algunas partes, allende lo que arriba\nen el capít. 15 dejamos dicho, hacian un\nbulto y figura con mantas debajo, junto á\nla sepoltura, y vestíanle las vestiduras del\ndifuncto. Cada luna nueva encendian un\ngran huego delante la figura (la cual de-\ncian que representaba su ánima), y traian\ndelante allí todo su servicio de comida y\nbebida que le daban cuando era vivo, y de\n\n<vocab>Perú, entierros, costumbres funerarias, difunto, ánima, luto</vocab>\n<<<END>>>",
+   "input_tokens": 5001,
+   "output_tokens": 443,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00191475,
+   "secs": 3.88,
+   "unwrap_problem": null
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 /**
- * daily-digest (#5441): one message a day, ≤ 25 lines. The collectors are I/O; everything they
+ * daily-digest (#5441): one message a day, ≤ 30 lines. The collectors are I/O; everything they
  * produce goes through these pure parsers and formatDigest, so this pins the message itself —
  * the line cap, the lane split, and that an unreadable source is SAID rather than left out.
  */

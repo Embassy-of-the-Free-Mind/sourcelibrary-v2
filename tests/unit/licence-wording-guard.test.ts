@@ -36,7 +36,7 @@ const ALLOWED: Record<string, { count: number; why: string }> = {
   'src/lib/types/image-source.ts': { count: 2, why: 'names of image licences a source may state' },
   'src/app/api/iiif/[id]/manifest/route.ts': { count: 1, why: "maps a stored image licence id to its URI" },
   'src/components/seo/schema-utils.ts': { count: 1, why: 'maps a stored edition/image licence id to its URI' },
-  'src/lib/zenodo.ts': { count: 1, why: 'maps a stored edition licence to Zenodo; minted editions keep CC BY-SA' },
+  'src/lib/zenodo-metadata.ts': { count: 1, why: 'maps a stored edition licence to Zenodo; minted editions keep CC BY-SA' },
   'src/app/api/books/[id]/editions/route.ts': { count: 1, why: 'edition licence options; minted editions keep CC BY-SA' },
   'src/app/api/[tenant]/books/[id]/editions/route.ts': { count: 1, why: 'edition licence options; minted editions keep CC BY-SA' },
   'src/components/editions/PublishEditionButton.tsx': { count: 1, why: 'edition licence options; default is CC BY-NC-SA' },

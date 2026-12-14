@@ -58,6 +58,7 @@ import { splitPages, languageInstruction } from '../claude-ocr.mjs';
 import { agyCall, agyUsage, installToolGate, gateReads, CLI_SAFE_ARGS } from '../../lib/agy-cli.mjs';
 import { keepRead, findRead, reuseInto, reuseHash, wantsFresh, hasKeptReads } from '../../lib/candidate-reads.mjs';
 import { claudeEnv } from '../../lib/claude-cli-env.mjs';  // allowlist, not a strip (#636)
+import { resolvedModel } from '../../lib/claude-cli.mjs';
 
 const READ_SITE = 'scripts/batch/ocr-convergence/correct.mjs';
 const arg = (n, d) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split('=').slice(1).join('=') ?? d;
@@ -106,11 +107,10 @@ export function claudeCall(prompt, cwd, transcript) {
       const opened = new Set();
       for (const l of lines) for (const c of (l.type === 'assistant' && Array.isArray(l.message?.content) ? l.message.content : [])) if (c.type === 'tool_use' && c.name === 'Read' && c.input?.file_path) opened.add(path.basename(c.input.file_path));
       const text = String(res.result ?? '').trim();
-      const models = Object.keys(res.modelUsage || {});
       const failed = res.is_error || code !== 0;
       const all = text + err + lines.filter((l) => l.type === 'assistant').map((l) => JSON.stringify(l.message?.content || '')).join('').slice(-2000);
       const cls = failed && USAGE_LIMIT.test(all) ? 'usage_limit' : code === null ? 'timeout' : failed ? `exit_${code}` : !text ? 'empty' : null;
-      resolve({ text, opened, model: models.find((m) => /opus|sonnet|haiku|fable/.test(m)) || models[0] || null, usage: res.usage ? { input: res.usage.input_tokens, output: res.usage.output_tokens, cache_read: res.usage.cache_read_input_tokens, turns: res.num_turns, list_cost_usd: res.total_cost_usd } : null, code, cls, err: (err || (failed ? text : '')).slice(-300), secs: (Date.now() - t0) / 1000 });
+      resolve({ text, opened, model: resolvedModel(res.modelUsage), usage: res.usage ? { input: res.usage.input_tokens, output: res.usage.output_tokens, cache_read: res.usage.cache_read_input_tokens, turns: res.num_turns, list_cost_usd: res.total_cost_usd } : null, code, cls, err: (err || (failed ? text : '')).slice(-300), secs: (Date.now() - t0) / 1000 });
     });
   });
 }

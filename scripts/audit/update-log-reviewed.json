@@ -1,0 +1,527 @@
+{
+  "about": "Merged pull requests that update-log-missing.mjs calls reader-facing but that need no entry of their own: covered by an entry about several PRs (\"entry\": the entry's file name without .json), or read and judged not news for readers (\"skip\": why). PRIOR ART: none; the entries' own pr field (src/content/updates/) holds one PR each. Issue #593.",
+  "prs": {
+    "82": {
+      "skip": "access rule: sign-in required for staff tools and cron routes"
+    },
+    "120": {
+      "skip": "account email setting; no newsletter was being sent"
+    },
+    "132": {
+      "skip": "partner host plumbing"
+    },
+    "172": {
+      "skip": "EPUB link plumbing"
+    },
+    "474": {
+      "skip": "about-us letter copy, not a library change"
+    },
+    "575": {
+      "entry": "2026-11-20-book-map-named-regions"
+    },
+    "585": {
+      "entry": "2026-11-20-book-map-named-regions"
+    },
+    "606": {
+      "skip": "cataloguer tool, staff only"
+    },
+    "647": {
+      "entry": "2026-11-20-assistants-cite-printed-pages"
+    },
+    "648": {
+      "skip": "Librarian safety guard; readers see no difference"
+    },
+    "653": {
+      "entry": "2026-11-20-assistants-cite-printed-pages"
+    },
+    "657": {
+      "skip": "giving banner and appeal: fundraising, not a change to the library"
+    },
+    "659": {
+      "entry": "2026-11-20-assistants-cite-printed-pages"
+    },
+    "694": {
+      "skip": "giving banner and appeal: fundraising, not a change to the library"
+    },
+    "695": {
+      "skip": "giving banner and appeal: fundraising, not a change to the library"
+    },
+    "697": {
+      "skip": "giving banner and appeal: fundraising, not a change to the library"
+    },
+    "698": {
+      "skip": "giving banner and appeal: fundraising, not a change to the library"
+    },
+    "708": {
+      "skip": "giving banner and appeal: fundraising, not a change to the library"
+    },
+    "709": {
+      "skip": "giving banner and appeal: fundraising, not a change to the library"
+    },
+    "722": {
+      "skip": "speed or caching only; nothing a reader can see"
+    },
+    "733": {
+      "skip": "too small to notice: one line of a scholarly EPUB copyright page"
+    },
+    "741": {
+      "skip": "analytics and download logging"
+    },
+    "748": {
+      "skip": "eight Talmud leaves only; too small to announce yet"
+    },
+    "754": {
+      "skip": "giving banner and appeal: fundraising, not a change to the library"
+    },
+    "797": {
+      "skip": "giving banner and appeal: fundraising, not a change to the library"
+    },
+    "798": {
+      "skip": "giving banner and appeal: fundraising, not a change to the library"
+    },
+    "799": {
+      "skip": "cookie bar change, superseded days later when the bar was removed"
+    },
+    "808": {
+      "skip": "readership statistics page wording and sources"
+    },
+    "827": {
+      "skip": "readership statistics page wording and sources"
+    },
+    "862": {
+      "skip": "analytics and download logging"
+    },
+    "865": {
+      "skip": "analytics and download logging"
+    },
+    "891": {
+      "skip": "machine-readable links for IIIF clients"
+    },
+    "979": {
+      "entry": "2026-11-25-how-much-in-english-revised"
+    },
+    "997": {
+      "skip": "build fix for an existing page"
+    },
+    "1008": {
+      "entry": "2026-11-25-in-book-search-no-false-matches"
+    },
+    "1047": {
+      "entry": "2026-11-25-in-book-search-no-false-matches"
+    },
+    "1087": {
+      "entry": "2026-11-26-librarian-quotes-in-your-language"
+    },
+    "1090": {
+      "skip": "access or metering rule a reader only meets at a limit"
+    },
+    "1097": {
+      "skip": "speed or caching only; nothing a reader can see"
+    },
+    "1100": {
+      "skip": "partner books redirect to their partner host"
+    },
+    "1101": {
+      "skip": "speed or caching only; nothing a reader can see"
+    },
+    "1116": {
+      "skip": "crawler and SEO plumbing"
+    },
+    "1145": {
+      "skip": "too small to notice: two citation links in one article"
+    },
+    "1185": {
+      "entry": "2026-11-26-book-front-page-passages"
+    },
+    "1189": {
+      "entry": "2026-11-26-book-front-page-passages"
+    },
+    "1198": {
+      "entry": "2026-11-26-first-thanksgiving-article"
+    },
+    "1206": {
+      "entry": "2026-11-26-first-thanksgiving-article"
+    },
+    "1227": {
+      "entry": "2026-11-26-first-thanksgiving-article"
+    },
+    "1231": {
+      "entry": "2026-11-26-book-front-page-passages"
+    },
+    "1232": {
+      "skip": "page for social profile links, not a library change"
+    },
+    "1242": {
+      "skip": "crawler and SEO plumbing"
+    },
+    "1246": {
+      "skip": "too small to notice: wording of a notice on 76 books"
+    },
+    "1263": {
+      "skip": "giving banner and appeal: fundraising, not a change to the library"
+    },
+    "1264": {
+      "skip": "speed or caching only; nothing a reader can see"
+    },
+    "1287": {
+      "skip": "speed or caching only; nothing a reader can see"
+    },
+    "1293": {
+      "skip": "too small to notice: hero picture contrast on one page"
+    },
+    "1294": {
+      "entry": "2026-11-29-reader-zoom-and-scroll"
+    },
+    "1295": {
+      "entry": "2026-11-29-reader-zoom-and-scroll"
+    },
+    "1299": {
+      "entry": "2026-11-26-librarian-on-a-phone"
+    },
+    "1339": {
+      "skip": "too small to notice: one BibTeX field"
+    },
+    "1341": {
+      "skip": "too small to notice: three wording fixes on book front pages"
+    },
+    "1370": {
+      "skip": "technical detail on the quality page"
+    },
+    "1437": {
+      "skip": "book index data plumbing"
+    },
+    "1450": {
+      "skip": "giving banner and appeal: fundraising, not a change to the library"
+    },
+    "1451": {
+      "skip": "server configuration"
+    },
+    "1458": {
+      "skip": "reader-limit or access change: left out of the log by the lane rule; whether to announce limits is open on #593"
+    },
+    "1466": {
+      "skip": "reader-limit or access change: left out of the log by the lane rule; whether to announce limits is open on #593"
+    },
+    "1473": {
+      "skip": "access or metering rule a reader only meets at a limit"
+    },
+    "1479": {
+      "skip": "security testing scope page, not a library change"
+    },
+    "1484": {
+      "skip": "access or metering rule a reader only meets at a limit"
+    },
+    "1486": {
+      "skip": "access or metering rule a reader only meets at a limit"
+    },
+    "1489": {
+      "skip": "access or metering rule a reader only meets at a limit"
+    },
+    "1491": {
+      "skip": "access or metering rule a reader only meets at a limit"
+    },
+    "1492": {
+      "skip": "access or metering rule a reader only meets at a limit"
+    },
+    "1497": {
+      "skip": "access or metering rule a reader only meets at a limit"
+    },
+    "1508": {
+      "skip": "speed or caching only; nothing a reader can see"
+    },
+    "1511": {
+      "skip": "reader-limit or access change: left out of the log by the lane rule; whether to announce limits is open on #593"
+    },
+    "1512": {
+      "skip": "access or metering rule a reader only meets at a limit"
+    },
+    "1520": {
+      "skip": "technical detail on the quality page"
+    },
+    "1576": {
+      "entry": "2026-12-03-picture-map-any-word"
+    },
+    "1584": {
+      "skip": "giving banner and appeal: fundraising, not a change to the library"
+    },
+    "1589": {
+      "entry": "2026-12-03-picture-map-any-word"
+    },
+    "1592": {
+      "skip": "giving banner and appeal: fundraising, not a change to the library"
+    },
+    "1643": {
+      "entry": "2026-12-03-picture-map-any-word"
+    },
+    "1646": {
+      "skip": "too small to notice: a placeholder in failed image ZIP exports"
+    },
+    "1650": {
+      "skip": "internal image key handling"
+    },
+    "1655": {
+      "entry": "2026-12-03-wikidata-links"
+    },
+    "1682": {
+      "entry": "2026-12-03-picture-map-any-word"
+    },
+    "1707": {
+      "skip": "flag that is off"
+    },
+    "1708": {
+      "skip": "crawler and SEO plumbing"
+    },
+    "1754": {
+      "skip": "crawler and SEO plumbing"
+    },
+    "1756": {
+      "entry": "2026-12-03-sign-in-help"
+    },
+    "1766": {
+      "skip": "flag that is off"
+    },
+    "1775": {
+      "entry": "2026-12-03-quality-handwriting"
+    },
+    "1798": {
+      "skip": "passkeys built behind a flag that is off"
+    },
+    "1822": {
+      "skip": "crawler and SEO plumbing"
+    },
+    "1874": {
+      "skip": "research page figures refreshed, as part of the census revision"
+    },
+    "1894": {
+      "entry": "2026-12-03-quality-handwriting"
+    },
+    "1900": {
+      "entry": "2026-12-07-maps-feedback-and-loading"
+    },
+    "1906": {
+      "skip": "homepage tidy: nothing new to open"
+    },
+    "1967": {
+      "skip": "internal records of which model wrote a text"
+    },
+    "1994": {
+      "skip": "access or metering rule a reader only meets at a limit"
+    },
+    "1999": {
+      "skip": "access or metering rule a reader only meets at a limit"
+    },
+    "2001": {
+      "skip": "access or metering rule a reader only meets at a limit"
+    },
+    "2012": {
+      "skip": "test-set scores for staff"
+    },
+    "2014": {
+      "skip": "an API narrowed to editors; staff only"
+    },
+    "2028": {
+      "skip": "abuse flagging for reader passes"
+    },
+    "2040": {
+      "skip": "reader-limit or access change: left out of the log by the lane rule; whether to announce limits is open on #593"
+    },
+    "2044": {
+      "skip": "access or metering rule a reader only meets at a limit"
+    },
+    "2046": {
+      "skip": "reader-limit or access change: left out of the log by the lane rule; whether to announce limits is open on #593"
+    },
+    "2056": {
+      "entry": "2026-12-09-map-of-invention"
+    },
+    "2058": {
+      "skip": "corpus size figures on the giving and partner pages"
+    },
+    "2063": {
+      "skip": "README and developer setup"
+    },
+    "2065": {
+      "entry": "2026-12-09-updates-pictures-and-share"
+    },
+    "2067": {
+      "skip": "access or metering rule a reader only meets at a limit"
+    },
+    "2072": {
+      "skip": "unused admin export removed; DOI deposit plumbing"
+    },
+    "2074": {
+      "skip": "part 1 of 3 of a translation wording change still landing; one entry when all three have merged"
+    },
+    "2077": {
+      "skip": "part 2 of a translation wording change; no part 3 opened; wording only, nothing new to open"
+    },
+    "2078": {
+      "entry": "2026-12-09-map-of-invention"
+    },
+    "2080": {
+      "entry": "2026-12-10-whats-new-weekly-english"
+    },
+    "2085": {
+      "entry": "2026-12-10-whats-new-weekly-english"
+    },
+    "2096": {
+      "skip": "access or metering rule a reader only meets at a limit"
+    },
+    "2097": {
+      "skip": "generic caveat notices removed, specific warnings kept; nothing new to open"
+    },
+    "2098": {
+      "skip": "generic caveat notices removed, specific warnings kept; nothing new to open"
+    },
+    "2125": {
+      "entry": "2026-12-10-progress-sourcebook"
+    },
+    "2126": {
+      "skip": "access or metering rule a reader only meets at a limit"
+    },
+    "2128": {
+      "skip": "access or metering rule a reader only meets at a limit"
+    },
+    "2130": {
+      "skip": "access or metering rule a reader only meets at a limit"
+    },
+    "2138": {
+      "entry": "2026-12-10-what-has-reached-english"
+    },
+    "2164": {
+      "entry": "2026-12-10-what-has-reached-english"
+    },
+    "2167": {
+      "entry": "2026-12-10-progress-sourcebook"
+    },
+    "2188": {
+      "entry": "2026-12-11-cite-menu-downloads"
+    },
+    "2194": {
+      "entry": "2026-12-10-progress-sourcebook"
+    },
+    "2197": {
+      "skip": "DOI deposit builder for future records; no published record changed"
+    },
+    "2211": {
+      "skip": "DOI deposit builder for future records; no published record changed"
+    },
+    "2214": {
+      "entry": "2026-12-11-cite-menu-downloads"
+    },
+    "2220": {
+      "skip": "security hardening of routes; readers see no difference"
+    },
+    "2221": {
+      "skip": "security hardening of routes; readers see no difference"
+    },
+    "2222": {
+      "skip": "security hardening of routes; readers see no difference"
+    },
+    "2224": {
+      "skip": "security hardening of routes; readers see no difference"
+    },
+    "2225": {
+      "skip": "security hardening of routes; readers see no difference"
+    },
+    "2226": {
+      "skip": "security hardening of routes; readers see no difference"
+    },
+    "2229": {
+      "skip": "security hardening of routes; readers see no difference"
+    },
+    "2231": {
+      "skip": "security hardening of routes; readers see no difference"
+    },
+    "2232": {
+      "skip": "security hardening of routes; readers see no difference"
+    },
+    "2238": {
+      "skip": "DOI deposit builder for future records; no published record changed"
+    },
+    "2240": {
+      "skip": "provenance ornament on download title pages; too small to notice as news"
+    },
+    "2243": {
+      "skip": "DOI deposit builder for future records; no published record changed"
+    },
+    "2251": {
+      "skip": "DOI deposit builder for future records; no published record changed"
+    },
+    "2256": {
+      "entry": "2026-12-10-progress-sourcebook"
+    },
+    "2258": {
+      "entry": "2026-12-11-cite-menu-downloads"
+    },
+    "2260": {
+      "entry": "2026-12-11-cite-menu-downloads"
+    },
+    "2261": {
+      "entry": "2026-12-11-zotero-saves-the-book"
+    },
+    "2263": {
+      "entry": "2026-12-11-zotero-saves-the-book"
+    },
+    "2266": {
+      "skip": "DOI deposit builder for future records; no published record changed"
+    },
+    "2268": {
+      "entry": "2026-12-11-zotero-saves-the-book"
+    },
+    "2269": {
+      "skip": "DOI deposit builder for future records; no published record changed"
+    },
+    "2272": {
+      "entry": "2026-12-11-zotero-saves-the-book"
+    },
+    "2277": {
+      "skip": "DOI deposit builder for future records; no published record changed"
+    },
+    "2278": {
+      "skip": "DOI deposit builder for future records; no published record changed"
+    },
+    "2279": {
+      "skip": "security hardening of routes; readers see no difference"
+    },
+    "2280": {
+      "skip": "security hardening of routes; readers see no difference"
+    },
+    "2292": {
+      "skip": "giving form and year-end letters: fundraising, not a change to the library"
+    },
+    "2329": {
+      "entry": "2026-12-11-zotero-saves-the-book"
+    },
+    "2330": {
+      "skip": "tooling for article authors"
+    },
+    "2336": {
+      "skip": "access or metering rule a reader only meets at a limit"
+    },
+    "2337": {
+      "skip": "security hardening of routes; readers see no difference"
+    },
+    "2338": {
+      "skip": "security hardening of routes; readers see no difference"
+    },
+    "2340": {
+      "skip": "usage logging"
+    },
+    "2344": {
+      "skip": "staff-only tool"
+    },
+    "2348": {
+      "skip": "provenance ornament on download title pages; too small to notice as news"
+    },
+    "2354": {
+      "skip": "giving form and year-end letters: fundraising, not a change to the library"
+    },
+    "2358": {
+      "skip": "giving form and year-end letters: fundraising, not a change to the library"
+    },
+    "2380": {
+      "skip": "security hardening of routes; readers see no difference"
+    }
+  }
+}

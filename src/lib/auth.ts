@@ -22,6 +22,8 @@ import { trustedClientIp } from './client-ip';
 import { codeForEmail, deleteSigninCode, signinCodeMode } from './signin-code';
 import { signinEmailHtml, SIGNIN_EMAIL_SUBJECT } from './signin-email';
 import { inboxAccountState, newAccountAllowedForIp } from './signup-guard';
+import { passkeysEnabled } from './passkey-flag';
+import { passkeyProvider } from './passkey-provider';
 
 const dbName = process.env.MONGODB_DB || 'bookstore';
 
@@ -140,6 +142,12 @@ if (process.env.RESEND_API_KEY) {
   }));
 }
 
+// Passkey sign-in (#1763). With PASSKEY_MODE off (the default) the provider
+// list above is exactly as it was: this block adds nothing.
+if (passkeysEnabled()) {
+  providers.push(passkeyProvider());
+}
+
 // Share the session cookie across every *.sourcelibrary.org subdomain
 // (production only — Vercel previews stay host-scoped because they live on
 // *.vercel.app, and localhost dev needs host-only too). Without this each
@@ -147,7 +155,10 @@ if (process.env.RESEND_API_KEY) {
 // tenants) holds its own session and users have to sign in N times.
 // Roles still gate per-tenant via tenant_memberships — sharing identity does
 // not share permissions.
-const SHARE_SUBDOMAIN_COOKIE = process.env.VERCEL_ENV === 'production';
+// The app box (infrastructure/app-box, #1987) serves sign-in on sourcelibrary.org too, with production's
+// AUTH_SECRET: it sets SL_SHARED_SESSION_COOKIE=1 so its cookie has the same name and domain as Vercel's, and a
+// reader signed in on one origin stays signed in on the other.
+const SHARE_SUBDOMAIN_COOKIE = process.env.VERCEL_ENV === 'production' || process.env.SL_SHARED_SESSION_COOKIE === '1';
 const SECURE_COOKIE = process.env.NODE_ENV === 'production';
 const SHARED_COOKIE_DOMAIN = '.sourcelibrary.org';
 /** The same scope for the signed-out marker (src/lib/auth-marker.ts, #1802), so the two cannot drift. */
@@ -328,6 +339,10 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     async jwt({ token, user, trigger, session }) {
       if (user) {
         token.id = user.id;
+        // When this sign-in happened (#1763): adding a passkey needs one under ten
+        // minutes old. Inside the encrypted cookie, not in /api/auth/session.
+        // Nothing is added with PASSKEY_MODE off.
+        if (passkeysEnabled()) (token as { authTime?: number }).authTime = Date.now();
 
         if (user.email) {
           const email = user.email.toLowerCase();

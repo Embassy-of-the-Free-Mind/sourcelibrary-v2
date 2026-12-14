@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-26",
+  "kind": "improved",
+  "topic": "reading",
+  "highlight": false,
+  "title": "A search inside a book says so",
+  "text": "When a search inside one book finds nothing, the answer now says there are no results in this book, and offers a button to search the whole library.",
+  "pr": 1165
+}

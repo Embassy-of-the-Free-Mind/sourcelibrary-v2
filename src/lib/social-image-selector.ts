@@ -6,6 +6,7 @@
  */
 
 import { Db, Document } from 'mongodb';
+import { absoluteSiteUrl, fenceSafeImageUrl } from '@/lib/fenced-image-url';
 
 export interface SocialImageCandidate {
   pageId: string;
@@ -342,7 +343,7 @@ export function buildCropUrl(
   }
 
   if (!candidate.bbox) {
-    return candidate.imageUrl;
+    return absoluteSiteUrl(fenceSafeImageUrl(candidate.imageUrl, 1200), baseUrl || undefined) ?? candidate.imageUrl;
   }
 
   const base = baseUrl || '';

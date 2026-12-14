@@ -1,0 +1,10 @@
+{
+  "_doc": "The shares scripts/maintenance/web-origin-raise.mjs raises by itself, one step per clean day, in this order (#1554). A step applies when every var it names is live at its first value; the job opens a one-line PR to wrangler.toml for it, and deploys origin/main once that PR has merged and the day is still clean. Set paused to true (by PR) to stop every raise; delete or reorder steps the same way. The two reader steps were merged into one on 2026-12-12 (Derek: \"save a day if you can\"): readers had 0 failures through the 11-12 Dec stop runs, while crawlers failed 10-14% of box pages at 21:07-21:17Z on 12 Dec, so the crawler steps stay separate. home, search and library stay 0 for crawlers: each needs its own parity run first (README, \"Page families\").",
+  "issue": 1554,
+  "paused": false,
+  "steps": [
+    { "name": "API, images and reader family pages to 100", "set": { "API_PERCENT": ["50", "100"], "IMAGE_PERCENT": ["50", "100"], "FAMILY_PERCENT": ["all=50", "all=100"] } },
+    { "name": "crawlers on family pages to 50", "set": { "FAMILY_BOT_PERCENT": ["all=25,home=0,search=0,library=0", "all=50,home=0,search=0,library=0"] } },
+    { "name": "crawlers on family pages to 100", "set": { "FAMILY_BOT_PERCENT": ["all=50,home=0,search=0,library=0", "all=100,home=0,search=0,library=0"] } }
+  ]
+}

@@ -4,6 +4,7 @@ import { logAiUsage } from '@/lib/log-ai-usage';
 import { outputTokensFrom } from '@/lib/gemini-logger';
 import { clientCountry } from '@/lib/client-ip';
 import { BOOK_CORPUS_STATS, IMAGE_CORPUS_STATS } from '@/lib/public-stats';
+import { anonActionGate } from '@/lib/anon-gate';
 
 export const preferredRegion = 'fra1';
 
@@ -11,6 +12,24 @@ export const preferredRegion = 'fra1';
 const responseCache = new Map<string, { display: string; strategy: string; narration: string; terms: string[]; imageTerms: string[]; timestamp: number }>();
 const STRATEGIES = ['navigational', 'conceptual', 'verbatim'];
 const CACHE_TTL = 30 * 60 * 1000; // 30 minutes
+
+// What a caller can put in the prompt. A search is a few words; a quotation
+// someone is hunting can run to a sentence or two. Anything longer is cut, not
+// refused, so the guide still answers on the part it reads.
+const MAX_QUERY_CHARS = 300;
+
+// Model calls per address per hour for visitors who are not signed in. The
+// search page allows them ten distinct searches an hour and the catalogue and
+// gallery ask boxes call this route too, so a reader never reaches this number;
+// a script does. A repeat of a recent query is answered from the cache and is
+// not counted.
+const ANON_EXPANSIONS_PER_HOUR = 40;
+
+/** The query as the model and the cache see it: one line, bounded. */
+function boundedQuery(raw: unknown): string {
+  if (typeof raw !== 'string') return '';
+  return raw.replace(/\s+/g, ' ').trim().slice(0, MAX_QUERY_CHARS);
+}
 
 /**
  * POST /api/search/ai-expand — Streaming SSE endpoint
@@ -23,15 +42,16 @@ const CACHE_TTL = 30 * 60 * 1000; // 30 minutes
  * Uses gemini-2.0-flash for fastest TTFB on streaming.
  */
 export async function POST(request: NextRequest) {
-  const { query } = await request.json().catch(() => ({ query: '' }));
+  const body = await request.json().catch(() => null);
+  const query = boundedQuery((body as { query?: unknown } | null)?.query);
 
-  if (!query || typeof query !== 'string' || query.trim().length < 2) {
+  if (query.length < 2) {
     return new Response('data: {"event":"done"}\n\n', {
       headers: { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache' },
     });
   }
 
-  const normalized = query.trim().toLowerCase();
+  const normalized = query.toLowerCase();
 
   // Check cache — replay instantly as SSE
   const cached = responseCache.get(normalized);
@@ -54,6 +74,18 @@ export async function POST(request: NextRequest) {
     return new Response('event: done\ndata: {}\n\n', {
       headers: { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache' },
     });
+  }
+
+  // Past the cache, every call is a paid model call. Crawlers get no pass
+  // here: the user-agent check is a substring of a header anyone can send.
+  const gate = await anonActionGate(request, {
+    name: 'ai-expand', limit: ANON_EXPANSIONS_PER_HOUR, allowBotBypass: false,
+  });
+  if (!gate.allowed) {
+    return Response.json(
+      { error: 'Too many requests. Search still works; the suggestions will be back within the hour.', retry_after: gate.retryAfter },
+      { status: 429, headers: gate.retryAfter ? { 'Retry-After': String(gate.retryAfter) } : undefined },
+    );
   }
 
   const _aiStart = Date.now();
@@ -89,7 +121,7 @@ MODERN-FIGURE RULE — if the query names a scholar/author working primarily aft
 - Antoine Faivre / Wouter Hanegraaff → the esoteric primary-source canon broadly
 For these queries: set HINT to not_in_collection, narration acknowledges the figure is out of scope but their sources are here, terms and image_terms point to those primary sources.
 
-Query: "${query}"
+Query: ${JSON.stringify(query)}
 
 Your job: help the visitor FIND more. Not explain — guide.
 

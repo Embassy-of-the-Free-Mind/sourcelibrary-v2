@@ -15,7 +15,7 @@
 
 import PDFDocument from 'pdfkit';
 
-// ── Tag stripping (from kdp-epub.ts) ────────────────────────────────
+// ── Tag stripping ────────────────────────────────
 
 function stripXmlTags(text) {
   let clean = text.replace(

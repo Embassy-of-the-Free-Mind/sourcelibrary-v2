@@ -16,18 +16,22 @@
  * WHAT READS IT: the book front page (src/app/book/[id]/page.tsx, on its next render); nothing else acts on it.
  *
  *   tsx scripts/maintenance/model-pick-passages.mts --out=DIR [--limit=500] [--concurrency=3] [--seed=1228]
+ *       [--books=FILE (book ids, one a line: walk only these, in file order; #1949 passes the sitemap-900 books)]
+ *       [--backend=claude|agy (default claude, Sonnet on the subscription, #1949)] [--repick (re-pick books that
+ *       already carry a model_pick; by default they are skipped)]
  *       [--reuse=DIR (a test run's draw.jsonl + picks.jsonl, used when the shown candidates still hash the same)]
  *       [--apply]   (dry run by default: picks are made and logged, nothing written to Mongo)
  *
- * Resumable: DIR/progress.jsonl holds every book walked (picked, written or skipped); a re-run skips them. agy only
- * (subscription); it stops at the first quota answer. Run with node --env-file=<main>/.env.production.local.
+ * Resumable: DIR/progress.jsonl holds every book walked (picked, written or skipped); a re-run skips them. Claude or
+ * agy, both subscriptions; it stops at the first quota answer. Each row logs the call's tokens (Claude), so the first
+ * 50 books give the projection. Run with node --env-file=<main>/.env.production.local.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { MongoClient, type Db } from 'mongodb';
 import {
-  loadBookPickState, BOOK_PROJECTION, shownCandidates, pickForBook, PICK_MODEL, PICK_PROMPT_VERSION, MAX_SHOWN, PICKS,
-  type PickBook,
+  loadBookPickState, BOOK_PROJECTION, shownCandidates, pickForBook, PICK_MODELS, PICK_BACKEND, PICK_PROMPT_VERSION, MAX_SHOWN, PICKS,
+  type PickBook, type PickBackend,
 } from '../lib/model-pick-passages';
 import { passageTextHash, type BookPassage } from '@/lib/book-opening-passage';
 import { BOOK_HIGHLIGHTS_COLLECTION, MODEL_PICK_TYPE, type ModelPickEntry } from '@/lib/book-highlights';
@@ -40,8 +44,11 @@ fs.mkdirSync(OUT, { recursive: true });
 const F = (n: string) => path.join(OUT, n);
 const readJsonl = <T,>(f: string): T[] => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)) : []);
 const log = (row: unknown) => fs.appendFileSync(F('progress.jsonl'), JSON.stringify(row) + '\n');
-const RUN = `model-pick-${PICK_PROMPT_VERSION}-${new Date().toISOString().slice(0, 10)}`;
-const SOURCE = `agy ${PICK_MODEL}, prompt ${PICK_PROMPT_VERSION}, scripts/maintenance/model-pick-passages.mts (#1228)`;
+const BACKEND = arg('backend', PICK_BACKEND) as PickBackend;
+if (!PICK_MODELS[BACKEND]) { console.error(`--backend must be one of ${Object.keys(PICK_MODELS).join(', ')}`); process.exit(2); }
+const REPICK = process.argv.includes('--repick');
+const RUN = `model-pick-${PICK_PROMPT_VERSION}-${BACKEND}-${new Date().toISOString().slice(0, 10)}`;
+const source = (model: string) => `${BACKEND} ${model}, prompt ${PICK_PROMPT_VERSION}, scripts/maintenance/model-pick-passages.mts (#1228, #1949)`;
 
 function rng(seed: number) {
   let a = seed >>> 0;
@@ -61,7 +68,7 @@ function loadReuse(dir: string | undefined): Map<string, { hashes: string[]; pic
   return m;
 }
 
-async function writePicks(db: Db, book: PickBook, shown: BookPassage[], picks: number[], nCandidates: number) {
+async function writePicks(db: Db, book: PickBook, shown: BookPassage[], picks: number[], nCandidates: number, model: string) {
   const col = db.collection(BOOK_HIGHLIGHTS_COLLECTION);
   const date = new Date().toISOString().slice(0, 10);
   await col.updateMany({ book_id: book.id }, { $pull: { evidence: { type: MODEL_PICK_TYPE } } } as never);
@@ -69,7 +76,7 @@ async function writePicks(db: Db, book: PickBook, shown: BookPassage[], picks: n
     const c = shown[n - 1];
     if (!c || !Number.isInteger(c.block)) throw new Error(`${book.id}: pick ${n} has no block`);
     const entry: ModelPickEntry = {
-      type: MODEL_PICK_TYPE, source: SOURCE, date, model: PICK_MODEL, rank: i + 1, block: c.block!, hash: passageTextHash(c),
+      type: MODEL_PICK_TYPE, source: source(model), date, model, rank: i + 1, block: c.block!, hash: passageTextHash(c),
       candidates: nCandidates, shown: shown.length, run: RUN, prompt: PICK_PROMPT_VERSION,
     };
     await col.updateOne(
@@ -94,20 +101,30 @@ async function main() {
   await client.connect();
   const db = client.db('bookstore');
   try {
-    const ids = (await db.collection('books').find({ visible: true, pages_count: { $gt: 0 } }, { projection: { _id: 0, id: 1 } }).toArray())
-      .map(b => String(b.id)).sort();
-    const r = rng(Number(arg('seed', '1228')));
-    for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
+    let ids: string[];
+    const booksFile = arg('books');
+    if (booksFile) {
+      // A given list (e.g. the sitemap-900 books, #1949), walked in file order; liveness is checked per book below.
+      ids = [...new Set(fs.readFileSync(booksFile, 'utf8').split('\n').map(x => x.trim()).filter(Boolean))];
+    } else {
+      ids = (await db.collection('books').find({ visible: true, pages_count: { $gt: 0 } }, { projection: { _id: 0, id: 1 } }).toArray())
+        .map(b => String(b.id)).sort();
+      const r = rng(Number(arg('seed', '1228')));
+      for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
+    }
+    // Books that already carry a model_pick are left alone unless --repick.
+    const alreadyPicked = REPICK ? new Set<string>() : new Set((await db.collection(BOOK_HIGHLIGHTS_COLLECTION).distinct('book_id', { 'evidence.type': MODEL_PICK_TYPE })).map(String));
     // Reused books first: their picks cost nothing.
     const order = [...ids.filter(id => reuse.has(id)), ...ids.filter(id => !reuse.has(id))].filter(id => !done.has(id));
-    console.error(`${ids.length} live books, ${done.size} walked before, ${reuse.size} reusable picks; this run picks up to ${limit} (${APPLY ? 'APPLY' : 'dry run'})`);
+    console.error(`${ids.length} books, ${done.size} walked before, ${alreadyPicked.size} already picked, ${reuse.size} reusable picks; backend ${BACKEND}, prompt ${PICK_PROMPT_VERSION}; this run picks up to ${limit} (${APPLY ? 'APPLY' : 'dry run'})`);
     let next = 0, picked = 0, stop = false;
     const counts: Record<string, number> = {};
     const bump = (k: string) => { counts[k] = (counts[k] || 0) + 1; };
     await Promise.all(Array.from({ length: concurrency }, async () => {
       while (!stop && next < order.length && picked < limit) {
         const id = order[next++];
-        const book = await db.collection('books').findOne({ id, visible: true }, { projection: BOOK_PROJECTION }) as unknown as PickBook | null;
+        if (alreadyPicked.has(id)) { log({ id, status: 'skip:picked' }); bump('skip:picked'); continue; }
+        const book = await db.collection('books').findOne({ id, visible: true, pages_count: { $gt: 0 } }, { projection: BOOK_PROJECTION }) as unknown as PickBook | null;
         if (!book) { log({ id, status: 'skip:gone' }); bump('skip:gone'); continue; }
         const s = await loadBookPickState(db, book);
         const why = s.held ? 'skip:held' : s.card[0]?.evidence ? 'skip:evidenced' : !s.card[0] ? 'skip:no-card' : s.candidates.length < PICKS ? 'skip:few-candidates' : null;
@@ -115,17 +132,19 @@ async function main() {
         if (picked >= limit) break; // another worker filled the batch meanwhile; this book stays unwalked
         picked++;
         const shown = shownCandidates(s.candidates, MAX_SHOWN);
-        let picks: number[] | null = null; let via = 'agy';
+        let picks: number[] | null = null; let via: string = BACKEND; let model = PICK_MODELS[BACKEND];
+        let usage: unknown;
         const re = reuse.get(id);
         if (re && re.hashes.length === shown.length && re.hashes.every((h, i) => h === passageTextHash(shown[i]))) { picks = re.picks; via = 'reuse'; }
         else {
-          const res = await pickForBook(book, shown, { tmp: process.env.TMPDIR });
-          if (res.quota) { stop = true; console.error('agy quota: stopping (re-run resumes)'); picked--; return; }
-          if (!res.picks) { log({ id, status: 'fail', problem: res.problem }); bump('fail'); continue; }
-          picks = res.picks;
+          const res = await pickForBook(book, shown, { tmp: process.env.TMPDIR, backend: BACKEND });
+          if (res.quota) { stop = true; console.error(`${BACKEND} quota: stopping (re-run resumes)`); picked--; return; }
+          usage = res.usage;
+          if (!res.picks) { log({ id, status: 'fail', problem: res.problem, usage }); bump('fail'); continue; }
+          picks = res.picks; model = res.model;
         }
-        if (APPLY) await writePicks(db, book, shown, picks, s.candidates.length);
-        log({ id, status: APPLY ? 'written' : 'picked', via, picks, candidates: s.candidates.length, shown: shown.length, a: s.card[0] ? passageTextHash(s.card[0]) : null, b: passageTextHash(shown[picks[0] - 1]) });
+        if (APPLY) await writePicks(db, book, shown, picks, s.candidates.length, model);
+        log({ id, status: APPLY ? 'written' : 'picked', via, model, usage, picks, candidates: s.candidates.length, shown: shown.length, a: s.card[0] ? passageTextHash(s.card[0]) : null, b: passageTextHash(shown[picks[0] - 1]) });
         bump(APPLY ? 'written' : 'picked');
         if (picked % 25 === 0) console.error(`${picked} picked; ${JSON.stringify(counts)}`);
       }

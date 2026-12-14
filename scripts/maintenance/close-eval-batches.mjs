@@ -34,7 +34,7 @@ const clean = (v) => (v || '').replace(/\\n/g, '').trim();
 
 /** Every usage row for these job names, from both stores, in two queries (a per-row lookup scans Mongo 50 times). */
 async function usageByJob(db, names) {
-  const url = clean(process.env.SUPABASE_URL) || 'https://ykhxaecbbxaaqlujuzde.supabase.co';
+  const url = clean(process.env.SUPABASE_URL) || 'https://pg-api.sourcelibrary.org';
   const key = clean(process.env.SUPABASE_SERVICE_ROLE_KEY);
   if (!key) throw new Error('SUPABASE_SERVICE_ROLE_KEY not set — the primary usage store is unreadable');
   const rows = [];

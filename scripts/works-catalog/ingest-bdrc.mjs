@@ -25,7 +25,7 @@ import { pgClient, sleep, upsertWorks, upsertSources } from './lib.mjs';
 
 const CACHE = process.env.BDRC_CACHE_DIR || '/root/works-catalog-cache/bdrc';
 const CONCURRENCY = 12;
-const UA = { 'User-Agent': 'SourceLibrary-WorksCatalog/1.0 (derek@sourcelibrary.org)' };
+const UA = { 'User-Agent': 'SourceLibrary-WorksCatalog/1.0 (+https://sourcelibrary.org)' };
 
 async function enumerateIds() {
   const ids = new Set();

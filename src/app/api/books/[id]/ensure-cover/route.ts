@@ -13,6 +13,8 @@ import {
 import { selectBestCover } from '@/lib/cover-selection';
 import { mirrorBookToCatalog } from '@/lib/books-catalog';
 import { getPageSource } from '@/lib/page-image-url';
+import { canReadHiddenBook, isBookReadable } from '@/lib/book-access';
+import { checkRateLimitShared, getClientIp } from '@/lib/rate-limit';
 import type { Page } from '@/lib/types';
 
 /**
@@ -51,8 +53,16 @@ import type { Page } from '@/lib/types';
  * It is deliberately a *narrow* writer:
  *  - never overrides a `manual` pick, or any already-renderable cover;
  *  - only ever writes a URL derived from the book's own pages, so there is no
- *    caller-supplied input to trust (which is why it needs no auth, same trust
- *    model as hero-mosaic);
+ *    caller-supplied input to trust (which is why it needs no sign-in, same
+ *    trust model as hero-mosaic);
+ *  - refuses a hidden book, as hero-mosaic does: no reader opens one, and
+ *    505,756 books were `visible: false` on 2026-12-11, each a paid vision
+ *    call for anyone who walked the ids (ops issue 31). Staff and the cron
+ *    bearer still pass;
+ *  - starts at most VISION_PER_ADDRESS_PER_HOUR paid vision passes for one
+ *    address in an hour (staff and the cron bearer are not counted). Past
+ *    that it writes nothing and leaves the book for the next reader, so the
+ *    vision pick is not lost to a weaker one;
  *  - only writes a URL on a renderable host — a book whose *scans* were never
  *    archived to R2 gets left alone rather than having a blocked URL promoted
  *    into the catalogue, where nothing can fall back for it;
@@ -96,6 +106,11 @@ type CoverCandidatePage = Partial<Page> & {
   hidden?: boolean;
 };
 
+// Paid vision passes one address may start in an hour. A reader opening books
+// one after another rarely meets a single book that needs one: 14,075 books
+// had been through the pass by 2026-12-13, about 115 a day across all readers.
+const VISION_PER_ADDRESS_PER_HOUR = 5;
+
 type Result = { ok: boolean; reason: string; thumbnail?: string; cover_page?: number };
 
 function json(body: Result, status = 200) {
@@ -104,16 +119,19 @@ function json(body: Result, status = 200) {
   return res;
 }
 
-export async function POST(_request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export async function POST(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
     const { id } = await params;
     const db = await getDb();
 
     const book = await db.collection('books').findOne(
       { $or: [{ id }, { slug: id }] },
-      { projection: { _id: 0, id: 1, title: 1, author: 1, thumbnail: 1, thumbnail_blob: 1, image_display: 1, image_thumb: 1, thumbnail_source: 1 } },
+      { projection: { _id: 0, id: 1, title: 1, author: 1, thumbnail: 1, thumbnail_blob: 1, image_display: 1, image_thumb: 1, thumbnail_source: 1, visible: 1, cover_vision_attempted_at: 1 } },
     );
     if (!book?.id) return json({ ok: false, reason: 'book-not-found' }, 404);
+
+    // A hidden book answers as a missing one, so the route does not say which ids exist.
+    if (!(await isBookReadable(book, request))) return json({ ok: false, reason: 'book-not-found' }, 404);
 
     // A human's pick always wins.
     if (book.thumbnail_source === 'manual') return json({ ok: false, reason: 'manual-cover' });
@@ -151,6 +169,21 @@ export async function POST(_request: NextRequest, { params }: { params: Promise<
     if (pick.method === 'type-priority'
         && process.env.ENSURE_COVER_VISION !== '0'
         && process.env.GEMINI_API_KEY) {
+      // Only a book that has not had its pass can cost anything, so only that
+      // case draws on the address's allowance. Staff and the cron bearer are
+      // not counted: an editor opening a run of newly published books from one
+      // office address must not silently stop saving covers after five.
+      if (!book.cover_vision_attempted_at && !(await canReadHiddenBook(request))) {
+        const allowance = await checkRateLimitShared(
+          { name: 'ensure-cover-vision', limit: VISION_PER_ADDRESS_PER_HOUR, windowSeconds: 3600 },
+          getClientIp(request),
+        );
+        if (!allowance.allowed) {
+          const res = json({ ok: false, reason: 'vision-rate-limited' }, 429);
+          res.headers.set('Retry-After', String(allowance.retryAfter));
+          return res;
+        }
+      }
       const claim = await db.collection('books').updateOne(
         { id: book.id, cover_vision_attempted_at: { $exists: false } },
         { $set: { cover_vision_attempted_at: new Date() } },

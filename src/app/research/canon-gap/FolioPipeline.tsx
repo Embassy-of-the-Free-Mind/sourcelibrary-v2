@@ -191,12 +191,10 @@ export default function FolioPipeline({
   folio: f,
   tengyur: tg,
   gates,
-  draftLabel,
 }: {
   folio: FolioSnapshot;
   tengyur: TengyurCounts;
   gates: [CritiqueGate, CritiqueGate, CritiqueGate];
-  draftLabel: string;
 }) {
   const root = useRef<HTMLDivElement>(null);
   const [beat, setBeat] = useState(0);
@@ -534,9 +532,6 @@ export default function FolioPipeline({
                     ))}
                   </div>
                   <div className={`${s.fade}`} style={d(1.2)}>
-                    <p className="font-sans text-[11.5px] leading-snug mb-3" style={{ color: 'var(--accent-gold-dark, #8a6a1d)' }}>
-                      {draftLabel}
-                    </p>
                     <div className="font-serif text-[15px] leading-relaxed text-stone-800">
                       <Paragraphs text={f.published_text} />
                     </div>

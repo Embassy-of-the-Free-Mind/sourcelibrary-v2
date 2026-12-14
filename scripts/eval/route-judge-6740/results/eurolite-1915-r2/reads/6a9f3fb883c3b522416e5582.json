@@ -1,0 +1,25 @@
+{
+ "page_id": "6a9f3fb883c3b522416e5582",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16832,
+ "image_bytes": 2117866,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Spanish</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>250</page-num>\n\n->— 250 —<-\n\npasábanles unas puas como afileres gordos por las orejas, porque oyesen é obedeciesen á toda virtud.\n\nSiendo las niñas de cinco años las comenzaban á enseñar á hilar, tejer y á labrar, é no las dejaban andar vagabundas ni ociosas. Tambien tenian sus ratos y tiempos de holgar ante sus madres. Cuando alguna se levantaba de labor fuera de tiempo é andaba vagueando, aun siendo niñas las castigaban y ataban los piés porque asentasen ; é solamente por decir « muchachuelas, atabal suena ; ¿ á do cantan ? ó ¿ á do bailan ? », reñian y encarcelaban á las amas porque no las tenian bien criadas y mostradas á callar : parece que habian de ser sordas y mudas, lo cual conviene mucho á las mujeres mozas, y más á las vírgenes.\n\nHacíanlas velar y trabajar é madrugar, porque con la ociosidad, que es madre de vicios, no se hiciesen torpes, y porque anduviesen limpias se lavaban con mucha honestidad dos ó tres veces al dia, y la que no lo hacia llamabanla sucia, perezosa, é las ya grandecillas siempre andaban acompañadas, é no salian un paso fuera del umbral adentro de casa, sin compañía de viejas, ó de sus madres ; é cuando alguna era acusada de alguna cosa grave ó de algun mal hecho, si de ello estaba inocente, para cobrar su fama hacia juramento en esta manera : « ¿ Por ventura no me ve nuestro señor dios ? » y nombraba el nombre del mayor demonio y á quien ellos atribuian más divinidad, y poniendo el dedo en tierra besábanlo, y con este juramento quedaban de ella satisfechos, porque ninguno osaba jurar tal juramento, sino diciendo verdad, porque creian que si jurasen tal juramento falso los castigaria su dios gravemente, con grave enfermedad ó con otra adversidad.\n\nCuando el señor queria ver á sus hijos é hijas, llevábanlos como en procesion, guiándolos una honrada matrona, y agora fuese en general todos, ó si algunos particularmente querian ver á su padre, siempre le pedian licencia y sabian primero que holgara de ello, é allegando ante el señor, mandábalos asentar, é la guia le saludaba é hablaba en nombre de todos sus hijos, é ellos estaban con tanto silencio y recogimiento, en especial las muchachas, como si fueran personas de mucha edad y seso. La guia presentaba al padre los presentes que sus\n\n<vocab>educación, costumbres, niñas, castigos, juramento, señor, matrona</vocab>\n<<<END>>>",
+   "input_tokens": 5289,
+   "output_tokens": 664,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00231825,
+   "secs": 7.986,
+   "unwrap_problem": null
+  }
+ ]
+}

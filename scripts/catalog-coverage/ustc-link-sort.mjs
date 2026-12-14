@@ -45,7 +45,7 @@ const argVal = (name) => process.argv.find(a => a.startsWith(`--${name}=`))?.spl
 const STEP = process.argv[2];
 const OUT = argVal('out');
 // The repo's one identity for library servers (#7771). This script never contacts USTC.
-const UA = 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org) ustc-link-check';
+const UA = 'SourceLibrary/1.0 (+https://sourcelibrary.org) ustc-link-check';
 
 // ── Classes ─────────────────────────────────────────────────────────────────
 // importable   open, and code in this repo already turns the object into a IIIF manifest

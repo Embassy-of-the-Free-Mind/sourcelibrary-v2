@@ -6,7 +6,7 @@ import { BOOK_CORPUS_STATS } from '@/lib/public-stats';
 
 export const metadata: Metadata = {
   title: 'For Researchers | Source Library',
-  description: `Source Library provides free access to ${BOOK_CORPUS_STATS.books} historical texts with AI translations and OCR transcriptions. Apply for API access, bulk data, and corpus downloads.`,
+  description: `Source Library provides free access to ${BOOK_CORPUS_STATS.books} historical texts with English translations and OCR transcriptions. Apply for API access, bulk data, and corpus downloads.`,
   alternates: {
     canonical: '/for-researchers',
   },
@@ -18,8 +18,8 @@ export default function ForResearchersPage() {
       header={
         <ContentHeader
           title="For Researchers"
-          subtitle="Source Library is a free, open-access digital library of historical texts with AI-generated translations. We make primary sources readable to scholars who don't read the original languages, and machine-readable to those building on them."
-          image="https://images.sourcelibrary.org/archived/695591547bd6d2cd1d618a62/154.jpg"
+          subtitle="Source Library is a free, open-access digital library of historical texts with English translations. We make primary sources readable to scholars who don't read the original languages, and machine-readable to those building on them."
+          image="https://images.sourcelibrary.org/pages/695591547bd6d2cd1d618a62/0154.jpg"
           imageAlt="Historical manuscript page"
         />
       }
@@ -99,23 +99,26 @@ export default function ForResearchersPage() {
         </h2>
 
         <p className="text-secondary mb-6">
-          Source Library texts are AI translations, not human translations.
-          We recommend the following citation format for academic work:
+          Open Cite on any book or page and copy the form you need: Chicago note, Chicago
+          bibliography, MLA, APA or BibTeX. The note looks like this:
         </p>
 
         <div className="bg-white rounded-xl border border-border-light p-6 mb-4">
           <p className="text-sm text-muted mb-3">General citation format</p>
           <p className="font-mono text-sm text-primary leading-relaxed">
-            [Author], <em>[Title]</em>, trans. Source Library AI ([year]),
-            sourcelibrary.org/book/[slug], p. [N].
+            [Author], <em>[Title]</em>, trans. Source Library (Source Library, [year of the
+            translation]), [page], from the edition [Place]: [Printer], [year of the original].
+            Copy: [holding library]. Accessed [date], [link].
           </p>
         </div>
 
         <div className="bg-white rounded-xl border border-border-light p-6 mb-4">
           <p className="text-sm text-muted mb-3">Example</p>
           <p className="font-mono text-sm text-primary leading-relaxed">
-            Agrippa, Heinrich Cornelius. <em>De Occulta Philosophia</em>, trans. Source Library AI
-            (2026), sourcelibrary.org/book/de-occulta-philosophia-agrippa, p. 42.
+            Valentin Weigel, <em>Know Thyself: Astrology Theologized</em>, trans. Source Library
+            (Source Library, 2026), 18 [scan 30], from the edition Neustadt an der Weinstrasse:
+            Johan Knuber, 1618. Quarto. Copy: Bibliotheca Philosophica Hermetica, Amsterdam. Accessed December 11, 2026,
+            https://sourcelibrary.org/q/BYRPwCZK5DqtCATZ2H0.
           </p>
         </div>
 
@@ -127,13 +130,13 @@ export default function ForResearchersPage() {
 
         {/* Transparency */}
         <h2 className="text-2xl md:text-3xl text-primary mt-16 mb-6">
-          AI Translation: What You Should Know
+          Our Translations: What You Should Know
         </h2>
 
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-6 mb-16">
           <div className="space-y-4 text-stone-800 text-[15px] leading-relaxed">
             <p>
-              <strong>These are AI translations.</strong> They are produced by AI models
+              <strong>How they are made.</strong> They are produced by language models
               reading directly from page scans. They have not been reviewed by human translators
               on a per-book basis. They are designed to make texts <em>accessible</em>, not to replace
               critical editions.

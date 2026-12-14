@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-07",
+  "kind": "improved",
+  "topic": "reading",
+  "highlight": false,
+  "title": "Related books include the author's other works",
+  "text": "The related books on a book page now include the author's other books for authors catalogued surname first, about half the library, and show each work once instead of every copy.",
+  "pr": 1912
+}

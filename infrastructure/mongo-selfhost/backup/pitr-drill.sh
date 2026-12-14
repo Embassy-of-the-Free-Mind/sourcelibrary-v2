@@ -49,7 +49,8 @@ fail() { log "FAILED: $*"; finish false "$*"; page 4 "point-in-time drill FAILED
 rm -f "$W/check.json" "$LOGF"
 
 # room and quiet: the restore test (Wed, Sun 03:30) shares the box; the restored set is ~100 GB plus the slices
-systemctl is-active -q sl-restore-test.service 2>/dev/null && fail "the restore test is running; not starting a second restore beside it"
+# (a Type=oneshot unit reads "activating" while it runs, so `is-active -q` alone never sees it; v3 #346)
+case "$(systemctl show -p ActiveState --value sl-restore-test.service 2>/dev/null)" in active|activating|reloading) false;; *) true;; esac || fail "the restore test is running; not starting a second restore beside it"
 free_gb=$(( $(df --output=avail -k "$(dirname "$DIR")" | tail -1) / 1048576 ))
 [ "$free_gb" -ge "${NEED_GB:-150}" ] || fail "only $free_gb GB free under $(dirname "$DIR") (${NEED_GB:-150} GB needed)"
 

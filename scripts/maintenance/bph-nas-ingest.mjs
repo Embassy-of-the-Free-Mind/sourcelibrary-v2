@@ -31,7 +31,10 @@ import { markDisplay } from '../workers/lib/display-image.mjs';
 
 // --- Config ---
 const BPH_TENANT_ID = 'bce03f71-c18d-4460-b8ad-224c817f9aa0';
-const SUPABASE_URL = 'https://ykhxaecbbxaaqlujuzde.supabase.co';
+// No default address: this script once had Supabase's built in and could only fail after the
+// 2026-11-28 switch; now it must be told which database to use (#943).
+const SUPABASE_URL = process.env.SUPABASE_URL;
+if (!SUPABASE_URL) throw new Error('SUPABASE_URL is not set: run with node --env-file=<env file>');
 const R2_BUCKET = process.env.R2_BUCKET_NAME || 'sourcelibrary';
 const R2_PUBLIC_URL = process.env.R2_PUBLIC_URL || 'https://images.sourcelibrary.org';
 const MOUNTPOINT = '/Volumes/bph-images';

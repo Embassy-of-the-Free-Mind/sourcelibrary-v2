@@ -50,6 +50,10 @@ vi.mock('@/lib/semantic-search', () => ({
   lexicalPageSearchLang: async () => [],
 }));
 vi.mock('@/lib/tenant-context', () => ({ getTenantContextFromRequest: () => ({}) }));
+// Scoring is defined over the whole book, so this test runs as a caller who can
+// see it all. The anonymous free-sample clamp (#1470) is covered separately in
+// inbook-search-anon-sample.test.ts; here it would drop every fixture page.
+vi.mock('@/lib/metered-gate', () => ({ isAnonymousCaller: async () => false }));
 vi.mock('@/lib/book-access', () => ({ isBookReadable: async () => true }));
 vi.mock('@/lib/search-event-log', () => ({ logSearchEvent: () => {} }));
 vi.mock('@/lib/semantic-coverage', () => ({ semanticCoverage: async () => ({ status: 'full' }) }));

@@ -1,0 +1,25 @@
+{
+ "page_id": "69b51e319a81ef7feb3d1773",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16059,
+ "image_bytes": 284688,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>158</page-num>\n<header>HISTOIRE LITTÉRAIRE</header>\n\nment disputée par *del Fiore*, et que Cardan, à qui il l'avait confiée sous la promesse du secret, publia dans son *Ars magna*, en lui en attribuant cependant la gloire; les querelles auxquelles cette infidélité donna lieu entre Cardan et Tartaglia, tout ce qui regarde enfin la naissance de cette théorie importante pour la science, appartient à l'histoire particulière des mathématiques(1). Le génie de Tartaglia s'étendit à une foule d'objets utiles. Dans ses neuf livres de *Questions et inventions diverses* (2), il traite du tir de l'artillerie, des balles, de la poudre, des différentes manières de ranger les troupes en bataille, de défendre et de fortifier les places, et plusieurs autres questions d'art militaire, de mécanique et d'algèbre; il en propose d'autres sur le mouvement des corps et sur la mesure des distances, dans sa *Science nouvelle*, et dans son *Traité des nombres et des mesures*. On y voit partout une profonde connaissance de toutes les branches de mathématiques, et, ce qui est plus rare, un esprit pénétrant et créateur. On a encore de lui un traité d'arithmétique, imprimé en 1556, où il expose tout ce qu'on savait avant lui de cette science et ce qu'il y avait ajouté. Le style de ces ouvrages, qui sont tous écrits en italien, est dépourvu d'élégance, obscur et embarrassé; les méthodes par lesquelles il y\n\n(1) Voyez cette histoire, par Montucla, tom. I, p. 479, etc.\n(2) *Quesiti ed invenzioni diverse*.\n\n<vocab>Tartaglia, Cardan, del Fiore, Ars magna, mathématiques, artillerie, algèbre, arithmétique, Montucla</vocab>\n<<<END>>>",
+   "input_tokens": 5101,
+   "output_tokens": 478,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00199225,
+   "secs": 2.668,
+   "unwrap_problem": null
+  }
+ ]
+}

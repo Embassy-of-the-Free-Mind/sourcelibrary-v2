@@ -1,0 +1,49 @@
+{
+ "method": "Opus verdict defects (blind, against the image) per 1,000 words of the judged text, item pages only (wrong-page controls, repeats and plants excluded). Words = whitespace tokens after removing <tag>\u2026</tag> metadata spans (the raw GPU draft has none). Same 30 pages for every arm (flash-lite: its 29 written pages).",
+ "issue": 1915,
+ "measured": "2026-12-07",
+ "study_cells": {
+  "gpu-draft": {
+   "route": "gpu-draft",
+   "pages": 30,
+   "words": 7129,
+   "defects": {
+    "cosmetic": 56,
+    "misleads": 30,
+    "wrong_text": 5
+   },
+   "misleads_per_1k": 4.208,
+   "wrong_text_per_1k": 0.701,
+   "cosmetic_per_1k": 7.855,
+   "fidelity_mean": 4.07
+  },
+  "gpu>agy-flash-low": {
+   "route": "gpu>agy-flash-low",
+   "pages": 30,
+   "words": 6806,
+   "defects": {
+    "cosmetic": 28,
+    "misleads": 4,
+    "wrong_text": 0
+   },
+   "misleads_per_1k": 0.588,
+   "wrong_text_per_1k": 0.0,
+   "cosmetic_per_1k": 4.114,
+   "fidelity_mean": 4.67
+  },
+  "gpu>flash-lite-api": {
+   "route": "gpu>flash-lite-api",
+   "pages": 29,
+   "words": 6735,
+   "defects": {
+    "cosmetic": 42,
+    "misleads": 7,
+    "wrong_text": 0
+   },
+   "misleads_per_1k": 1.039,
+   "wrong_text_per_1k": 0.0,
+   "cosmetic_per_1k": 6.236,
+   "fidelity_mean": 4.45
+  }
+ }
+}

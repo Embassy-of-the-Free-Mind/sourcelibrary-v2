@@ -60,7 +60,7 @@ export const LEAF = {
   page: 272,
   title: 'Angelo Poliziano, Omnium operum tomus prior',
   date: '1519',
-  image: 'https://images.sourcelibrary.org/archived/6952b0fb77f38f6761bc28b7/272.jpg',
+  image: 'https://images.sourcelibrary.org/pages/6952b0fb77f38f6761bc28b7/0272.jpg',
   width: 1000,
   height: 1565,
   alt: 'A printed folio page of Latin commentary with a woodcut initial A. A reader has written notes in ink in the left margin and a full line at the foot of the page, and underlined words in the text.',

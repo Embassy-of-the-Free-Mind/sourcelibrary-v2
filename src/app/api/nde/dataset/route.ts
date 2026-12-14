@@ -89,7 +89,7 @@ export async function GET() {
       'rare books',
       'digital facsimiles',
       'OCR',
-      'machine translation',
+      'translation',
     ],
     creator: {
       '@type': 'Organization',

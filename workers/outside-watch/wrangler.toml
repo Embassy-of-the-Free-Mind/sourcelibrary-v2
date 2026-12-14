@@ -1,0 +1,26 @@
+# The outside watcher (v3 #2326, plan step 8): pages ntfy when no box (or main) has reported for 30 minutes.
+# Runs outside Hetzner on purpose; see src/index.ts and README.md.
+#
+# No route on any zone: it lives only at its workers.dev address, where machines-heartbeat.mjs POSTs beats.
+# Secrets (never in this repo; `npx wrangler secret put <NAME>`): BEAT_TOKEN, NTFY_URL, NTFY_TOKEN.
+# Undo: `npx wrangler delete --name sourcelibrary-outside-watch` (and drop OUTSIDE_WATCH_* from main's env file).
+name = "sourcelibrary-outside-watch"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+workers_dev = true
+preview_urls = false
+
+[vars]
+SILENT_MIN = "30"
+MUST_BEAT = "main"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[[durable_objects.bindings]]
+name = "WATCH"
+class_name = "Watch"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Watch"]

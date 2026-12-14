@@ -27,6 +27,7 @@ const TEMPERATURE = 0.1;
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from './supabase';
 import { outputTokensFrom } from '@/lib/gemini-logger';
 import { citationTitle } from '@/lib/title-provenance';
+import { modelVersionFields } from '@/lib/model-version';
 
 // ── Types ─────────────────────────────────────────────────────────────
 
@@ -50,6 +51,8 @@ export interface UstcMatch {
   tools_called: string[];
   matched_at: Date;
   model: string;
+  model_version?: string;
+  model_version_source?: string;
   cost_usd: number;
 }
 
@@ -772,6 +775,7 @@ export async function matchToUstc(
   ];
 
   try {
+    let answered: unknown;
     for (let round = 0; round < MAX_ROUNDS; round++) {
       const response = await ai.models.generateContent({
         model: MODEL,
@@ -782,6 +786,7 @@ export async function matchToUstc(
         },
       });
 
+      answered = response;
       const usage = response.usageMetadata || {};
       totalInputTokens += (usage.promptTokenCount || 0);
       totalOutputTokens += (outputTokensFrom(usage));
@@ -870,6 +875,7 @@ export async function matchToUstc(
       tools_called: toolsCalled,
       matched_at: new Date(),
       model: MODEL,
+      ...modelVersionFields(MODEL, answered),
       cost_usd: costUsd,
     };
 

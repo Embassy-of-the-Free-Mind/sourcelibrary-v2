@@ -50,6 +50,11 @@ vi.mock('@/lib/metered-gate', () => ({
   meteredSignInResponse: vi.fn(() => new Response(null, { status: 401 })),
 }));
 
+// The routes now ask the hidden-book gate (src/lib/book-access.ts), which looks at the session
+// only for a hidden book. The fixture's book is not hidden, so this is never called; it is here
+// so the session library is not loaded. That gate is pinned in hidden-book-page-tools.test.ts.
+vi.mock('@/lib/auth', () => ({ ROLE_LEVEL: {}, auth: vi.fn(async () => null) }));
+
 vi.mock('@/lib/gemini-logger', () => ({ logGeminiCall: vi.fn(async () => undefined) }));
 vi.mock('@/lib/cron-auth', () => ({ getTriggerSource: vi.fn(() => 'manual') }));
 vi.mock('@/lib/tenant-context', () => ({ resolveTenantId: vi.fn(async () => 'tenant-uuid-1') }));

@@ -4,7 +4,8 @@ PRIOR ART: scripts/workers/JOB-HOSTS.md covers the job boxes, not the runner uni
 watches the queue, not the runners. Nothing else in the repo set up the runner units (they came from the runner's
 own `svc.sh` template, by hand).
 
-Nine runners serve this repo (v3#1121, 2026-11-26): `gex45-1..6` (X64), `sl-web-4-1..2` and `cloudlayer-1` (ARM64,
+Nine runners serve this repo (v3#1121, 2026-11-26; sl-web-4's two moved to gex45 on 2026-12-11, #1987, when it became the
+app box): `gex45-1..8` (X64) and `cloudlayer-1` (ARM64,
 labels `self-hosted,Linux,sl,ARM64`). Each is a systemd unit `actions.runner.Embassy-of-the-Free-Mind-sourcelibrary-v3.<name>.service`
 running as the unprivileged `gha` account. On gex45 and cloudlayer it sits inside `sourcelibrary.slice`, the memory group
 the box's Claude jobs share; on sl-web-4, which has no jobs, in the runners' own `cirunners.slice` (sizing in that file).

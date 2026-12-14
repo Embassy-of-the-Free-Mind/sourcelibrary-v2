@@ -45,6 +45,8 @@ CTL_URL=${NTFY_CTL_URL:-$(env_get NTFY_CTL_URL)}
 ntfy_to() { local u=$1; shift; bash "$NTFY_LIB" "--url=$u" "$@"; }   # ntfy_to <topic url> [--path=..] <curl args>
 utc() { date -u -d "@$1" +'%H:%M UTC %d %b'; }
 PAIR="${BOXES[*]}"; PAIR=${PAIR// / + }
+# Wake or quiet (#1431): the both-silent line and its return go as class database-down (NTFY_WAKE on the call);
+# "cannot read the heartbeats" and its return go to the quiet topic, which the morning digest reads.
 notify() { # notify <priority> <title> <body> : the shared alarm topic (main's NTFY_URL)
   bash "$NTFY_LIB" -s -m 20 -o /dev/null -f -H "Title: $2" -H "Priority: $1" -H "Tags: rotating_light" \
     -d "$3 — owner: self-hosted Postgres (v3 #632, #1186), runbook infrastructure/postgres-selfhost/README.md, Alarms"; }
@@ -77,7 +79,7 @@ page_end() { # page_end <clear title> <clear body> : the clear, the outage into 
   ack=$(cat "$d.ack" 2>/dev/null || echo "not acknowledged")
   page_post 3 "$1" "$2 at $(utc "$now"), after $(( (now - since) / 60 )) min ($n page(s), $ack)" || sent="NOT DELIVERED"
   echo "$(date -u -d "@$since" +%FT%TZ) $(date -u -d "@$now" +%FT%TZ) $K pages=$n $ack; clear $sent" >> "$ST/page-history.log"
-  case "$(cat "$d.title" 2>/dev/null)" in *TEST*) ;; *) notify 3 "$PAIR: database boxes heard from again" "$2; was silent for $(( (now - since) / 60 )) min" || true ;; esac
+  case "$(cat "$d.title" 2>/dev/null)" in *TEST*) ;; *) NTFY_WAKE=database-down NTFY_CLEARED=1 notify 3 "$PAIR: database boxes heard from again" "$2; was silent for $(( (now - since) / 60 )) min" || true ;; esac
   rm -f "$d.since" "$d.last" "$d.count" "$d.ack" "$d.title"; echo "PAGE $K cleared (clear $sent)"; }
 page_cond() { # page_cond <on 0/1> <title> <body: @SINCE@ and @MIN@ filled in> <clear body>
   local on=$1 d="$ST/page-$K"
@@ -87,7 +89,7 @@ page_cond() { # page_cond <on 0/1> <title> <body: @SINCE@ and @MIN@ filled in> <
     [ -f "$d.since" ] && [ "$(cat "$d.title" 2>/dev/null)" != "$2" ] && page_end "$(cat "$d.title"): cleared" "ended (a new page follows)"
     if [ ! -f "$d.since" ]; then
       echo "$now" > "$d.since"; echo 0 > "$d.count"; echo "$2" > "$d.title"
-      case "$2" in *TEST*) ;; *) notify 5 "$PAIR: BOTH DATABASE BOXES SILENT" "neither box has left a heartbeat for $(( STALE_S / 60 )) min (watched from $HOST); paged on the database page channel until acknowledged" || true ;; esac
+      case "$2" in *TEST*) ;; *) NTFY_WAKE=database-down notify 5 "$PAIR: BOTH DATABASE BOXES SILENT" "neither box has left a heartbeat for $(( STALE_S / 60 )) min (watched from $HOST); paged on the database page channel until acknowledged" || true ;; esac
     fi
     local since n last at; since=$(cat "$d.since"); n=$(cat "$d.count" 2>/dev/null || echo 0); last=$(cat "$d.last" 2>/dev/null || echo 0)
     if [ ! -f "$d.ack" ] && at=$(ack_seen "$since"); then page_acked "the page's Acknowledge button" "$at"; fi

@@ -33,6 +33,18 @@ export const METADATA_CATEGORIES = Object.freeze([
   'sufism', 'vedanta', 'buddhism', 'daoism', 'biblical-studies',
 ]);
 
+// ── Out of scope (#1925): a modern book with no historical-source interest, FLAGGED for a person to review. Never a
+// hide: buildCatalogueUpdates stores it as ai_metadata.out_of_scope and nothing reads it to change what readers see.
+// Asked only when a caller passes { outOfScope: true }, so the orchestrator's Phase 1.6 prompt is unchanged.
+export const OUT_OF_SCOPE_FIELDS = `,
+  "out_of_scope": <true or false>,
+  "out_of_scope_reason": "<one short sentence when true, else null>"`;
+export const OUT_OF_SCOPE_RULE = `- out_of_scope: true for a book of the modern self-improvement and popular-occult market rather than a historical source: New Thought (of any date, the movement began about 1880), mind-cure, self-help, success or prosperity literature, popular psychology, a modern popular spiritual or occult manual, or a 20th-century popular reprint with no scholarly apparatus. false for anything printed before 1800, for a modern critical edition, translation or study of a historical text, and for primary works of the 19th-century traditions themselves (Theosophy, Spiritualism, Hermetic and Rosicrucian orders). When unsure, false.`;
+
+// Lane-only rule (#1925 pilot: 7 of 50 Haiku descriptions talked about the scan or the summary, e.g. "The OCR text is
+// fragmentary", "the match should be checked"). A description is public copy about the book.
+export const DESCRIBE_BOOK_RULE = `- The description is shown to readers as the book's description. Describe the BOOK only: never mention the OCR, the scan, the transcription, the pages or summary you were given, or any doubt about them. If you cannot describe the book from what you have, set confidence to low.`;
+
 const norm = (s) => String(s ?? '').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const isEnglish = (lang) => /^(english|en|eng)$/i.test(String(lang ?? '').trim());
 
@@ -72,7 +84,7 @@ export function ocrSamplesFrom(pages) {
   return pages.map((p) => ({ pageNumber: p.page_number, text: (p.ocr?.data || '').substring(0, MAX_TEXT_PER_PAGE) }));
 }
 
-export function buildClassifyPrompt(book, ocrSamples) {
+export function buildClassifyPrompt(book, ocrSamples, { outOfScope = false, describeBookOnly = false } = {}) {
   const ocrSection = `\n\nHere is the OCR text from ${ocrSamples.length} pages of this book:\n\n` +
     ocrSamples.map((s) => `--- Page ${s.pageNumber} ---\n${s.text}`).join('\n\n');
   return `You are a rare books librarian and translation scholar examining transcribed text from a historical book.
@@ -109,7 +121,7 @@ Based on this text and metadata, classify the book. Respond with JSON only — n
     "layers": [{ "type": "<composition|translation|compilation|commentary|redaction|edition|abridgement>", "date": "<year string>", "date_display": "<human readable>", "date_precision": "<exact|decade|century|millennium>", "author": "<person>", "work_title": "<if different>", "language": "<language>", "notes": "<brief>" }],
     "confidence": "<high|medium|low>",
     "reasoning": "<1-2 sentences>"
-  }
+  }${outOfScope ? OUT_OF_SCOPE_FIELDS : ''}
 }
 
 Rules:
@@ -118,7 +130,7 @@ Rules:
 - Most pre-1800 non-English texts were NEVER translated to English
 - If the book IS in English, set first_translation status to "not_applicable"
 - For display_title: conventional English names when they exist, literal translation otherwise. A transliterated title (Arabic, Persian, Ottoman, Sanskrit, pinyin) is not English: translate it. Keep the author or subject when the title alone would be generic ('Orations' → 'Orations of Cicero'). A work known to English readers by its original title (Erotika Biblion, Pymander, Zohar, Sefer Yetzirah) keeps that title; do not translate it word for word. Keep it short enough to read as a title (shorten a long baroque title page to its main clause). No shelfmarks, library names, or edition info.
-- For source_work_dates: empty layers [] if book IS the original work. Include composition/translation layers for older works.`;
+- For source_work_dates: empty layers [] if book IS the original work. Include composition/translation layers for older works.${describeBookOnly ? `\n${DESCRIBE_BOOK_RULE}` : ''}${outOfScope ? `\n${OUT_OF_SCOPE_RULE}` : ''}`;
 }
 
 /** Parse a model reply: the JSON object, or the first {...} in it. Throws when there is none. */
@@ -179,7 +191,10 @@ export function buildCatalogueUpdates(book, parsed, { model, pagesChecked, now =
     if (parsed.categories?.length > 0) {
       const canon = (s) => String(s).toLowerCase().trim().replace(/\s+/g, '-');
       const existing = (book.categories || []).map(canon);
-      const merged = [...new Set([...existing, ...parsed.categories.map(canon)])].filter(Boolean);
+      // The model's tags are kept only when they are on the list the prompt gave (#1925 pilot: Haiku added
+      // 'almanac', 'archaeology', 'biology' to 3 of 50). Existing tags are never dropped here.
+      const offered = new Set(METADATA_CATEGORIES);
+      const merged = [...new Set([...existing, ...parsed.categories.map(canon).filter((c) => offered.has(c))])].filter(Boolean);
       if (merged.length !== existing.length || merged.some((c, i) => c !== (book.categories || [])[i])) {
         updates.categories = merged;
         changes.push({ field: 'categories', previous: book.categories || [], new_value: merged });
@@ -233,8 +248,21 @@ export function buildCatalogueUpdates(book, parsed, { model, pagesChecked, now =
   }
 
   // Always saved (even at low confidence), so the book is asked once.
-  updates.ai_metadata = { ...parsed, model, pages_checked: pagesChecked, enriched_at: now, enrichment_method: method, changes };
+  const { out_of_scope: oos, out_of_scope_reason: oosReason, ...rest } = parsed;
+  updates.ai_metadata = { ...rest, model, pages_checked: pagesChecked, enriched_at: now, enrichment_method: method, changes };
+  const flag = outOfScopeFlag(oos, oosReason);
+  if (flag) updates.ai_metadata.out_of_scope = flag;
   return { updates, changes, confidence };
+}
+
+/**
+ * The model's out-of-scope answer as stored: { flag, reason } when it answered, else null. A flag for review only
+ * (#1925): never used to hide or demote a book. Find them with { 'ai_metadata.out_of_scope.flag': true }.
+ */
+export function outOfScopeFlag(value, reason) {
+  if (value === undefined || value === null) return null;
+  const flag = value === true || /^(true|yes)$/i.test(String(value).trim());
+  return { flag, reason: flag && typeof reason === 'string' && reason.trim() ? reason.trim().slice(0, 300) : null };
 }
 
 /** The book fields buildCatalogueUpdates reads; a selection projects at least these. */
@@ -270,7 +298,7 @@ export const HAS_SUMMARY_FILTER = Object.freeze({
   $or: [{ 'reading_summary.overview': { $type: 'string', $ne: '' } }, { summary: { $type: 'string', $ne: '' } }, { 'summary.data': { $type: 'string', $ne: '' } }],
 });
 
-export function buildBatchPrompt(books) {
+export function buildBatchPrompt(books, { outOfScope = false, describeBookOnly = false } = {}) {
   const items = books.map((b) => ({
     id: b.id, title: b.title || '', author: b.author || null, language: b.language || null, year: b.year || b.published || null,
     summary: bookSummaryText(b).slice(0, MAX_SUMMARY_CHARS),
@@ -287,9 +315,9 @@ Answer with ONE JSON object: {"books": [ ... ]}, one entry per book, in the same
   "description": "<1-2 sentence scholarly description of the book, from the summary. No em-dashes (—). No filler: no 'delves into', 'rich tapestry', 'profound', 'pivotal', 'meticulous', 'intricate', 'vibrant', 'interplay', 'showcases', 'landscape of', 'a testament to', 'not only X but also Y'.>",
   "categories": ["<1-4 subject tags from EXACTLY this list: ${METADATA_CATEGORIES.join(', ')}>"],
   "subject_keywords": ["<3-5 subject keywords>"],
-  "confidence": "<high, medium, or low>"
+  "confidence": "<high, medium, or low>"${outOfScope ? OUT_OF_SCOPE_FIELDS : ''}
 }
-Use low confidence when the summary is empty or does not describe the book.`;
+Use low confidence when the summary is empty or does not describe the book.${describeBookOnly ? `\n${DESCRIBE_BOOK_RULE}` : ''}${outOfScope ? `\n${OUT_OF_SCOPE_RULE}` : ''}`;
 }
 
 /** Parse a batch reply into Map(id → parsed), keeping only ids that were sent. Throws when there is no JSON. */

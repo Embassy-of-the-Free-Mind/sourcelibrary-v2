@@ -33,7 +33,7 @@ const H2 = 'font-serif text-2xl md:text-3xl text-primary mb-6';
 const Q = 'border-l-2 border-accent-gold/60 pl-5 my-6 font-body text-primary leading-relaxed';
 const CITE = 'block mt-2 text-sm text-muted not-italic';
 
-const IMG = (bookId: string, page: number) => `https://images.sourcelibrary.org/archived/${bookId}/${page}.jpg`;
+const IMG = (bookId: string, page: number) => `https://images.sourcelibrary.org/pages/${bookId}/${String(page).padStart(4, '0')}.jpg`;
 
 const TREATISES = 'drebbel-tractatus-duo-1628-latin-laurembergius';
 const TREATISES_ID = '9cafe1ee-dd5a-4dcf-ac9a-803ca75f5bb4';
@@ -494,8 +494,8 @@ export default function DrebbelPage() {
         </section>
 
         <p className="text-sm text-muted font-body">
-          Translations quoted from Source Library editions are machine translations made with AI, and each page
-          says so. Passages from books printed in English (Tymme, Wilkins, Boyle) are given as printed, with the
+          Translations quoted from Source Library editions are the library&rsquo;s own English, made from the
+          original pages. Passages from books printed in English (Tymme, Wilkins, Boyle) are given as printed, with the
           long s made round. Beeckman&rsquo;s journal and Boyle&rsquo;s <em>New Experiments</em> of 1660 are quoted
           from outside the library.
         </p>

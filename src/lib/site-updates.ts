@@ -54,6 +54,14 @@ export interface SiteUpdate {
   /** Where the change can be seen: a path on this site. Required for a highlight. */
   href?: string;
   linkLabel?: string;
+  /**
+   * A picture of the thing itself, 1200 by 630: a still of the map, the article's opening, the hall. Shown on the
+   * highlights and used as the share card when the entry's own page (/updates/<id>) is posted on social media.
+   * A file in public/updates/, written as its path on the site: `/updates/<file>.jpg`.
+   */
+  image?: string;
+  /** What the picture shows, for screen readers and the share card. Required with an image. */
+  imageAlt?: string;
   /** The pull request that shipped it. Not shown; lets a check find changes that have no entry. */
   pr?: number;
 }
@@ -61,13 +69,15 @@ export interface SiteUpdate {
 const TITLE_MAX = 70;
 const TEXT_MIN = 40;
 const TEXT_MAX = 320;
+/** Pictures live in public/updates/; the test checks each named file is there. */
+export const IMAGE_PATH = /^\/updates\/[a-z0-9]+(-[a-z0-9]+)*\.(jpg|png|webp)$/;
 
 /** Every way an entry breaks the contract, in words a pull-request author can act on. Empty when it is sound. */
 export function checkEntry(id: string, raw: unknown): string[] {
   const out: string[] = [];
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return ['is not a JSON object'];
   const e = raw as Record<string, unknown>;
-  const known = new Set(['date', 'kind', 'topic', 'highlight', 'title', 'text', 'href', 'linkLabel', 'pr']);
+  const known = new Set(['date', 'kind', 'topic', 'highlight', 'title', 'text', 'href', 'linkLabel', 'image', 'imageAlt', 'pr']);
   for (const k of Object.keys(e)) if (!known.has(k)) out.push(`has an unknown field "${k}"`);
 
   if (typeof e.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(e.date) || Number.isNaN(Date.parse(`${e.date}T00:00:00Z`))) {
@@ -88,7 +98,7 @@ export function checkEntry(id: string, raw: unknown): string[] {
   else if (e.text.length > TEXT_MAX) out.push(`text is over ${TEXT_MAX} characters`);
 
   // This is public copy. Issue numbers, file paths and code names are for the pull request, not the reader.
-  for (const field of ['title', 'text', 'linkLabel'] as const) {
+  for (const field of ['title', 'text', 'linkLabel', 'imageAlt'] as const) {
     const v = e[field];
     if (typeof v !== 'string') continue;
     if (/#\d+/.test(v)) out.push(`${field} carries an issue reference`);
@@ -101,6 +111,12 @@ export function checkEntry(id: string, raw: unknown): string[] {
     if (typeof e.linkLabel !== 'string' || !e.linkLabel.trim()) out.push('an entry with a href needs a linkLabel');
   } else if (e.linkLabel !== undefined) {
     out.push('linkLabel without a href');
+  }
+  if (e.image !== undefined) {
+    if (typeof e.image !== 'string' || !IMAGE_PATH.test(e.image)) out.push('image must be a file in public/updates/, written /updates/<name>.jpg (or .png, .webp)');
+    if (typeof e.imageAlt !== 'string' || e.imageAlt.trim().length < 10) out.push('an entry with an image needs an imageAlt saying what it shows');
+  } else if (e.imageAlt !== undefined) {
+    out.push('imageAlt without an image');
   }
   if (e.highlight === true && e.href === undefined) out.push('a highlight needs a href: somewhere to open');
   if (e.pr !== undefined && !(Number.isInteger(e.pr) && (e.pr as number) > 0)) out.push('pr must be a pull request number');
@@ -123,6 +139,16 @@ export function loadSiteUpdates(): SiteUpdate[] {
     entries.push({ id, ...(raw as Omit<SiteUpdate, 'id'>) });
   }
   return sortUpdates(entries);
+}
+
+/** The address of an entry's own page: the link to post, whose share card is the entry's picture. */
+export function updatePath(e: Pick<SiteUpdate, 'id'>): string {
+  return `/updates/${e.id}`;
+}
+
+/** One entry by its id, for the entry's own page. */
+export function findSiteUpdate(id: string): SiteUpdate | undefined {
+  return loadSiteUpdates().find((e) => e.id === id);
 }
 
 export function sortUpdates(entries: SiteUpdate[]): SiteUpdate[] {
@@ -165,12 +191,111 @@ export function groupUpdatesByWeek(entries: SiteUpdate[]): UpdateDay[] {
   return weeks;
 }
 
+/**
+ * How many weeks of highlights the first view shows in full, with their pictures. The log reaches back to December
+ * 2025 (#2073), about fifty weeks; older weeks are listed by month as titles, each linking to the entry's own page.
+ */
+export const RECENT_WEEKS = 8;
+
+/**
+ * The day the log began listing every change, fixes included. Weeks before it were written later (#2073) and hold
+ * only their highlights, so All updates says both dates rather than claiming a full record back to the first entry.
+ */
+export const FULL_LOG_SINCE = '2026-11-13';
+
+/** Consecutive entries of one calendar month; `date` is the month, YYYY-MM. For the older part of Highlights. */
+export function groupUpdatesByMonth(entries: SiteUpdate[]): UpdateDay[] {
+  const months: UpdateDay[] = [];
+  for (const e of entries) {
+    const month = e.date.slice(0, 7);
+    const last = months[months.length - 1];
+    if (last && last.date === month) last.entries.push(e);
+    else months.push({ date: month, entries: [e] });
+  }
+  return months;
+}
+
+/** "October 2026", for a month heading. `month` is YYYY-MM. */
+export function formatUpdateMonth(month: string): string {
+  return new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })
+    .format(new Date(`${month}-01T00:00:00Z`));
+}
+
+/** "13 November 2026", for the day the log begins. */
+export function formatUpdateLong(date: string): string {
+  return `${formatUpdateShort(date)} ${date.slice(0, 4)}`;
+}
+
 /** "19 November", for a date shown beside an entry inside a week. */
 export function formatUpdateShort(date: string): string {
   const parts = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' })
     .formatToParts(new Date(`${date}T00:00:00Z`));
   const part = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
   return `${part('day')} ${part('month')}`;
+}
+
+/**
+ * How much work went into one week (scripts/maintenance/update-log-stats.mjs writes src/content/update-stats.json,
+ * where each figure's method is described). Only `commits` is known for every week; sessions, prompts and hours
+ * only from May 2026, when transcripts began to be kept.
+ */
+export interface WeekStats {
+  commits: number; sessions?: number; prompts?: number; hours?: number;
+  books_added?: number; books_total?: number; collections_added?: number; collections_total?: number;
+  /** Books readable in English at the end of the week, and the change since the week before (from 28 Oct 2026). */
+  readable_total?: number; readable_added?: number;
+}
+
+/** Week (its Monday) → numbers. Empty when the file is missing, so the log still builds without it. */
+export function loadUpdateStats(): Record<string, WeekStats> {
+  try {
+    // Literal path under process.cwd(), for the file tracer (see loadSiteUpdates).
+    const doc = JSON.parse(readFileSync(join(process.cwd(), 'src', 'content', 'update-stats.json'), 'utf8'));
+    return (doc?.weeks ?? {}) as Record<string, WeekStats>;
+  } catch {
+    return {};
+  }
+}
+
+/** Every week's Monday from `from` to `to` inclusive, newest first. */
+export function weeksBetween(from: string, to: string): string[] {
+  const out: string[] = [];
+  const d = new Date(`${weekStart(to)}T00:00:00Z`);
+  const stop = weekStart(from);
+  while (d.toISOString().slice(0, 10) >= stop) {
+    out.push(d.toISOString().slice(0, 10));
+    d.setUTCDate(d.getUTCDate() - 7);
+  }
+  return out;
+}
+
+const count = (v: number, one: string) => `${v.toLocaleString('en-US')} ${one}${v === 1 ? '' : 's'}`;
+
+/** What the library gained that week: books newly readable in English, books added, new collections and articles, each with its running total where one is kept. */
+export function formatWeekGrowth(s: WeekStats | undefined, articles = 0): string {
+  const parts: string[] = [];
+  if (s?.readable_total) {
+    const total = s.readable_total.toLocaleString('en-US');
+    const d = s.readable_added;
+    if (d === undefined) parts.push(`${total} books readable in English`);
+    else if (d > 0) parts.push(`${count(d, 'more book')} readable in English (${total} in all)`);
+    else if (d < 0) parts.push(`${total} books readable in English (${(-d).toLocaleString('en-US')} fewer)`);
+    else parts.push(`${total} books readable in English (no change)`);
+  }
+  if (s?.books_added) parts.push(`${count(s.books_added, 'book')} added (${(s.books_total ?? 0).toLocaleString('en-US')} in all)`);
+  if (s?.collections_added) parts.push(count(s.collections_added, 'new collection'));
+  if (articles) parts.push(count(articles, 'new article'));
+  return parts.join(' · ');
+}
+
+/** "384 commits · 82 sessions · 613 prompts · 36 hours"; figures that were not measured are left out. */
+export function formatWeekStats(s: WeekStats | undefined): string {
+  if (!s?.commits) return '';
+  const parts = [count(s.commits, 'commit')];
+  if (s.sessions) parts.push(count(s.sessions, 'session'));
+  if (s.prompts) parts.push(count(s.prompts, 'prompt'));
+  if (s.hours) parts.push(count(s.hours, 'hour'));
+  return parts.join(' · ');
 }
 
 /** "Thursday 19 November 2026". The date is a calendar day, so it is formatted in UTC and never shifts. */

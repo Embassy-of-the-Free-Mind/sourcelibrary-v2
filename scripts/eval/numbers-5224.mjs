@@ -103,7 +103,7 @@ const PAIR_BOOKS = {
   '6aa4c89788a2920a45a883eb': { short: 'Book of Clevelanders 1914', ia: 'bookofclevelande01burr', year: 1914 },
 };
 const LITE_RUN_A = 'realtime-ocr 2026-09-26 (#5186; Hetzner run PuoR8LUpHxvcLR3OilFMY + two laptop starts)';
-const UA = 'SourceLibrary-Numbers-Eval/1.0 (https://sourcelibrary.org; team@sourcelibrary.org) node-fetch';
+const UA = 'SourceLibrary-Numbers-Eval/1.0 (+https://sourcelibrary.org) node-fetch';
 
 // ---------- IA djvu XML: leaves WITH word boxes (5124's leafTexts drops the coords) ----------
 const decode = (s) => s.replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n));

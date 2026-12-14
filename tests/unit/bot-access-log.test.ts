@@ -17,7 +17,7 @@ vi.mock('@/lib/mongodb', () => ({
   }),
 }));
 
-import { recordBotAccess, classifyBot, extractPathPrefix } from '@/lib/bot-access-log';
+import { recordBotAccess, recordCrawlerVerdict, classifyBot, extractPathPrefix } from '@/lib/bot-access-log';
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -70,5 +70,17 @@ describe('the proxy', () => {
     expect(boxBranch).toMatch(/fetch\(`\$\{request\.nextUrl\.origin\}\/api\/analytics\/bots`/);
     expect(boxBranch).toMatch(/return;/);
     expect(body.match(/fetch\(/g)).toHaveLength(1);
+  });
+});
+
+describe('recordCrawlerVerdict', () => {
+  it.each(['verified', 'forged', 'unknown'] as const)('counts a %s verdict without touching hits', async (verdict) => {
+    calls.length = 0;
+    await recordCrawlerVerdict({ claim: 'googlebot', verdict, path: '/book/abc-def' });
+    expect(calls).toHaveLength(1);
+    expect(calls[0].col).toBe('analytics_bot_access');
+    expect(calls[0].filter).toEqual({ bot: 'google', path_prefix: '/book/*', date: today() });
+    const inc = (calls[0].update as { $inc: Record<string, number> }).$inc;
+    expect(inc).toEqual({ [`verdicts.googlebot.${verdict}`]: 1 });
   });
 });

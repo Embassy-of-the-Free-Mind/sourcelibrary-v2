@@ -1,0 +1,12 @@
+{
+  "date": "2025-12-27",
+  "kind": "new",
+  "topic": "explore",
+  "highlight": true,
+  "title": "An image gallery of the books",
+  "text": "A new gallery shows the illustrations found on book pages, each linking to the page it comes from.",
+  "href": "/gallery",
+  "linkLabel": "Open the gallery",
+  "image": "/updates/2025-12-27-image-gallery.jpg",
+  "imageAlt": "A crowned king swimming in the sea, an engraving from Michael Maier's Atalanta Fugiens"
+}

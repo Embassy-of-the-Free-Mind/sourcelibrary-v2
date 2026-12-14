@@ -57,7 +57,7 @@ outside a #346 step.
 | `/etc/default/pbm-agent` | `PBM_MONGODB_URI` for the agent and the `pbm` CLI (600) |
 | `/etc/mongot/config.yml`, `/etc/mongot/secrets/passwordFile` | from `conf/mongot-config.yml` |
 | `/usr/local/sbin/sl-mongosh` | mongosh as admin; reads the password inside mongosh |
-| `/opt/sl-follower/` | `follower/*.mjs` + `npm install` (mongodb driver 6.21.0) |
+| `/opt/sl-follower/` | `follower/*.mjs` + `npm install` (mongodb driver 6.22.0; the pin is `follower/package.json`, and a box keeps the version it installed until `npm install` is run there again) |
 | `/opt/sl-mongo/{backup,alarms,ops}/` | `backup/*`, `alarms/*`, `ops/health.sh` |
 | `/opt/sl-mongo/ntfy.sh` | copy of the repo's `scripts/lib/ntfy.sh`, the one shell sender for alarms (#444) |
 | `/etc/sl-mongo/ntfy.env` | `NTFY_URL` and `NTFY_TOKEN` (600 root), written by `scripts/maintenance/install-ntfy-env.sh --env-file=/etc/sl-mongo/ntfy.env` with the values on stdin |
@@ -393,7 +393,14 @@ mirrored automatically: the follower pages, and the index is updated here by han
   the dump's own 128 MB parts, so the ETag must come out equal). `monthly/<YYYY-MM>/copy.json` (ONEZONE_IA) records
   it; a month that holds a dump is never overwritten. Kept 13 months by the lifecycle rule `monthly-13-months`. Seeded
   2026-11-24 with `2026-11-24T223112Z` (42.1 GB). The alarm `monthly-copy-missing` fires from the 3rd of a month
-  without its copy. **To restore one**, first bring it back from GLACIER (hours; billed per GB):
+  without its copy. **Locked** (v3 #2246): each dump and its count manifest carry a COMPLIANCE retention ending 390
+  days after that object was copied, 6 days before the lifecycle rule acts. Until then nobody can delete that version
+  or lift the lock early, with any key, the account owner included (the provider's one exception: closing the
+  account). A plain delete only hides it behind a delete marker; remove the marker to get it back. The search
+  definitions and `copy.json` are not locked, nor is anything outside `monthly/`. Object Lock on the bucket is
+  permanent: it cannot be turned off, and versioning can never be suspended there. Never set a default retention on
+  the bucket: every nightly dump and PBM slice would then be undeletable. To read a lock:
+  `aws s3api get-object-retention --bucket $S3_BUCKET --key <key>`. **To restore one**, first bring it back from GLACIER (hours; billed per GB):
   `aws s3api restore-object --bucket $S3_BUCKET --key monthly/<YYYY-MM>/<name>.archive.gz --restore-request Days=3`,
   wait until `head-object` shows `ongoing-request="false"`, then restore it as the restore test does (above).
 - **PBM cannot restore its own backup on 9.0 (2026-11-16).** Three restores of backup

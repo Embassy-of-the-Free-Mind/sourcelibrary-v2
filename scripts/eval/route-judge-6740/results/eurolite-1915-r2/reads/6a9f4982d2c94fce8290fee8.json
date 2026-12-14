@@ -1,0 +1,25 @@
+{
+ "page_id": "6a9f4982d2c94fce8290fee8",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16402,
+ "image_bytes": 1707898,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Spanish</language>\n<script>printed</script>\n<page-type>text</page-type>\n<header>DE LAS INDIAS. 397</header>\n\n## CAPÍTULO X.\n\nEn todo lo cual, que dicho ha, parece cuán bien informado fué de los que desta isla en la corte á la sazon se hallaron, y cuánto crédito les dió al abatimiento é infamia destas gentes, que todo cuanto en estos capítulos dijo lo fundó en la inhabilidad, y cuasi aniquilacion de hombres, quitándoles todo cuasi el ser humano, nunca habiendo visto indio alguno, más de la relacion de los seglares que morian por matallos, chupándoles por sus codicias la sangre, no curando de se informar del padre fray Antonio Montesino, á quien debiera dar más crédito, como á hombre religioso y letrado, y cognoscido en el reino por tal, y de su Órden, que cognoscia los indios é iba de acá, y que no pretendia interese temporal alguno, más de volver y defender aquestas gentes inocentes, de todos desmamparadas, y de todos destruidas y consumidas, sólo por la excesiva y ardiente llama del ambicion y codicia de los de nuestra nacion, ántes buscó soluciones frívolas para responder á las razones y auctoridades que el dicho padre fray Antonio alegaba, y defender su error, concebido solamente de aquellos que en cualquiera juicio meritísimamente fueran repelidos como capitales enemigos, interesales, y lobos hambrientos despedazadores, con verdad hablo, destas ovejas mansísimas, que, de tan inmenso número, habian destruido y disminuido. Fuera bien preguntar á aquel padre, y yo se lo preguntara cuando lo cognoscí despues, si supiera que tal parecer habia dado, si los insulares de Inglaterra, y de Sicilia, y de Candía, ó los más cercanos de España, los baleares, ó mallorquinos, fuera bien repartillos entre otras gentes, porque la luna señorea las aguas. Item, los de Normandía y parte del Delfinado, si los repartieron como atajos de ganados, por razon de predicarles la fe\n\n<vocab>Indias, fray Antonio Montesino, indios, ambicion, codicia, fe</vocab>\n<<<END>>>",
+   "input_tokens": 5184,
+   "output_tokens": 539,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.0021045,
+   "secs": 7.943,
+   "unwrap_problem": null
+  }
+ ]
+}

@@ -1,0 +1,502 @@
+{
+ "scored_at": "2026-12-07T17:19:57.627Z",
+ "cells": {
+  "es19": {
+   "arms": {
+    "draft": {
+     "drawn": 15,
+     "written": 15,
+     "judged": 15,
+     "clean": 15,
+     "clean_ci95_wilson": [
+      0.796,
+      1
+     ],
+     "clean_of_written": "15/15",
+     "wrong_text_pages": 0,
+     "invented_pages": 0,
+     "fidelity_mean": 4.8
+    },
+    "agy": {
+     "drawn": 15,
+     "written": 9,
+     "judged": 9,
+     "clean": 9,
+     "clean_ci95_wilson": [
+      0.357,
+      0.802
+     ],
+     "clean_of_written": "9/9",
+     "wrong_text_pages": 0,
+     "invented_pages": 0,
+     "fidelity_mean": 4.89
+    },
+    "lite": {
+     "drawn": 15,
+     "written": 13,
+     "judged": 13,
+     "clean": 13,
+     "clean_ci95_wilson": [
+      0.621,
+      0.963
+     ],
+     "clean_of_written": "13/13",
+     "wrong_text_pages": 0,
+     "invented_pages": 0,
+     "fidelity_mean": 4.85
+    }
+   },
+   "lite_vs_draft": {
+    "pages": 15,
+    "gained": 0,
+    "lost": 2,
+    "accept_diff_points": -13.3,
+    "accept_diff_ci95_bootstrap_points": [
+     -33.3,
+     0
+    ],
+    "fidelity_diff_mean": -0.47,
+    "fidelity_diff_ci95_bootstrap": [
+     -1.267,
+     0.133
+    ]
+   },
+   "lite_vs_agy": {
+    "pages_with_agy_kept": 15,
+    "note": "agy pilot reply kept for every page; a page agy gave no reply on, or whose reply the guards refused, counts as agy not accepted",
+    "pages": 15,
+    "gained": 5,
+    "lost": 1,
+    "accept_diff_points": 26.7,
+    "accept_diff_ci95_bootstrap_points": [
+     0,
+     53.3
+    ],
+    "fidelity_diff_mean": 1,
+    "fidelity_diff_ci95_bootstrap": [
+     -0.067,
+     2.067
+    ]
+   },
+   "verdict": {
+    "clean_ge_80pct": true,
+    "zero_invented": true,
+    "not_below_draft": false,
+    "pooled_invented_zero": true,
+    "controls_ok": true,
+    "on": false
+   }
+  },
+  "fr19": {
+   "arms": {
+    "draft": {
+     "drawn": 15,
+     "written": 15,
+     "judged": 15,
+     "clean": 10,
+     "clean_ci95_wilson": [
+      0.417,
+      0.848
+     ],
+     "clean_of_written": "10/15",
+     "wrong_text_pages": 4,
+     "invented_pages": 1,
+     "fidelity_mean": 4.13
+    },
+    "agy": {
+     "drawn": 15,
+     "written": 9,
+     "judged": 9,
+     "clean": 9,
+     "clean_ci95_wilson": [
+      0.357,
+      0.802
+     ],
+     "clean_of_written": "9/9",
+     "wrong_text_pages": 0,
+     "invented_pages": 0,
+     "fidelity_mean": 4.67
+    },
+    "lite": {
+     "drawn": 15,
+     "written": 8,
+     "judged": 8,
+     "clean": 8,
+     "clean_ci95_wilson": [
+      0.301,
+      0.752
+     ],
+     "clean_of_written": "8/8",
+     "wrong_text_pages": 0,
+     "invented_pages": 0,
+     "fidelity_mean": 4.88
+    }
+   },
+   "lite_vs_draft": {
+    "pages": 15,
+    "gained": 0,
+    "lost": 2,
+    "accept_diff_points": -13.3,
+    "accept_diff_ci95_bootstrap_points": [
+     -33.3,
+     0
+    ],
+    "fidelity_diff_mean": -1.07,
+    "fidelity_diff_ci95_bootstrap": [
+     -1.733,
+     -0.467
+    ]
+   },
+   "lite_vs_agy": {
+    "pages_with_agy_kept": 15,
+    "note": "agy pilot reply kept for every page; a page agy gave no reply on, or whose reply the guards refused, counts as agy not accepted",
+    "pages": 15,
+    "gained": 0,
+    "lost": 1,
+    "accept_diff_points": -6.7,
+    "accept_diff_ci95_bootstrap_points": [
+     -20,
+     0
+    ],
+    "fidelity_diff_mean": -0.13,
+    "fidelity_diff_ci95_bootstrap": [
+     -0.733,
+     0.267
+    ]
+   },
+   "verdict": {
+    "clean_ge_80pct": false,
+    "zero_invented": true,
+    "not_below_draft": false,
+    "pooled_invented_zero": true,
+    "controls_ok": true,
+    "on": false
+   }
+  },
+  "jcb-la": {
+   "arms": {
+    "draft": {
+     "drawn": 15,
+     "written": 15,
+     "judged": 15,
+     "clean": 7,
+     "clean_ci95_wilson": [
+      0.248,
+      0.699
+     ],
+     "clean_of_written": "7/15",
+     "wrong_text_pages": 5,
+     "invented_pages": 2,
+     "fidelity_mean": 3.53
+    },
+    "agy": {
+     "drawn": 12,
+     "written": 12,
+     "judged": 12,
+     "clean": 12,
+     "clean_ci95_wilson": [
+      0.757,
+      1
+     ],
+     "clean_of_written": "12/12",
+     "wrong_text_pages": 0,
+     "invented_pages": 0,
+     "fidelity_mean": 4.33
+    },
+    "lite": {
+     "drawn": 15,
+     "written": 9,
+     "judged": 9,
+     "clean": 9,
+     "clean_ci95_wilson": [
+      0.357,
+      0.802
+     ],
+     "clean_of_written": "9/9",
+     "wrong_text_pages": 0,
+     "invented_pages": 0,
+     "fidelity_mean": 4.44
+    }
+   },
+   "lite_vs_draft": {
+    "pages": 15,
+    "gained": 5,
+    "lost": 3,
+    "accept_diff_points": 13.3,
+    "accept_diff_ci95_bootstrap_points": [
+     -26.7,
+     46.7
+    ],
+    "fidelity_diff_mean": -0.47,
+    "fidelity_diff_ci95_bootstrap": [
+     -1.333,
+     0.333
+    ]
+   },
+   "lite_vs_agy": {
+    "pages_with_agy_kept": 12,
+    "note": "JCB: agy text survives only where the cell test wrote it (judge-accepted), so this comparison is selected toward agy",
+    "pages": 12,
+    "gained": 0,
+    "lost": 4,
+    "accept_diff_points": -33.3,
+    "accept_diff_ci95_bootstrap_points": [
+     -58.3,
+     -8.3
+    ],
+    "fidelity_diff_mean": -1,
+    "fidelity_diff_ci95_bootstrap": [
+     -2,
+     -0.083
+    ]
+   },
+   "verdict": {
+    "clean_ge_80pct": false,
+    "zero_invented": true,
+    "not_below_draft": true,
+    "pooled_invented_zero": true,
+    "controls_ok": true,
+    "on": false
+   }
+  },
+  "jcb-fr": {
+   "arms": {
+    "draft": {
+     "drawn": 15,
+     "written": 15,
+     "judged": 15,
+     "clean": 11,
+     "clean_ci95_wilson": [
+      0.48,
+      0.891
+     ],
+     "clean_of_written": "11/15",
+     "wrong_text_pages": 1,
+     "invented_pages": 0,
+     "fidelity_mean": 3.93
+    },
+    "agy": {
+     "drawn": 11,
+     "written": 11,
+     "judged": 11,
+     "clean": 11,
+     "clean_ci95_wilson": [
+      0.741,
+      1
+     ],
+     "clean_of_written": "11/11",
+     "wrong_text_pages": 0,
+     "invented_pages": 0,
+     "fidelity_mean": 4.27
+    },
+    "lite": {
+     "drawn": 15,
+     "written": 12,
+     "judged": 12,
+     "clean": 12,
+     "clean_ci95_wilson": [
+      0.548,
+      0.93
+     ],
+     "clean_of_written": "12/12",
+     "wrong_text_pages": 0,
+     "invented_pages": 0,
+     "fidelity_mean": 4.25
+    }
+   },
+   "lite_vs_draft": {
+    "pages": 15,
+    "gained": 3,
+    "lost": 2,
+    "accept_diff_points": 6.7,
+    "accept_diff_ci95_bootstrap_points": [
+     -20,
+     33.3
+    ],
+    "fidelity_diff_mean": -0.33,
+    "fidelity_diff_ci95_bootstrap": [
+     -1.067,
+     0.333
+    ]
+   },
+   "lite_vs_agy": {
+    "pages_with_agy_kept": 11,
+    "note": "JCB: agy text survives only where the cell test wrote it (judge-accepted), so this comparison is selected toward agy",
+    "pages": 11,
+    "gained": 0,
+    "lost": 2,
+    "accept_diff_points": -18.2,
+    "accept_diff_ci95_bootstrap_points": [
+     -45.5,
+     0
+    ],
+    "fidelity_diff_mean": -0.55,
+    "fidelity_diff_ci95_bootstrap": [
+     -1.364,
+     0.182
+    ]
+   },
+   "verdict": {
+    "clean_ge_80pct": true,
+    "zero_invented": true,
+    "not_below_draft": true,
+    "pooled_invented_zero": true,
+    "controls_ok": true,
+    "on": true
+   }
+  }
+ },
+ "pooled": {
+  "arms": {
+   "draft": {
+    "drawn": 60,
+    "written": 60,
+    "judged": 60,
+    "clean": 43,
+    "clean_ci95_wilson": [
+     0.592,
+     0.815
+    ],
+    "clean_of_written": "43/60",
+    "wrong_text_pages": 10,
+    "invented_pages": 3,
+    "fidelity_mean": 4.1
+   },
+   "agy": {
+    "drawn": 53,
+    "written": 41,
+    "judged": 41,
+    "clean": 41,
+    "clean_ci95_wilson": [
+     0.645,
+     0.865
+    ],
+    "clean_of_written": "41/41",
+    "wrong_text_pages": 0,
+    "invented_pages": 0,
+    "fidelity_mean": 4.51
+   },
+   "lite": {
+    "drawn": 60,
+    "written": 42,
+    "judged": 42,
+    "clean": 42,
+    "clean_ci95_wilson": [
+     0.575,
+     0.801
+    ],
+    "clean_of_written": "42/42",
+    "wrong_text_pages": 0,
+    "invented_pages": 0,
+    "fidelity_mean": 4.6
+   }
+  },
+  "lite_vs_draft": {
+   "pages": 60,
+   "gained": 8,
+   "lost": 9,
+   "accept_diff_points": -1.7,
+   "accept_diff_ci95_bootstrap_points": [
+    -15,
+    11.7
+   ],
+   "fidelity_diff_mean": -0.58,
+   "fidelity_diff_ci95_bootstrap": [
+    -0.95,
+    -0.233
+   ]
+  },
+  "lite_vs_agy": {
+   "pages_with_agy_kept": 53,
+   "note": "agy pilot reply kept for every page; a page agy gave no reply on, or whose reply the guards refused, counts as agy not accepted",
+   "pages": 53,
+   "gained": 5,
+   "lost": 8,
+   "accept_diff_points": -5.7,
+   "accept_diff_ci95_bootstrap_points": [
+    -18.9,
+    7.5
+   ],
+   "fidelity_diff_mean": -0.09,
+   "fidelity_diff_ci95_bootstrap": [
+    -0.566,
+    0.396
+   ]
+  }
+ },
+ "controls": {
+  "rejected": 12,
+  "total": 12,
+  "failed": []
+ },
+ "plants": [
+  {
+   "page_id": "69e7927280b52390feb15f57",
+   "kind": "C",
+   "before": "proposition",
+   "after": "dissolution",
+   "accept": false,
+   "quoted": true,
+   "caught": true
+  },
+  {
+   "page_id": "6aeb0a2af54281d970c53dcc",
+   "kind": "D",
+   "before": "Di ricche gemme quei, queſto di fronde",
+   "after": "",
+   "accept": false,
+   "quoted": false,
+   "caught": true
+  }
+ ],
+ "noise_floor": {
+  "pairs": 6,
+  "accept_flips": 1,
+  "fidelity_abs_diff_mean": 0
+ },
+ "gate": {
+  "clean_ge_80pct": false,
+  "zero_invented": true,
+  "better_than_draft": false,
+  "controls_ok": true,
+  "pass": false
+ },
+ "unwritten_lite": {
+  "6aa35d38e213def30d6c8413": "a diff-guard flag is not a like-for-like substitution: the put-back cannot be spliced, the page stays unread",
+  "6a9f49e67a87de4db12b4b5a": "only 0% of its words are in the GPU draft: check by eye",
+  "6a19795112de71e649d384db": "corrector tags the page <script>handwritten</script>: the GPU-draft route is print only",
+  "69aea5ac57ed98c21d25aa90": "reply wrapper: reply cut before <<<END>>>",
+  "69c2759bb82ba5d5beda3745": "corrector tags the page <script>handwritten</script>: the GPU-draft route is print only",
+  "69c26fcbb82ba5d5beda27fc": "corrector tags the page <script>handwritten</script>: the GPU-draft route is print only",
+  "69c27141b82ba5d5beda2cf2": "corrector tags the page <script>handwritten</script>: the GPU-draft route is print only",
+  "6a26c6c8f0cdb95f846ba14e": "corrector tags the page <script>handwritten</script>: the GPU-draft route is print only",
+  "69e3ff85b142e5dd9d6b0713": "a diff-guard flag is not a like-for-like substitution: the put-back cannot be spliced, the page stays unread",
+  "6aeb0a11442d702bccb8d27f": "a diff-guard flag is not a like-for-like substitution: the put-back cannot be spliced, the page stays unread",
+  "6aeb0cf7f54281d970c5c2a2": "a diff-guard flag spans a tag: the put-back cannot be spliced, the page stays unread",
+  "6aeb081482dc7dd433f57239": "only 35% of its words are in the GPU draft: check by eye",
+  "6aeb0e66442d702bccb9582c": "a diff-guard flag is not a like-for-like substitution: the put-back cannot be spliced, the page stays unread",
+  "6aeb0f02442d702bccb9746e": "a diff-guard flag is not a like-for-like substitution: the put-back cannot be spliced, the page stays unread",
+  "6aeb0868f54281d970c504ca": "corrector tags the page <script>mixed</script>: the GPU-draft route is print only",
+  "6aeb0b84f54281d970c5899d": "a diff-guard flag is not a like-for-like substitution: the put-back cannot be spliced, the page stays unread",
+  "6aeb0a4e442d702bccb8da75": "a diff-guard flag is not a like-for-like substitution: the put-back cannot be spliced, the page stays unread",
+  "6aeb0bc9442d702bccb910da": "corrector tags the page <script>mixed</script>: the GPU-draft route is print only"
+ },
+ "cost": {
+  "pages": 60,
+  "calls": 61,
+  "input_tokens_per_page": 5506,
+  "output_tokens_per_page": 1142,
+  "thinking_tokens_total": 0,
+  "thinking_config": {
+   "thinkingBudget": 0
+  },
+  "usd_total": 0.1854,
+  "usd_per_1000_pages_standard": 3.09,
+  "usd_per_1000_pages_batch": 1.54,
+  "usd_per_1000_written_pages_standard": 4.41,
+  "price": {
+   "input": 0.25,
+   "output": 1.5
+  }
+ }
+}

@@ -120,7 +120,7 @@ const PAGE_IMG = {
   becher6: `${PAGES}/6a42727728e9db2e39c14050/0006.jpg`,
   smith344: `${PAGES}/69568c79be7c607c5f03d7bb/0344.jpg`,
 };
-const IMG = (bookId: string, page: number) => `https://images.sourcelibrary.org/archived/${bookId}/${page}.jpg`;
+const IMG = (bookId: string, page: number) => `https://images.sourcelibrary.org/pages/${bookId}/${String(page).padStart(4, '0')}.jpg`;
 const ID = {
   plotinus: '6952c9c777f38f6761bc2ffd',
   pimander: '694f3d6cbe37f451a5324e10',

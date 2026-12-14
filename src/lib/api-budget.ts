@@ -18,7 +18,7 @@
  */
 import type { ApiIdentity } from '@/lib/api-auth';
 import type { NextRequest } from 'next/server';
-import { freeKeyHolder, getPagesServedLast24h } from '@/lib/api-usage';
+import { freeKeyHolder, getAnonPagesServedToday, getPagesServedLast24h, writeApiUsage, writeReservationRow, SEPARATE_BUDGET_ROUTES } from '@/lib/api-usage';
 import { DATASET_TIERS, type DatasetTier } from '@/lib/dataset/types';
 import { API_LIMITS } from '@/lib/api-limits';
 
@@ -31,6 +31,8 @@ export interface BudgetCheck {
   tier: 'apikey' | 'session' | 'anon';
   /** True for a free key: its pages are counted across all of its holder's keys (#828). */
   perHolder?: boolean;
+  /** Refused only because this caller's other calls hold the pages right now (#855): retry in seconds, not an hour. */
+  busy?: boolean;
 }
 
 // Raised 2026-07-05 as part of the open-access + reserved-training posture
@@ -93,6 +95,43 @@ export function pickLimit(identity: ApiIdentity): { limit: number; tier: BudgetC
   return { limit: ANON_DAILY_PAGES, tier: 'anon' };
 }
 
+/**
+ * A global daily ceiling on anonymous text, summed over ALL addresses (v3 #1470, round 5).
+ * Every allowance above counts one exact address, so a pool of home connections multiplies it
+ * by the pool's size. Same shape as LIBRARIAN_ANON_DAILY_CEILING (src/app/api/embassy/chat/route.ts):
+ * an env number, `0` or unset meaning the default, one day (UTC) at a time. Past it an anonymous
+ * caller keeps the free sample and loses what lies beyond it; accounts, keys, the pipeline and
+ * partner rooms are never asked (callers pass only an anonymous identity).
+ */
+export const ANON_FULLTEXT_DEFAULT_CEILING = 20000;
+
+export function anonFulltextCeiling(): number {
+  return Number(process.env.ANON_FULLTEXT_DAILY_CEILING) || ANON_FULLTEXT_DEFAULT_CEILING;
+}
+
+/**
+ * Has today's shared anonymous allowance run out? False for any identity but an anonymous one.
+ * The count is the same api_usage rows the reservations write (insert-only; no second counter),
+ * read through getAnonPagesServedToday, which keeps the total per instance for under a minute.
+ * FAILS OPEN: if the count cannot be read it returns false (ceiling not reached). A global
+ * ceiling must never turn a slow or unreadable count into a 500 for every anonymous reader —
+ * the per-address budget still bounds each caller during the blip. (Earlier this threw like the
+ * per-address read; that 500'd the whole /text and /quote surface when the count was unavailable.)
+ */
+export async function anonFulltextCeilingReached(identity: ApiIdentity): Promise<boolean> {
+  if (identity.kind !== 'anon') return false;
+  try {
+    return (await getAnonPagesServedToday()) >= anonFulltextCeiling();
+  } catch {
+    return false;
+  }
+}
+
+/** What an anonymous caller is told once the day's shared allowance is spent. No exclamation marks. */
+export const ANON_CEILING_MESSAGE =
+  "Today's shared allowance of full text for readers without an account is used up, so this shows the free sample only. "
+  + 'Signing in (free) at https://sourcelibrary.org/auth/signin continues, and the allowance starts again at 00:00 UTC.';
+
 /** Non-mutating check — returns the budget state for this identity right now. */
 export async function checkPageBudget(input: {
   identity: ApiIdentity;
@@ -106,6 +145,116 @@ export async function checkPageBudget(input: {
   const remaining = Math.max(0, limit - used);
   const perHolder = freeKeyHolder(input.identity) !== null;
   return { allowed: used < limit, used, limit, remaining, tier, ...(perHolder ? { perHolder } : {}) };
+}
+
+/**
+ * Whether /text reserves its pages (#855). It does whenever the budget is
+ * enforced; the MCP route reads this to know that an in-process get_book_text
+ * has already written its own usage row.
+ */
+export function textDoorReserves(): boolean {
+  return process.env.API_AUTH_ENFORCE === '1';
+}
+
+export interface PageReservation {
+  /** Pages this call may serve. 0 means refuse. Equal to `want` on an uncapped identity. */
+  granted: number;
+  /** The budget state as this call saw it, its own reservation left out (for headers and 429 bodies). */
+  check: BudgetCheck;
+  /** Record what the call actually served. Call it once; a second call does nothing. */
+  settle(actual: number): Promise<void>;
+}
+
+/** Retries for a call that came away with nothing because others held pages at the same moment. */
+const RESERVE_RETRIES = 4;
+const RESERVE_BACKOFF_MS = 100;
+
+/**
+ * Take pages from the caller's daily allowance BEFORE reading them (#855).
+ *
+ * checkPageBudget reads the total and the pages are logged after the response,
+ * so N calls sent at the same moment each saw the full remainder and each took
+ * it: a 500-page allowance, asked 20 times at once, served 10,000 pages (red
+ * team #1470, rounds 1 and 4). Here the call writes its usage row first,
+ * holding `want` pages, and only then sums the pool. Each call's sum comes
+ * after its own write, so of any two calls the one that sums later sees the
+ * other's row, and the pages granted can never add up past the limit. Under
+ * contention near the limit a call can be granted less than a fair share; no
+ * person reading sends calls in parallel, so only a script feels that.
+ *
+ * `route` is the row's route, so the reservation lands in the same pool the
+ * caller's served rows do ('image' and 'pages_api' are pools of their own; any
+ * other name is the text pool). The row stays as the call's record: callers
+ * that reserve must NOT also log pagesServed for the same call (markPagesRecorded).
+ */
+export async function reservePageBudget(input: {
+  identity: ApiIdentity;
+  request: NextRequest;
+  route: string;
+  want: number;
+  /** The book the call names, when the path does not (the MCP connector): kept on every row of the reservation. */
+  bookRef?: string | null;
+}): Promise<PageReservation> {
+  const want = Math.max(0, Math.floor(input.want));
+  const { limit, tier } = pickLimit(input.identity);
+  if (want === 0) {
+    // Nothing to hold: no row, and a grant of 0 that is not a refusal.
+    return { granted: 0, check: await checkPageBudget(input), settle: async () => {} };
+  }
+  if (!Number.isFinite(limit)) {
+    return { granted: want, check: { allowed: true, used: 0, limit: -1, remaining: -1, tier }, settle: async () => {} };
+  }
+  const pool = SEPARATE_BUDGET_ROUTES.includes(input.route) ? input.route : undefined;
+  // Insert-only: the web boxes' database role may insert into api_usage, never
+  // update it (tests/web-box-guard-writes.test.ts). A hold is a sum of rows that
+  // share one timestamp: +pages to take, a negative row to give back. They leave
+  // the budget sum together after RESERVATION_TTL_MS, so a call that dies stops counting.
+  const holdTs = new Date();
+  const row = { request: input.request, identity: input.identity, route: input.route, status: 0, ms: 0, wouldBlock: false, blocked: false, reason: 'reservation', bookRef: input.bookRef ?? null };
+  let held = 0;
+  const holdTo = async (pages: number) => {
+    if (pages === held) return;
+    await writeReservationRow({ ...row, pagesServed: pages - held }, holdTs);
+    held = pages;
+  };
+  let used = 0;
+  let granted = 0;
+  for (let attempt = 0; ; attempt++) {
+    // Hold the full ask (again, on a retry): the write must come before the sum.
+    await holdTo(want);
+    const total = await getPagesServedLast24h({ identity: input.identity, request: input.request, route: pool });
+    used = Math.max(0, total - want);
+    granted = Math.max(0, Math.min(want, limit - used));
+    await holdTo(granted);
+    // Calls that arrive together each count the others' holds, so all of them can
+    // come away with nothing. Each gives its hold back and tries again after a
+    // random pause, and they stop arriving together. A call already at its limit
+    // pays the pauses only on its way to a refusal.
+    if (granted > 0 || attempt >= RESERVE_RETRIES) break;
+    await new Promise((r) => setTimeout(r, RESERVE_BACKOFF_MS * (attempt + 1) * (0.5 + Math.random())));
+  }
+  const perHolder = freeKeyHolder(input.identity) !== null;
+  // Nothing granted: is the day spent, or are this caller's other calls holding it?
+  // Own hold is 0 by now, so any pending pages are another call's.
+  const pending = granted === 0
+    ? await getPagesServedLast24h({ identity: input.identity, request: input.request, route: pool, pendingOnly: true })
+    : 0;
+  // Busy: the pages served and settled are under the limit; holds make up the rest.
+  const busy = pending > 0 && used - pending < limit;
+  let settled = false;
+  return {
+    granted,
+    check: { allowed: granted > 0, used, limit, remaining: Math.max(0, limit - used), tier, ...(perHolder ? { perHolder } : {}), ...(busy ? { busy } : {}) },
+    settle: async (actual: number) => {
+      if (settled) return;
+      settled = true;
+      // The record first, then the hold given back: in between the pages count
+      // twice (over, never under).
+      const served = Math.max(0, Math.floor(actual));
+      if (served > 0) await writeApiUsage({ ...row, status: 200, reason: undefined, pagesServed: served });
+      await holdTo(0);
+    },
+  };
 }
 
 /**
@@ -126,6 +275,17 @@ export function bulkBudgetExceededBody(check: BudgetCheck, readOnSite?: string) 
     : check.tier === 'session'
     ? `Generate a free API key at https://sourcelibrary.org/developers (${DATASET_TIERS.explorer.pagesPerDay.toLocaleString('en-US')} pages/day on /text).`
     : 'Sign in (free) at https://sourcelibrary.org/auth/signin for a higher limit, or grab an API key at https://sourcelibrary.org/developers.';
+  if (check.busy) {
+    return {
+      error: `Your other requests are being served right now and hold the rest of today's pages (${check.used}/${check.limit} used in the last 24h). Retry this one in a few seconds, or send requests one at a time.`,
+      used: check.used,
+      limit: check.limit,
+      tier: check.tier,
+      busy: true,
+      next_steps: { ...(readOnSite ? { read_on_site: readOnSite } : {}) },
+      retry_after_seconds: 5,
+    };
+  }
   return {
     error: `Daily page budget reached (${check.used}/${check.limit} pages in the last 24h). ${readOnSite ? `You can still read this on the site, and that does not count: ${readOnSite} . ` : ''}${next}`,
     used: check.used,

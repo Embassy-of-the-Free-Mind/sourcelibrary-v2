@@ -2,6 +2,8 @@ import { type ClassValue, clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import { getPageSource, getPageImageUrl as resolvePageImage } from '@/lib/page-image-url';
 import { isBrowserRenderableImageUrl } from '@/lib/csp-img-hosts';
+import { isFencedMasterUrl } from '@/lib/master-fence';
+import { fenceSafeImageUrl } from '@/lib/fenced-image-url';
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -237,6 +239,11 @@ export function getBookThumbnailUrl(
     const suffix = size === 'thumb' ? '-thumb.jpg' : '.jpg';
     return `https://images.sourcelibrary.org/pages/${bookId}/${padded}${suffix}`;
   }
+
+  // A master (books/, uploads/, non-numeric archived/) has no `pages/` display copy we can
+  // name from here, and the browser is refused it once the master fence is on (#1464).
+  // `/api/image` carries the fence key server-side and returns a marked, sized JPEG.
+  if (isFencedMasterUrl(raw)) return fenceSafeImageUrl(raw, size === 'thumb' ? 400 : 1200);
 
   // Standard /pages/ URLs — rewrite suffix to requested variant. Anchor to the
   // canonical `images.sourcelibrary.org/pages/{id}/` scan path so the PDF-import

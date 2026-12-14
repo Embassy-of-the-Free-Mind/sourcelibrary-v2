@@ -8,14 +8,14 @@ export const metadata: Metadata = withArticleMeta('translation-collapse', {
   description:
     'How we found, measured, and repaired "translation collapse" (pages where the AI returns a fragment instead of a translation) and the two times our measurement was wrong before the model was.',
   openGraph: {
-    images: [{ url: 'https://images.sourcelibrary.org/archived/69b2f434f9f1ad2b3b15154a/9.jpg', alt: 'A page from Henri Estienne\'s 1589 edition of the fragments of Dicaearchus' }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/69b2f434f9f1ad2b3b15154a/0009.jpg', alt: 'A page from Henri Estienne\'s 1589 edition of the fragments of Dicaearchus' }],
     title: 'Quality Control on Four Million Machine-Translated Pages',
     description:
       'Detecting and repairing translation collapse across a 4.25-million-page corpus, and what it takes to check a generative system at scale.',
   },
   twitter: {
     card: 'summary_large_image',
-    images: [{ url: 'https://images.sourcelibrary.org/archived/69b2f434f9f1ad2b3b15154a/9.jpg', alt: 'A page from Henri Estienne\'s 1589 edition of the fragments of Dicaearchus' }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/69b2f434f9f1ad2b3b15154a/0009.jpg', alt: 'A page from Henri Estienne\'s 1589 edition of the fragments of Dicaearchus' }],
   },
   alternates: {
     canonical: '/articles/translation-collapse',
@@ -29,7 +29,7 @@ export default function TranslationCollapsePage() {
         <ContentHeader feature headerVariant="dark"
           title="Quality control on four million machine-translated pages"
           subtitle="Detecting and repairing translation collapse"
-          image="https://images.sourcelibrary.org/archived/69b2f434f9f1ad2b3b15154a/9.jpg"
+          image="https://images.sourcelibrary.org/pages/69b2f434f9f1ad2b3b15154a/0009.jpg"
           imageAlt="A page from Henri Estienne's 1589 edition of the fragments of Dicaearchus"
         >
           <p className="text-stone-400 text-sm mt-4">17 June 2026 &middot; 7 min read</p>

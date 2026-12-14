@@ -44,10 +44,10 @@ describe('joinPagesHtml', () => {
     expect(plain(html)).toBe('<p>|the stone was</p>\n<p>|lapis erat</p>\n<p>|heated</p>');
   });
 
-  it('gives a blank page its marker on the next page, so no page number disappears', () => {
+  it('gives a blank page no visible marker, only an invisible anchor, so a link to it still lands', () => {
     const html = joinPagesHtml([page(1, 'The stone was'), page(2, null), page(3, 'heated.')]);
     expect(html).toContain('id="p2"');
-    expect(plain(html)).toBe('<p>|The stone was || heated.</p>');
+    expect(plain(html)).toBe('<p>|The stone was <span id="p2"></span>| heated.</p>');
   });
 
   it('never runs editorial placeholders together', () => {
@@ -199,7 +199,7 @@ describe('joinPagesHtml — blank leaves', () => {
   it('reads a whole-page "[Blank page]" notice as no text, so the sentence runs across it', () => {
     const html = joinPagesHtml([page(1, 'the stone was'), page(2, '[Blank page — no translatable content]'), page(3, 'heated for days.')]);
     expect(html).not.toContain('Blank page');
-    expect(plain(html)).toBe('<p>|the stone was || heated for days.</p>');
+    expect(plain(html)).toBe('<p>|the stone was <span id="p2"></span>| heated for days.</p>');
   });
   it('drops "[Left Column]"-style layout labels standing alone on a line, and nothing else in brackets', () => {
     const html = joinPagesHtml([page(1, '[Left Column]\nPlato, chief of the Academics 35.11\n[Right column, continued]\nAristotle 12.4\n\n[Column 2]\n\nSee [the column of fire] above.')]);

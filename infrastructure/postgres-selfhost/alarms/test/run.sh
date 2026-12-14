@@ -7,6 +7,7 @@
 # its shape, without pgvector/pg_cron which check.sh does not need). Nothing tested check.sh before this.
 # Section 11 (v3 #1179): the front-down page, with stand-ins for PostgREST and Caddy (test/fake-front.py) and a
 # stand-in systemctl that says on which box postgrest.service is enabled.
+# Section 12 (v3 #632): disk-75-data, with a stand-in df that says where the database is and how full that is.
 #
 #   infrastructure/postgres-selfhost/alarms/test/run.sh                 # from the repo root, as root
 #   CHECK=/path/to/an/older/check.sh infrastructure/.../run.sh          # the negative control: every line must FAIL
@@ -86,6 +87,9 @@ printf 'server-host = "127.0.0.1"\nserver-port = %s\n' "$RPORT" > "$S/postgrest.
 echo "FRONT_PORT=$CPORT" > "$S/front.env"
 printf '#!/bin/bash\n[ "$1 $2 $3" = "is-enabled -q postgrest" ] && [ -e "%s/enabled-$ALARM_HOST" ] && exit 0\nexit 1\n' "$S" > "$S/systemctl"
 chmod 755 "$S/systemctl"
+# df as check.sh calls it: / is always 10% full; the database's disk is what $S/datadisk says ("<mount> <pct> <free>G")
+echo "/ 10% 270G" > "$S/datadisk"
+printf '#!/bin/bash\n[ "$1" = --output=pcent ] && { printf "Use%%%%\\n 10%%%%\\n"; exit; }\necho Header; cat "%s/datadisk"\n' "$S" > "$S/df"; chmod 755 "$S/df"
 # PostgREST's own session in Postgres (its LISTEN pgrst connection), played by a psql that sleeps under its name
 SESS_PID=""
 sess_on()  { "${PGRUN[@]}" env PGAPPNAME="PostgREST 16.6" "$PSQL_BIN" -X -q -h "$S/sock" -p "$PGPORT" -U postgres -d postgres \
@@ -101,7 +105,7 @@ run_at() { local m=$1 box=$2; shift 2; local t=$(( T0 + m * 60 )); echo "$t" > "
   local peer=sl-pg-2; [ "$box" = sl-pg-2 ] && peer=sl-pg-1
   ALARM_STATE="$S/state-$box" ALARM_HOST="$box" PG_PEER="$peer" ALARM_NOW="$t" NTFY_ENV_FILE="$S/ntfy.env" \
     NTFY_LIB="$REPO/scripts/lib/ntfy.sh" PG_AS="${PGRUN[*]}" PSQL="$PSQL_BIN" PG_HOST="$S/sock" PG_PORT="$PGPORT" \
-    PGUSER=postgres PG_RETRY_S=0 SYSTEMCTL="$S/systemctl" FRONT_ENV="$S/front.env" PGRST_CONF="$S/postgrest.conf" FRONT_GRACE_S="${GRACE:-0}" \
+    PGUSER=postgres PG_RETRY_S=0 SYSTEMCTL="$S/systemctl" FRONT_ENV="$S/front.env" PGRST_CONF="$S/postgrest.conf" FRONT_GRACE_S="${GRACE:-0}" DF="$S/df" \
     bash "$CHECK" "$@" > "$S/last.log" 2>&1 || true; cat "$S/last.log" >> "$S/check.log"; }
 # msgs <python filter over m> -> how many messages match
 msgs() { curl -fs "$N/_all" | python3 -I -c 'import json,sys; ms=json.load(sys.stdin); print(sum(1 for m in ms if eval(sys.argv[1])))' "$1"; }
@@ -249,6 +253,18 @@ run_at 230 sl-pg-1 --test-page front-down 6
 run_at 231 sl-pg-1; run_at 237 sl-pg-1
 line "held test page front-down: TEST in the title, cleared when its minutes are over" \
   '[ "$(msgs "m[\"title\"]==\"sl-pg-1: TEST (on purpose) API FRONT DOWN\" and m[\"priority\"]==5")" = 1 ] && [ "$(msgs "m[\"title\"]==\"sl-pg-1: TEST (on purpose) API FRONT DOWN: cleared\"")" = 1 ]'
+
+# 12. the database's own disk (v3 #632): sl-pg-2's data is on a volume, and / alone says nothing about it. Quiet topic: a full disk does not wake anyone (#1431)
+DISK='m["topic"]=="shared-quiet" and m["title"]=="sl-pg-2: disk-75-data"'
+run_at 240 sl-pg-2
+line "database on /: no data-disk alarm" '[ "$(msgs "$DISK")" = 0 ] && ! grep -q "data disk is not judged" "$S/last.log"'
+echo "/var/lib/postgresql/17 75% 99G" > "$S/datadisk"; run_at 245 sl-pg-2
+line "volume at 75%: not above the line, no alarm" '[ "$(msgs "$DISK")" = 0 ]'
+echo "/var/lib/postgresql/17 76% 94G" > "$S/datadisk"; run_at 250 sl-pg-2; run_at 255 sl-pg-2
+line "volume at 76% while / is at 10%: one priority-4 line that names the mount and the space left, not repeated in 5 min" \
+  '[ "$(msgs "$DISK and m[\"priority\"]==4 and \"/var/lib/postgresql/17 at 76%, 94 GB free\" in m[\"message\"]")" = 1 ] && [ "$(msgs "$DISK")" = 1 ] && [ "$(msgs "m[\"title\"]==\"sl-pg-2: disk-75\"")" = 0 ]'
+echo "/var/lib/postgresql/17 60% 160G" > "$S/datadisk"; run_at 260 sl-pg-2
+line "volume back under the line: a cleared line" '[ "$(msgs "m[\"title\"]==\"sl-pg-2: disk-75-data cleared\"")" = 1 ]'
 
 echo "$(( LINES - FAILS ))/$LINES passed ($CHECK)"
 [ "$FAILS" = 0 ] || { echo "--- check.sh output (last 40 lines)"; tail -40 "$S/check.log"; exit 1; }

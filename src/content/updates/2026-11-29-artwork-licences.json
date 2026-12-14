@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-29",
+  "kind": "fixed",
+  "topic": "explore",
+  "highlight": false,
+  "title": "Artwork pages show the licence the source gave",
+  "text": "Artwork pages said \"Public domain\" whenever no licence was found where they looked, including about 6,700 photographs under Creative Commons licences that ask for credit. They now show the licence the source stated, or say that none is recorded.",
+  "pr": 1351
+}

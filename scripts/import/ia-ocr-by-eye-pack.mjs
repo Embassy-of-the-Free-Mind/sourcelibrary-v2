@@ -66,7 +66,7 @@ const COLS = +arg('--cols', 6), ROWS = +arg('--rows', 5), CELL_W = +arg('--cell'
 if (!OUT || (!IDS_FILE && !CAMPAIGN)) { console.error('Required: --out <dir> and --ids <file> | --campaign <tag>'); process.exit(2); }
 fs.mkdirSync(OUT, { recursive: true });
 
-const UA = 'SourceLibrary by-eye pack (contact: derek@sourcelibrary.org)';
+const UA = 'SourceLibrary by-eye pack (+https://sourcelibrary.org)';
 const words = (t) => t.split(/\s+/).filter(Boolean).length;
 const leafIndex = (p) => { const m = String(p.photo || p.archived_photo || '').match(/\/page\/n(\d+)\//); return m ? +m[1] : (p.page_number || 1) - 1; };
 

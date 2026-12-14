@@ -14,6 +14,7 @@ landed: ["scripts/eval/estimator/ocr/route-costs.json"]
 router_evidence: "none — 57 pages over 9 languages, one draw for capacity, not a router cell (cells need k/n per language and script); the Latin split is a pointer for a cell test, not evidence for one"
 defect_rates: "none — usable was CER against a typed reference (page reads) or the Opus judge's accept (translation, pictures, summary); no per-1,000-word defect counts were judged"
 issue: [1380]
+models: [claude-haiku-5-5, claude-sonnet-5-5, claude-opus-5-5, "gemini-3.8-flash-low"]
 ---
 <!-- PRIOR ART: scripts/eval/estimator/ (route-costs.json, chain/capacity.json: cost per usable page by route), 2026-10-27-agy-quota-pool-6740.md (agy share from /quota), 2026-10-13-sonnet-haiku-correct-vs-opus-6667.md (Claude tiers on correction), 2026-11-29-picture-derive-1358.md and 2026-11-29-picture-meaning-from-context-1353.md (the picture tasks and their judges). They measured one engine or one task at a time, at different times and on different pages; this run puts all four engines on the same items in one session against one meter. -->
 ## 2026-11-30 · What does one $200 subscription account buy in a week, agy Flash against Haiku, Sonnet and Opus? (v3#1380)

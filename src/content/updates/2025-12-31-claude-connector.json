@@ -1,0 +1,10 @@
+{
+  "date": "2025-12-31",
+  "kind": "new",
+  "topic": "assistants",
+  "highlight": true,
+  "title": "Claude can search and cite the library",
+  "text": "We published a connector (an MCP server) that lets Claude and other AI assistants search the books, quote a page and link to it, so their answers lead back to the original. At first it had to be installed by hand.",
+  "href": "/connect",
+  "linkLabel": "Connect your assistant"
+}

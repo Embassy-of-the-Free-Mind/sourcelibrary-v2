@@ -2121,7 +2121,8 @@ describe('check-config.mjs: a deploy with a placeholder id fails (#919)', () => 
   const ID3 = '0b6a3c1e-1111-4a2b-9c3d-000000000003';
   const withIds = (a: string, b: string) => {
     let i = 0;
-    return shipped.replace(/^service_id = "[^"]*"$/gm, () => `service_id = "${i++ === 0 ? a : b}"`);
+    // Only the two reader boxes' ids; the app box's service (a third entry) keeps its real id.
+    return shipped.replace(/^service_id = "[^"]*"$/gm, (m) => (i++ >= 2 ? m : `service_id = "${i === 1 ? a : b}"`));
   };
   const filled = withIds(ID2, ID3);
   const placeholders = withIds('PLACEHOLDER-web2-vpc-service-id', 'PLACEHOLDER-web3-vpc-service-id');
@@ -2142,9 +2143,11 @@ describe('check-config.mjs: a deploy with a placeholder id fails (#919)', () => 
 
   it('every box the Worker reads is a bound service, and every service a box', () => {
     const t = readToml(shipped);
-    expect(t.arrays.vpc_services.map((s: { binding: string }) => s.binding)).toEqual(
-      parseBoxBindings(t.tables.vars.BOX_BINDINGS).map((b) => b.binding),
-    );
+    // The app box (APP_BINDINGS) is a third service, checked in web-origin-app.test.ts.
+    expect(t.arrays.vpc_services.map((s: { binding: string }) => s.binding)).toEqual([
+      ...parseBoxBindings(t.tables.vars.BOX_BINDINGS).map((b) => b.binding),
+      'APP_APP1',
+    ]);
     expect(t.arrays.vpc_services.every((s: { remote: boolean }) => s.remote === true)).toBe(true);
     expect(parseBoxBindings(t.tables.vars.BOX_BINDINGS).map((b) => b.label)).toEqual(['web2', 'web3']);
     expect(t.root.routes).toBeDefined();

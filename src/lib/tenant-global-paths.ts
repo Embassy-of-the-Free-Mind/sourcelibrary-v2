@@ -114,6 +114,11 @@ export const GLOBAL_ONLY_TENANT_PAGE_PATHS = [
   '/admin/work',
   // Laura's work record: unreleased work and open decisions. Same reasoning as /admin/work.
   '/admin/laura',
+  '/admin/lauras-work',
+  // Laura's 2027 goals proposal: internal plans. Same reasoning as /admin/work.
+  '/admin/lauras-2027-goals',
+  // Derek's retrospective: private, non-library work. Same reasoning as /admin/work.
+  '/admin/retro',
   // Token use (#8201): our accounts, machines and job names. Same reasoning as /admin/work.
   '/admin/tokens',
   // Pipeline now (#7759): our boxes' cron lanes, quota pools and account meters. Same reasoning as /admin/work.

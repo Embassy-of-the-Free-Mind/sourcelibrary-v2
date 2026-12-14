@@ -132,13 +132,14 @@ export function movedMasterAlarm(next) {
   const n = (lib?.full_moved_absent ?? 0) - (lib?.full_moved_unsure ?? 0);
   if (n <= 0) return [];
   const keys = (next.variant_coverage.moved_absent_sure_keys ?? next.variant_coverage.moved_absent_keys ?? []).slice(0, 10);
-  return [`${n} sampled master(s) recorded as MOVED off R2 are in neither the Storage Box nor e2 (each answered absent): ${keys.join(', ')}`];
+  return [`${n} sampled master(s) recorded as MOVED off R2 are on no Storage Box (each answered absent, and the box its marker names does not hold the folder whole): ${keys.join(', ')}`];
 }
 
 /**
  * The result for a sampled full master whose public URLs all missed (a definite 404 and no 200), when its folder is
- * recorded as moved; null for an ordinary miss. Never ok: a reader got no image (#1665 finding 4). Held in the
- * Storage Box or e2 counts under `moved_held_not_served`; in no store under `moved_absent` (+ `unsure`).
+ * recorded as moved; null for an ordinary miss. Never ok: a reader got no image (#1665 finding 4). Held on a
+ * Storage Box counts under `moved_held_not_served`; in no store under `moved_absent` (+ `unsure`); a name the whole
+ * folder never held under `moved_never_held` (#2371).
  */
 export async function judgeMovedFullMiss(urls, { movedUnits, label = movedMissLabel, keyOf = masterKeyOfUrl } = {}) {
   for (const u of urls) {
@@ -146,6 +147,9 @@ export async function judgeMovedFullMiss(urls, { movedUnits, label = movedMissLa
     const v = key && await label(key, { movedUnits });
     if (!v) continue;
     if (v.store) return { variant: 'full', ok: false, moved: 'held_not_served', key };
+    // The folder is whole on its box and never held this name (a page number is not a scan number, #2371): the
+    // ordinary "no full-size copy" it was before the move. Counted, never paged.
+    if (v.neverHeld) return { variant: 'full', ok: false, moved: 'never_held', key };
     return { variant: 'full', ok: false, moved: 'absent', unsure: !v.sure, key };
   }
   return null;
@@ -369,7 +373,7 @@ async function run() {
     for await (const d of probesCol.find({}, { projection: { probed_at: 1, total: 1, r2: 1, per_variant: 1, samples: 1, unresolved: 1 } }).batchSize(5000)) {
       ledger.set(d._id, d);
     }
-    // Folders recorded as moved off R2 (#1637): a full-variant 404 there is judged against the Storage Box and e2.
+    // Folders recorded as moved off R2 (#1637): a full-variant 404 there is judged against the Storage Boxes.
     let movedUnits = null;
     try { movedUnits = await listMovedUnits(); } catch (e) { console.error(`  moved-masters list failed: ${e.message} (moved masters will read as missing)`); }
     console.log(`  moved-masters: ${movedUnits ? `${movedUnits.size} folder(s) recorded as moved` : 'unknown (no R2 connection on this box)'}`);
@@ -462,7 +466,7 @@ async function run() {
       resolved: { display: 0, thumb: 0, full: 0 },
       hits: { display: 0, thumb: 0, full: 0 },
       unresolved: 0,
-      moved: { present: 0, absent: 0, unsure: 0, held_not_served: 0 },
+      moved: { present: 0, absent: 0, unsure: 0, held_not_served: 0, never_held: 0 },
     };
     const byProvVariant = {};
     const variantGapBooks = [];
@@ -489,6 +493,7 @@ async function run() {
       lib.moved.absent += perVariant.full.moved_absent ?? 0;
       lib.moved.unsure += perVariant.full.moved_unsure ?? 0;
       lib.moved.held_not_served += perVariant.full.moved_held_not_served ?? 0;
+      lib.moved.never_held += perVariant.full.moved_never_held ?? 0;
       if (!byProvVariant[provider]) byProvVariant[provider] = { books: 0, resolved: { display: 0, thumb: 0, full: 0 }, hits: { display: 0, thumb: 0, full: 0 } };
       byProvVariant[provider].books += 1;
       for (const v of VARIANTS) {
@@ -557,6 +562,7 @@ async function run() {
         full_moved_held_not_served: lib.moved.held_not_served,
         full_moved_absent: lib.moved.absent,
         full_moved_unsure: lib.moved.unsure,
+        full_moved_never_held: lib.moved.never_held,
       },
       moved_folders_recorded: movedUnits ? movedUnits.size : null,
       moved_absent_keys: movedAbsentKeys,
@@ -574,7 +580,7 @@ async function run() {
     console.log(`  variant-probe done: probed ${probed} books with ${probeRequests} HEAD requests; figures cover ${booksCounted} books, ${totalResolved}/${totalAttempted} probes resolved (${lib.unresolved} unresolved, ${booksWithAnyUnresolved} books partially affected) in ${((Date.now() - probeStart) / 1000).toFixed(1)}s`);
     console.log(`    display: ${variantCoverage.library.display_pct}%  thumb: ${variantCoverage.library.thumb_pct}%  full: ${variantCoverage.library.full_pct}%`);
     console.log(`    books with at least one variant gap: ${variantGapBooks.length}`);
-    console.log(`    full masters recorded as moved: ${lib.moved.present} served from another store, ${lib.moved.held_not_served} held elsewhere but NOT served, ${lib.moved.absent} in no store (${lib.moved.unsure} unsure)`);
+    console.log(`    full masters recorded as moved: ${lib.moved.present} served from another store, ${lib.moved.held_not_served} held elsewhere but NOT served, ${lib.moved.absent} in no store (${lib.moved.unsure} unsure), ${lib.moved.never_held} never in the folder (it is whole on its box)`);
   }
 
   const snapshot = {

@@ -35,7 +35,7 @@
  *   secret-lover run -- node scripts/migration/add-books-catalog-translation-rung.mjs [--dry-run]
  *   (foreground only — SUPABASE_DB_URL comes from the Keychain)
  */
-import pg from 'pg';
+import { newPgClient } from '../lib/pg-client.mjs';
 import { MongoClient } from 'mongodb';
 import { TRANSLATION_RUNGS, catalogTranslationColumns, isReadableInEnglish } from '../lib/page-counts.mjs';
 
@@ -51,31 +51,12 @@ if (!SUPABASE_DB_URL || !MONGODB_URI) {
 const READABLE_IN_ENGLISH_SQL =
   `(translation_rung IN ('readable','complete') OR (english_original AND translation_rung IN ('transcribed','translating')))`;
 
-// The direct host db.<ref>.supabase.co is IPv6-only (.claude/docs/supabase.md);
-// fall back to the IPv4 session pooler (port 5432 allows DDL), same credentials
-// with the user qualified by the project ref.
+// Session port 5432 (DDL), TLS from the one helper. The old pooler-region fallback named the
+// Supabase project, left on 2026-11-28 (#943).
 async function connectPg() {
-  try {
-    const c = new pg.Client({ connectionString: SUPABASE_DB_URL, ssl: { rejectUnauthorized: false }, connectionTimeoutMillis: 5000 });
-    await c.connect();
-    return c;
-  } catch (e) {
-    console.log(`   direct connection failed (${e.code || e.message}); trying the session pooler`);
-  }
-  const m = SUPABASE_DB_URL.match(/^postgres(?:ql)?:\/\/[^:]+:(.+)@db\.([^.]+)\.supabase\.co:\d+\/(\w+)/);
-  if (!m) throw new Error('SUPABASE_DB_URL has an unexpected shape');
-  const [, password, ref, database] = m;
-  for (const host of ['aws-1-eu-west-1', 'aws-0-eu-west-1', 'aws-0-eu-central-1'].map(h => `${h}.pooler.supabase.com`)) {
-    try {
-      const c = new pg.Client({ host, port: 5432, database, user: `postgres.${ref}`, password: decodeURIComponent(password), ssl: { rejectUnauthorized: false }, connectionTimeoutMillis: 5000 });
-      await c.connect();
-      console.log(`   connected via ${host}`);
-      return c;
-    } catch (e) {
-      console.log(`   ${host}: ${String(e.message).slice(0, 80)}`);
-    }
-  }
-  throw new Error('Could not connect to Supabase Postgres');
+  const c = newPgClient({ direct: true, connectionTimeoutMillis: 5000 });
+  await c.connect();
+  return c;
 }
 
 async function main() {

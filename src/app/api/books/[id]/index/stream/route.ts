@@ -181,7 +181,9 @@ Use the actual quotes provided. Be accurate.`;
   };
 }
 
-export const GET = withAuth(async (request, _session, context) => {
+// POST, not GET: this runs model work on the whole book and stores the result,
+// and a signed-in editor's browser sends a GET for any link it is given.
+export const POST = withAuth(async (request, _session, context) => {
   const { id } = await context.params;
 
   const stream = new ReadableStream({

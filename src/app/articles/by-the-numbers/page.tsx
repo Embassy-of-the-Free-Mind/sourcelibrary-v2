@@ -172,7 +172,7 @@ export default function ByTheNumbersPage() {
         <ContentHeader feature headerVariant="dark" maxWidth="wide"
           title="Source Library, by the Numbers"
           subtitle="A snapshot of the corpus: what's in it, where it came from, and what it takes to hold it together."
-          image="https://images.sourcelibrary.org/archived/695591547bd6d2cd1d618a62/154.jpg"
+          image="https://images.sourcelibrary.org/pages/695591547bd6d2cd1d618a62/0154.jpg"
           imageAlt="Engraving headed “Clef XII”: an alchemist in his laboratory beside a furnace, a lion devouring a serpent at his feet, the sun and moon in the window."
         >
           <p>10 May 2026</p>
@@ -288,7 +288,7 @@ export default function ByTheNumbersPage() {
         <section>
           <h2 className="font-serif text-3xl text-primary mb-2">{HERO.totalLanguages} languages, from Sumerian to Russian</h2>
           <p className="text-secondary mb-8 max-w-2xl">
-            Books in their original languages, before AI translation. The corpus spans {HERO.totalLanguages} distinct
+            Books in their original languages, before translation. The corpus spans {HERO.totalLanguages} distinct
             languages and language combinations; the top fourteen are below. Latin and German anchor the European
             corpus; ETCSL contributes Sumerian; dedicated import streams bring in Chinese, Sanskrit, and Hebrew.
           </p>

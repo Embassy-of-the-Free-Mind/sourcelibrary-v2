@@ -1,0 +1,10 @@
+{
+  "date": "2026-03-25",
+  "kind": "new",
+  "topic": "explore",
+  "highlight": true,
+  "title": "Browse by Language",
+  "text": "Every language in the library has its own page listing its books, with search, sorting and a count of first English translations. Start from the main languages or the long list of smaller ones.",
+  "href": "/languages",
+  "linkLabel": "Browse languages"
+}

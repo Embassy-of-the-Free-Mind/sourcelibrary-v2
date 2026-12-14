@@ -91,6 +91,13 @@
  */
 
 import { loopVerdict } from './ocr-loop-guard.mjs';
+import { PLACEHOLDER_RE, PLACEHOLDER_SOURCES, isPlaceholderTranslation, translationText, toTime } from './withheld-screen.mjs';
+
+// Pure readers, kept in a module that imports no writer so a route can use them (v3#2181).
+export {
+  PLACEHOLDER_RE, PLACEHOLDER_SOURCES, isPlaceholderTranslation, translationText,
+  withheldForCause, screenWithheldPages, WITHHELD_SCREEN_FILTER, WITHHELD_SCREEN_PROJECTION,
+} from './withheld-screen.mjs';
 import { illegibleSourceVerdict, ILLEGIBLE_SOURCE_REASON } from './illegible-source-gate.mjs';
 import { stripOcrMetadata } from './language-content-classify.mjs';
 
@@ -141,22 +148,6 @@ export const STALE_REASONS = Object.freeze({
 export const STALE_MARGIN_MS = 60_000;
 
 /**
- * A single bracketed line is a placeholder, never a translation:
- * `[Blank page]`, `[This page could not be translated due to content recitation
- * restrictions.]`, `[Illustration page — no translatable content]`, …
- * Sweeping placeholders into a paid re-translate loop is how this gets expensive.
- */
-export const PLACEHOLDER_RE = /^\s*\[[^\]]{0,200}\]\s*$/;
-export const PLACEHOLDER_SOURCES = Object.freeze(['skip', 'system']);
-
-export function isPlaceholderTranslation(tr) {
-  if (typeof tr === 'string') return PLACEHOLDER_RE.test(tr);
-  if (!tr || typeof tr !== 'object') return false;
-  if (PLACEHOLDER_SOURCES.includes(tr.source)) return true;
-  return typeof tr.data === 'string' && PLACEHOLDER_RE.test(tr.data);
-}
-
-/**
  * Mongo filter: pages that carry a REAL translation (text, not a placeholder).
  * The flagging sweep's candidate scope.
  */
@@ -164,21 +155,6 @@ export const REAL_TRANSLATION_FILTER = Object.freeze({
   'translation.data': { $type: 'string', $ne: '', $not: PLACEHOLDER_RE },
   'translation.source': { $nin: PLACEHOLDER_SOURCES },
 });
-
-/**
- * The translation text a page is actually serving, or ''.
- *
- * Two shapes, both live in the collection: the modern `TranslationData` object
- * and a bare string on legacy pages (`withdraw-fabricated-translation-4584.mjs`
- * handles the same pair). A third shape — an object with no `data` — exists on
- * ~2,000 pages of this cohort alone and serves NOTHING; counting it as text
- * would withhold a field that has no text in it and inflate every number in the
- * report by about 3%.
- */
-export function translationText(tr) {
-  if (typeof tr === 'string') return tr;
-  return typeof tr?.data === 'string' ? tr.data : '';
-}
 
 /**
  * Is this page's translation stale, and how do we know?
@@ -221,12 +197,6 @@ export function staleMarker(reason, { now = new Date(), lane } = {}) {
   const m = { reason, since: now };
   if (lane) m.lane = lane;
   return m;
-}
-
-function toTime(v) {
-  if (!v) return null;
-  const t = v instanceof Date ? v.getTime() : new Date(v).getTime();
-  return Number.isFinite(t) ? t : null;
 }
 
 // ── Withholding: per lane ────────────────────────────────────────────────────

@@ -10,6 +10,7 @@
 #                        /etc/sl-postgres/expect-replica exists; replica: not streaming, or replay 5 min behind
 #                        the primary's last write
 #   disk-75              / above 75 %
+#   disk-75-data         the volume the database lives on, where that is not / (sl-pg-2 since 2026-12-11), above 75 %
 #   wal-archive          primary: a WAL archive failure newer than the last success, a WAL segment waiting
 #                        more than 30 min to be archived, or archive_mode not on (an idle primary writes no
 #                        WAL and archives nothing: silence alone is not a failure)
@@ -132,8 +133,15 @@ if [ -f "$ST/page-test" ]; then
   if [ "$now" -lt "${puntil:-0}" ]; then PAGE_TEST=$pk; else rm -f "$ST/page-test"; fi
 fi
 
+# Wake or quiet (#1431, Derek 2026-12-11): on the shared topic only "the database is down" wakes the phone; these
+# (and their all-clears, at low) go as class database-down, the rest to the quiet topic the morning digest reads.
+# The page channel (page_post, NTFY_PAGE_URL) and the control topic are other urls and are not touched. Needs the
+# #1431 copy of /opt/sl-postgres/ntfy.sh; an older copy ignores NTFY_WAKE and sends everything to the alarm topic.
+WAKE_CONDS="postgres-down front-down"
 notify() { # notify <priority> <title> <body>
-  ntfy_send -s -m 20 -H "Title: $HOST: $2" -H "Priority: $1" -H "Tags: rotating_light" \
+  local n=${2% cleared} wake="" cl=""
+  case " $WAKE_CONDS " in *" $n "*) wake=database-down; [ "$n" != "$2" ] && cl=1 ;; esac
+  NTFY_WAKE=$wake NTFY_CLEARED=$cl ntfy_send -s -m 20 -H "Title: $HOST: $2" -H "Priority: $1" -H "Tags: rotating_light" \
     -d "$3 — owner: self-hosted Postgres (v3 #632), runbook infrastructure/postgres-selfhost/README.md" >/dev/null || true; }
 # cond <name> <priority> <is-firing 0/1> <message>
 cond() { local n=$1 p=$2 on=$3 msg=$4 f="$ST/$1.firing"
@@ -278,8 +286,17 @@ if [ "$ok" = 1 ] && [ "${rec:-}" = f ] && [ "$(q "select count(*) from pg_subscr
 fi
 
 # disk
-pct=$(df --output=pcent / | tail -1 | tr -dc 0-9)
-cond disk-75 4 $([ "$pct" -gt 75 ] && echo 1 || echo 0) "disk / at ${pct}% (alarm above 75%)"
+DF=${DF:-df}; DISK_MAX=${DISK_MAX:-75}   # both for the test, and for showing the message without a full disk (README, Alarms)
+pct=$("$DF" --output=pcent / | tail -1 | tr -dc 0-9)
+cond disk-75 4 $([ "$pct" -gt "$DISK_MAX" ] && echo 1 || echo 0) "disk / at ${pct}% (alarm above ${DISK_MAX}%)"
+# The database's own disk, where it is a volume and not /: a full one stops Postgres while / reads nearly empty.
+# Volume not mounted: Postgres cannot start (postgresql@17-main's drop-in), and postgres-down is that page.
+PGD=${PG_DATA_DIR:-/var/lib/postgresql/17}
+read -r dmnt dpct davail <<< "$("$DF" -BG --output=target,pcent,avail "$PGD" 2>/dev/null | tail -1)"
+if [ -z "${dpct:-}" ]; then echo "disk: $PGD could not be read; the data disk is not judged this run" >&2
+elif [ "$dmnt" = / ]; then cond disk-75-data 4 0 "the database is on /, which disk-75 watches"
+else cond disk-75-data 4 $([ "${dpct%\%}" -gt "$DISK_MAX" ] && echo 1 || echo 0) "database disk $dmnt at ${dpct}, ${davail%G} GB free (alarm above ${DISK_MAX}%; Postgres stops when it is full)"
+fi
 
 # the nightly log copy (v3 #1000): armed by its timer; the run itself pages on a failure, this on a run that stopped
 if systemctl is-enabled -q sl-pg-ship-logs.timer 2>/dev/null || [ "$TEST" = logship-old ]; then

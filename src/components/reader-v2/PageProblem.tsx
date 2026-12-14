@@ -23,7 +23,12 @@
  *    use measured, linked to that chart on /quality: a reader of the original
  *    forgives a stated error rate, not a hidden one.
  *
- * Both are client-only and fetch nothing during render: the reader is an ISR
+ * `PageReportStatusLine` sits above that control on a page a reader has already reported (v3#2307): when it was
+ * reported and what became of it — not checked yet, agreed with, corrected, or checked and found right. Most
+ * reporters leave no email, so this line is the only answer they get. Built from structured state only
+ * (src/lib/page-report-status.ts), never from the reader's words.
+ *
+ * All are client-only and fetch nothing during render: the reader is an ISR
  * route, and the only network call here happens on the reader's click.
  */
 
@@ -37,6 +42,8 @@ import { transcriptProvenance } from '@/lib/text-provenance';
 import type { OcrMeasure } from '@/lib/ocr-measure';
 import { MAX_FEEDBACK_MESSAGE } from '@/lib/feedback-limits';
 import type { Book, Page } from '@/lib/types';
+import type { PageReportStatus } from '@/lib/page-report-status';
+import type { Locale } from '@/lib/locale-path';
 
 export function ReadCautionNote({ page, book }: { page: Page; book: Book }) {
   const t = getReaderStrings(useLocale()).readCaution;
@@ -75,7 +82,40 @@ function OcrMeasureLine({ page, measure }: { page: Page; measure?: OcrMeasure | 
   );
 }
 
-export function PageProblemReport({ page, book, measure }: { page: Page; book: Book; measure?: OcrMeasure | null }) {
+// A fixed UTC day, so the server render and the hydrating client print the same date.
+function formatReportDate(iso: string, locale: Locale): string {
+  const d = new Date(iso);
+  const opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' };
+  try {
+    return d.toLocaleDateString(locale === 'zh' ? 'zh-CN' : locale === 'la' ? 'en-GB' : locale, opts);
+  } catch {
+    return d.toLocaleDateString('en-GB', opts);
+  }
+}
+
+function PageReportStatusLine({ status }: { status: PageReportStatus }) {
+  const locale = useLocale();
+  const t = getReaderStrings(locale).pageReport.status;
+  const date = (iso: string) => formatReportDate(iso, locale);
+  const outcome =
+    status.state === 'open' ? t.open
+    : status.state === 'confirmed' ? t.confirmed
+    : status.state === 'fixed' ? t.fixed(date(status.at))
+    : status.state === 'revised' ? t.revised(date(status.at))
+    : status.state === 'no_problem_found' ? t.noProblem(date(status.at))
+    : t.lookedInto(date(status.at));
+  return (
+    <p data-page-report-status={status.state} className="text-[12px] leading-snug mb-2 max-w-[60ch]" style={{ color: 'var(--text-secondary)' }}>
+      {t.reported(date(status.reported_at))} {outcome}
+    </p>
+  );
+}
+
+export function PageProblemReport({ page, book, measure, reportStatus }: {
+  page: Page; book: Book; measure?: OcrMeasure | null;
+  /** The newest reader report on this page and what became of it (v3#2307); absent on unreported pages. */
+  reportStatus?: PageReportStatus | null;
+}) {
   const t = getReaderStrings(useLocale()).pageReport;
   const [open, setOpen] = useState(false);
   const [kind, setKind] = useState<PageReportKind | null>(null);
@@ -142,6 +182,7 @@ export function PageProblemReport({ page, book, measure }: { page: Page; book: B
   if (!open) {
     return (
       <div className={wrap} style={wrapStyle}>
+        {reportStatus && <PageReportStatusLine status={reportStatus} />}
         <OcrMeasureLine page={page} measure={measure} />
         <button
           type="button"

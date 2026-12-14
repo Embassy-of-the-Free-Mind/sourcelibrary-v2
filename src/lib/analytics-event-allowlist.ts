@@ -68,6 +68,17 @@ export const ALLOWED_EVENTS = new Set([
   // `amount`, `frequency` and `variant`, never the person's name or email; those
   // are in the `pledges` collection.
   'pledge_submit',
+  // give_step (#658, 2026-12-13): what happened on the give form between opening the page
+  // (a pageview of /give) and leaving for a payment page (donate_click). `step` is
+  // button_seen | amount | frequency | route, each sent once per page load, with the
+  // choice made (`amount`, `frequency`, `channel`) and `surface`. Without it a reader who
+  // never scrolled to the button and one who chose 50 and then left looked the same.
+  'give_step',
+  // give_thanks_view: someone reached /give/thanks, where the payment pages are asked to
+  // send a donor after paying. `channel` says which one. A FLOOR and not proof of a gift:
+  // donors close the tab, and anyone can open the address. The charities' own gift lists
+  // are the count of money.
+  'give_thanks_view',
   // web_vitals / scroll_depth: the two page measures (#804), sent by
   // src/components/analytics/PageMeasures.tsx. web_vitals is one row per page load
   // with `lcp` and `inp` in milliseconds and `cls` as a score; scroll_depth is one
@@ -143,6 +154,11 @@ export const ALLOWED_PROPS = new Set([
   // Also on pledge_submit and, since 2026-11-21, on donate_click: the message this
   // visit was shown before the pledge or the click on a payment link.
   'variant',
+  // campaign / content: on donate_click, pledge_submit and give_step, the utm_campaign
+  // and utm_content the visit arrived with: which letter, and which version of it.
+  'campaign', 'content',
+  // step: on give_step (see above).
+  'step',
   // On web_vitals and scroll_depth (see above). `softNavs` is the number of in-site
   // navigations before the web_vitals row was sent; CLS and INP add up across them.
   'route', 'device', 'referred', 'softNavs', 'lcp', 'cls', 'inp', 'depth',

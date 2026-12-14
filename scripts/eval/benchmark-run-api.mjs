@@ -86,12 +86,13 @@ for (const stratum of strata) {
       }
       // Production re-asks a refused page; the first refusal is kept in the meter so it stays countable.
       for (let r = 0; r < REFUSAL_RETRY && isRefusal(res); r++) {
-        fs.appendFileSync(meterPath, JSON.stringify({ slug, engine: ENGINE, attempt: `refused-${r + 1}`, finishReason: res.finishReason, inputTokens: res.inputTokens || 0, outputTokens: res.outputTokens || 0, thinkingTokens: res.thinkingTokens || 0, costUsd: res.costUsd || 0, chars: 0, at: new Date().toISOString() }) + '\n');
+        fs.appendFileSync(meterPath, JSON.stringify({ slug, engine: ENGINE, model: res.servedModel ?? null, model_requested: resolveModel(MODEL), attempt: `refused-${r + 1}`, finishReason: res.finishReason, inputTokens: res.inputTokens || 0, outputTokens: res.outputTokens || 0, thinkingTokens: res.thinkingTokens || 0, costUsd: res.costUsd || 0, chars: 0, at: new Date().toISOString() }) + '\n');
         spent += res.costUsd || 0; cost += res.costUsd || 0;
         try { res = await runModel(MODEL, buf, PROMPT, RUN_OPTS); } catch (e) { err = e; break; }
       }
       const text = res?.text ?? '';
-      const row = { ...(promptInfo.mode === 'production' ? { prompt: `production-v${promptInfo.version}`, prompt_hash: promptInfo.content_hash } : {}), slug, engine: ENGINE, ...(res?.route ? { route: res.route } : {}), ...(res?.reasoning ? { reasoning: res.reasoning, temperature: res.temperature } : {}), finishReason: res?.finishReason || null, inputTokens: res?.inputTokens || 0, outputTokens: res?.outputTokens || 0, thinkingTokens: res?.thinkingTokens || 0, costUsd: res?.costUsd || 0, durationMs: res?.durationMs || null, chars: text.length, error: res ? null : (err?.message || 'unknown').slice(0, 120), at: new Date().toISOString() };
+      // `engine` names the out/ folder (the caller's label). `model` is the id the answer carried (#1965), never the one asked.
+      const row = { ...(promptInfo.mode === 'production' ? { prompt: `production-v${promptInfo.version}`, prompt_hash: promptInfo.content_hash } : {}), slug, engine: ENGINE, model: res?.servedModel ?? null, model_requested: resolveModel(MODEL), ...(res?.servedModel ? {} : { model_source: 'not reported' }), ...(res?.servedProvider ? { served_provider: res.servedProvider } : {}), ...(res?.route ? { route: res.route } : {}), ...(res?.reasoning ? { reasoning: res.reasoning, temperature: res.temperature } : {}), finishReason: res?.finishReason || null, inputTokens: res?.inputTokens || 0, outputTokens: res?.outputTokens || 0, thinkingTokens: res?.thinkingTokens || 0, costUsd: res?.costUsd || 0, durationMs: res?.durationMs || null, chars: text.length, error: res ? null : (err?.message || 'unknown').slice(0, 120), at: new Date().toISOString() };
       fs.appendFileSync(meterPath, JSON.stringify(row) + '\n');
       if (!res) { failed++; console.log(`  ! ${slug}: ${row.error}`); continue; }
       // An empty transcription is a result (a blank page, a refusal): write it so the page

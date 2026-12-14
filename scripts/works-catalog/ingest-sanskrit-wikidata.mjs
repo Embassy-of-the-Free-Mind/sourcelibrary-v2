@@ -21,7 +21,7 @@
 import { pgClient, fetchRetry, sleep, upsertWorks } from './lib.mjs';
 
 const SPARQL = 'https://query.wikidata.org/sparql';
-const UA = 'SourceLibrary-WorksCatalog/1.0 (derek@sourcelibrary.org)';
+const UA = 'SourceLibrary-WorksCatalog/1.0 (+https://sourcelibrary.org)';
 const PAGE = 1000;
 
 const hasDevanagari = s => /[ऀ-ॿ]/.test(s || '');

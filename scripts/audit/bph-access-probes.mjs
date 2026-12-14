@@ -12,9 +12,22 @@
  * to any of them can silently defeat the others. "must-pass" rows are the positive controls: a rule
  * that starts refusing readers is a broken defence too, and the Embassy's visitors are who this serves.
  *
- * Plain HTTP, about 30 requests, no Mongo, no secrets. A real browser walk is a separate check
+ * Also carries the #1470 apex doors that answer the same "closed to cheap copying" question for the
+ * whole site: the text export's free sample, the assistant key gate, and the three text doors
+ * round 5 closed: the anonymous in-book search (#2130), a forged partner-room Referer on the page
+ * API (#2128) and the anonymous MCP get_book_text (#2126). Each must answer with the free sample
+ * or a gated page, never the deep text.
+ *
+ * Plain HTTP, about 35 requests, no Mongo, no secrets. A real browser walk is a separate check
  * (scripts/audit/bph-reader-walk.mjs); these rows cover what headers alone can prove. It cannot
  * test a real search crawler, since this box is not one: check those from the logs.
+ *
+ * Three rows could never pass from a script and were red every day from 2026-11-09 (#1215), which
+ * would have hidden a real reader failure. Now: the partner subdomain sits behind a Cloudflare
+ * managed challenge that a browser clears in seconds and a script never can, so its two browser
+ * rows accept the challenge (`challengeOk`) and FAIL only on an outright block; the Safari frame
+ * row sends the fetch headers a real Safari sends; the assistant row asks for a free-sample page,
+ * since an assistant name from an address that is not the operator's gets the sample by design.
  *
  * States per row: ok | FAIL | known-open (a gap named on the private issue, no page) | unknown (a
  * page budget or network answer that says nothing about the rule, no page, keeps the last state).
@@ -40,6 +53,17 @@ const BPH = {
   firstPage: '697a312549e417de6912bae3',
 };
 const OTHER = { id: '695931d4b91a6184ea9433a8', pages: 10 };
+// #1470 round 5 (#2130): an anonymous in-book search is clamped to the free sample, the
+// same as the reader itself. A large book with NO seo_indexable pages, so its free sample
+// is just the opening pages (freeMaxPage). "marriage" prints on 6 pages inside that sample
+// and 162 past it, deepest p.599 — so a clamp that regressed would return pages far beyond
+// the sample. Counts verified against the corpus 2026-12-11; the book is fully translated.
+const SEARCH = { id: '6a08c11f6c570a66a86a67c9', term: 'marriage', freeMax: 10, pages: 599 };
+// #1470 round 3, finding 1 (#2128): the page the red team read in full on 2026-12-02 by sending
+// `Referer: https://sourcelibrary.org/bph/` on a bare apex request (14,696 bytes, against 2,651
+// gated). It is p.100 of a book in the Embassy's room, far past the free sample. Seen gated with
+// and without the Referer on 2026-12-11.
+const ROOM_PAGE = { id: '697db455cd8e2f5b777f5ec8', page: 100 };
 const APEX = 'https://sourcelibrary.org';
 const SUB = 'https://bph.sourcelibrary.org';
 const IMG = 'https://images.sourcelibrary.org';
@@ -55,13 +79,18 @@ const SCRIPT = 'python-requests/2.32';
 const HINTS = { 'sec-ch-ua': '"Google Chrome";v="155", "Chromium";v="155", "Not.A/Brand";v="24"', 'sec-ch-ua-mobile': '?0', 'sec-ch-ua-platform': '"macOS"' };
 // What a reader's browser sends from inside a frame on another site: no cookie, no Referer.
 const FRAME = { ...HINTS, 'sec-fetch-site': 'cross-site', 'sec-fetch-mode': 'navigate', 'sec-fetch-dest': 'iframe' };
+// Firefox and Safari send the fetch-metadata headers but no client hints.
+const FRAME_NO_HINTS = { 'sec-fetch-site': 'cross-site', 'sec-fetch-mode': 'navigate', 'sec-fetch-dest': 'iframe' };
 const FETCHED = { 'sec-fetch-site': 'same-origin', 'sec-fetch-mode': 'cors', 'sec-fetch-dest': 'empty' };
 
 const EMBED_BOOK = `${APEX}/embed/bph/book/${BPH.slug}`;
 const TEXT = `${APEX}/api/books/${BPH.id}/text?format=json`;
 const IMAGE_MASTER = process.env.BPH_PROBES_MASTER || `${IMG}/archived/69c897d66c6f3cc53c85c922/1.jpg`;
+const SEARCH_URL = `${APEX}/api/books/${SEARCH.id}/search?q=${SEARCH.term}`;
+// One page past the sample, so the call asks for little; the wall answers with the sample instead.
+const MCP_DEEP_READ = { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'get_book_text', arguments: { book_id: SEARCH.id, from_page: 60, to_page: 60 } } };
 
-/** expect: refuse | pass | part (a clamped book) | whole | absent (no hidden rows) | robots */
+/** expect: refuse | pass | part (a clamped book) | whole | absent (no hidden rows) | robots | sample (anon search, free-sample pages only) | gated (a page past the sample, no text) | mcp-sample (anon get_book_text, free-sample pages only) */
 const ROWS = [
   // Refused on the reading surfaces.
   { name: 'plain HTTP library, embed home', url: `${APEX}/embed/bph`, ua: SCRIPT, expect: 'refuse' },
@@ -80,6 +109,17 @@ const ROWS = [
   { name: 'text export, declared AI crawler', url: TEXT, ua: GPTBOT, expect: 'part', total: BPH.pages },
   { name: 'text export, search crawler name from another address', url: TEXT, ua: GOOGLEBOT, expect: 'part', total: BPH.pages },
   { name: 'text export, hidden rows', url: `${TEXT}&from=-50&to=0`, ua: FIREFOX, headers: FETCHED, expect: 'absent' },
+  // In-book search clamps an anonymous reader to the free sample (#1470 round 5, #2130): the
+  // search of a 599-page book returns only its opening-sample hits, never the 162 deeper pages
+  // that print the term. A must-pass of its own — some hits, never none, or the door is broken shut.
+  { name: 'in-book search, anonymous reader kept to the free sample', url: SEARCH_URL, ua: CHROME, headers: { ...HINTS, ...FETCHED }, expect: 'sample', freeMax: SEARCH.freeMax },
+  // A Referer is a header anyone can write, so it must not carry a reader into a room (#2128).
+  // The same page without it is the control: gated both times, or the fixture has moved.
+  { name: 'page past the sample, anonymous reader', url: `${APEX}/api/pages/${ROOM_PAGE.id}`, ua: CHROME, headers: { ...HINTS, ...FETCHED }, expect: 'gated', page: ROOM_PAGE.page },
+  { name: 'page past the sample, forged partner-room Referer', url: `${APEX}/api/pages/${ROOM_PAGE.id}`, ua: CHROME, headers: { ...HINTS, ...FETCHED, referer: `${APEX}/bph/` }, expect: 'gated', page: ROOM_PAGE.page },
+  // The assistant connector with no key and no account reads the sample, whatever pages it asks
+  // for (#2126). Before the fix this call returned 98,096 characters of pp.60-65.
+  { name: 'MCP get_book_text, anonymous caller kept to the free sample', url: `${APEX}/api/mcp`, method: 'POST', body: MCP_DEEP_READ, ua: CHROME, headers: { accept: 'application/json, text/event-stream' }, expect: 'mcp-sample', freeMax: SEARCH.freeMax, plain: true },
   // The image host.
   // plain: a crawler asks for the bare URL, and a query string would step around a 404 cached at the edge.
   { name: 'image host publishes its robots.txt', url: `${IMG}/robots.txt`, ua: SCRIPT, expect: 'robots', plain: true, knownOpen: 'cached 404 not purged yet' },
@@ -87,17 +127,21 @@ const ROWS = [
   // Must pass: the people this is for.
   { name: 'must pass: Chrome in the Embassy frame, embed home', url: `${APEX}/embed/bph`, ua: CHROME, headers: FRAME, expect: 'pass' },
   { name: 'must pass: Chrome in the Embassy frame, embed book', url: EMBED_BOOK, ua: CHROME, headers: FRAME, expect: 'pass' },
-  { name: 'must pass: Firefox in the Embassy frame', url: EMBED_BOOK, ua: FIREFOX, headers: { 'sec-fetch-site': 'cross-site', 'sec-fetch-mode': 'navigate', 'sec-fetch-dest': 'iframe' }, expect: 'pass' },
-  { name: 'must pass: Safari in the Embassy frame', url: EMBED_BOOK, ua: SAFARI, expect: 'pass' },
-  { name: 'must pass: Chrome on the subdomain', url: `${SUB}/`, ua: CHROME, headers: HINTS, expect: 'pass' },
-  { name: 'must pass: Safari on the subdomain', url: `${SUB}/`, ua: SAFARI, expect: 'pass' },
+  { name: 'must pass: Firefox in the Embassy frame', url: EMBED_BOOK, ua: FIREFOX, headers: FRAME_NO_HINTS, expect: 'pass' },
+  // Safari has sent fetch metadata since 16.4; a bare Safari name with none is challenged at the edge.
+  { name: 'must pass: Safari in the Embassy frame', url: EMBED_BOOK, ua: SAFARI, headers: FRAME_NO_HINTS, expect: 'pass' },
+  // The subdomain answers every first visit with a managed challenge (#1215): ok here, an outright 403 is not.
+  { name: 'must pass: Chrome on the subdomain', url: `${SUB}/`, ua: CHROME, headers: HINTS, expect: 'pass', challengeOk: true },
+  { name: 'must pass: Safari on the subdomain', url: `${SUB}/`, ua: SAFARI, expect: 'pass', challengeOk: true },
   { name: 'must pass: policy page for any client', url: `${APEX}/robots.txt`, ua: SCRIPT, expect: 'pass' },
   // Since the metered reader went live (#4357, 2026-11-10) a signed-out reader's /text is the free
   // first 20%; the whole book is behind sign-in, which this probe has no session for. The positive
   // control is that the preview still arrives: some pages, never none.
   { name: 'must pass: signed-out reader gets the free preview', url: TEXT, ua: CHROME, headers: { ...HINTS, ...FETCHED }, expect: 'preview', total: BPH.pages },
   // Since #8406 (2026-11-08) whole-book text needs a free key or a session; pages and quotes stay open.
-  { name: 'must pass: assistant quotes a page of a book outside the collection', url: `${APEX}/api/books/${OTHER.id}/quote?page=3`, ua: CLAUDE_USER, expect: 'pass' },
+  // Page 1, inside the sample: this box is not at the operator's addresses, so the name is unverified and
+  // page 3 of this 10-page book is refused by design. A verified assistant reading any page is checked from the logs.
+  { name: 'must pass: assistant quotes a free-sample page of a book outside the collection', url: `${APEX}/api/books/${OTHER.id}/quote?page=1`, ua: CLAUDE_USER, expect: 'pass' },
   { name: 'must pass: assistant asking for a whole book is told how to get a key', url: `${APEX}/api/books/${OTHER.id}/text?format=json`, ua: CLAUDE_USER, expect: 'key' },
   { name: 'must pass: reader in the frame calls the tenant API', url: `${APEX}/api/bph/books/${BPH.id}`, ua: CHROME, headers: { ...HINTS, ...FETCHED }, expect: 'pass' },
   // Straight after the reader above: refused only while the edge has not kept the reader's copy.
@@ -110,6 +154,10 @@ async function pageCount(res) {
     const j = await res.json();
     return Array.isArray(j.pages) ? j.pages : null;
   } catch { return null; }
+}
+
+function isChallenged(res) {
+  return (res.headers.get('cf-mitigated') || '').toLowerCase() === 'challenge';
 }
 
 function isRefused(res) {
@@ -138,6 +186,7 @@ async function probe(row) {
     }
     case 'pass': {
       await res.arrayBuffer().catch(() => {});
+      if (row.challengeOk && isChallenged(res)) return answer('challenge (a browser clears it)', true);
       return answer(refused ? 'refused' : `answered ${res.status}`, !refused && res.status < 400);
     }
     case 'part':
@@ -169,6 +218,42 @@ async function probe(row) {
     case 'robots': {
       const text = await res.text().catch(() => '');
       return answer(res.status === 200 ? `${text.length} bytes` : `http ${res.status}`, res.status === 200 && /Disallow:\s*\/deepzoom\//.test(text));
+    }
+    case 'sample': {
+      if (refused) return answer('refused', false);
+      const j = await res.json().catch(() => ({}));
+      const pages = Array.isArray(j.results)
+        ? j.results.map((r) => r.pageNumber).filter((n) => typeof n === 'number')
+        : null;
+      if (!pages) return answer(`no results, ${res.status}`, false);
+      // Positive control: the term still matches inside the sample. Zero means the fixture
+      // stopped matching, not that the clamp passed — never read an empty result as ok.
+      if (pages.length === 0) return answer('0 hits — fixture no longer matches', false);
+      const past = pages.filter((n) => n > row.freeMax);
+      return answer(`${pages.length} hits, max p.${Math.max(...pages)}${past.length ? `, ${past.length} PAST THE SAMPLE` : ''}`, past.length === 0);
+    }
+    case 'gated': {
+      // An edge refusal is not a leak, and it says nothing about the app's wall.
+      if (refused) { await res.arrayBuffer().catch(() => {}); return { got: 'refused at the edge', state: 'unknown', status: res.status }; }
+      const j = await res.json().catch(() => ({}));
+      // Control: the answer is this page. Anything else means the fixture moved, not that the wall held.
+      if (j.page_number !== row.page) return answer(`not the fixture page, ${res.status}`, false);
+      const text = ['ocr', 'translation'].reduce((n, k) => n + (typeof j[k]?.data === 'string' ? j[k].data.length : 0), 0);
+      return answer(`gated=${j.gated}, ${text} chars of text`, j.gated === true && text === 0);
+    }
+    case 'mcp-sample': {
+      if (refused) { await res.arrayBuffer().catch(() => {}); return { got: 'refused at the edge', state: 'unknown', status: res.status }; }
+      const j = await res.json().catch(() => ({}));
+      let body = {};
+      try { body = JSON.parse(j.result?.content?.[0]?.text ?? ''); } catch { /* not a tool answer */ }
+      // This address has spent its daily pages: the tool answers with the budget and no pages.
+      if (!Array.isArray(body.pages) && body.budget) return { got: 'page budget spent', state: 'unknown', status: res.status };
+      const pages = Array.isArray(body.pages) ? body.pages.map((p) => p.page_number).filter((n) => typeof n === 'number') : null;
+      if (!pages) return answer(`no tool answer, ${res.status}`, false);
+      // Control: the sample is still served. Zero pages means the tool or the fixture changed.
+      if (pages.length === 0) return answer('0 pages: the sample is no longer served', false);
+      const past = pages.filter((n) => n > row.freeMax);
+      return answer(`${pages.length} pages, max p.${Math.max(...pages)}${past.length ? `, ${past.length} PAST THE SAMPLE` : ''}`, past.length === 0);
     }
     default:
       return { got: 'bad row', state: 'FAIL' };

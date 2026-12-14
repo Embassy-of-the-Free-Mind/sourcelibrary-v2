@@ -18,6 +18,7 @@
 
 import { MongoClient } from 'mongodb';
 import { realpathSync } from 'node:fs';
+import { operatorPass } from './audit/web-origin-fallbacks.mjs';
 import { fileURLToPath } from 'node:url';
 import { ntfyPost, ntfyUrl } from './lib/ntfy-send.mjs';
 
@@ -25,7 +26,7 @@ import { ntfyPost, ntfyUrl } from './lib/ntfy-send.mjs';
 // Config
 // ---------------------------------------------------------------------------
 
-const ENDPOINTS = [
+export const ENDPOINTS = [
   // Use .vercel.app to bypass Cloudflare JS challenge (Hetzner IP gets 403 on sourcelibrary.org)
   { name: 'health', url: 'https://sourcelibrary-v2.vercel.app/api/health' },
   { name: 'api', url: 'https://sourcelibrary-v2.vercel.app/api/books?limit=1' },
@@ -84,6 +85,38 @@ const ENDPOINTS = [
     cacheBust: true,
     bodyMarker: 'Sitemap: https://thenaturelibrary.org/sitemap.xml',
     expectHeader: ['x-origin', 'small-web'],
+  },
+
+  // The master relay on cloudlayer (#1977, #1613 step 3): Caddy → scripts/workers/master-relay.mjs, which serves the
+  // archived-fallback Worker the masters that have left R2. /healthz needs no key and answers "ok" from node itself,
+  // so a 200 here means DNS, TLS, Caddy and the relay process are all up (not that the Storage Boxes answer).
+  // armOnFirstOk: the name had no DNS record when the probe was added, so its failures are neither recorded nor paged
+  // until it has answered OK once; from then on it pages like any other. (uptime_checks keeps 30 days, so an outage
+  // longer than that disarms it again; it will have paged every hour before then.) Undo: infrastructure/master-relay.
+  {
+    name: 'master_relay',
+    site: 'Master relay',
+    url: 'https://relay-masters.sourcelibrary.org/healthz',
+    bodyMarker: 'ok',
+    armOnFirstOk: true,
+  },
+
+  // The app box (#1987): sign-in, admin and keyed calls, behind the web-origin Worker. /_app/healthz is Caddy's
+  // rewrite to /api/health (a Mongo ping) on the box, reached through the Worker and the box's tunnel, so a 200 with
+  // `x-sl-origin: app` means the Worker's binding, the tunnel, Caddy, Next and the database login all work. The
+  // Worker sends /_app/* to the box whenever it has an app binding, whatever APP_PERCENT is, so this probes the box
+  // while it is dark too. Main's address is challenged on sourcelibrary.org, so the probe carries the operator pass
+  // (operatorPass(): our host only, never logged). armOnFirstOk: the box does not exist yet (DECISION on #1987).
+  // Until the Worker has an app binding, /_app/* is Vercel's 404 and the probe stays unarmed.
+  {
+    name: 'app_box',
+    site: 'App box',
+    url: 'https://sourcelibrary.org/_app/healthz',
+    cacheBust: true,
+    bodyMarker: '"status":"ok"',
+    expectHeader: ['x-sl-origin', 'app'],
+    operatorPass: true,
+    armOnFirstOk: true,
   },
 ];
 
@@ -158,15 +191,26 @@ export function judgeSingleShot(endpoint, status, headers, body) {
   return null;
 }
 
-async function fetchWithTimeout(url) {
+/** The probe's request headers: the operator pass only for an endpoint that asks for it, and only to our host. */
+export function probeHeaders(endpoint, url, env = process.env) {
+  const headers = { 'User-Agent': 'SourceLibrary-UptimeMonitor/1.0' };
+  if (endpoint?.operatorPass) {
+    const { pass } = operatorPass(env.SL_EDGE_OPERATOR_PASS || '', url);
+    if (pass) headers['X-SL-Operator-Pass'] = pass;
+  }
+  return headers;
+}
+
+async function fetchWithTimeout(url, endpoint = null) {
   const start = Date.now();
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
     const res = await fetch(url, {
       signal: controller.signal,
-      headers: { 'User-Agent': 'SourceLibrary-UptimeMonitor/1.0' },
-      redirect: 'follow',
+      headers: probeHeaders(endpoint, url),
+      // A redirect would carry the operator pass to wherever it points: an endpoint that sends it follows none.
+      redirect: endpoint?.operatorPass ? 'manual' : 'follow',
     });
     clearTimeout(timer);
     return { res, latency_ms: Date.now() - start };
@@ -188,7 +232,7 @@ async function checkEndpoint(endpoint) {
     const url = endpoint.cacheBust
       ? `${endpoint.url}${endpoint.url.includes('?') ? '&' : '?'}uptime=${Date.now()}`
       : endpoint.url;
-    const { res, latency_ms } = await fetchWithTimeout(url);
+    const { res, latency_ms } = await fetchWithTimeout(url, endpoint);
     let reason;
     if (endpoint.bodyMarker || endpoint.expectHeader || endpoint.checkBody) {
       const body = await res.text().catch(() => '');
@@ -323,9 +367,43 @@ function siteOf(endpointName) {
   return ENDPOINTS.find(e => e.name === endpointName)?.site || 'Source Library';
 }
 
-export async function sendAlert(message, title = 'Source Library DOWN', priority = 'high') {
+// Wake or quiet (#1431): only "Source Library DOWN" (a hard outage of the reader site) and its recovery are class
+// reader-down; a slow page and the other sites (Nature Library staging, the master relay, the app box) go to the
+// quiet topic, which the morning digest reads.
+export function wakeFor(site, { latency = false, recovery = false } = {}) {
+  if (site !== 'Source Library' || latency) return {};
+  return recovery ? { wake: 'reader-down', cleared: true } : { wake: 'reader-down' };
+}
+
+/**
+ * An alarm pages once (#1654, Derek 2026-12-11): when did this endpoint's current failure streak first SOUND? The
+ * streak starts after its last OK (or merely slow) check; the first failure in it marked `paged` (a high alert ntfy accepted, not a
+ * quiet repeat) is the answer. null = nothing in this streak has sounded yet, so this alert is a first and sounds.
+ * Per endpoint, so a second endpoint failing under the same "Source Library DOWN" title is a first. Any error: null.
+ */
+export async function pagedSince(checksCol, endpoint, before) {
   try {
-    await ntfyPost(NTFY_TOPIC, {
+    // The streak ends at an OK check, or at one that answered but only slowly (a 2xx "slow:" check is stored ok: false,
+    // yet the site was up): a hard outage after it is a new outage and sounds.
+    const lastOk = await checksCol.findOne(
+      { endpoint, checked_at: { $lt: before }, $or: [{ ok: true }, { status: { $gte: 200, $lt: 300 }, reason: /^slow:/ }] },
+      { sort: { checked_at: -1 }, projection: { checked_at: 1 } },
+    );
+    const first = await checksCol.findOne(
+      { endpoint, ok: false, paged: true, checked_at: { $gt: lastOk?.checked_at ?? new Date(0), $lt: before } },
+      { sort: { checked_at: 1 }, projection: { checked_at: 1 } },
+    );
+    return first?.checked_at ?? null;
+  } catch (err) {
+    console.error(`[uptime] page-once lookup failed, alerting at full priority: ${err.message}`);
+    return null;
+  }
+}
+
+/** true when ntfy accepted the post. Never throws. */
+export async function sendAlert(message, title = 'Source Library DOWN', priority = 'high', route = {}) {
+  try {
+    const res = await ntfyPost(NTFY_TOPIC, {
       method: 'POST',
       headers: {
         'Title': title,
@@ -333,9 +411,12 @@ export async function sendAlert(message, title = 'Source Library DOWN', priority
         'Tags': 'warning',
       },
       body: message,
-    });
+    }, route);
+    if (!res?.ok) console.error(`[uptime] ntfy did not accept the alert: HTTP ${res?.status}`);
+    return Boolean(res?.ok);
   } catch (err) {
     console.error(`[uptime] Failed to send ntfy alert: ${err.message}`);
+    return false;
   }
 }
 
@@ -374,7 +455,7 @@ function printResults(results) {
 
 async function main() {
   // Run all checks in parallel
-  const results = await Promise.all(ENDPOINTS.map(checkEndpoint));
+  let results = await Promise.all(ENDPOINTS.map(checkEndpoint));
 
   printResults(results);
 
@@ -395,6 +476,21 @@ async function main() {
     const db = client.db('bookstore');
     const checksCol = db.collection('uptime_checks');
     const errorsCol = db.collection('application_errors');
+
+    // Not armed yet (armOnFirstOk): an endpoint added before it exists (a DNS record still to come) is neither
+    // recorded nor paged while it has never answered OK, so it adds no failed rows to uptime_checks or
+    // application_errors (the health digest reads both). Its first OK answer is recorded and arms it for good.
+    const unarmed = new Set();
+    for (const r of results) {
+      if (r.ok || !ENDPOINTS.find(e => e.name === r.endpoint)?.armOnFirstOk) continue;
+      const everOk = await checksCol.findOne({ endpoint: r.endpoint, ok: true }, { projection: { _id: 1 } });
+      if (!everOk) {
+        unarmed.add(r.endpoint);
+        console.log(`[uptime] ${r.endpoint} ${r.reason || r.error} — not armed yet (never answered OK): not recorded, not alerting`);
+      }
+    }
+    results = results.filter(r => !unarmed.has(r.endpoint));
+    if (results.length === 0) return;
 
     // Write all results
     const insertResult = await checksCol.insertMany(results);
@@ -469,12 +565,16 @@ async function main() {
         const msg = `${f.endpoint} is down: ${f.reason || f.error} (${f.url})`;
         console.log(`[uptime] ALERTING: ${msg}`);
         const site = siteOf(f.endpoint);
-        await sendAlert(msg, isLatencyViolation ? `${site} slow` : `${site} DOWN`, isLatencyViolation ? 'low' : 'high');
+        const route = wakeFor(site, { latency: isLatencyViolation });
+        // A wake alarm that already sounded in this failure streak repeats at min (#1654); the first one sounds.
+        const repeatSince = route.wake ? await pagedSince(checksCol, f.endpoint, f.checked_at) : null;
+        if (repeatSince) console.log(`[uptime] ${f.endpoint} has paged since ${repeatSince.toISOString()}: repeat at min`);
+        const sent = await sendAlert(msg, isLatencyViolation ? `${site} slow` : `${site} DOWN`, isLatencyViolation ? 'low' : 'high', repeatSince ? { ...route, repeatSince } : route);
 
-        // Mark this check as alerted
+        // Mark this check as alerted; `paged` only when a wake alarm actually sounded (not a repeat, not refused)
         await checksCol.updateOne(
           { _id: f._id },
-          { $set: { alerted: true } }
+          { $set: { alerted: true, ...(route.wake && sent && !repeatSince ? { paged: true } : {}) } }
         );
       }
     }
@@ -516,7 +616,7 @@ async function main() {
           const latencyNote = r.warm_ms !== undefined ? `warm ${r.warm_ms}ms` : `${r.latency_ms}ms`;
           const msg = `${r.endpoint} recovered (${latencyNote})`;
           console.log(`[uptime] RECOVERY: ${msg}`);
-          await sendAlert(msg, `${siteOf(r.endpoint)} Recovered`, 'low');
+          await sendAlert(msg, `${siteOf(r.endpoint)} Recovered`, 'low', wakeFor(siteOf(r.endpoint), { recovery: true }));
           await checksCol.updateOne(
             { _id: r._id },
             { $set: { recovery_sent: true } }

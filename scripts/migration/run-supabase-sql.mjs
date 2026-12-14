@@ -10,7 +10,8 @@ import pg from 'pg';
 const { Client } = pg;
 
 const client = new Client({
-  host: process.env.PGHOST || 'db.ykhxaecbbxaaqlujuzde.supabase.co',
+  // No default host: the old default was the Supabase project, left on 2026-11-28 (#943).
+  host: process.env.PGHOST,
   port: parseInt(process.env.PGPORT || '5432'),
   user: process.env.PGUSER || 'postgres',
   password: process.env.PGPASSWORD,
@@ -18,8 +19,8 @@ const client = new Client({
   ssl: { rejectUnauthorized: false },
 });
 
-if (!process.env.PGPASSWORD) {
-  console.error('Missing PGPASSWORD env var');
+if (!process.env.PGPASSWORD || !process.env.PGHOST) {
+  console.error('Missing PGHOST or PGPASSWORD env var');
   process.exit(1);
 }
 

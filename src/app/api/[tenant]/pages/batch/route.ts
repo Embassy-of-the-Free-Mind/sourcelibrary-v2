@@ -1,9 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/mongodb';
+import { withoutHiddenBookPages } from '@/lib/book-access';
 import { resolveTenantId } from '@/lib/tenant-context';
 import { findUntaggedPagesOfTenantBooks } from '@/lib/tenant-page-scope';
 import { serveEnglishOriginalPages } from '@/lib/english-original-text';
 import { markPageForReader } from '@/lib/provenance';
+import { isInternalPageCaller, forCaller } from '@/lib/page-master-fields'; // #1470: no masters to outsiders
 import { gatePagesForRequest } from '@/lib/metered-gate';
 import { checkPagesApiBudget, recordPagesApi, pagesWithText, pagesApiOverBudgetBody } from '@/lib/pages-api-meter';
 import { meteredReaderEnabled } from '@/lib/free-preview';
@@ -61,6 +63,9 @@ export async function POST(
     const missing = limitedIds.filter(id => !found.has(id));
     pages = pages.concat(await findUntaggedPagesOfTenantBooks(db, missing, tenantId, PAGE_API_LAYER_PROJECTION));
 
+    // Pages of a hidden book are left out, as if not found (ops #31).
+    pages = await withoutHiddenBookPages(db, pages, request);
+
     // Reader-page budget and usage row (pages-api-meter.ts). 'default' is the main library, so it is
     // capped like the global twin; named tenants (partner reading rooms) are logged, never capped.
     const meter = await checkPagesApiBudget(request, { exempt: tenant !== 'default' });
@@ -85,7 +90,8 @@ export async function POST(
 
     // Strip MongoDB _id; weave the reader-path provenance mark into each
     // translation (deterministic, cache-safe — mirrors the global twin).
-    const cleaned = pages.map(({ _id, ...rest }) => markPageForReader(applyReaderTextLayer(rest, taken.layers)));
+    const internal = await isInternalPageCaller(request);
+    const cleaned = pages.map(({ _id, ...rest }) => forCaller(markPageForReader(applyReaderTextLayer(rest, taken.layers)), internal));
 
     // With metering on, the body depends on who asked — keep it out of any
     // shared cache (POSTs aren't CDN-cached today; belt and braces).

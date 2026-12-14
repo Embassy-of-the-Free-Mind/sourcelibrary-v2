@@ -1,3 +1,4 @@
+import { isIP } from 'node:net';
 import { getDb } from '@/lib/mongodb';
 import { anonymizeIp } from '@/lib/anonymize-ip';
 
@@ -31,6 +32,36 @@ export interface BotAccess {
   action?: string;
   ip?: string;
   country?: string;
+}
+
+// What a posted hit may carry. The proxy builds its own hits from the request it is handling;
+// the POST routes take theirs from a body anyone can send, so every field is checked there.
+const MAX_UA_CHARS = 500;
+const MAX_PATH_CHARS = 200;
+const ACTION = /^[a-z][a-z0-9-]{0,39}$/;
+
+/**
+ * A hit read from an untrusted JSON body, or null when it is not one. Each field is the type
+ * and size the proxy itself would send: a user agent and a site path of bounded length, an
+ * action that is one short lowercase word, an address that parses as an address (anything
+ * else is recorded as unknown), a two-letter country. Without this a caller could post a
+ * megabyte path, grow a row's address list with made-up strings, or write actions the
+ * dashboard has never heard of.
+ */
+export function botAccessFromBody(body: unknown): BotAccess | null {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return null;
+  const b = body as Record<string, unknown>;
+  if (typeof b.userAgent !== 'string' || typeof b.path !== 'string') return null;
+  const userAgent = b.userAgent.slice(0, MAX_UA_CHARS);
+  const path = b.path.split('?')[0].slice(0, MAX_PATH_CHARS);
+  if (!userAgent.trim() || !path.startsWith('/')) return null;
+  return {
+    userAgent,
+    path,
+    action: typeof b.action === 'string' && ACTION.test(b.action) ? b.action : undefined,
+    ip: typeof b.ip === 'string' && isIP(b.ip) ? b.ip : undefined,
+    country: typeof b.country === 'string' && /^[A-Za-z]{2}$/.test(b.country) ? b.country : undefined,
+  };
 }
 
 /** Write one bot access. Throws on a database error; callers that must not fail catch it. */
@@ -91,6 +122,29 @@ export async function recordBotAccess({ userAgent, path, action, ip: rawIp, coun
       { upsert: true }
     );
   }
+}
+
+/**
+ * Count one reverse-DNS verdict on a search crawler's claimed name (#1470). Measurement only:
+ * it changes no decision. Lands on the daily row recordBotAccess already writes (bot + path
+ * prefix + day) as `verdicts.<claim>.<verified|forged|unknown>`, a counter per request. It does
+ * NOT touch `hits`, so the dashboards' totals do not move. Read with
+ * scripts/audit/crawler-verdicts.mjs. Throws on a database error; the caller swallows it.
+ */
+export async function recordCrawlerVerdict(
+  { claim, verdict, path }: { claim: string; verdict: 'verified' | 'forged' | 'unknown'; path: string },
+): Promise<void> {
+  if (!claim || !path) return;
+  const db = await getDb();
+  await db.collection(COLLECTION).updateOne(
+    {
+      bot: classifyBot(claim),
+      path_prefix: extractPathPrefix(path),
+      date: new Date().toISOString().slice(0, 10),
+    },
+    { $inc: { [`verdicts.${claim}.${verdict}`]: 1 }, $setOnInsert: { created_at: new Date() } },
+    { upsert: true },
+  );
 }
 
 /** Classify a User-Agent string into a named bot category */

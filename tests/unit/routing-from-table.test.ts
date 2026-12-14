@@ -317,3 +317,15 @@ describe('Translation: both routers read translation-routing-table.json', () => 
     expect(re.test('Latin, Greek')).toBe(false);
   });
 });
+
+describe('leftover (v3 #633): a tested second reader for held books', () => {
+  const t = (leftover: Record<string, unknown>) => ({ default: { engine: MODEL_LITE }, rows: [{ id: 'x', channel: 'cli', match: { language_prefix: ['latin'] }, engine: AGY_TRANSLATE_ENGINE, adoption: { sample: 's', replaces: 'r' }, evidence: [{ issue: 1 }], leftover }] });
+  const ok = { engine: 'claude-opus-5-5', per_call: 1, sample: 'scripts/eval/experiments/x.md', issue: 633, date: '2026-12-11' };
+  it('needs Opus, a measured per_call and its cell test', () => {
+    const v = (l: Record<string, unknown>) => () => validateTranslationTable(t(l), [MODEL_FLASH, MODEL_LITE]);
+    expect(v(ok)).not.toThrow();
+    expect(v({ ...ok, engine: 'claude-sonnet-5-5' })).toThrow(/leftover.engine/);
+    expect(v({ ...ok, per_call: 0 })).toThrow(/per_call/);
+    expect(v({ ...ok, sample: undefined })).toThrow(/cell test/);
+  });
+});

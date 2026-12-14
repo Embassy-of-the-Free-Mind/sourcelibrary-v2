@@ -8,13 +8,13 @@ export const metadata: Metadata = withArticleMeta('confident-hallucinator', {
   title: 'The Confident Hallucinator - Articles - Source Library',
   description: 'AI OCR evaluation across five scripts and three Gemini model tiers. A model can be perfectly consistent and completely wrong. Thinking mode fixes what model size cannot.',
   openGraph: {
-    images: [{ url: 'https://images.sourcelibrary.org/archived/6956eaf4f23ebf30578dba35/221.jpg', alt: 'Comparative table of five scripts from Agrippa\'s Occult Philosophy, 1531' }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/6956eaf4f23ebf30578dba35/0221.jpg', alt: 'Comparative table of five scripts from Agrippa\'s Occult Philosophy, 1531' }],
     title: 'The Confident Hallucinator',
     description: 'AI OCR evaluation across Latin, Tibetan, Arabic, Hebrew, and Sanskrit reveals that consistency alone is a dangerous quality signal, and thinking mode is the cure.',
   },
   twitter: {
     card: 'summary_large_image',
-    images: [{ url: 'https://images.sourcelibrary.org/archived/6956eaf4f23ebf30578dba35/221.jpg', alt: 'Comparative table of five scripts from Agrippa\'s Occult Philosophy, 1531' }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/6956eaf4f23ebf30578dba35/0221.jpg', alt: 'Comparative table of five scripts from Agrippa\'s Occult Philosophy, 1531' }],
   },
   alternates: {
     canonical: '/articles/confident-hallucinator',
@@ -28,7 +28,7 @@ export default function ConfidentHallucinatorPage() {
         <ContentHeader feature headerVariant="dark"
           title="The Confident Hallucinator"
           subtitle="What we learned evaluating AI OCR across five scripts and three model tiers"
-          image="https://images.sourcelibrary.org/archived/6956eaf4f23ebf30578dba35/221.jpg"
+          image="https://images.sourcelibrary.org/pages/6956eaf4f23ebf30578dba35/0221.jpg"
           imageAlt="Comparative table of five scripts from Agrippa's Occult Philosophy, 1531"
         >
           <p className="text-stone-400 text-sm mt-4">23&ndash;24 April 2026 &middot; 18 min read</p>
@@ -221,7 +221,7 @@ export default function ConfidentHallucinatorPage() {
         <div className="mb-6">
           <p className="text-xs text-muted mb-2 uppercase tracking-wide">Source manuscript page</p>
           <div className="max-w-lg">
-            <ArticleImage src="https://images.sourcelibrary.org/archived/695285cdab34727b1f04c25a/96.jpg" alt="Page 96 of Sepher Maphteah Shelomo (Key of Solomon), a Hebrew magical manuscript" sizes="(max-width: 768px) 100vw, 512px" />
+            <ArticleImage src="https://images.sourcelibrary.org/pages/695285cdab34727b1f04c25a/0096.jpg" alt="Page 96 of Sepher Maphteah Shelomo (Key of Solomon), a Hebrew magical manuscript" sizes="(max-width: 768px) 100vw, 512px" />
           </div>
         </div>
 

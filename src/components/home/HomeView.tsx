@@ -19,7 +19,13 @@ import { HOME_STRINGS, NATIVE_SHELF_LANGUAGE, NATIVE_SUBJECT_SHELVES, type HomeL
 import { localePath, readsOriginal } from '@/lib/locale-path';
 
 // The newest twelve articles for the homepage slider (posts.ts is the one list).
+// Only the kinds drawn from the books (stories, reading tours, interactive
+// pieces): research notes and "from the library" posts are about how the
+// library is run — reading costs, counts — and sat between the stories as if
+// they were stories (#1898). They stay on /articles.
+const HOME_ARTICLE_KINDS = new Set(['stories', 'tours', 'interactive']);
 const NEWEST_ARTICLES = [...ARTICLES]
+  .filter((post) => HOME_ARTICLE_KINDS.has(post.kind))
   .sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0))
   .slice(0, 12);
 
@@ -37,8 +43,8 @@ export default function HomeView({ data, lang }: { data: HomeData; lang: HomeLan
   const subjectShelvesText = NATIVE_SUBJECT_SHELVES[lang];
   const hasShowcase = curatedShowcase.items.length > 0;
   // The hero's "Start reading" link (#76) opens the lead book of the featured
-  // band further down: a curated, translated pick already on this page. None
-  // loaded, no link.
+  // collection draw: a curated, translated pick (its band shows on the other
+  // language homepages; see below). None loaded, no link.
   const leadBook = featuredItems[0]?.books[0];
   const startReadingHref = leadBook ? featuredBookHref(leadBook, lang) : undefined;
   const nf = (n: number) => n.toLocaleString(t.locale);
@@ -360,8 +366,12 @@ export default function HomeView({ data, lang }: { data: HomeData; lang: HomeLan
         </section>
       )}
 
-      {/* Featured Collection — editorial spread */}
-      {featuredItems.length > 0 && (
+      {/* Featured Collection — editorial spread. Not on the English homepage: it
+          was a second collection feature, drawn at random every minute, six
+          screens below the collections showcase that already does this job
+          (#1898). The other homepages keep it: on /es it is the band of books
+          with a Spanish edition (#7098, #7496). */}
+      {lang !== 'en' && featuredItems.length > 0 && (
         <EditorialSpread
           collection={featuredItems[0].collection}
           books={featuredItems[0].books}

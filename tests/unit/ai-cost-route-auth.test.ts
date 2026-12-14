@@ -80,8 +80,9 @@ const CASES: RouteCase[] = [
     body: {},
   },
   {
-    name: 'GET /api/books/[id]/index/stream',
-    method: 'GET',
+    // POST since the staff GET-writes change: building an index writes, so it is not a GET.
+    name: 'POST /api/books/[id]/index/stream',
+    method: 'POST',
     load: () => import('@/app/api/books/[id]/index/stream/route'),
     params: { id: 'book-1' },
   },

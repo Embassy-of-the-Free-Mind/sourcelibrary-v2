@@ -1,0 +1,25 @@
+{
+ "page_id": "6a9f3fe183c3b522416e7655",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16240,
+ "image_bytes": 2367617,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Spanish</language>\n<script>printed</script>\n<page-type>text</page-type>\n<header>DE MEJICO. 303</header>\n\nrenunció su propio reino, se vió obligado á sufrirla en el ageno.\nEstableció en él Topiltzin nuevas leyes muy justas y útiles al imperio, y dicen que sobre ellas fundó las suyas despues el sabio emperador de Texcoco Nezahualcoyolt, como dirémos en su lugar; y finalmente, servido, atendido y venerado como el mismo emperador, vivió hasta la edad de ciento y cuatro años, y acabó sus dias en uno señalado con el geroglífico de una caña, que corresponde al de 1155. Príncipe verdaderamente grande en todas sus circunstancias, á quien, sin embargo de haberle mirado con ceño la fortuna desde el instante de su concepcion criminal, le dotó el cielo de un generoso espíritu, que se ostentó siempre superior á todos sus infortunios, sin que jamas se le viese perturbado, ni perdido de ánimo; ántes por el contrario, procurando siempre esforzar y alentar á sus vasallos con las palabras, con las obras y el ejemplo; y si su flaqueza le hizo caer en los desórdenes que cometió, su entereza supo restaurarlo, no avergonzándose de confesar públicamente sus culpas, para que su enmienda sirviese de ejemplo á sus vasallos, á quienes procuró reducir primero por este medio, y despues con el rigor del castigo. Su prudencia y conducta, su valor y constancia en el último conflicto de su desgracia manifestaron bien la grandeza de su alma: y finalmente es admirable su desengaño de lo instable de la fortuna, que le hizo despojarse voluntariamente del reino, y de la bien fundada esperanza de ser restituido gloriosamente á su posesion, con el auxilio que le prometia el emperador Chichimeca, posponiendo toda esta gloria á la quietud de\n\n<vocab>Topiltzin, Nezahualcoyolt, Texcoco, Chichimeca, historia de México</vocab>\n<<<END>>>",
+   "input_tokens": 5152,
+   "output_tokens": 500,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.002038,
+   "secs": 5.431,
+   "unwrap_problem": null
+  }
+ ]
+}

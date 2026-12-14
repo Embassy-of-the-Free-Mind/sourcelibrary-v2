@@ -3,6 +3,7 @@ import { getDb } from '@/lib/mongodb';
 import { withAuth } from '@/lib/auth-helpers';
 import { anonymizeIp } from '@/lib/anonymize-ip';
 import { resolveTenantId } from '@/lib/tenant-context';
+import { botAccessFromBody } from '@/lib/bot-access-log';
 
 const COLLECTION = 'analytics_bot_access';
 const DB_TIMEOUT_MS = 3000;
@@ -24,13 +25,14 @@ export async function POST(
       return NextResponse.json({ success: true });
     }
 
-    // Only accept internal calls (no auth header needed, but check origin)
-    const body = await request.json();
-    const { userAgent, path, action, ip: rawIp } = body;
-
-    if (!userAgent || !path) {
+    // Open to any caller, so the body is held to the shape and size of a real hit
+    // (botAccessFromBody, shared with /api/analytics/bots).
+    const raw = await request.text();
+    const hit = raw.length <= 4000 ? botAccessFromBody(JSON.parse(raw)) : null;
+    if (!hit) {
       return NextResponse.json({ success: true });
     }
+    const { userAgent, path, action, ip: rawIp } = hit;
 
     const ip = anonymizeIp(rawIp || 'unknown');
     const botName = classifyBot(userAgent);

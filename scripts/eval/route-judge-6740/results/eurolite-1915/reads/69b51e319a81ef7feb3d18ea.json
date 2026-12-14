@@ -1,0 +1,25 @@
+{
+ "page_id": "69b51e319a81ef7feb3d18ea",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16009,
+ "image_bytes": 512546,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>533</page-num>\n<header>D'ITALIE, PART. II, CHAP. XXXI. 533</header>\n\net il n'existait point d'autre ouvrage moderne de philosophie morale que des traductions et des explications latines de cet ouvrage grec. Le premier qui le commenta en langue italienne, quoique son commentaire ne parût pas le premier, fut *Galeazzo Florimonte*, de Sessa, dans le royaume de Naples, évêque de ce siége, après l'avoir été d'Aquino, et qui mourut dans sa patrie en 1567, âgé de quatre-vingt-neuf ans. Il avait été l'un des quatre juges du concile de Trente sous Paul III, secrétaire des brefs sous Jules III, et avait refusé l'archevêché de Brindes qui lui était offert par le roi Philippe II. C'était un homme très savant dans les langues anciennes, en philosophie, en théologie, et qui avait parcouru tous les genres de littérature, depuis les plus graves jusqu'aux plus légers. Ses discours ou *ragionamenti* sur la morale d'Aristote (1), prouvent qu'il entendait fort bien les difficultés de son auteur, mais ils sont écrits pesamment et eux-mêmes difficiles à lire. Ce que *Florimonte* fit peut-être de mieux, ce fut d'engager un écrivain meilleur que lui, Jean Della Casa, à écrire son célèbre ouvrage intitulé *Il Galateo*, qui est plutôt un cours de po-\n\n---\n\n(1) *Ragionamenti sopra l'etica d'Aristotile*. Venise, 1554; in-4°. L'auteur désavoua cette première édition, qui était remplie de fautes; on en fit plusieurs autres meilleures dans les années suivantes.\n\n<vocab>Galeazzo Florimonte, Jean Della Casa, Il Galateo, Aristote, morale, philosophie, concile de Trente</vocab>\n<<<END>>>",
+   "input_tokens": 5109,
+   "output_tokens": 491,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00201375,
+   "secs": 3.367,
+   "unwrap_problem": null
+  }
+ ]
+}

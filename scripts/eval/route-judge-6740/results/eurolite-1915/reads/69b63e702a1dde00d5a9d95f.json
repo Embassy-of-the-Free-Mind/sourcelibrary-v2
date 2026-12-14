@@ -1,0 +1,25 @@
+{
+ "page_id": "69b63e702a1dde00d5a9d95f",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 17312,
+ "image_bytes": 1031970,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>234</page-num>\n<header>234 RELATION</header>\n<vocab>Baçrah, Chathth el Arab, Tigre, Euphrate, Djouberèh, qiblèh, Hafiz Abrou, Hégire, Koufah, 'Outbah, Ghazwan, Omeyyades, Ma'qil, Mouqaddessy, Yaqout, Moudjem</vocab>\n\nvâmes à Baçrah. Cette ville est entourée par une haute muraille, excepté du côté du fleuve; ce dernier est le Chathth el Arab, formé par le Tigre et l’Euphrate qui se réunissent à la limite de la province de Baçrah¹. Le canal de Djouberèh se jette également dans le fleuve qui prend alors le nom de Chathth el Arab. On a dérivé de ce fleuve deux grands canaux dont les prises d’eau se trouvent à un ferseng l’une de l’autre. On a dirigé leur cours dans la direction de la qiblèh et, après avoir parcouru une\n\n¹ «Le mot Baçrah, dit Hafiz Abrou, a la signification de terrain couvert de pierres. Deux villes portent ce nom; l’une est celle de l’Iraq, l’autre se trouve dans le Maghreb, non loin de la ville de Sous. Baçrah a été fondée en 14 de l’Hégire (635), deux ans avant Koufah, par ’Outbah, fils de Ghazwan. L’expression Baçratan (les deux Baçrah) désigne cette dernière ville et Koufah. Baçrah atteignit à l’époque des Omeyyades le plus haut degré de prospérité; sa population montait à un chiffre très-élévé. La ville est bâtie sur la lisière d’un désert qui s’étend à l’orient et dans lequel on ne trouve aucune végétation; elle possède quatre grandes mosquées où l’on fait la prière du vendredi. Elle est entourée du côté du nord, de l’ouest et du sud, par une haute muraille en terre, le côté de l’est, bordé par des canaux, n’est protégé par aucune enceinte. On ne peut traverser les canaux qu’en barque. Il n’existe pas, dans le monde entier, de lieu qui soit plus couvert de canaux et d’eau que les environs de Baçrah. Les maisons sont toutes construites en briques cuites. Le sol est imprégné de sel, et l’eau des puits est tellement saumâtre qu’il est impossible de la boire. On l’emploie dans les bains et l’on s’en sert pour faire le mortier. L’eau potable est apportée du dehors par des saqqas qui la vendent. On a dépensé, à l’époque des khalifes, des sommes énormes pour en amener dans un grand bassin au moyen de tuyaux en cuivre et en plomb. Les gens des quartiers voisins y font leur provision, mais, comme elle se gâte rapidement dans ce bassin, les pauvres vont seuls y puiser. Les riches font venir leur eau du canal de Ma’qil.»\n\nMouqaddessy n’a consacré qu’une courte notice à Baçrah. Il mentionne trois grandes mosquées, trois marchés dont il marque l’emplacement, et les portes de la ville. Il se plaint du manque d’eau, des variations de la température et de l’insalubrité du climat (pages 116—117).\n\nYaqout, au contraire, raconte en grands détails l’histoire de la fondation de la ville et il enregistre les louanges et les critiques dont elle a été l’objet. *Moudjem*, tome Iᵉʳ, pages 636—656.\n\nLa décadence de Baçrah avait déjà commencé au Xᵉ siècle de notre ère.\n<<<END>>>",
+   "input_tokens": 5492,
+   "output_tokens": 910,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.002738,
+   "secs": 4.007,
+   "unwrap_problem": null
+  }
+ ]
+}

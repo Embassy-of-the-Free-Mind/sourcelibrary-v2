@@ -188,9 +188,9 @@ describe('the queries', () => {
 });
 
 describe('SEARCH_ENGINES', () => {
-  it('records the ten search crawlers and four link checkers under one role', () => {
+  it("records the ten search crawlers, four link checkers and the Wikipedia citation tool's two names under one role", () => {
     expect(SEARCH_ENGINES.map((e: { agent: string }) => e.agent).sort()).toEqual(
-      ['Amzn-SearchBot', 'Applebot', 'Baiduspider', 'DuckDuckBot', 'ExaSearchBot', 'Googlebot', 'IABot', 'InternetArchiveBot', 'Qwantbot', 'SeznamBot', 'Wikidata', 'YandexBot', 'archive.org_bot', 'bingbot'],
+      ['Amzn-SearchBot', 'Applebot', 'Baiduspider', 'Citoid', 'DuckDuckBot', 'ExaSearchBot', 'Googlebot', 'IABot', 'InternetArchiveBot', 'Qwantbot', 'SeznamBot', 'Wikidata', 'YandexBot', 'ZoteroTranslationServer', 'archive.org_bot', 'bingbot'],
     );
     expect(new Set(SEARCH_ENGINES.map((e: { role: string }) => e.role))).toEqual(new Set(['engine']));
   });

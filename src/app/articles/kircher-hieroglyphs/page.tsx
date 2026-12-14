@@ -43,8 +43,8 @@ export const metadata: Metadata = withArticleMeta('kircher-hieroglyphs', {
 const P = 'text-secondary leading-relaxed mb-6 font-body';
 const H2 = 'font-serif text-2xl md:text-3xl text-primary mb-6';
 
-const HERO = 'https://images.sourcelibrary.org/archived/69527350ab34727b1f048c2e/78.jpg';
-const IMG = (bookId: string, page: number) => `https://images.sourcelibrary.org/archived/${bookId}/${page}.jpg`;
+const HERO = 'https://images.sourcelibrary.org/pages/69527350ab34727b1f048c2e/0078.jpg';
+const IMG = (bookId: string, page: number) => `https://images.sourcelibrary.org/pages/${bookId}/${String(page).padStart(4, '0')}.jpg`;
 
 const OA1 = 'oedipus-aegyptiacus-volume-i-1652-kircher';
 const OA1_ID = '65c7583f-4866-4f74-8903-a37bd8f1de33';
@@ -597,8 +597,8 @@ export default function KircherHieroglyphsPage() {
         </section>
 
         <p className="text-sm text-muted font-body">
-          Quotations from Kircher and Iamblichus are the library&rsquo;s English, machine translations made with AI from the
-          Latin and labelled as such on each page; they are quoted as they stand on the linked page, without the
+          Quotations from Kircher and Iamblichus are the library&rsquo;s English, translated from the
+          Latin; they are quoted as they stand on the linked page, without the
           editorial notes and, in the Pamphilian reading, the small key numbers that link words to the drawing.
           Page numbers are the printed ones; the links open the scan. Claims about the inscriptions and about
           later scholarship are cited to the works named in the text.

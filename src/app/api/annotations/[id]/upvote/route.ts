@@ -1,14 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/mongodb';
 import crypto from 'crypto';
+import { getClientIp } from '@/lib/rate-limit';
 
-// Generate a consistent identifier for anonymous users based on IP
+// One vote per network address. The address is the trusted one (getClientIp:
+// what the CDN reports, not a header the caller can write), hashed for privacy.
 function getAnonymousId(request: NextRequest): string {
-  const ip = request.headers.get('x-forwarded-for')?.split(',')[0] ||
-    request.headers.get('x-real-ip') ||
-    'unknown';
-  // Hash the IP for privacy
-  return crypto.createHash('sha256').update(ip).digest('hex').slice(0, 16);
+  return crypto.createHash('sha256').update(getClientIp(request)).digest('hex').slice(0, 16);
 }
 
 // POST /api/annotations/[id]/upvote - Toggle upvote on an annotation
@@ -18,14 +16,14 @@ export async function POST(
 ) {
   try {
     const { id } = await params;
-    const body = await request.json().catch(() => ({}));
-
-    // User ID from auth, or anonymous ID based on IP
-    const userId = body.user_id || getAnonymousId(request);
+    // The voter is never taken from the request body: a caller who can name
+    // the voter can vote as many times as it can invent names.
+    const userId = getAnonymousId(request);
 
     const db = await getDb();
+    const annotations = db.collection<{ id: string; upvotes: number; upvoted_by?: string[] }>('annotations');
 
-    const annotation = await db.collection('annotations').findOne({ id });
+    const annotation = await annotations.findOne({ id });
 
     if (!annotation) {
       return NextResponse.json(
@@ -39,7 +37,7 @@ export async function POST(
 
     if (hasUpvoted) {
       // Remove upvote
-      await db.collection('annotations').updateOne(
+      await annotations.updateOne(
         { id },
         {
           $inc: { upvotes: -1 },
@@ -52,7 +50,7 @@ export async function POST(
       });
     } else {
       // Add upvote
-      await db.collection('annotations').updateOne(
+      await annotations.updateOne(
         { id },
         {
           $inc: { upvotes: 1 },

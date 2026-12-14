@@ -7,13 +7,13 @@ export const metadata: Metadata = withArticleMeta('visualizing-classification', 
   title: 'Visualizing 20,000 Books Across Six Dimensions - Source Library',
   description: 'Interactive visualizations of Source Library\'s faceted classification: scatter plot, heatmap, Sankey flow, and chord diagram, showing how 17 traditions flow into 15 domains across 11 cultural spheres.',
   openGraph: {
-    images: [{ url: 'https://images.sourcelibrary.org/archived/6990601f8cbcc9a4dba2c624/7.jpg', alt: 'Jyotisha classification tree in Sanskrit from the Celestial Tree of Natal Astrology' }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/6990601f8cbcc9a4dba2c624/0007.jpg', alt: 'Jyotisha classification tree in Sanskrit from the Celestial Tree of Natal Astrology' }],
     title: 'Visualizing 20,000 Books Across Six Dimensions',
     description: 'Four interactive D3 visualizations of a faceted library classification system.',
   },
   twitter: {
     card: 'summary_large_image',
-    images: [{ url: 'https://images.sourcelibrary.org/archived/6990601f8cbcc9a4dba2c624/7.jpg', alt: 'Jyotisha classification tree in Sanskrit from the Celestial Tree of Natal Astrology' }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/6990601f8cbcc9a4dba2c624/0007.jpg', alt: 'Jyotisha classification tree in Sanskrit from the Celestial Tree of Natal Astrology' }],
   },
   alternates: {
     canonical: '/articles/visualizing-classification',
@@ -27,7 +27,7 @@ export default function VisualizingClassificationPage() {
         <ContentHeader feature headerVariant="dark"
           title="Visualizing 20,000 Books Across Six Dimensions"
           subtitle="What does a faceted classification look like? Four views of the same library."
-          image="https://images.sourcelibrary.org/archived/6990601f8cbcc9a4dba2c624/7.jpg"
+          image="https://images.sourcelibrary.org/pages/6990601f8cbcc9a4dba2c624/0007.jpg"
           imageAlt="Jyotisha classification tree in Sanskrit from the Celestial Tree of Natal Astrology"
         >
           <p className="text-stone-400 text-sm mt-4">16 March 2026 &middot; 6 min read &middot; Interactive</p>

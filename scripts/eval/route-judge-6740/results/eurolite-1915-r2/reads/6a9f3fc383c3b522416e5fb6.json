@@ -1,0 +1,30 @@
+{
+ "page_id": "6a9f3fc383c3b522416e5fb6",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16473,
+ "image_bytes": 1869340,
+ "calls": [
+  {
+   "error": "Gemini 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+   "usd": 0,
+   "secs": 4.214
+  },
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Spanish</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>207</page-num>\n\nso señora que os doy fatiga, y causo pesadumbre; no querria motivaros alguna mala disposicion ó accidente, dolor ó trabajo, como que aun estais enferma y delicada. Deseo señora, vuestra vida y prosperidad por muchos tiempos, porque sois señora mia de gran valor: esto poquito tartamudeando y como quien balbute, he pronunciado con desorden y desconcierto para saludaros y para daros el parabien: seais muy bienaventurada y próspera, señora nuestra muy amada.\" Dicho esto, el orador luego enderezaba su oracion á los que tenian cargo del niño, viejos y viejas, y decia de esta manera: „señores y señoras los que aqui estais y teneis por bien de tener cargo de nuestro nieto que es nuestra piedra preciosa y nuestra pluma rica que ahora nuevamente ha llegado, y se ha manifestado un sartal de cuentas de oro, el cual es cabello y uña de sus antepasados. Por algunos dias tiene necesidad este niño de vuestra ayuda y servicio; trabajad con todas vuestras fuerzas para servirle; mirad que es gran negocio el que teneis entre manos: ¿quien pensais que os ha puesto en este trabajo? por cierto ninguno otro sino nuestro señor que está en todo lugar: á vosotros se os da licencia para que le veais, tengais y goceis de él como de una gran fiesta y de una gran maravilla, que con lloros y suspiros desearon ver aquellos que pasaron de este mundo, y los llevó nuestro señor para sí, que ni le vieron ni le gozaron, y el es el cabello y uña de sus antecesores, y ahora nosotros vemos y en nuestra presencia nuestro señor hace la fiesta y el milagro que ellos desearon. Vosotros gozais de la piedra preciosa y de la pluma rica que desearon los antiguos, que hoy es vuestra gloria, vuestro regocijo, el precioso sartal y collar de zafiros gruesos y redondos que de chalchivites muy finos, y largos como cañutos, y otros de otra manera muy verdes y muy finos gozais. Así mismo po-\n\n<vocab>orador, niño, antepasados, chalchivites, zafiros, señor</vocab>\n<<<END>>>",
+   "input_tokens": 5196,
+   "output_tokens": 568,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.002151,
+   "secs": 2.529,
+   "unwrap_problem": null
+  }
+ ]
+}

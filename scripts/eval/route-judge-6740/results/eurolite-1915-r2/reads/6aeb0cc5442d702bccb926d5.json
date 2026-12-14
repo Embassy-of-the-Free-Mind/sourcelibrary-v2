@@ -1,0 +1,30 @@
+{
+ "page_id": "6aeb0cc5442d702bccb926d5",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 15797,
+ "image_bytes": 1946767,
+ "calls": [
+  {
+   "error": "Gemini 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+   "usd": 0,
+   "secs": 4.845
+  },
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>printed</script>\n<page-type>text</page-type>\n\n->L'HISTOIRE DE<-\n\nefcrit de fon temps, ny mefme de plus de\nmil ans apres. Chriftophle Colon premier\nde tous furgit en cefte terre l'an mil quatre\ncens nonante & deux, & cinq ans apres\nAmeric y alla par le commandement\ndu Roy de Caftile & luy donna fon nom,\ndōt depuis elle a eftè nommee l'Amerique.\nCeft homme eftoit heureufemēt verfé en la\nmarine & en l'Aftronomie : parquoy il def-\ncouurit en fon temps plufieurs terres inco-\ngneues aux anciens Geographes. Cefte ter-\nre eft nommee par quelques vns la terre du\nBrefil & Papegalli. Elle s'eftend felon Poftel\ndepuis l'vn des poles iufques à l'autre, exce-\npté à l'endroit du Magelan, auquel elle fe\nrend, cinquante deux degrez outre l'Equa-\nteur. Ie la diuiferay pour plus facile intelli-\ngence en trois principales parties : celle qui\neft vers le pole Arctique ou Septentrion, eft\nnommee la nouuelle France, pour autant\nque l'an mil cinq cés vingtquatre, Iean Ver-\nrazano Florentin fut enuoyé par le Roy\nFrançois premier, & par Madame la Re-\ngente fa mere aux terres neuues, aufquelles\nil prit terre & defcouurit toute la cofte qui\neft depuis le Tropique de Cancer, à fcauoir\ndepuis le vingt-huictiefme degré iufques au\ncinquantiefme : & encore plus deuers le\n\n<vocab>Christophle Colon, Americ, Amerique, Bresil, Papegalli, Postel, Magelan, Equateur, Nouvelle France, Iean Verrazano, François premier, Tropique de Cancer</vocab>\n<<<END>>>",
+   "input_tokens": 5032,
+   "output_tokens": 480,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.001978,
+   "secs": 5.401,
+   "unwrap_problem": null
+  }
+ ]
+}

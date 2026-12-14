@@ -21,6 +21,28 @@ def route(rid, acc, usd_raw, n=30):
                 _usd_raw=usd_raw, _usd_acc=usd_raw / acc)
 
 
+class OwnDraws(unittest.TestCase):
+    """#1961: evidence added in one cell must not move the draws, and so the near-ties, of the cells after it."""
+
+    def after(self, **kw):
+        """What the NEXT route in the table draws, after a route drawn as `kw` says."""
+        import random
+        rng = random.Random(6740)
+        if kw: B.route_draws(rng, N=500, **kw)
+        return B.route_draws(rng, (3, 2), 500)
+
+    def test_new_route_leaves_the_shared_stream_alone(self):
+        self.assertEqual(self.after(ab=(70, 20), own='route', seed='s'), self.after())
+        self.assertNotEqual(self.after(ab=(70, 20)), self.after())   # without it, the next route's draws move
+
+    def test_new_evidence_on_an_old_route_leaves_the_shared_stream_alone(self):
+        self.assertEqual(self.after(ab=(90, 15), own='evidence', shared=(20, 4), seed='s'), self.after(ab=(20, 4)))
+        self.assertNotEqual(self.after(ab=(90, 15)), self.after(ab=(20, 4)))
+
+    def test_unknown_value_is_refused(self):
+        with self.assertRaises(ValueError): self.after(ab=(2, 2), own='yes', seed='s')
+
+
 class Paired(unittest.TestCase):
     """#7701: two arms judged on the SAME pages are compared by their paired outcomes, not as independent posteriors."""
     Q = {'switch': {'within': 0.08, 'p': 0.9, 'wrong_text_max': 0.04}, 'hold': {'acc': 0.8, 'p': 0.9}}

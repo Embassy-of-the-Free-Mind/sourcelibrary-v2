@@ -36,7 +36,7 @@ for (let i = 0; i < denom.length; i += 50) {
   const ids = denom.slice(i, i + 50).map(w => w.qid).join('|');
   const j = await (await fetchRetry(
     `https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${ids}&props=labels|aliases&languages=zh|zh-hant|zh-hans|lzh&format=json`,
-    { headers: { 'User-Agent': 'SourceLibrary-WorksCatalog/1.0 (derek@sourcelibrary.org)' } })).json();
+    { headers: { 'User-Agent': 'SourceLibrary-WorksCatalog/1.0 (+https://sourcelibrary.org)' } })).json();
   for (const [qid, ent] of Object.entries(j.entities || {})) {
     const set = new Set();
     for (const lang of ['zh-hant', 'lzh', 'zh', 'zh-hans'])

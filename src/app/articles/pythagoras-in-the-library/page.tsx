@@ -113,7 +113,7 @@ export default function PythagorasInTheLibraryPage() {
 
         <div className="max-w-md mx-auto">
           <PageFigure
-            src="https://images.sourcelibrary.org/archived/69dbcb8c1040d1d5e20b7a3c/210.jpg"
+            src="https://images.sourcelibrary.org/pages/69dbcb8c1040d1d5e20b7a3c/0210.jpg"
             alt="Woodcut titled Typus Musice: a crowned woman holding a sheet of music among players of lute, harp, organ and flute; at the right a bearded man weighs hammers on a balance."
             href={`${BOOK.reisch}?page=210`}
             source={<>Gregor Reisch, <em>Margarita philosophica</em> (1504), p. 210</>}

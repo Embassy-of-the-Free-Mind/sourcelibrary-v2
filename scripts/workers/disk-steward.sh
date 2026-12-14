@@ -436,6 +436,15 @@ named_by_session() {  # $1 folder name: a live tmux session names it (job-<name>
     case "$t" in *"$1"*) return 0 ;; esac
   done; return 1
 }
+# An enabled GPU filler route ("on" in column 1, work folder in column 5) only writes when the queue is free, so its
+# folder can sit untouched for weeks with pages left. On 2026-11-25 this step archived /root/jobs/zh-shi-ji-8053
+# (1.27M Siku pages left, its plan inside) while page-classifier chunks held the queue, and the filler then skipped
+# the route as "no plan dir" until 12-07, leaving the GPU idle once the queue emptied.
+FILLER_ROUTES=${DISK_STEWARD_FILLER_ROUTES:-/root/bin/ocr-filler-routes.tsv}
+live_lane_dir() {  # $1 folder: 0 when an enabled filler route works in it
+  [ -r "$FILLER_ROUTES" ] || return 1
+  awk -F'\t' -v p="$1" '$1 == "on" && $5 == p { f = 1; exit } END { exit !f }' "$FILLER_ROUTES"
+}
 # GIT_OPTIONAL_LOCKS=0: a plain `git status` takes index.lock to refresh the index, which rewrites .git's mtime. Before
 # 2026-11-15 that write was this step's own: it made a folder look written today, so it was never idle (#393).
 export GIT_OPTIONAL_LOCKS=0
@@ -477,6 +486,7 @@ consider() {  # $1 folder, $2 top|child. Appends "newest kb path" to CANDS, or "
   reason=""
   if [ "$age" -lt "$idle" ]; then reason="written ${age} d ago"
   elif named_by_session "$n"; then reason="a tmux session is named for it"
+  elif live_lane_dir "$S"; then reason="work folder of an enabled GPU filler route ($FILLER_ROUTES)"
   elif awk -v p="$S" '$0 == p || index($0, p "/") == 1 { f = 1; exit } END { exit !f }' "$OPEN"; then reason="open files or a process working inside it"
   elif [ "$2" = top ] && [ -n "$(find "$S" -maxdepth 3 -name pyvenv.cfg -print -quit 2>/dev/null)" ]; then reason="holds a Python environment (a tool, not scratch)"
   else reason=$(git_busy "$S"); fi

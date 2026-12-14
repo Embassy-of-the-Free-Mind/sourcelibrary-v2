@@ -38,7 +38,7 @@ export default function ThemeMap({ theme, sources }: { theme: MapTheme; sources?
         if (!alive || !root.current) return;
         setLayersData(layersData); setWorks(data.works); setCited(citedData);
         const ct = sources && citedData ? { data: citedData, base: `${sources.history}/claims`, title: sources.title.toLowerCase() } : null;
-        dispose = mountTimeline(root.current, data, { figLabels: theme.figLabels, adjacentLabel: theme.adjacentLabel, l2Topic: theme.l2Topic }, lensData, l2Data, layersData, ct);
+        dispose = mountTimeline(root.current, data, { figLabels: theme.figLabels, adjacentLabel: theme.adjacentLabel, l2Topic: theme.l2Topic, scale: theme.scale, checkedLabel: theme.checkedLabel }, lensData, l2Data, layersData, ct);
         setReady(true);
       })
       .catch((e) => setErr(String(e)));

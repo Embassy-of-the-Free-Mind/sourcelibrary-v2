@@ -30,7 +30,7 @@ const tiro = Tiro_Devanagari_Sanskrit({ weight: '400', subsets: ['devanagari', '
 
 const ICON_PLAY = <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" /></svg>;
 const ICON_PAUSE = <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2h3v12h-3zm6 0h3v12h-3z" /></svg>;
-const SCREEN_KEYS: ScreenKey[] = ['ocr', 'english', 'search', 'links', 'overview', 'cite', 'trace', 'checks', 'draft'];
+const SCREEN_KEYS: ScreenKey[] = ['ocr', 'english', 'search', 'links', 'overview', 'cite', 'trace', 'checks'];
 
 const SPEEDS = [1, 1.5, 2];
 const fmt = (x: number) => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`;

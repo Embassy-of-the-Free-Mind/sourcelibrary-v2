@@ -14,7 +14,7 @@ export const metadata: Metadata = withArticleMeta('rithmomachia', {
     description: 'Five primary sources in five languages document Rithmomachia, the "Battle of Numbers," a mathematical board game played across Europe for six centuries.',
     images: [
       {
-        url: 'https://images.sourcelibrary.org/archived/699fcd499ff0f1d2c4518062/498.jpg',
+        url: 'https://images.sourcelibrary.org/pages/699fcd499ff0f1d2c4518062/0498.jpg',
         width: 1200,
         height: 630,
       },
@@ -22,7 +22,7 @@ export const metadata: Metadata = withArticleMeta('rithmomachia', {
   },
   twitter: {
     card: 'summary_large_image',
-    images: [{ url: 'https://images.sourcelibrary.org/archived/699fcd499ff0f1d2c4518062/498.jpg' }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/699fcd499ff0f1d2c4518062/0498.jpg' }],
   },
   alternates: {
     canonical: '/articles/rithmomachia',
@@ -36,7 +36,7 @@ export default function RithmomachiaPage() {
         <ContentHeader feature headerVariant="dark"
           title="Rithmomachia"
           subtitle="The Forgotten Game That Taught Europe to Think Like Pythagoras"
-          image="https://images.sourcelibrary.org/archived/699fcd499ff0f1d2c4518062/498.jpg"
+          image="https://images.sourcelibrary.org/pages/699fcd499ff0f1d2c4518062/0498.jpg"
           imageAlt="Copperplate engraving of Rithmomachia game board from Selenus, 1616"
         >
           <p className="text-stone-400 text-sm mt-4">2 March 2026 &middot; 18 min read</p>
@@ -70,7 +70,7 @@ export default function RithmomachiaPage() {
         <figure className="my-10">
           <div className="max-w-2xl mx-auto">
             <ArticleImage
-              src="https://images.sourcelibrary.org/archived/699fcd499ff0f1d2c4518062/498.jpg"
+              src="https://images.sourcelibrary.org/pages/699fcd499ff0f1d2c4518062/0498.jpg"
               alt="Full-page copperplate engraving of a Rithmomachia game board with 24 numbered pieces arranged in starting position, from Selenus, Das Schach- oder König-Spiel, 1616"
               sizes="(max-width: 768px) 100vw, 672px"
             />
@@ -210,7 +210,7 @@ export default function RithmomachiaPage() {
         <div className="grid md:grid-cols-2 gap-6 my-10">
           <figure>
             <ArticleImage
-              src="https://images.sourcelibrary.org/archived/699fcd369ff0f1d2c4517fbb/26.jpg"
+              src="https://images.sourcelibrary.org/pages/699fcd369ff0f1d2c4517fbb/0026.jpg"
               alt="Woodcut diagram of a Rithmomachia game board from Barozzi's 1572 Italian treatise, showing an 8x16 grid with numbered pieces in starting positions"
               sizes="(max-width: 768px) 100vw, 448px"
             />
@@ -221,7 +221,7 @@ export default function RithmomachiaPage() {
           </figure>
           <figure>
             <ArticleImage
-              src="https://images.sourcelibrary.org/archived/699fcd509ff0f1d2c4518280/37.jpg"
+              src="https://images.sourcelibrary.org/pages/699fcd509ff0f1d2c4518280/0037.jpg"
               alt="Diagram of a Rithmomachia game board from Boissiere's 1554 French treatise, showing an 8x16 grid divided into two 8x8 squares"
               sizes="(max-width: 768px) 100vw, 448px"
             />
@@ -317,7 +317,7 @@ export default function RithmomachiaPage() {
         <figure className="my-10">
           <div className="max-w-xl mx-auto">
             <ArticleImage
-              src="https://images.sourcelibrary.org/archived/699fcd509ff0f1d2c4518280/39.jpg"
+              src="https://images.sourcelibrary.org/pages/699fcd509ff0f1d2c4518280/0039.jpg"
               alt="Diagram from Boissiere's 1554 treatise showing a Rithmomachia game board with pieces of various shapes including circles, triangles and squares bearing numbers"
               sizes="(max-width: 768px) 100vw, 576px"
             />
@@ -411,7 +411,7 @@ export default function RithmomachiaPage() {
           <div className="md:flex">
             <div className="md:w-48 shrink-0">
               <img
-                src={optimisedSrc('https://images.sourcelibrary.org/archived/699fcdd19ff0f1d2c45182ec/1.jpg')}
+                src={optimisedSrc('https://images.sourcelibrary.org/pages/699fcdd19ff0f1d2c45182ec/0001.jpg')}
                 alt="Title page of Arithmetica decem libris demonstrata, printed in Paris, 1496"
                 className="w-full h-48 md:h-full object-cover"
               />
@@ -437,7 +437,7 @@ export default function RithmomachiaPage() {
           <div className="md:flex">
             <div className="md:w-48 shrink-0">
               <img
-                src={optimisedSrc('https://images.sourcelibrary.org/archived/699fcd509ff0f1d2c4518280/10.jpg')}
+                src={optimisedSrc('https://images.sourcelibrary.org/pages/699fcd509ff0f1d2c4518280/0010.jpg')}
                 alt="Title page of Le tres excellent et ancien Jeu Pythagorique by Claude de Boissiere, 1554"
                 className="w-full h-48 md:h-full object-cover"
               />
@@ -462,7 +462,7 @@ export default function RithmomachiaPage() {
           <div className="md:flex">
             <div className="md:w-48 shrink-0">
               <img
-                src={optimisedSrc('https://images.sourcelibrary.org/archived/699fcd429ff0f1d2c4517fff/3.jpg')}
+                src={optimisedSrc('https://images.sourcelibrary.org/pages/699fcd429ff0f1d2c4517fff/0003.jpg')}
                 alt="Title page of The Most Noble, Auncient, and Learned Playe by Lever and Fulke, 1563"
                 className="w-full h-48 md:h-full object-cover"
               />
@@ -488,7 +488,7 @@ export default function RithmomachiaPage() {
           <div className="md:flex">
             <div className="md:w-48 shrink-0">
               <img
-                src={optimisedSrc('https://images.sourcelibrary.org/archived/699fcd369ff0f1d2c4517fbb/5.jpg')}
+                src={optimisedSrc('https://images.sourcelibrary.org/pages/699fcd369ff0f1d2c4517fbb/0005.jpg')}
                 alt="Title page of Il nobilissimo et antiquissimo giuoco Pythagoreo by Francesco Barozzi, 1572"
                 className="w-full h-48 md:h-full object-cover"
               />
@@ -514,7 +514,7 @@ export default function RithmomachiaPage() {
           <div className="md:flex">
             <div className="md:w-48 shrink-0">
               <img
-                src={optimisedSrc('https://images.sourcelibrary.org/archived/699fcd499ff0f1d2c4518062/248.jpg')}
+                src={optimisedSrc('https://images.sourcelibrary.org/pages/699fcd499ff0f1d2c4518062/0248.jpg')}
                 alt="Copperplate engraving of two aristocratic men in late 16th century dress from Selenus's chess treatise, 1616"
                 className="w-full h-48 md:h-full object-cover"
               />
@@ -595,7 +595,7 @@ export default function RithmomachiaPage() {
         <figure className="my-10">
           <div className="max-w-xl mx-auto">
             <ArticleImage
-              src="https://images.sourcelibrary.org/archived/699fcd499ff0f1d2c4518062/499.jpg"
+              src="https://images.sourcelibrary.org/pages/699fcd499ff0f1d2c4518062/0499.jpg"
               alt="Perspective engraving of a Rithmomachia board from Selenus 1616, showing an 8x12 checkered grid with rectangular piece formations"
               sizes="(max-width: 768px) 100vw, 576px"
             />
@@ -897,7 +897,7 @@ export default function RithmomachiaPage() {
         <figure className="my-10">
           <div className="max-w-xl mx-auto">
             <ArticleImage
-              src="https://images.sourcelibrary.org/archived/699fcd509ff0f1d2c4518280/14.jpg"
+              src="https://images.sourcelibrary.org/pages/699fcd509ff0f1d2c4518280/0014.jpg"
               alt="Mathematical diagram from Boissiere's 1554 treatise showing a grid of numbers used in Rithmomachia piece values"
               sizes="(max-width: 768px) 100vw, 576px"
             />

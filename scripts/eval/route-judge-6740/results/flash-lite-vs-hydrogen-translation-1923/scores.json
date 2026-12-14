@@ -1,0 +1,272 @@
+{
+ "generated_by": "scripts/eval/lite-vs-hydrogen-1923/score.mjs (#1923)",
+ "part_a": {
+  "arms": {
+   "hydrogen-low": {
+    "accepted_headline": {
+     "k": 55,
+     "n": 70,
+     "text": "55/70",
+     "wilson95_pct": [
+      68,
+      87
+     ]
+    },
+    "accepted_as_judged": {
+     "k": 55,
+     "n": 70,
+     "text": "55/70",
+     "wilson95_pct": [
+      68,
+      87
+     ]
+    },
+    "unjudged": 0,
+    "lenient_pages": [],
+    "tag_mismatch_pages": 0,
+    "mean_fidelity": 4.1,
+    "invent_pages": 11,
+    "invent_defects": 21,
+    "invent_by_class": {
+     "T7": 9,
+     "T10": 11,
+     "O1": 1
+    },
+    "wrong_text_pages": 10
+   },
+   "flash-lite": {
+    "accepted_headline": {
+     "k": 41,
+     "n": 70,
+     "text": "41/70",
+     "wilson95_pct": [
+      47,
+      69
+     ]
+    },
+    "accepted_as_judged": {
+     "k": 41,
+     "n": 70,
+     "text": "41/70",
+     "wilson95_pct": [
+      47,
+      69
+     ]
+    },
+    "unjudged": 0,
+    "lenient_pages": [
+     {
+      "page_id": "69dbcbde1040d1d5e20bb1c1",
+      "lang": "Latin",
+      "judged_accept": false,
+      "fidelity": 3
+     },
+     {
+      "page_id": "6a16d6e890458268d129e06f",
+      "lang": "Italian",
+      "judged_accept": false,
+      "fidelity": 3
+     }
+    ],
+    "tag_mismatch_pages": 18,
+    "mean_fidelity": 3.7,
+    "invent_pages": 18,
+    "invent_defects": 27,
+    "invent_by_class": {
+     "T7": 10,
+     "T10": 12,
+     "O1": 5
+    },
+    "wrong_text_pages": 21
+   }
+  },
+  "by_language": {
+   "French": {
+    "hydrogen-low": "9/10",
+    "flash-lite": "9/10"
+   },
+   "Latin": {
+    "hydrogen-low": "10/15",
+    "flash-lite": "9/15"
+   },
+   "Pali": {
+    "hydrogen-low": "6/10",
+    "flash-lite": "3/10"
+   },
+   "German": {
+    "hydrogen-low": "14/15",
+    "flash-lite": "8/15"
+   },
+   "Greek": {
+    "hydrogen-low": "2/5",
+    "flash-lite": "2/5"
+   },
+   "Italian": {
+    "hydrogen-low": "10/10",
+    "flash-lite": "8/10"
+   },
+   "Spanish": {
+    "hydrogen-low": "4/5",
+    "flash-lite": "2/5"
+   }
+  },
+  "paired": {
+   "headline": {
+    "both": 39,
+    "lite_only": 2,
+    "hydrogen_only": 16,
+    "neither": 13,
+    "sign_test_p": 0.001,
+    "fidelity_diff_lite_minus_hydrogen": -0.4
+   },
+   "as_judged": {
+    "both": 39,
+    "lite_only": 2,
+    "hydrogen_only": 16,
+    "neither": 13,
+    "sign_test_p": 0.001,
+    "fidelity_diff_lite_minus_hydrogen": -0.4
+   }
+  },
+  "controls": {
+   "hydrogen-low": {
+    "caught": 6,
+    "rejected": 6,
+    "n": 6
+   },
+   "flash-lite": {
+    "caught": 6,
+    "rejected": 6,
+    "n": 6
+   }
+  },
+  "repeats": {
+   "hydrogen-low": {
+    "agree": 4,
+    "n": 4,
+    "fidelity_abs_diff": 0
+   },
+   "flash-lite": {
+    "agree": 4,
+    "n": 4,
+    "fidelity_abs_diff": 0
+   }
+  }
+ },
+ "part_b": {
+  "accepted": {
+   "k": 35,
+   "n": 40,
+   "text": "35/40",
+   "wilson95_pct": [
+    74,
+    95
+   ]
+  },
+  "unjudged": 0,
+  "mean_fidelity": 4.53,
+  "wrong_text_pages": 1,
+  "defects_misleads_or_wrong": {
+   "omission": {
+    "pages": 0,
+    "defects": 0
+   },
+   "invented": {
+    "pages": 0,
+    "defects": 0
+   },
+   "wrong_sense": {
+    "pages": 5,
+    "defects": 5
+   },
+   "untranslated_english": {
+    "pages": 0,
+    "defects": 0
+   },
+   "broken_or_truncated": {
+    "pages": 1,
+    "defects": 1
+   }
+  },
+  "defect_classes": {
+   "omission": [
+    "T9",
+    "O5"
+   ],
+   "invented": [
+    "T7",
+    "T10",
+    "O1"
+   ],
+   "wrong_sense": [
+    "T8",
+    "O6",
+    "O7"
+   ],
+   "untranslated_english": [
+    "T2"
+   ],
+   "broken_or_truncated": [
+    "T1",
+    "D1",
+    "O4"
+   ]
+  },
+  "by_language": {
+   "Nahuatl": "5/5",
+   "Arabic": "2/2",
+   "German": "4/5",
+   "Sanskrit": "1/1",
+   "French": "5/5",
+   "Greek": "4/4",
+   "Spanish / Latin": "1/1",
+   "Hebrew": "3/3",
+   "Maya hieroglyphs": "1/1",
+   "English": "5/5",
+   "Latin": "1/4",
+   "Mixtec": "0/1",
+   "Yucatec Maya": "1/1",
+   "Italian": "1/1",
+   "Akkadian": "1/1"
+  },
+  "controls": {
+   "caught": 8,
+   "rejected": 8,
+   "n": 8
+  },
+  "repeats": {
+   "agree": 5,
+   "n": 5
+  }
+ },
+ "flash_lite_tokens": {
+  "calls": 73,
+  "pages": 70,
+  "retries": 3,
+  "totals": {
+   "input": 242496,
+   "output": 43764,
+   "thinking": 0,
+   "cached": 2033
+  },
+  "per_page_incl_retries": {
+   "input": 3464,
+   "output": 625,
+   "thinking": 0,
+   "cached": 29
+  },
+  "list_usd_total": 0.1263,
+  "usd_per_1000_pages": {
+   "standard": 1.8,
+   "batch": 0.9
+  }
+ },
+ "judge_tokens": {
+  "calls": 213,
+  "input": 1138,
+  "cache_read": 1341332,
+  "cache_create": 1704987,
+  "output": 188347,
+  "list_usd": 17.68
+ }
+}

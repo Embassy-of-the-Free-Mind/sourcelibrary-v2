@@ -50,6 +50,16 @@
  *   edition; the old number kept in ustc_match.previous), or keeps it with the verdict in ustc_match.recheck.
  *   --hidden (propose): hidden books with page text (pages_ocr > 0) instead of visible ones.
  *   Add --edition-scope-only to propose to take just the books stamped `edition` under the year-only rule (#1804 step 4).
+ *   --wide (propose): the wider candidate search of v3 #1829 (ustc-wide-search.mjs): stems of the author's name in any
+ *            order, the years USTC gives in brackets, and, with --facts, the page's own title words, year, place and
+ *            printer. Off by default; without it propose is unchanged.
+ *   --facts <f.jsonl> (propose --wide): page facts by book, from the `facts` stage.
+ *   --ids <file> (propose): only these books (one id per line, or JSONL with book_id), still inside the scope.
+ *   facts --in <jsonl with book_id> --out f.jsonl [--reuse a.jsonl,b.jsonl.gz] [--no-call] [--judge-model haiku]
+ *            The page facts for --wide, from STORED OCR of the leaves pickLeaves chooses (never images, #1842). A book
+ *            with a judge row in --reuse takes the place, printer and year that judge quoted off its page, and its title
+ *            words from the title leaf, with no call; any other book gets one model read of its OCR leaves (--no-call:
+ *            the title words only). A book with no OCR on those leaves gets no facts.
  *
  * Verdicts judged before 2026-12-04 (the November run, /root/ustc-7761 on main) carry no
  * place or printer reading: apply stores them `unverified`. Judge them again to verify them.
@@ -64,6 +74,8 @@ import { imprintCheck, expectedScope, storedOutcome, pageYear, headAndFoot, pick
 import { recordSweepAction } from '../lib/sweep-log.mjs';
 import { newPgClient } from '../lib/pg-client.mjs';
 import { claudeCall } from '../lib/claude-cli.mjs';
+import zlib from 'node:zlib';
+import { buildWideIndex, proposeWide, factsFromCheck, FACTS_PROMPT, parseFacts, titleLeaf, leafWords } from './ustc-wide-search.mjs';
 
 const [, , STAGE, ...rest] = process.argv;
 const arg = (k, d = null) => { const i = rest.indexOf(`--${k}`); return i >= 0 ? rest[i + 1] : d; };
@@ -112,7 +124,9 @@ const SCOPE_STORED = {
   ...(flag('edition-scope-only') ? { 'edition_external_ids.ustc_scope': 'edition' } : {}),
 };
 const yearOf = (b) => { for (const v of [b.year, b.published]) { const m = String(v ?? '').match(/\b(1[4-7]\d\d)\b/); if (m) return +m[1]; } return null; };
-const readJsonl = (f) => fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l));
+const readJsonl = (f) => (f.endsWith('.gz') ? zlib.gunzipSync(fs.readFileSync(f)).toString('utf8') : fs.readFileSync(f, 'utf8')).split('\n').filter(Boolean).map((l) => JSON.parse(l));
+// --ids: a list of book ids, one per line, or JSONL rows carrying book_id.
+const readIds = (f) => fs.readFileSync(f, 'utf8').split('\n').map((l) => l.trim()).filter(Boolean).map((l) => (l.startsWith('{') ? JSON.parse(l).book_id : l));
 async function pool(items, n, fn) { let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < items.length) { const k = i++; await fn(items[k], k); } })); }
 
 // Early-modern spelling folds: diacritics off, u/v and i/j merged, letters only.
@@ -132,8 +146,9 @@ if (STAGE === 'propose') {
   // --seed: order every book in scope by sha256(seed:id) and take the first N, so a draw can be repeated and audited.
   const SEED = arg('seed');
   const rank = (b) => crypto.createHash('sha256').update(`${SEED}:${b.id}`).digest('hex');
-  const Q = STORED ? SCOPE_STORED : SCOPE;
-  const rows = flag('all')
+  const IDS = arg('ids') ? readIds(arg('ids')) : null;
+  const Q = { ...(STORED ? SCOPE_STORED : SCOPE), ...(IDS ? { id: { $in: IDS } } : {}) };
+  const rows = flag('all') || IDS
     ? await books.find(Q, { projection: proj }).toArray()
     : SEED
       ? (await books.find(Q, { projection: proj }).toArray()).map((b) => [rank(b), b]).sort((a, b2) => (a[0] < b2[0] ? -1 : 1)).slice(0, +arg('sample', 200)).map(([, b]) => b)
@@ -153,6 +168,12 @@ if (STAGE === 'propose') {
   }
   await pc.end();
   console.log(`ustc editions 1449–1701: ${E.length} in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+  if (IDS) console.log(`--ids ${IDS.length} · in scope ${rows.length}`);
+  // --wide (v3 #1829): its own index and scoring; the narrow search below is untouched.
+  const WIDE = flag('wide');
+  const W = WIDE ? buildWideIndex(E) : null;
+  const FACTS = WIDE && arg('facts') ? new Map(readJsonl(arg('facts')).map((r) => [r.book_id, r.facts])) : new Map();
+  if (WIDE) console.log(`--wide · page facts for ${rows.filter((b) => FACTS.get(b.id)).length} of ${rows.length} books`);
   // Per-year indexes: surname → rows, title token → rows; document frequency for rarity.
   const byYear = new Map(), df = new Map();
   for (let i = 0; i < E.length; i++) {
@@ -180,8 +201,10 @@ if (STAGE === 'propose') {
         if (s >= 0.4) score.set(i, s);
       }
     }
-    let candidates = [...score.entries()].sort((a, b2) => b2[1] - a[1]).slice(0, 5)
-      .map(([i, s]) => { const { _t, _s, ...e } = E[i]; return { ...e, score: +s.toFixed(3) }; });
+    let candidates = WIDE
+      ? proposeWide(W, { title: b.title, original_title: b.original_title, author: b.author, year: y }, FACTS.get(b.id) ?? null).map(({ _t, _s, ...e }) => e)
+      : [...score.entries()].sort((a, b2) => b2[1] - a[1]).slice(0, 5)
+        .map(([i, s]) => { const { _t, _s, ...e } = E[i]; return { ...e, score: +s.toFixed(3) }; });
     const stored_sn = STORED ? parseInt(String(b.ustc_id), 10) : null;
     if (STORED) {
       // The stored row joins the candidates wherever it scored; nothing tells the judge which one it is, and the
@@ -194,6 +217,7 @@ if (STAGE === 'propose') {
     out.write(JSON.stringify({ book_id: b.id, title: b.title, original_title: b.original_title ?? null, author: b.author ?? null, year: y,
       place: b.published_place || b.published_location || null, publisher: b.publisher ?? null, pages_count: b.pages_count,
       provider: b.image_source?.provider ?? null, language: b.language, candidates,
+      ...(WIDE ? { search: 'wide-1829', facts_source: FACTS.get(b.id)?.source ?? null } : {}),
       ...(STORED ? { stored_sn, stored_match_method: b.ustc_match?.match_method ?? null } : {}) }) + '\n');
   }
   out.end();
@@ -236,6 +260,38 @@ For "printer" answer "agrees" when page_printer names the candidate's printer or
 leaf = the leaf number those words stand on, or null.
 Answer with ONE line of JSON and nothing else:
 {"verdict":"same_edition|other_edition|different_work|unsure","sn":<candidate sn or null>,"imprint_seen":true|false,"page_place":<string or null>,"page_printer":<string or null>,"page_year":<string or null>,"place":"agrees|differs|not_on_page","printer":"agrees|differs|not_on_page","leaf":<number or null>,"reason":"<= 25 words citing the imprint evidence"}`;
+
+if (STAGE === 'facts') {
+  // Page facts for propose --wide (v3 #1829). Resumable: books already in --out are skipped.
+  const reuse = new Map();
+  for (const f of (arg('reuse') ?? '').split(',').filter(Boolean)) {
+    for (const r of readJsonl(f)) if (r.imprint_check && r.verdict !== 'unparsed') reuse.set(r.book_id, r); // the later file wins
+  }
+  const ids = [...new Set(readJsonl(IN).map((r) => r.book_id))];
+  const done = OUT && fs.existsSync(OUT) ? new Set(readJsonl(OUT).map((r) => r.book_id)) : new Set();
+  const todo = ids.filter((id) => !done.has(id));
+  const NOCALL = flag('no-call');
+  console.log(`books ${ids.length} · done ${done.size} · to do ${todo.length} · judge rows to reuse ${todo.filter((id) => reuse.has(id)).length}${NOCALL ? ' · no model calls' : ''}`);
+  let k = 0, empties = 0; const tally = {};
+  await pool(todo, CONC, async (id) => {
+    const leaves = await pageText(id);
+    let facts = null, usage = null, list_usd = null;
+    if (!leaves.length) facts = null;
+    else if (reuse.has(id)) facts = factsFromCheck(reuse.get(id), leaves);
+    else if (NOCALL) { const tl = titleLeaf(leaves); facts = tl ? { source: 'ocr-title', title: leafWords(tl.text), title_leaf: tl.n } : null; }
+    else {
+      const call = await claude(FACTS_PROMPT(showLeaves(leaves)));
+      if (!call.text.trim()) { if (++empties >= 12) { console.error(`STOPPED: ${empties} empty replies in a row. ${k} read this run; re-run to continue.`); process.exit(3); } return; }
+      empties = 0; usage = call.usage; list_usd = call.costUsd;
+      facts = parseFacts(call.text);
+      if (facts) facts.model = JUDGE_MODELS[JUDGE_MODEL];
+    }
+    const src = facts?.source ?? (leaves.length ? 'none' : 'no-ocr'); tally[src] = (tally[src] || 0) + 1;
+    fs.appendFileSync(OUT, JSON.stringify({ book_id: id, facts, leaves: leaves.map((l) => l.n), usage, list_usd, at: new Date().toISOString() }) + '\n');
+    if (++k % 25 === 0) console.log(`  ${k}/${todo.length}`, JSON.stringify(tally));
+  });
+  console.log(`facts written ${k}`, JSON.stringify(tally));
+}
 
 if (STAGE === 'judge') {
   const rows = readJsonl(IN).filter((r) => r.candidates?.length);

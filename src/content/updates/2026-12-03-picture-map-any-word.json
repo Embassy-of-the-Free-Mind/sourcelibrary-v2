@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-03",
+  "kind": "improved",
+  "topic": "explore",
+  "highlight": true,
+  "title": "Picture Map: search for any word",
+  "text": "The Picture Map now takes any word you type, searches the gallery's picture descriptions, and lights the matching pictures on the map. It is featured on the homepage, linked from Explore and the gallery, and shows a still of the map while it loads.",
+  "href": "/gallery/map",
+  "linkLabel": "Open the Picture Map",
+  "image": "/updates/2026-11-16-picture-map.jpg",
+  "imageAlt": "The Picture Map: thousands of small pictures clustered on a dark field, with a search box above",
+  "pr": 1651
+}

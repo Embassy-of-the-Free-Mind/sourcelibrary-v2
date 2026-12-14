@@ -1,0 +1,25 @@
+{
+ "page_id": "69ee941af2c6312502f6ab27",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 17253,
+ "image_bytes": 800027,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Spanish</language>\n<script>printed</script>\n<page-type>text</page-type>\n\n->XXV.<-\n\n“el fól. 376 hasta el 379; otra Tabla desde el fól. 380 hasta el 387, que empieza diciendo: En el nombre de Nuestro Señor Jesuchristo comienza la Primera parte de la aplicación de las medicinas contenimiento el libro del Protomédico Francisco Hernandez, á toda diversidad de enfermedades las cuales van referidas á las tablas mayores del dicho libro por parraphos; la Tabla [2ª] de las virtudes y facultades de los medicamentos....segun las diversas partes del cuerpo desde el fól. 390 hasta el 509; siguen los folios 511, 512 y 513, con algunas notas de letra distinta sobre las virtudes de la Aristoloquia; encuéntrase desde el fól. 516 hasta el 525 la Tabla tercera de los nombres de las medicinas en lengua mexicana; hay en los folios 527, 528 y 529 algunas notas y recetas de medicinas mejicanas, de la misma mano que las de los otros tres folios, y despues de todo están los preliminares incompletos arriba mencionados. Tal obra, que parece extractada del original de Hernandez, no difiere en la esencia de los Quatro libros publicados por Ximenez, porque aun cuando se observan variantes en bastante número respecto de los nombres mejicanos de las plantas, no llegan á desfigurarse completamente, y como por otro lado el órden de materias es igual, podria creerse que el extracto dado á luz por Ximenez y el inédito tuviesen idéntico origen.”\n\n“De Materia Medica Novæ Hispaniæ Philippi Secundi Hispanearum ac Indiarum Regio invictissimi iussu collecta a Doctore Francisco Hernando novi Orbis primario, ac in ordinem digesta a Doctore Nardo Antonio Recio eiusdem Maiestatis medico, libris quator.”\n\nEn Leclerc leemos que el MS. original de Recchi fué propiedad de Libri y figura, por lo tanto, bajo el número 1,229 en la venta de la biblioteca de este sujeto, verificada el año 1859.\n\nLos MSS. que sirvieron y debieron haber servido para la edición de las obras completas de Hernandez, encargada al naturalista Gòmez Ortega, se conservan hoy en la librería de la Real Academia de la Historia, en Madrid.\n\nEl Doctor Juan de Barrios en su Verdadera Medicina, Astrología y Cirugía impresas en 1607 trae un Tratado “De todas las yerbas que por mandado de su Magestad descubrió en esta Nueva España el Dr. Francisco Hernandez, protomédico, aplicadas á todas las enfermedades, el cómo y qué cantidad, y en qué: y así mismo despues examinadas y vistas por el Dr. Nardo Antonio Recco en Madrid, por mandado del rey”; comprende diez fojas y no es sino una serie de recetas suscintas sin descripción de las plantas.\n\nLos precios que han alcanzado las ediciones Romanas en diversas ventas y catálogos, son estos: 36 fr. (Limure), 22 fr. (Pæppenheim),\n\n<vocab>Francisco Hernandez, Nardo Antonio Recio, Juan de Barrios, Nueva España, medicina, botánica, manuscritos</vocab>\n<<<END>>>",
+   "input_tokens": 5447,
+   "output_tokens": 786,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00254075,
+   "secs": 7.805,
+   "unwrap_problem": null
+  }
+ ]
+}

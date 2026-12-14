@@ -267,7 +267,7 @@ export default function TreesOfLifePage() {
           book="69b632c766ab51b501d93dfd"
           page={328}
           printedPage={296}
-          src="https://images.sourcelibrary.org/archived/69b632c766ab51b501d93dfd/328.jpg"
+          src="https://images.sourcelibrary.org/pages/69b632c766ab51b501d93dfd/0328.jpg"
           pageAlt="Page 296 of Layard’s Nineveh and Its Remains: an engraved border of two ibexes kneeling before a palmette, above the text on the sacred tree"
           source={<>Austen Henry Layard, <em>Nineveh and Its Remains</em> (1849)</>}
         >
@@ -828,7 +828,7 @@ export default function TreesOfLifePage() {
           book="69e8b1842ff2a8dc09e76141"
           page={154}
           printedPage={129}
-          src="https://images.sourcelibrary.org/archived/69e8b1842ff2a8dc09e76141/154.jpg"
+          src="https://images.sourcelibrary.org/pages/69e8b1842ff2a8dc09e76141/0154.jpg"
           pageAlt="Page 129 of the first edition of On the Origin of Species, from the summary of chapter four"
           source={<>Charles Darwin, <em>On the Origin of Species</em> (1859)</>}
         >

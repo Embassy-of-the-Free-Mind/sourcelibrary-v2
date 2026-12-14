@@ -55,7 +55,7 @@ describe('who we are and where we are going', () => {
     await eraraFetch(`${base}/ua`, { headers: { 'User-Agent': 'something-else' } }, { dir, caller: 't' });
     expect(arrivals[0].ua).toBe(ERARA_USER_AGENT);
     expect(ERARA_USER_AGENT).toMatch(/SourceLibrary/);
-    expect(ERARA_USER_AGENT.startsWith('SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org)')).toBe(true);
+    expect(ERARA_USER_AGENT.startsWith('SourceLibrary/1.0 (+https://sourcelibrary.org)')).toBe(true);
   });
   it('a rate from the environment can lower the two a second, never raise it', () => {
     expect(eraraRate({})).toBe(2);

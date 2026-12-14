@@ -1,0 +1,25 @@
+{
+ "page_id": "69593343b91a6184ea944380",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16144,
+ "image_bytes": 1277258,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>printed</script>\n<page-type>toc</page-type>\n<page-num>396</page-num>\n\n->— 396 —<-\n\nVI. — LA CLEF DES ARCANES MAJEURS : Arcanes majeurs.\n— 1er ternaire. — 2e ternaire. — 1er septenaire.\n— 2e septenaire. — Les 3 septenaires et le ter-\nnaire de transition ................................. 65\n\nVII. — RAPPORTS GÉNÉRAUX DES ARCANES MAJEURS ET MINEURS.\n— Clef du Tarot. — Domination du 1er septe-\nnaire. — Rapports du 2e septenaire dans le\nTarot lame par lame. — Idem du 3e septe-\nnaire. — Rapports généraux. — Rapports de\niod, de hé, de vau du 2e hé. — Figure générale\ndonnant la clef du Tarot. — Etablissement du\nTarot mobile ou tournant (Rota) ................. 75\n\n->DEUXIEME PARTIE<-\n\n->LE SYMBOLISME DANS LE TAROT<-\n->APPLICATION DE LA CLEF GÉNÉRALE AU SYMBOLISME<-\n\nVIII. — INTRODUCTION A L'ÉTUDE DU SYMBOLISME. — Les Sym-\nboles. — Les Termes primitifs. — Clef du Sym-\nbolisme. — Détermination immédiate du sens\nd'un des Symboles. — Loi générale du Symbo-\nlisme .............................................. 89\n\nIX. — HISTOIRE DU SYMBOLISME DU TAROT. — RECHERCHE\nDE SON ORIGINE : Le Tarot est un livre égyptien.\n— Ses transformations. — Jeu de Mantegna. —\nTarot vénitien. — Tarot de Florence. — Tarot\nde Bologne. — Tarot hindou. — Rapports du\nTarot avec un monument chinois. — Tarot\nchinois. — Tarots actuels. — Etteilla. — Mar-\nseille. — Besançon. — Wattillaux. — Tarots\nitalien et allemand. — Tarot de Papus. —\nConstitution du Symbolisme du Tarot. — Les\n16 signes hiéroglyphiques primitifs. — Les 22\nLettres hébraïques bases du Tarot symbolique ... 99\n\nX. — LE TAROT SYMBOLIQUE. — 1er SEPTENAIRE. THÉOGONIE:\nPlan du travail. — Clef du 1er septenaire. —\nLa 1re lame du Tarot origine de toutes les\nautres. — Les trois Principes de l'Absolu. —\n\n<vocab>Tarot, Arcanes, Symbolisme, Théogonie, Égypte, Mantegna, Etteilla, Papus, hiéroglyphes, hébreu</vocab>\n<<<END>>>",
+   "input_tokens": 5221,
+   "output_tokens": 671,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00231175,
+   "secs": 4.718,
+   "unwrap_problem": null
+  }
+ ]
+}

@@ -99,7 +99,7 @@ describe('journey text', () => {
 describe('journey timeline', () => {
   const base: JourneyData = {
     bookId: 'b', pageId: 'p', pageNumber: 13, bookPath: '/book/b', readerPath: '/book/b/page/p',
-    title: 'T', language: 'Sanskrit', pagesCount: 10, readBy: 'Gemini', readByModel: true, machineDraft: true,
+    title: 'T', language: 'Sanskrit', pagesCount: 10, readBy: 'Gemini', readByModel: true,
     scan: { url: 'x' }, vault: [], shelf: [], lines: { original: ['a'], english: ['b'], pairing: 'verse' },
     paneOriginal: 'a', paneEnglish: 'b', outroQuote: 'q', outroSource: 's',
     citation: { locator: 'p. 13', chicago: '', inline: '', url: '', short_url: '' }, script: 'latin', config: {},
@@ -132,7 +132,7 @@ describe('journey timeline', () => {
     expect(parts).toHaveLength(5);
     const tl = buildTimeline(d, steps);
     expect(tl.segs.filter(g => g.screen).map(g => g.screen))
-      .toEqual(['ocr', 'english', 'search', 'links', 'overview', 'cite', 'trace', 'checks', 'draft']);
+      .toEqual(['ocr', 'english', 'search', 'links', 'overview', 'cite', 'trace', 'checks']);
     expect([...tl.chStart].sort((a, b) => a - b)).toEqual(tl.chStart);
     expect(segAt(tl, tl.total - 0.01).g.end).toBe(true);
     const connect = steps.find(s => s.key === 'connect')!.body;
@@ -144,15 +144,15 @@ describe('journey timeline', () => {
     expect(check).toContain('corrected once, on 6 October 2026');
   });
 
-  it('never says "machine draft"', () => {
+  it('never calls the English a machine or AI translation, or a draft (#2070)', () => {
     const d = { ...base, ...connected } as JourneyData;
     const { steps, parts } = buildJourneyCopy(d);
     const text = [...steps.map(s => `${s.title} ${s.body}`), ...parts.map(p => `${p.title} ${p.body}`)].join(' ');
-    expect(text).not.toMatch(/machine[- ]draft/i);
+    expect(text).not.toMatch(/machine[- ](draft|translat)|AI[- ]translat|\bdraft\b/i);
   });
 
   it('never claims a scholar review', () => {
-    const { steps } = buildJourneyCopy({ ...base, machineDraft: false });
+    const { steps } = buildJourneyCopy(base);
     const text = steps.map(s => s.body).join(' ');
     expect(text).not.toMatch(/reviewed by a scholar\b(?! *\.)|scholar has reviewed/i);
   });

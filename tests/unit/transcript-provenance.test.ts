@@ -160,13 +160,25 @@ describe('transcriptProvenanceLabel — header chip and drawer never disagree', 
     ];
     for (const loc of ['en', 'es', 'la', 'nl', 'zh'] as const) {
       const t = getReaderStrings(loc).info;
-      expect(t.machineTranslation).not.toMatch(VENDOR);
-      expect(t.machineTranslationEdited).not.toMatch(VENDOR);
+      expect(t.ourTranslation).not.toMatch(VENDOR);
+      expect(t.ourTranslationEdited).not.toMatch(VENDOR);
       for (const ocr of machineKinds) {
         const prov = transcriptProvenance(page(ocr))!;
         expect(transcriptProvenanceLabel(prov, t, 'short')).not.toMatch(VENDOR);
         if (prov.kind !== 'kraken') expect(transcriptProvenanceLabel(prov, t, 'full')).not.toMatch(VENDOR);
       }
+    }
+  });
+
+  // Derek 2026-12-09 (#2070): our translation is called a translation, never a machine or AI one.
+  it('no locale calls our translation machine- or AI-made', () => {
+    const LABEL = /\bAI\b|\bIA\b|machin|automátic|intellegentia|机器|AI-vert/i;
+    for (const loc of ['en', 'es', 'la', 'nl', 'zh'] as const) {
+      const t = getReaderStrings(loc);
+      for (const s of [t.info.ourTranslation, t.info.ourTranslationEdited, t.info.corpusOurEnglishNotice('X'), t.facing.sourceLibraryTranslationNote, t.panes.englishTranslationHint]) {
+        expect(s).not.toMatch(LABEL);
+      }
+      expect(t.info).not.toHaveProperty('machineDraftNotice');
     }
   });
 
@@ -314,7 +326,7 @@ describe('textProducedAt', () => {
       expect(datedProvenanceLabel(t.machineTranscript, at, t)).toContain(t.machineTranscript);
       expect(datedProvenanceLabel(t.machineTranscript, at, t)).toContain(words[loc]);
       expect(datedProvenanceLabel(t.machineTranscript, null, t)).toBe(t.machineTranscript);
-      expect(t.machineDraftNoticeDated(words[loc])).toContain(words[loc]);
+      expect(datedProvenanceLabel(t.ourTranslation, at, t)).toContain(words[loc]);
     }
   });
 });

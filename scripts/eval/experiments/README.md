@@ -79,6 +79,7 @@ issue: [5695, 5740]
 | `issue` | no | the issue number, or a list |
 | `router_evidence` | for a judged `ocr` / `translation` result | the router-table cells (`scripts/eval/estimator/router-table/rules.json` `cells[].id`) this run added evidence to, `[latin-lite, german-lite]` — or `"none — <why>"` (a prompt test, no route compared). Required on NEW entries whose `measure` includes `judged` or `judged_vs_reference` (#7263): a judged result the router never reads does not change a route |
 | `defect_rates` | for an `ocr` / `translation` result dated 2026-10-30 or later | a repo path to the JSON with, per route, misleads and wrong_text per 1,000 words and the mean fidelity (`scripts/eval/route-judge-6740/defect-rate.py` writes one: run its `inventory` stage, then the `.py`) — or `"none — <why>"` (nothing was judged for defects). Required on NEW entries with a `measure` other than `none` (#6740): routes are decided on severity-weighted defect rates against the live route; accept k/n is a summary (eval-design.md §10.3, proposed in `scripts/eval/route-judge-6740/results/defect-rate-2026-10-30/eval-design-10.3.md`) |
+| `models` | for an `ocr` / `translation` result dated 2026-12-10 or later | the exact id of every model that wrote or judged text in the run, as the provider returned it: `[claude-haiku-5-5, claude-opus-5-5, "gemini-3.8-flash-low", "qwen/qwen4-max@alibaba"]`. Never an alias (`haiku`, `opus`, `agy`, `flash-lite`): an alias is re-pointed when a new version ships, and a result that names only the alias cannot be compared with a later one. `claudeCall()` returns the id as `r.model` and writes it to the call log; an OpenRouter arm adds its pinned endpoint after an `@`; a model with no version number adds its weights revision the same way. Say in the body which id was an arm and which the judge. `"none — <why>"` when no model ran. Required on NEW entries with a `measure` other than `none` (v3#1948): the 2026-11-30 capacity run named its arms "haiku / sonnet / opus / agy", and the versions survived only in a job's scratch folder |
 
 Strings are double-quoted; lists sit on one line; nothing else of YAML is read
 (`scripts/eval/lib/experiment-header.mjs`). **When a later run or PR overturns an
@@ -92,7 +93,8 @@ the stale one. Never rewrite the body of an entry that has already landed.
 CI (`scripts/eval/experiments-lint.mjs`, in `unit-tests.yml`) refuses a new dated
 entry without a valid header, a new judged OCR or translation entry without
 `router_evidence`, a new OCR or translation entry (from 2026-10-30) without
-`defect_rates`, a new entry (from 2026-11-05) without `feeds`, a new adopted entry
+`defect_rates`, a new OCR or translation entry (from 2026-12-10) without `models`,
+a new entry (from 2026-11-05) without `feeds`, a new adopted entry
 that feeds something without `landed` (or whose `landed` PR is not merged), and an
 invalid header on any file. A weekly detector
 (`scripts/audit/experiments-garden.mjs`) lists entries with no header, `undecided`

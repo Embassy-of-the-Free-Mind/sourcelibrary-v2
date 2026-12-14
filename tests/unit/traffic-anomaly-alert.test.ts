@@ -21,14 +21,31 @@ import {
   PREFIX16_THRESHOLD,
   ENUMERATION_PAGES_PER_BOOK,
   SHOULD_BE_BLOCKED,
+  BLOCKED_CONSUMER_CIDRS,
+  REFUSED_SINCE,
+  REFUSED_SINCE_MAX_AHEAD_MS,
+  blockedNetworkLeaks,
   looksLikeSharedFingerprint,
   UA_FANOUT_ADDRESSES,
   looksLikeWalker,
   WALKER_MIN_BOOKS,
   TRIPWIRE_COLLECTION as WORKER_TRIPWIRE_COLLECTION,
+  downloadFindings,
+  accountsToPush,
+  DOWNLOAD_DAILY_CAP,
+  DOWNLOAD_CAP_STREAK_DAYS,
+  DOWNLOAD_HEAVY_BOOKS_7D,
+  ACCOUNT_REALERT_DAYS,
+  ACCOUNT_GRADE,
+  MEMBER_GRACE_MS,
+  hasMemberBenefitsAt,
+  apiBreadthFindings,
 } from '../../scripts/workers/traffic-anomaly-alert.mjs';
 import { BLOCKED_CIDR_LIST, isBlockedNetwork } from '@/lib/blocked-networks';
 import { TRIPWIRE_COLLECTION } from '@/lib/tripwire';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { PAID_GRACE_MS, membershipState, hasMemberBenefits } from '@/lib/membership-status';
 
 describe('unexpected-host detection', () => {
   it('accepts only the hosts we deliberately serve readers from', () => {
@@ -99,6 +116,62 @@ describe('supposedly-blocked network detection', () => {
     for (const ip of ['116.204.33.7', '43.172.195.14', '82.157.9.1', '180.153.197.44', '31.223.11.9', '73.106.56.4']) {
       expect(isSupposedlyBlocked(ip)).toBe(isBlockedNetwork(ip));
     }
+  });
+});
+
+describe('a refused network still reading', () => {
+  const T = '2026-12-10T19:10:00Z';
+  const table = { '23.230.49.0/24': T };
+  const at = (iso: string, ip = '23.230.49.0', host: string | null = 'sourcelibrary.org') => ({ ip, host, timestamp: new Date(iso) });
+  const now = Date.parse('2026-12-10T21:17:00Z');
+
+  it('a new prefix with only reads from before the block does not page', () => {
+    expect(blockedNetworkLeaks([at('2026-12-10T05:00:00Z'), at('2026-12-10T19:09:59Z')], now, table)).toEqual([]);
+  });
+
+  it('a read after the block pages, counting only the reads after it', () => {
+    const reads = [at('2026-12-10T05:00:00Z'), at(T), at('2026-12-10T20:00:00Z', '23.230.49.0', null)];
+    expect(blockedNetworkLeaks(reads, now, table)).toEqual([
+      { label: 'consumer /24s reading as enumeration', n: 2, hosts: [{ host: 'sourcelibrary.org', n: 1 }, { host: '?', n: 1 }] },
+    ]);
+  });
+
+  it('a leak days after the block pages on every read in the window', () => {
+    const reads = [at('2026-12-19T22:00:00Z'), at('2026-12-20T09:00:00Z')];
+    expect(blockedNetworkLeaks(reads, Date.parse('2026-12-20T21:17:00Z'), table)[0].n).toBe(2);
+  });
+
+  it('a prefix without a time is checked as before, beside one that has a time', () => {
+    const reads = [at('2026-12-10T05:00:00Z'), at('2026-12-10T05:00:00Z', '180.153.197.0'), at('2026-12-10T05:00:00Z', '116.204.33.0')];
+    expect(blockedNetworkLeaks(reads, now, table).map((l: { n: number }) => l.n)).toEqual([1, 1]);
+    expect(blockedNetworkLeaks(reads, now, {}).reduce((s: number, l: { n: number }) => s + l.n, 0)).toBe(3);
+  });
+
+  it('an unreadable time, or one more than a day ahead, silences nothing', () => {
+    for (const bad of ['soon', '', '2027-12-10T19:10:00Z', '2026-12-11T21:18:00Z']) {
+      expect(blockedNetworkLeaks([at('2026-12-10T20:00:00Z')], now, { '23.230.49.0/24': bad })).toHaveLength(1);
+    }
+  });
+
+  it('before its release a listed prefix is not yet refused, so its reads are not a leak', () => {
+    expect(blockedNetworkLeaks([at('2026-12-10T15:00:00Z')], Date.parse('2026-12-10T15:17:00Z'), table)).toEqual([]);
+  });
+
+  it('every time belongs to a listed prefix and is readable', () => {
+    const listed = new Set(SHOULD_BE_BLOCKED.flatMap((n: { cidrs: string[] }) => n.cidrs));
+    for (const [cidr, t] of Object.entries(REFUSED_SINCE)) {
+      expect(listed.has(cidr), `${cidr} is in REFUSED_SINCE but not refused`).toBe(true);
+      expect(String(t), cidr).toMatch(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/);
+      expect(Number.isNaN(Date.parse(String(t))), cidr).toBe(false);
+      // A mistyped later date would hide reads for a day when it comes round. Time only makes this pass more.
+      expect(Date.parse(String(t)), `${cidr}: more than a day ahead`).toBeLessThanOrEqual(Date.now() + REFUSED_SINCE_MAX_AHEAD_MS);
+    }
+  });
+
+  it('every /24 added by hand says when its block went live', () => {
+    const before = ['180.153.197.0/24', '140.206.235.0/24', '140.206.236.0/24', '112.65.211.0/24', '112.65.212.0/24'];
+    const missing = BLOCKED_CONSUMER_CIDRS.filter((c: string) => !before.includes(c) && !Object.hasOwn(REFUSED_SINCE, c));
+    expect(missing, 'add the release time to REFUSED_SINCE in traffic-anomaly-alert.mjs, or the alarm pages for a day').toEqual([]);
   });
 });
 
@@ -304,5 +377,114 @@ describe('loopback is not an exposed host (#8353)', () => {
   });
   it('still flags a real outside host, including one that only looks local', () => {
     for (const h of ['sourcelibrary-v2.vercel.app', 'localhost.evil.example', '127.0.0.1.evil.example']) expect(isUnexpectedHost(h)).toBe(true);
+  });
+});
+
+describe('per-account downloads (#2041)', () => {
+  // The shapes are the ones measured on 2026-12-09: account ff6e34 on 1 December
+  // (1,101 books in a day through an uncapped format), the same account a week
+  // later (exactly 20 a day), and the heaviest ordinary downloader of the month.
+  const walkedThrough = { user_id: 'a', books_24h: 1101, books_7d: 1501, cap_days: 2, exempt: null };
+  const atTheCapDaily = { user_id: 'b', books_24h: 20, books_7d: 80, cap_days: 4, exempt: null };
+  const keenReader = { user_id: 'c', books_24h: 10, books_7d: 36, cap_days: 0, exempt: null };
+
+  it('the alarm and the download route agree on the cap', () => {
+    const src = readFileSync(fileURLToPath(new URL('../../src/lib/download-cap.ts', import.meta.url)), 'utf8');
+    expect(Number(src.match(/DAILY_FREE_BOOK_CAP = (\d+)/)?.[1])).toBe(DOWNLOAD_DAILY_CAP);
+  });
+  it('more books in a day than the cap allows is an uncapped door', () => {
+    const f = downloadFindings([walkedThrough, atTheCapDaily, keenReader]);
+    expect(f.over.map((a: { user_id: string }) => a.user_id)).toEqual(['a']);
+  });
+  it('the full cap on several days is found, and one day at the cap is not', () => {
+    const f = downloadFindings([atTheCapDaily, { ...atTheCapDaily, user_id: 'd', cap_days: 1, books_7d: 25 }]);
+    expect(f.streak.map((a: { user_id: string }) => a.user_id)).toEqual(['b']);
+  });
+  it('an ordinary heavy downloader is left alone', () => {
+    const f = downloadFindings([keenReader]);
+    expect([...f.over, ...f.streak, ...f.heavy, ...f.exempt]).toEqual([]);
+  });
+  it('staff and members are named apart, never flagged', () => {
+    const f = downloadFindings([{ ...walkedThrough, exempt: 'staff' }, { ...atTheCapDaily, exempt: 'member' }]);
+    expect(f.over).toEqual([]);
+    expect(f.streak).toEqual([]);
+    expect(f.exempt).toHaveLength(2);
+  });
+  it('the bars sit exactly where the constants say', () => {
+    const at = (books_7d: number, cap_days: number) => downloadFindings([{ user_id: 'x', books_24h: 5, books_7d, cap_days, exempt: null }]);
+    expect(at(DOWNLOAD_HEAVY_BOOKS_7D, 0).heavy).toHaveLength(1);
+    expect(at(DOWNLOAD_HEAVY_BOOKS_7D - 1, 0).heavy).toHaveLength(0);
+    expect(at(40, DOWNLOAD_CAP_STREAK_DAYS).streak).toHaveLength(1);
+    expect(at(40, DOWNLOAD_CAP_STREAK_DAYS - 1).streak).toHaveLength(0);
+    const exactlyTheCap = downloadFindings([{ user_id: 'x', books_24h: DOWNLOAD_DAILY_CAP, books_7d: 20, cap_days: 1, exempt: null }]);
+    expect(exactlyTheCap.over).toHaveLength(0);
+  });
+  it('an account past the cap is reported as that, whatever else it also is', () => {
+    const f = downloadFindings([{ user_id: 'x', books_24h: 21, books_7d: 200, cap_days: 5, exempt: null }]);
+    expect(f.over).toHaveLength(1);
+    expect(f.streak).toHaveLength(0);
+    expect(f.heavy).toHaveLength(0);
+  });
+
+  const now = Date.parse('2026-12-09T12:00:00Z');
+  const ago = (days: number) => new Date(now - days * 86_400_000).toISOString();
+  const ids = (list: Array<{ user_id: string }>) => list.map((f) => f.user_id);
+  it('pushes an account once, a second account when it appears, and the first again after the re-alert window', () => {
+    const found = [{ user_id: 'a', line: 'x', grade: ACCOUNT_GRADE.capped }, { user_id: 'b', line: 'y', grade: ACCOUNT_GRADE.capped }, { user_id: 'a', line: 'again', grade: ACCOUNT_GRADE.heavy }];
+    expect(ids(accountsToPush(found, {}, now))).toEqual(['a', 'b']);
+    expect(ids(accountsToPush(found, { a: { at: ago(0.1), grade: ACCOUNT_GRADE.capped } }, now))).toEqual(['b']);
+    const seen = { a: { at: ago(ACCOUNT_REALERT_DAYS + 1), grade: ACCOUNT_GRADE.capped }, b: { at: ago(0.1), grade: ACCOUNT_GRADE.capped } };
+    expect(ids(accountsToPush(found, seen, now))).toEqual(['a']);
+  });
+  it('an account that gets worse is pushed at once, not after the window', () => {
+    const seen = { a: { at: ago(0.5), grade: ACCOUNT_GRADE.heavy } };
+    expect(ids(accountsToPush([{ user_id: 'a', line: 'x', grade: ACCOUNT_GRADE.over }], seen, now))).toEqual(['a']);
+    expect(ids(accountsToPush([{ user_id: 'a', line: 'x', grade: ACCOUNT_GRADE.heavy }], seen, now))).toEqual([]);
+  });
+  it('an account still past the cap is pushed again each day, and not each hour', () => {
+    const over = [{ user_id: 'a', line: 'x', grade: ACCOUNT_GRADE.over }];
+    expect(ids(accountsToPush(over, { a: { at: ago(1 / 24), grade: ACCOUNT_GRADE.over } }, now))).toEqual([]);
+    expect(ids(accountsToPush(over, { a: { at: ago(1.1), grade: ACCOUNT_GRADE.over } }, now))).toEqual(['a']);
+  });
+
+  it('decides membership as the download route does, renewal grace included', () => {
+    expect(MEMBER_GRACE_MS).toBe(PAID_GRACE_MS);
+    const cases = [
+      { active: true, expiresAt: null },
+      { active: true, expiresAt: ago(1) },   // lapsed yesterday: still inside the grace
+      { active: true, expiresAt: ago(4) },   // past the grace
+      { active: false, expiresAt: ago(-30) },
+      { student: { expiresAt: ago(-30) } },
+      { student: { expiresAt: ago(1) } },
+      { joined: true },
+      null,
+    ];
+    for (const m of cases) expect(hasMemberBenefitsAt(m, now)).toBe(hasMemberBenefits(membershipState(m, now).kind));
+    expect(hasMemberBenefitsAt(cases[1], now)).toBe(true);
+    expect(hasMemberBenefitsAt(cases[2], now)).toBe(false);
+  });
+});
+
+// Measured on production api_usage, anonymous rows on the book routes (#1470 round 4).
+describe('apiBreadthFindings: wide and shallow through the API, per disguise', () => {
+  const pool = { ua: 'Mozilla/5.0 (X11; Linux x86_64) ... Chrome/156.0.0.0', books: 2070, calls: 2091, pages: 17645, addrs: 1010 };
+  const poolFirefox = { ua: 'Firefox/159.0 (Windows)', books: 235, calls: 235, pages: 1681, addrs: 109 };
+  const busiestOrdinary = { ua: 'Chrome/158 (Linux)', books: 36, calls: 37, pages: 323, addrs: 35 };
+
+  it('flags the 2026-12-07 pool and its Firefox string, widest first', () => {
+    const out = apiBreadthFindings([poolFirefox, busiestOrdinary, pool]);
+    expect(out.map((r) => r.ua)).toEqual([pool.ua, poolFirefox.ua]);
+  });
+
+  it('leaves the busiest ordinary day alone (36 books)', () => {
+    expect(apiBreadthFindings([busiestOrdinary])).toEqual([]);
+  });
+
+  it('a viral crowd is deep, not wide: 40,000 calls on 120 books is not flagged', () => {
+    expect(apiBreadthFindings([{ ua: 'Chrome/158', books: 120, calls: 40000, pages: 300000, addrs: 9000 }])).toEqual([]);
+  });
+
+  it('many books read in depth is a reader population, not a pool', () => {
+    expect(apiBreadthFindings([{ ua: 'Chrome/158', books: 400, calls: 2400, pages: 9000, addrs: 300 }])).toEqual([]);
   });
 });

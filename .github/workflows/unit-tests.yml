@@ -103,7 +103,13 @@ jobs:
       # `git clean -ffdx` deletes it, so every run was a cold ~260 s check (#252). Kept outside the
       # workspace, one file per runner, it survives between jobs. tsc compares file hashes, so a
       # stale file costs only speed, never correctness.
+      # Node's default heap (~4 GB) was the ceiling: #1798 (+179 declaration files, +4% over main) died with
+      # "JavaScript heap out of memory" at 4.04 GB on two runners in a row (2026-12-11, #1987). Main fits under the
+      # default only because GC works harder near it; with room it reports ~5.1 GB, #1798 ~5.3 GB. 6 GB is
+      # headroom, not a target: a check that needs more is a regression to find, not a number to raise again.
       - name: Type check
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
         run: |
           mkdir -p "$HOME/.cache/sl-ci"
           npx tsc --noEmit --incremental --tsBuildInfoFile "$HOME/.cache/sl-ci/tsc-${{ runner.name }}.tsbuildinfo"

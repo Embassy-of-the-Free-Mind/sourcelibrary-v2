@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 // Next's own copy, the one that applies next.config.ts rewrites.
 import { match, compile } from 'next/dist/compiled/path-to-regexp';
-import { chunkUrl } from '../../src/lib/sitemap-index';
+import { BOOKS_PER_CHUNK, PRIORITY_BOOK_CHUNK_ID, chunkUrl } from '../../src/lib/sitemap-index';
 
 const config = readFileSync(join(__dirname, '../../next.config.ts'), 'utf8');
 
@@ -37,5 +37,11 @@ describe('sitemap chunk URLs (#1092)', () => {
     // The core index keeps its own route.
     expect(matcher('/sitemap-core.xml')).toBe(false);
     expect(matcher('/sitemap-index')).toBe(false);
+  });
+
+  it('the priority-books chunk id cannot collide with a book or highlight chunk', () => {
+    // Book chunks are 2..(1 + count/BOOKS_PER_CHUNK); 900 leaves room for ~4.5M books.
+    expect(PRIORITY_BOOK_CHUNK_ID).toBeGreaterThan(1 + 1_000_000 / BOOKS_PER_CHUNK);
+    expect(PRIORITY_BOOK_CHUNK_ID).toBeLessThan(1000);
   });
 });

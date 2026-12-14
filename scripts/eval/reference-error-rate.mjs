@@ -63,7 +63,7 @@ const LIMIT = parseInt(argOf('limit', '0'), 10);
 const OUT = argOf('out', path.join(__dirname, 'results', `reference-error-${new Date().toISOString().slice(0, 10)}.json`));
 const SLEEP_MS = parseInt(argOf('sleep', '120'), 10);
 
-const UA = 'SourceLibrary-GT-Audit/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org) node-fetch';
+const UA = 'SourceLibrary-GT-Audit/1.0 (+https://sourcelibrary.org) node-fetch';
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
 const SCRIPT_BY_WIKI = { la: 'latin', de: 'latin', en: 'latin', fr: 'latin', it: 'latin', el: 'greek' };

@@ -19,7 +19,7 @@ const HERO_ALT =
 
 const TITLE = 'Four Commentaries on Nothing';
 const DESCRIPTION =
-  'Nāgārjuna with Candrakīrti, the Diamond Sutra and the Chan master Wukong, a Latin dictionary of Kabbalah, and Dionysius with Johann Eck: four commentaries that warn readers not to turn “nothing” into a doctrine. What our machine translations of them got right and wrong, and what we fixed.';
+  'Nāgārjuna with Candrakīrti, the Diamond Sutra and the Chan master Wukong, a Latin dictionary of Kabbalah, and Dionysius with Johann Eck: four commentaries that warn readers not to turn “nothing” into a doctrine. What our translations of them got right and wrong, and what we fixed.';
 
 export const metadata: Metadata = withArticleMeta('four-commentaries-on-nothing', {
   title: `${TITLE} - Articles - Source Library`,
@@ -144,7 +144,7 @@ export default function FourCommentariesOnNothingPage() {
       header={
         <ContentHeader feature headerVariant="dark"
           title={TITLE}
-          subtitle="Four traditions teach that the highest thing cannot be put into words, and each wrote commentaries to keep readers from turning that teaching into a doctrine. One page from each, with our machine translation, and the errors we found and fixed along the way."
+          subtitle="Four traditions teach that the highest thing cannot be put into words, and each wrote commentaries to keep readers from turning that teaching into a doctrine. One page from each, with our translation, and the errors we found and fixed along the way."
           image={HERO}
           imageAlt={HERO_ALT}
         >
@@ -163,7 +163,7 @@ export default function FourCommentariesOnNothingPage() {
         </p>
         <p className={P}>
           Below are four such commentaries: in Sanskrit, Classical Chinese, Latin on Hebrew, and Latin
-          on Greek. Each is a book in this library with an English translation made by machine and not
+          on Greek. Each is a book in this library with an English translation not
           yet checked by a specialist. For each I give what the page says, what our English does with
           it, and where it went wrong. Quotations are our English, copied from the page they link to,
           and I read every quoted page against its scan. Several errors turned up while I wrote this;
@@ -300,7 +300,7 @@ export default function FourCommentariesOnNothingPage() {
             </table>
           </div>
           <Fig
-            src="https://images.sourcelibrary.org/archived/6992cd7543713c66ea63699e/74.jpg"
+            src="https://images.sourcelibrary.org/pages/6992cd7543713c66ea63699e/0074.jpg"
             alt="Woodcut of the Chan master Huineng seated on a mat beside a rock and a vase of flowers, labelled 慧能大師."
             href={READ(ID.sancai, 74)}
             source={<><em>Sancai tuhui</em> (1609), vol. 29</>}

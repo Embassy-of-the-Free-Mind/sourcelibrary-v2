@@ -1,0 +1,25 @@
+{
+ "page_id": "69e7927280b52390feb15f22",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16182,
+ "image_bytes": 452686,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>267</page-num>\n<header>MADAME BOVARY</header>\n\njambe de bois dont elle jugea convenable de faire cadeau à Hippolyte. Le pilon en était garni de liège, et il y avait des articulations à ressort, une mécanique compliquée recouverte d’un pantalon noir, que terminait une botte vernie. Mais Hippolyte, n’osant à tous les jours se servir d’une si belle jambe, supplia madame Bovary de lui en procurer une autre, plus commode. Le médecin, bien entendu, fit encore les frais de cette acquisition.\n\nDonc, le garçon d’écurie peu à peu recommença son métier. On le voyait comme autrefois parcourir le village, et quand Charles entendait de loin, sur les pavés, le bruit sec de son bâton, il prenait bien vite une autre route.\n\nC’était M. L’heureux, le marchand, qui s’était chargé de la commandé; cela lui fournit l’occasion de fréquenter Emma. Il causait avec elle des nouveaux déballages de Paris, de mille curiosités féminines, se montrait fort complaisant, et jamais ne réclamait d’argent. Emma s’abandonnait à cette facilité de satisfaire tous ses caprices. Ainsi, elle voulut avoir, pour la donner à Rodolphe, une fort belle cravache qui se trouvait à Rouen dans un magasin de parapluies. M. L’heureux, la semaine d’après, la lui posa sur sa table.\n\nMais, le lendemain, il se présenta chez elle, avec une facture de deux cent soixante-dix francs, sans compter les centimes. Emma fut très-embarrassée : tous les tiroirs du secrétaire étaient vides; on devait plus de quinze jours à Lestiboudois, deux trimestres à la servante, quantité d’autres choses encore, et Bovary attendait impatiemment\n\n<vocab>Madame Bovary, Hippolyte, Charles, M. L'heureux, Emma, Rodolphe, Lestiboudois, Rouen, Paris</vocab>\n<<<END>>>",
+   "input_tokens": 5141,
+   "output_tokens": 511,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00205175,
+   "secs": 4.881,
+   "unwrap_problem": null
+  }
+ ]
+}

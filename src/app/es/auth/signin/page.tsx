@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import SignInForm from '@/components/auth/SignInForm';
 import { siteOgImage } from '@/lib/og-locale';
+import { passkeySignInProp } from '@/lib/passkey-flag';
 
 // Spanish twin of /auth/signin — the acquisition funnel reaches Instagram/
 // webview users who have no browser-translate button (#2763).
@@ -36,5 +37,6 @@ export const metadata: Metadata = {
 };
 
 export default function SignInPageEs() {
-  return <SignInForm locale="es" />;
+  // Undefined with PASSKEY_MODE off, so the form is rendered exactly as before (#1763).
+  return <SignInForm locale="es" passkey={passkeySignInProp()} />;
 }

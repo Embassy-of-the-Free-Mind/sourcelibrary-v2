@@ -39,27 +39,31 @@ const COLLECTION = 'mcp_tool_calls';
  * silently and disproportionately drops COLD starts, i.e. new clients.
  *
  * `after()` keeps the function alive until the callback settles. Bounded, so a
- * slow Atlas write can't hold the slot; the fallback covers non-request scopes
- * (tests, scripts) where `after()` throws. Same shape as
- * src/app/api/track/route.ts.
+ * slow database write can't hold the slot; the fallback covers non-request scopes
+ * (tests, scripts) where `after()` throws. Also used by
+ * src/app/api/track/route.ts and src/lib/search-log.ts.
  */
 const DB_TIMEOUT_MS = 3000;
 
-export function deferDbWrite(work: () => Promise<void>): void {
-  const bounded = async () => {
+export function deferDbWrite(write: () => Promise<void>): void {
+  const guarded = async (): Promise<void> => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const giveUp = new Promise<void>((done) => {
+      timer = setTimeout(done, DB_TIMEOUT_MS);
+    });
     try {
-      await Promise.race([
-        work(),
-        new Promise<void>((resolve) => setTimeout(resolve, DB_TIMEOUT_MS)),
-      ]);
+      await Promise.race([write(), giveUp]);
     } catch {
       // Telemetry must never surface to the caller.
+    } finally {
+      clearTimeout(timer);
     }
   };
   try {
-    after(bounded);
+    after(guarded);
   } catch {
-    void bounded();
+    // after() is only available inside a request (tests, scripts).
+    void guarded();
   }
 }
 

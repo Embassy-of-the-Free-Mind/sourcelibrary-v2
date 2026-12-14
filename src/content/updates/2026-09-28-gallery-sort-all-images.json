@@ -1,0 +1,10 @@
+{
+  "date": "2026-09-28",
+  "kind": "new",
+  "topic": "explore",
+  "highlight": true,
+  "title": "The gallery shows every picture, and sorts",
+  "text": "The gallery no longer limits each book to three pictures, and a new Sort menu orders them: best, oldest, newest, by book, recently added, or random. A random order is a good way to find something unexpected.",
+  "href": "/gallery",
+  "linkLabel": "Open the gallery"
+}

@@ -79,7 +79,10 @@ export const ADMIN_SECTIONS: AdminSection[] = [
       { href: '/admin/members', label: 'Members' },
       // Signed-in accounts by pages read, with automated-looking ones flagged (v3#1467).
       { href: '/admin/readers', label: 'Readers', menu: true },
-      { href: '/admin/laura', label: "Laura's work" },
+      { href: '/admin/lauras-work', label: "Laura's work" },
+      { href: '/admin/lauras-2027-goals', label: "Laura's 2027 goals" },
+      // Derek's look back over recent weeks; it covers private work, so superadmin only.
+      { href: '/admin/retro', label: 'Retrospective', gate: 'superadmin' },
     ],
   },
   {
@@ -142,7 +145,6 @@ export const ADMIN_SECTIONS: AdminSection[] = [
       { href: '/admin/social', label: 'X poster (retired)' },
       { href: '/admin/marketing', label: 'Marketing' },
       { href: '/admin/email', label: 'Email' },
-      { href: '/admin/kdp', label: 'Publishing' },
     ],
   },
 ];
@@ -157,6 +159,7 @@ export const UNLISTED_ADMIN_PAGES: Record<string, string> = {
   '/admin/covers': 'concept covers, never applied to a book; reached by URL on purpose',
   '/admin/feedback': 'the triage view /feedback links to',
   '/admin/identity-review': 'redirects to /curation/identity-review',
+  '/admin/laura': 'redirects to /admin/lauras-work',
 };
 
 export interface AdminViewer {

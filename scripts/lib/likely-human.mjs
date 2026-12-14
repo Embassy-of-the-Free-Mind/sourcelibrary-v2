@@ -6,7 +6,7 @@
 // scripts/lib/suspected-pool.mjs is the neighbour, not a fit: it excludes a
 // fleet by a stored user-agent verdict, and this counts readers by behaviour.
 //
-// LIKELY HUMAN (method `likely-human-v1`)
+// LIKELY HUMAN (method `likely-human-v2`)
 //
 // `analytics_pageviews` is written by a JavaScript beacon, so everything in it
 // ran JavaScript. Residential-proxy fleets do too, and wear stock browser user
@@ -26,14 +26,33 @@
 //   - "3+ pages" is the weak signal (a crawler that reads several pages passes).
 //     `strict` drops it: referred or phone only. Read the two as a range.
 //
+// v2 (2026-12-10, v3#810): a referrer does not count on desktop Linux. The
+// referrer is a header the client writes, and fleets forge `google.com` on
+// desktop Linux Chrome. Nov 12-23 one fleet put 51,217 such page views in
+// (v3#810); Dec 4-8 another put 14,626 visitor-days in a week while Search
+// Console counted 246 Google clicks. Of 1,414 visit keys that did something
+// deliberate (signed up, cited, shared, opened contents) in that week, 3 were
+// in the Linux google-referred group. Linux Chrome sends a Google referrer on
+// 98% of its views, against 4% on Windows. A real desktop-Linux reader still
+// counts by reading 3+ pages; what is lost is the Linux reader who followed one
+// link and left. `/about/readers` already applied the same exception.
+//
 // A fingerprint is not a person: one reader on a phone and a laptop is two, and
 // a household on one browser can be one.
 
-export const LIKELY_HUMAN_METHOD = 'likely-human-v1';
+export const LIKELY_HUMAN_METHOD = 'likely-human-v2';
 
 /** `referrer` is stored as a bare domain ('direct', 'google.com', ...). */
 export const EXTERNAL_REF = '^(?!direct$|localhost|127\\.|([a-z0-9-]+\\.)*sourcelibrary\\.org$).+';
 export const PHONE_UA = 'Mobile|Android|iPhone|iPad';
+/** Desktop Linux (`X11; Linux`, not Android's `Linux; Android` nor ChromeOS's `X11; CrOS`): its referrer is not evidence (v2). */
+export const DESKTOP_LINUX_UA = 'X11; Linux';
+
+/** The `referred` signal for one row, outside Mongo: an external referrer, not on desktop Linux. */
+const EXTERNAL_REF_RE = new RegExp(EXTERNAL_REF);
+export function isReferredRow(referrer, userAgent) {
+  return EXTERNAL_REF_RE.test(referrer || 'direct') && !(userAgent || '').includes(DESKTOP_LINUX_UA);
+}
 export const DEEP_PAGES = 3;
 
 /**
@@ -53,7 +72,10 @@ export const OWN_TOOL_UA = /^(sl-[a-z0-9-]+\/|node$|undici$)/i;
 /** `$group` accumulators for one fingerprint: page views and the two flags. */
 export const fingerprintSignals = {
   pv: { $sum: 1 },
-  referred: { $max: { $cond: [{ $regexMatch: { input: { $ifNull: ['$referrer', 'direct'] }, regex: EXTERNAL_REF } }, 1, 0] } },
+  referred: { $max: { $cond: [{ $and: [
+    { $regexMatch: { input: { $ifNull: ['$referrer', 'direct'] }, regex: EXTERNAL_REF } },
+    { $not: [{ $regexMatch: { input: { $ifNull: ['$userAgent', ''] }, regex: DESKTOP_LINUX_UA } }] },
+  ] }, 1, 0] } },
   phone: { $max: { $cond: [{ $regexMatch: { input: { $ifNull: ['$userAgent', ''] }, regex: PHONE_UA } }, 1, 0] } },
 };
 

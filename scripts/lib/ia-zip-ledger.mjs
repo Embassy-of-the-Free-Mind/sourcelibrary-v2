@@ -32,7 +32,7 @@ import { fetchToFileWithStallTimeout } from './fetch-stall-timeout.mjs';
 import { hashBuffer, hammingHex, HASH_MATCH } from './page-alignment.mjs';
 
 const execFileP = promisify(execFile);
-const UA = 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org)';
+const UA = 'SourceLibrary/1.0 (+https://sourcelibrary.org)';
 export const IA_MANIFEST_ID_RE = /^https?:\/\/iiif\.archive\.org\/iiif\/(?:3\/)?([^/?#]+)\/manifest/;
 
 /** The IA identifier a manifest URL names, or null. */

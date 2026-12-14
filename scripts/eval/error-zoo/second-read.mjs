@@ -7,7 +7,8 @@
  * the OTHER family confirm or reject it before any repair is queued (#8632: independent re-checks).
  *
  *   build    node --env-file=… second-read.mjs build --queue=queue.json --run=DIR [--max=80]
- *            packets for the top `--max` needs-second-read rows (most-read books first) whose flagging family is
+ *            packets for the top `--max` needs-second-read rows (repair-queue.mjs secondReadPick: pages with 2+ serious
+ *            classes first, then most-read books) whose flagging family is
  *            Claude, so the second reader is Gemini (the only family with spare quota for it). Writes DIR/packets,
  *            DIR/images, DIR/key.jsonl.
  *   confirm  node --env-file=… second-read.mjs confirm --queue=queue.json --run=DIR --reader=NAME
@@ -23,6 +24,7 @@ import { MongoClient } from 'mongodb';
 import { structureCounts, pageImageUrl } from '../spot-check/lib.mjs';
 import { redactRecord } from '../second-reader/lib.mjs';
 import { exposureOf } from '../../lib/review-vocabulary.mjs';
+import { secondReadPick } from './repair-queue.mjs';
 
 const cmd = process.argv[2];
 const arg = (n, d) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split('=').slice(1).join('=') ?? d;
@@ -31,7 +33,7 @@ const Q = JSON.parse(fs.readFileSync(QUEUE, 'utf8'));
 
 if (cmd === 'build') {
   const MAX = Number(arg('max', 80));
-  const pick = Q.rows.filter((r) => r.status === 'needs-second-read' && r.families.length === 1 && r.families[0] === 'claude').slice(0, MAX);
+  const pick = secondReadPick(Q.rows, MAX);
   const client = new MongoClient(process.env.MONGODB_URI); await client.connect(); const db = client.db('bookstore');
   fs.mkdirSync(path.join(RUN, 'packets'), { recursive: true }); fs.mkdirSync(path.join(RUN, 'images'), { recursive: true });
   const proj = { id: 1, book_id: 1, page_number: 1, page_type: 1, translation_withheld: 1, 'ocr.data': 1, 'ocr.source': 1, 'ocr.model': 1, 'translation.data': 1, 'translation.model': 1, 'translation.source': 1, photo: 1, cropped_photo: 1, archived_photo: 1, enhanced_photo: 1, photo_original: 1, split_from_spread: 1, crop: 1 };

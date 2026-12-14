@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb098b442d702bccb8b8f0",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 17685,
+ "image_bytes": 2645959,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Latin</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>250</page-num>\n<header>LIBER</header>\n<meta>catchword: Aliam</meta>\n\nproximis illis diebus à Rege inſtructum mortifero veneno fuerat. Siqueiram\neo iam tempore octo ex hoſtibus circundederant, qui ſignum expectabant.\nIpſe verò ſchachorũ ludo vſque adeo intentus erat, vt Magallani oratione lu-\ndendi ſtudium non intermitteret. Nautam tamẽ vnum è nauis magiſtris, ma-\nlum ſcandere, & è carcheſio ſcaphas ſpeculari iuſsit, an iam mercibus onuſtæ re-\ndirent. Magallanus ad Souſam redijt, vt illi opem ( erat enim paucis admodũ\nſtipatus ) afferret. At magiſter è carcheſio cõſpexit vnum ex Malacenſibus, qui\nin prætoriam nauem admiſsi fuerant, à Siqueiræ tergo ſicam diſtringere, alterũ\nverò ex aduerſo oculis innuere, ne approperaret: nõdum enim ſignum datum\neſſe. Siqueira & qui cum eo ludebant, ſicerant affixi ludo, vt nõ animaduerte-\nrent, ſe ſolos eſſe hoſtibus octo circumuentos. Hîc cùm nauta è carcheſio ma-\nximis vocibus Siqueiram, vt vitaret inſidias capiti imminẽtes, inclamaret, Si-\nqueira ſanè perturbatus, arma popoſcit: accurrunt vndique ij, qui relicti in naui\nfuerunt: hoſtes re inopina perculſi, in nauigia ſua deſiliunt. Idem reliqui, qui\nnaues alias circunſiſtebant, effecerunt. Qui enim ex improuiſo noſtros ado-\nriri cogitabant, & ſignum expectabant, cùm viderent noſtros arma certatim\ncorripere, ſibi fuga conſulendum exiſtimarunt. Illis verò à noſtra claſſe diuul-\nſis, ſignum in vrbe ſublatum fuit. In noſtros, qui in vrbe vagabantur, acerbe\nſæuitum eſt. Viginti tantùm in Roderici Araügij domum ſe receperunt. Fran-\nciſcus Serranus, qui etiam in vrbe verſabatur, ſcapham nactus, cladem effugit.\nSiqueira conſilium habuit. Fuere qui dicerent, iniuriam illam eſſe protinus\nvlciſcendam, & naues omnes, quæ erant in portu, Sinarum nauibus exceptis,\ninflammandas, & vrbem tormentis acerrime quatiendam. Sed id fieri com-\nmode non poterat. Multi námque fuerant ab hoſtibus interfecti: reliqui erãt\nadmodum pauci, & duæ ſcaphæ fuerant ab hoſtibus captæ. Præterea ratio in-\neunda videbatur, quemadmodum Araügius, & qui cum eo erant, aliqua pa-\nctione in libertatem vindicarentur. At Bendara veritus, ne Siqueira portum\nſubiret, ad Araügium peruenit, eúmque bono animo eſſe iuſsit, fidémque de-\ndit, ei ſe viuo neminem nociturum. Rex cum Bendara deinde nuncium ad Si-\nqueiram mittit, qui eum admoneat, facinus illud imprudente ſe fuiſſe à per-\nditiſsimis hominibus admiſſum. Cuius quidem illos pœnas daturos eſſe. vt\nhoſtium igitur vindictam oculis vſurparet, in vrbem amicam & perhoſpita-\nlem iniret. Se námque nullum hominis amantiſsimi officium & munus o-\nmiſſurum. Araügium & Luſitanos reliquos eſſe liberaliſsime tractatos, quos\nomnes ſe traditurum confirmabat, ſi is vrbem ingredi vellet. Siqueira reſpon-\ndit, Luſitanos antè liberos ſibi traderet, vt eo pignore facilius in animum in-\nduceret, eum reliqua omnia bona fide præſtiturum. Id cum Rex facere nollet,\nimo hominem varijs fraudibus ludificare cogitaret, & nauigandi tempus\nabiret, Siqueira Indiam intra Gangem petiuit: duas in eo curſu naues hoſtiles\ncepit: è claſſe autem ſua nauem vnam hominum penuria coactus incendit.\n\n<vocab>Siqueira, Magallanus, Souſa, Malacenſes, Rodericus Araügius, Franciſcus Serranus, Bendara, India, Luſitani</vocab>\n<<<END>>>",
+   "input_tokens": 5849,
+   "output_tokens": 1230,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00330725,
+   "secs": 11.786,
+   "unwrap_problem": null
+  }
+ ]
+}

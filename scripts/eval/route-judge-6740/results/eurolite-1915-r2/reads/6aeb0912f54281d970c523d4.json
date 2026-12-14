@@ -1,0 +1,30 @@
+{
+ "page_id": "6aeb0912f54281d970c523d4",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 15995,
+ "image_bytes": 1450916,
+ "calls": [
+  {
+   "error": "Gemini 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+   "usd": 0,
+   "secs": 3.807
+  },
+  {
+   "raw": "<<<BEGIN>>>\nfortilitio exeunt, domos comburunt, turrim expugnant, multi ex Hispanis in=\nterimuntur, & vulnerantur, & ipse Cortesius vulneratur, a suis Dominus Mutee\nzuma fortuito casu interficitur. Pluries Cortesium colloquijs decipere student\nIndi, Vafer Cortesius intrepidus permanet, annonae, & commeatuum caritate\ncum premeretur, ciuitate egredi cum socijs & auro constituit: & mira difficulta\nte, & periculo egreditur, amissis Hispanis plurimis, & auro. Illum insequuntur\nIndi per leucas viginti, & die noctuque assidue eos oppugnant. Deueniunt ad pro\nuinciam Tascaltecal, benigne excipitur a Dominis illius: vulneribus medica\nmina adhibent, ex Hispanis moriuntur plures, aliqui manci permansere, & ipse\npraefectus Cortesius sinistrae manus digitis duobus mutilis, sanitati pristinae non\ndum restitutus bellum hostibus e Culua, & foedere iunctis mouere constituit\nCortesius: & incolis e Tascaltecal, & Churultecal opem ferentibus castra mouet\ncontra prouintiam Tepeaca, quam viginti dierum spatio potitur, ex ea quos=\ndam, quia humanis vescuntur carnibus, seruituti ascribit, potitur prouincia Gua\ncachula, & alijs quibusdam. Bergantinos duodecim construendos curat,\nquibus ciuitatibus in lacu constitutis obesse possit, naues duas ad equos,\n& arma adducenda cum pecunijs ad insulam Hispanam mittit. Vi=\ndebis praelia innumera, & belli euentum ancipitem, & tandem\nHispana virtus quanta sit, & quo ingenio polleat Cortesius,\nlector optime cernes.\n\n<scan-quality>good</scan-quality>\n<language>Latin</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>4</page-num>\n<vocab>Cortesius, Muteezuma, Tascaltecal, Churultecal, Tepeaca, Guacachula, Culua, Hispania, bellum, obsidio</vocab>\n<<<END>>>",
+   "input_tokens": 5204,
+   "output_tokens": 551,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.0021275,
+   "secs": 6.738,
+   "unwrap_problem": null
+  }
+ ]
+}

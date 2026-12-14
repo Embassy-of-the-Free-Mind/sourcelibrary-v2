@@ -320,7 +320,8 @@ export interface PendingKeyRequest {
 export const KEY_REQUESTS_GROUP = 'API key requests';
 
 /**
- * Default approves at the requested tier and emails the key; Other denies, with
+ * Default approves with a FREE key and emails it (the tier asked for is shown, never
+ * minted from here: a paid tier has no daily cap, #2223); Other denies, with
  * the text kept as the request's note. Both act when tapped (the route calls
  * reviewKeyRequest), because minting a key needs no GitHub write and no box.
  */
@@ -331,8 +332,8 @@ export function keyRequestCard(r: PendingKeyRequest): DecisionCard {
     id: cardId('apikey', r.id),
     source: 'apikey',
     question: `Give ${who} an API key?`,
-    defaultLabel: `Approve, ${r.requested_tier} tier`,
-    defaultDoes: `Mints a ${r.requested_tier}-tier key and emails it to ${r.email} now. It can be revoked later on /admin/api-keys.`,
+    defaultLabel: 'Approve, free key',
+    defaultDoes: `Mints a free key (the daily page allowance, 90-day expiry) and emails it to ${r.email} now. A paid tier is given on /admin/api-keys, never from this card. It can be revoked there later.`,
     otherDoes: 'Denies the request now; what you write is kept as the note. The requester is not emailed.',
     defaultActionable: true,
     evidence: [{ label: 'API keys page', url: '/admin/api-keys' }],

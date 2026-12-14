@@ -11,6 +11,12 @@ const ANDROID = 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, l
 const SAFARI = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.0 Safari/605.1.15';
 const OUR_AUDIT = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36 sourcelibrary-audit';
 
+// Wikipedia's citation tool, as Cloudflare logged it from Wikimedia's network on 2026-12-11 (#2247):
+// a desktop Chrome name with no hints, to which Wikimedia appends a token. It asks twice for one
+// address, once as itself and once through Wikimedia's Zotero server.
+const CITOID = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Citoid/WMF (mailto:noc@wikimedia.org)';
+const WIKIMEDIA_ZOTERO = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 ZoteroTranslationServer/WMF (mailto:noc@wikimedia.org)';
+
 const REAL_HINTS = { 'sec-ch-ua': '"Google Chrome";v="155", "Chromium";v="155", "Not.A/Brand";v="24"', 'sec-ch-ua-platform': '"macOS"' };
 
 function h(map: Record<string, string>) {
@@ -45,6 +51,8 @@ describe('isForgedChrome', () => {
     ['Android Chrome', ANDROID],
     ['Safari', SAFARI],
     ['our own audit scripts', OUR_AUDIT],
+    ["Wikipedia's citation tool", CITOID],
+    ["Wikipedia's citation tool reading through Wikimedia's Zotero server", WIKIMEDIA_ZOTERO],
   ])('never blocks %s, even without hints', (_label, ua) => {
     expect(isForgedChrome('/book/abc', h({ 'user-agent': ua }))).toBe(false);
   });

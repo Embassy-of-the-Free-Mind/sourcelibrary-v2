@@ -9,11 +9,11 @@ export const metadata: Metadata = withArticleMeta('first-translation-methodology
   openGraph: {
     title: 'How We Identify First Translations',
     description: 'The methodology behind Source Library\'s first-translation classification: AI enrichment, bibliographic heuristics, and human review.',
-    images: [{ url: 'https://images.sourcelibrary.org/archived/6952587bab34727b1f045546/3.jpg', width: 1200, height: 630 }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/6952587bab34727b1f045546/0003.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
-    images: [{ url: 'https://images.sourcelibrary.org/archived/6952587bab34727b1f045546/3.jpg' }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/6952587bab34727b1f045546/0003.jpg' }],
   },
   alternates: {
     canonical: '/articles/first-translation-methodology',
@@ -27,7 +27,7 @@ export default function FirstTranslationMethodologyPage() {
         <ContentHeader feature headerVariant="dark"
           title="How We Identify First Translations"
           subtitle="The methodology behind Source Library's classification system"
-          image="https://images.sourcelibrary.org/archived/6952587bab34727b1f045546/3.jpg"
+          image="https://images.sourcelibrary.org/pages/6952587bab34727b1f045546/0003.jpg"
           imageAlt="Title page of Symbola Aureae Mensae by Michael Maier, 1617"
         >
           <p className="text-stone-400 text-sm mt-4">23 February 2026, updated 30 March 2026 &middot; 22 min read</p>
@@ -331,7 +331,7 @@ export default function FirstTranslationMethodologyPage() {
         </h3>
 
         <p className="text-secondary leading-relaxed mb-6">
-          For books where verification found existing English translations, the book&apos;s bibliographic information panel shows a &ldquo;Known English Translations&rdquo; section. Each entry includes the English title, translator, publication year, publisher, and (when available from catalog searches) a link to the record on Open Library, Google Books, or Internet Archive. This allows readers to compare Source Library&apos;s AI translation with existing scholarly translations of the same work.
+          For books where verification found existing English translations, the book&apos;s bibliographic information panel shows a &ldquo;Known English Translations&rdquo; section. Each entry includes the English title, translator, publication year, publisher, and (when available from catalog searches) a link to the record on Open Library, Google Books, or Internet Archive. This allows readers to compare Source Library&apos;s translation with existing scholarly translations of the same work.
         </p>
 
         <p className="text-secondary leading-relaxed mb-8">

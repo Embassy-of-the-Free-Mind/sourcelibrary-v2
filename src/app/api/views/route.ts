@@ -20,6 +20,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/mongodb';
 import { clientIpFromHeaders } from '@/lib/analytics-ingest';
 import { classifyTraffic } from '@/lib/traffic-classification';
+import { guardPublicSubmission } from '@/lib/public-submission-guard';
 
 const VALID_TYPES = ['image', 'page', 'book'] as const;
 const TARGET_ID_RE = /^[\w:.-]{1,128}$/;
@@ -59,9 +60,16 @@ function normalizeTargetId(targetType: string, targetId: string): string {
 // Views are non-critical — never hold a serverless slot on a slow DB.
 const DB_TIMEOUT_MS = 3000;
 
+// The beacon's body is two short fields. Anything larger is not our client.
+const MAX_BODY_CHARS = 1024;
+
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
+    const raw = await request.text();
+    if (raw.length > MAX_BODY_CHARS) {
+      return NextResponse.json({ success: true });
+    }
+    const body = JSON.parse(raw);
     const { target_type } = body;
     const target_id = typeof body.target_id === 'string'
       ? normalizeTargetId(target_type, body.target_id)
@@ -92,6 +100,14 @@ export async function POST(request: NextRequest) {
     if (isDuplicate(ip, `${target_type}:${target_id}`)) {
       return NextResponse.json({ success: true });
     }
+
+    // The dedup above lives in one server instance's memory, so it bounds a
+    // reloading reader, not a script: a caller spread over instances, or naming
+    // a new target each time, was unlimited, and every new target is a new row.
+    // This is the shared, per-address ceiling (ops issue 31). It comes last so
+    // that bots and repeats, already dropped above, cost no database write.
+    const limited = await guardPublicSubmission(request, 'view-count');
+    if (limited) return limited;
 
     const dbWrite = (async () => {
       const db = await getDb();

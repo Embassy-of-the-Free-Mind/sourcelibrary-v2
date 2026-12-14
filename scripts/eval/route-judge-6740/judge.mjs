@@ -108,6 +108,7 @@ import { fileURLToPath } from 'node:url';
 import { makeRng } from '../lib/paired-stats.mjs';
 import { parseJson } from '../translate-cli-lane-7075/sample.mjs';
 import { contentHash } from '../../lib/write-provenance.mjs';
+import { resolvedModel } from '../../lib/claude-cli.mjs';
 
 const arg = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split('=').slice(1).join('=');
 const STAGE = process.argv[2];
@@ -939,7 +940,7 @@ export function opusCall(prompt, cwd, model = 'opus') {
       clearTimeout(timer);
       let j = {}; try { j = JSON.parse(out); } catch { /* not JSON */ }
       const text = String(j.result ?? '');
-      resolve({ text, cls: (j.is_error || code !== 0) && QUOTA.test(text + out + err) ? 'quota' : code !== 0 ? `exit_${code}` : null, model: Object.keys(j.modelUsage || {})[0] ?? null, usage: j.usage ?? null, cost: j.total_cost_usd ?? null });
+      resolve({ text, cls: (j.is_error || code !== 0) && QUOTA.test(text + out + err) ? 'quota' : code !== 0 ? `exit_${code}` : null, model: resolvedModel(j.modelUsage), model_requested: model, usage: j.usage ?? null, cost: j.total_cost_usd ?? null });
     });
   });
 }
@@ -994,7 +995,7 @@ async function judge() {
         limits.noteLimitHit('claude', { reason: r.text.slice(0, 200) }); stop = { until: limits.claudeUsage()?.sessionReset ?? null, reason: 'quota reply' }; return;
       }
       const v = parseVerdict(r.text);
-      fs.appendFileSync(file, JSON.stringify({ id: it.id, judge: 'opus', model: r.model, via: JUDGE === 'agy-opus' ? 'agy' : 'claude-p', ...(r.pool && { pool: r.pool }), cls: r.cls, verdict: v, raw: v ? undefined : String(r.text).slice(0, 500), usage: r.usage, list_usd: r.cost, secs: Math.round((Date.now() - t0) / 1000), at: new Date().toISOString() }) + '\n');
+      fs.appendFileSync(file, JSON.stringify({ id: it.id, judge: 'opus', model: r.model, ...(r.model_requested && { model_requested: r.model_requested }), via: JUDGE === 'agy-opus' ? 'agy' : 'claude-p', ...(r.pool && { pool: r.pool }), cls: r.cls, verdict: v, raw: v ? undefined : String(r.text).slice(0, 500), usage: r.usage, list_usd: r.cost, secs: Math.round((Date.now() - t0) / 1000), at: new Date().toISOString() }) + '\n');
       console.log(`  ${it.id}: ${v ? `accept=${v.accept} ${v.fidelity} (${(v.defects || []).length} defects)` : `unparsed ${r.cls ?? ''}`}`);
     } finally { fs.rmSync(ws, { recursive: true, force: true }); }
   };
@@ -1181,6 +1182,8 @@ function score() {
   const rows = fs.existsSync(f) ? jsonl(fs.readFileSync(f, 'utf8')) : [];
   const V = new Map(rows.filter((r) => r.verdict).map((r) => [r.id, r.verdict]));
   const verdict = (k) => V.get(k.judged_as);
+  // The id that answered, per item, from the verdict rows (#1965): a score row never names a model from this file.
+  const answered = new Map(rows.filter((r) => r.verdict).map((r) => [r.id, r]));
   const wrongText = (v) => (v.defects || []).some((d) => d.severity === 'wrong_text');
   const cls = (d) => String(d.class || '').toUpperCase().match(/^[IOTDE]\d+/)?.[0] ?? 'E2';
   const meter = fs.existsSync(path.join(OUT, 'meter.json')) ? J('meter.json') : null;
@@ -1245,7 +1248,7 @@ function score() {
         for (const [c2, k] of Object.entries(classes)) ocrRows.push({ rate: `defect_${c2}`, ...base, k, n: got.length });
       } else {
         for (const k of got) trRows.push({ experiment: '6740-route-judge', round: 'r6740rj', page: k.page_id, work: k.book_id, language: 'de', lang_name: 'German', arm: route, route, repeat: false,
-          judge: 'opus-image', judge_model: 'claude-opus-5-5', judge_family: 'claude', score: Number(verdict(k).fidelity), scored: true, accept: verdict(k).accept,
+          judge: 'opus-image', judge_model: answered.get(k.judged_as)?.model ?? null, judge_model_requested: answered.get(k.judged_as)?.model_requested ?? null, judge_family: 'claude', score: Number(verdict(k).fidelity), scored: true, accept: verdict(k).accept,
           wrong_text: wrongText(verdict(k)), defects: (verdict(k).defects || []).map(cls), counts: passed, failed_read: false, variant: '', instrument: 'image+ocr, no reference' });
       }
     }

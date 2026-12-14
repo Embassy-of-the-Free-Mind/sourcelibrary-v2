@@ -68,7 +68,7 @@ const DRY = process.argv.includes('--dry-run');
 const SWEEP = argVal('sweep') || 'ustc-scan-links-1779';
 const IMPORTER = 'script:catalog-coverage/ustc-link-import';
 const SCRIPT = 'scripts/catalog-coverage/ustc-link-import.mjs';
-const UA = 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org) ustc-link-import';   // #7771
+const UA = 'SourceLibrary/1.0 (+https://sourcelibrary.org) ustc-link-import';   // #7771
 const CAMPAIGN = 'ustc-scan-links-1779';
 const HOLD = {
   reason: 'manifest-only-lazy-pages', issue: 1779,

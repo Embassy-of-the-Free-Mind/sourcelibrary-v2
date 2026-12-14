@@ -17,7 +17,7 @@ const hasFlag = (name) => args.includes(`--${name}`);
 const SKIP_CREATE = hasFlag('skip-create');
 
 const MONGODB_URI = process.env.MONGODB_URI;
-const SUPABASE_URL = process.env.SUPABASE_URL || 'https://ykhxaecbbxaaqlujuzde.supabase.co';
+const SUPABASE_URL = process.env.SUPABASE_URL || 'https://pg-api.sourcelibrary.org';
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const SUPABASE_DB_URL = process.env.SUPABASE_DB_URL; // Direct Postgres connection
 

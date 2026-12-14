@@ -89,6 +89,18 @@ describe('logShortlinkVisit — the document it writes', () => {
     expect(String(doc.ip).endsWith('.0')).toBe(true);
   });
 
+  // The visit is logged before the reader-terms step, so a row is not a page read.
+  // A scraper on 2026-12-06/07 left ~29,000 "human" rows and never agreed (#1509 follow-up).
+  it('records whether the browser already held the reader-terms cookie', async () => {
+    const base = { bookId: 'book-t', pageNumber: 3, targetPageId: 'p-t' };
+    logShortlinkVisit({ request: req({ 'cf-connecting-ip': freshIp(), cookie: 'a=1; sl_terms=2026-11-06; b=2' }), code: 'withTerms', ...base });
+    logShortlinkVisit({ request: req({ 'cf-connecting-ip': freshIp(), cookie: 'not_sl_terms=x; sl_termsX=1' }), code: 'lookalike', ...base });
+    logShortlinkVisit({ request: req({ 'cf-connecting-ip': freshIp() }), code: 'noCookie', ...base });
+    await settle();
+    const byCode = Object.fromEntries(inserted.map((d) => [d.code, d.had_terms]));
+    expect(byCode).toEqual({ withTerms: true, lookalike: false, noCookie: false });
+  });
+
   it('carries the tenant when the link was opened in a partner reading room', async () => {
     logShortlinkVisit({
       request: req({

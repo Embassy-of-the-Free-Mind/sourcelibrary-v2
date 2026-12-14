@@ -21,7 +21,6 @@ export interface LibrarianStrings {
   intro: (books: string) => string;
   /** Empty chat state */
   emptyLead: (books: string) => string;
-  emptyDisclaimer: string;
   /** Composer */
   placeholder: string;
   send: string;
@@ -85,7 +84,6 @@ export const LIBRARIAN_STRINGS: Record<Locale, LibrarianStrings> = withEnglishFa
     title: 'The Librarian',
     intro: (books) => `Your research agent for over ${books} rare books. Ask a question, and the Librarian will search the collection, cross-reference sources, and build up findings you can export.`,
     emptyLead: (books) => `The Librarian searches the collection, Wikipedia, and semantic search to find answers in over ${books} rare books.`,
-    emptyDisclaimer: 'Responses may contain errors. Always verify against the source page.',
     placeholder: 'Ask the Librarian...',
     send: 'Send',
     stop: 'Stop',
@@ -204,7 +202,6 @@ export const LIBRARIAN_STRINGS: Record<Locale, LibrarianStrings> = withEnglishFa
     title: 'El Bibliotecario',
     intro: (books) => `El Bibliotecario es tu agente de investigación sobre más de ${books} libros raros. Haz una pregunta y buscará en la colección, contrastará fuentes y citará la edición en español cuando exista.`,
     emptyLead: (books) => `El Bibliotecario busca en la colección, en Wikipedia y por semejanza de sentido para encontrar respuestas en más de ${books} libros raros.`,
-    emptyDisclaimer: 'Las respuestas pueden contener errores: comprueba siempre la página de origen.',
     placeholder: 'Pregunta al Bibliotecario...',
     send: 'Enviar',
     stop: 'Detener',
@@ -293,7 +290,6 @@ export const LIBRARIAN_STRINGS: Record<Locale, LibrarianStrings> = withEnglishFa
     title: '图书馆员',
     intro: (books) => `您的研究助手，可查阅 ${books} 余部珍本。提出问题后，图书馆员会检索馆藏、核对多方来源，并整理出可以导出的发现。`,
     emptyLead: (books) => `图书馆员会检索馆藏、维基百科和语义搜索，在 ${books} 余部珍本中寻找答案。`,
-    emptyDisclaimer: '回答可能有误，请以原书页面为准。',
     placeholder: '向图书馆员提问……',
     send: '发送',
     stop: '停止',

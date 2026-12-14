@@ -141,6 +141,25 @@ describe('experiments-lint', () => {
     expect(lint('bad.json')).toEqual([expect.stringContaining('carries no route')]);
   });
 
+  // v3#1948: from 2026-12-10 an OCR/translation result names the exact model versions, not aliases.
+  const mv = { ...dr, defect_rates: 'none — a test', feeds: 'none' };
+  it('refuses a NEW ocr result dated 2026-12-10 without models; older or not-new entries pass (negative control)', () => {
+    const d = tmp(dated(mv, '2026-12-10'));
+    expect(lintExperiments(d, { canons, routerCells, added: ['2026-12-10-route.md'] }).errors).toEqual([expect.stringContaining('needs models')]);
+    expect(lintExperiments(d, { canons, routerCells }).errors).toEqual([]);
+    expect(lintExperiments(tmp(dated(mv, '2026-12-09')), { canons, routerCells, added: ['2026-12-09-route.md'] }).errors).toEqual([]);
+    expect(lintExperiments(tmp(dated({ ...mv, stage: 'metadata' }, '2026-12-10')), { canons, routerCells, added: ['2026-12-10-route.md'] }).errors).toEqual([]);
+  });
+  it('accepts models as exact ids or "none — why"; refuses an alias, an empty list and a bare none', () => {
+    const lint = (v: unknown) => lintExperiments(tmp(dated({ ...mv, models: v }, '2026-12-10')), { canons, routerCells, added: ['2026-12-10-route.md'] }).errors;
+    expect(lint(['claude-haiku-5-5', 'gemini-3.8-flash-low', 'qwen/qwen4-max@alibaba'])).toEqual([]);
+    expect(lint('none — a scorer change, no model ran')).toEqual([]);
+    expect(lint(['claude-opus-5-5', 'haiku'])).toEqual([expect.stringContaining("model 'haiku' names no version")]);
+    expect(lint(['agy'])).toEqual([expect.stringContaining("model 'agy'")]);
+    expect(lint([])).toEqual([expect.stringContaining('models must be a list')]);
+    expect(lint('none')).toEqual([expect.stringContaining('models must be a list')]);
+  });
+
   it('does not ask an unjudged or non-routing entry for router_evidence', () => {
     for (const h of [{ ...judged, measure: 'accuracy' }, { ...judged, stage: 'metadata' }]) {
       expect(lintExperiments(tmp(one(h)), { canons, routerCells, added: ['2026-10-28-route.md'] }).errors).toEqual([]);

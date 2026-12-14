@@ -8,7 +8,7 @@
  * Issue #567 Phase 3: Atlas write migration.
  */
 
-const SUPABASE_URL = process.env.SUPABASE_URL || 'https://ykhxaecbbxaaqlujuzde.supabase.co';
+const SUPABASE_URL = process.env.SUPABASE_URL || 'https://pg-api.sourcelibrary.org';
 const SUPABASE_SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
 // Model pricing per 1M tokens

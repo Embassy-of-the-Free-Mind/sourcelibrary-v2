@@ -66,7 +66,7 @@ export default function InterlinearExperimentPage() {
 
         <p>
           Source Library uses a <strong>facing-page reader</strong>: the original manuscript scan on the left,
-          AI translation on the right. This mirrors how scholars have read texts for centuries:
+          the English translation on the right. This mirrors how scholars have read texts for centuries:
           the Loeb Classical Library, Bud&eacute; editions, and every bilingual critical edition since Erasmus.
         </p>
 

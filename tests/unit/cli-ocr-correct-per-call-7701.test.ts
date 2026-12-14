@@ -111,7 +111,10 @@ describe('cli-ocr-lane.mjs armc --frame=first-read (#7701: Latin arm c on unread
     expect(lane.ARMC_FIRST_READ_LANE).toBe('pero-agy-first-read-7701');
     expect(lane.ARMC_FIRST_READ_LANGS).toEqual(['la']);
     expect(run).toContain("LANE_ID = EU ? armcEuroLane(CELL) : CF ? ARMC_CAMPAIGN_LANE : FR ? ARMC_FIRST_READ_LANE : ARMC_LANE");
-    expect(run).toContain('`--lane=${LANE_ID}`');
+    // The agy path stamps LANE_ID; the paid corrector (v3 #1962) stamps its own lane, agy → flashlite in the id.
+    expect(run).toContain('const WRITE_LANE = PAID ? armcPaidLane(LANE_ID) : LANE_ID;');
+    expect(run).toContain('`--lane=${WRITE_LANE}`');
+    expect(lane.armcPaidLane('pero-agy-first-read-7701')).toBe('pero-flashlite-first-read-7701');
   });
 
   it('reads on the unread GPU-draft path and writes with the put-back against the draft, printed only, no stale mark', () => {
@@ -122,7 +125,7 @@ describe('cli-ocr-lane.mjs armc --frame=first-read (#7701: Latin arm c on unread
 
   it('re-checks the first-read frame (book and page still unread) at run time, never the correct frame', () => {
     expect(run).toMatch(/const bookOk = EU \? !armcEuroSkip\(book[^\n]*\n\s*: CF \? armcCampaignBookOk\(book[^\n]*\n\s*: FR \? !firstReadSkip\(book/);
-    expect(run).toContain('FR ? await armcFirstReadPages(db, book, take.map((p) => p.id))');
+    expect(run).toContain('FR ? await armcFirstReadPages(db, book, pageIds)');
     const pages = src.slice(src.indexOf('async function armcFirstReadPages'), src.indexOf('async function armcFirstReadPages') + 600);
     expect(pages).toContain('...UNREAD');
     expect(pages).toContain('spreadReason(book, pages)');

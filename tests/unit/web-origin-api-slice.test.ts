@@ -292,11 +292,13 @@ describe('config agrees with the Worker (#1539)', () => {
     for (const p of API_SLICE_PATHS) expect(patterns, p).toContain(`sourcelibrary.org${p}*`);
     expect(patterns).toContain('sourcelibrary.org/api/books/*');
     expect(patterns).toContain('sourcelibrary.org/api/gallery/image/*');
-    // No wider API route than the slice needs: never /api/*, never auth or MCP.
-    // The image slice's one route (#1561) has its own test (web-origin-image-slice.test.ts).
-    const api = patterns.filter((p) => p.startsWith('sourcelibrary.org/api') && p !== 'sourcelibrary.org/api/image*');
+    // No wider API route than the slice needs, but one: the app box's `/api/*` (#1987), which at APP_PERCENT 0
+    // passes every call the slice does not take to Vercel untouched (tests/unit/web-origin-app.test.ts).
+    // Never an auth or MCP route of the slice's own. The image slice's one route (#1561) has its own test.
+    const api = patterns.filter((p) => p.startsWith('sourcelibrary.org/api') && p !== 'sourcelibrary.org/api/image*' && p !== 'sourcelibrary.org/api/*');
     expect(api.length).toBe(API_SLICE_PATHS.length + 2);
     expect(api.some((p) => /\/api\/\*$|\/api\/auth|\/api\/mcp/.test(p))).toBe(false);
+    for (const p of API_SLICE_PATHS) expect(isApiSlicePath(p) && !p.startsWith('/api/auth') && !p.startsWith('/api/mcp')).toBe(true);
   });
 
   const caddy = readFileSync(join(ROOT, 'infrastructure/web-box/Caddyfile'), 'utf8');

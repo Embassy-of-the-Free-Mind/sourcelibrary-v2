@@ -7,6 +7,8 @@ import { ArrowRight } from 'lucide-react';
 export interface LibrarySectionData {
   /** The holding institution, or "From the scans on Internet Archive" when no holder is recorded. */
   heading: string;
+  /** The holding library's own website. */
+  headingHref?: string;
   /** One short line about the institution (its Wikidata description). */
   description?: string;
   /** Who holds it, who digitised it, what Source Library did. See src/lib/book-provenance.ts. */
@@ -14,7 +16,7 @@ export interface LibrarySectionData {
   covers: Array<{ slug: string; title: string; thumbnail?: string }>;
   /** Only where a page lists exactly these books (a partner library page). */
   explore?: { href: string; label: string };
-  /** "Scans from Internet Archive ↗", to this book's original record. */
+  /** "Original record at Biblioteca Medicea Laurenziana ↗", to this book's original record. */
   via?: { label: string; host: string; href: string };
   /** This book's own scan, shown when there are too few covers for a strip. */
   ownImage?: string;
@@ -54,7 +56,11 @@ export default function BookLibrarySection({ data }: { data: LibrarySectionData 
         <div className={`grid grid-cols-1 gap-9 md:gap-10 items-center ${hasCovers || data.ownImage ? 'md:grid-cols-[minmax(0,1fr)_50%]' : ''}`}>
           {/* Text side */}
           <div className="min-w-0">
-            <h2 className="font-serif font-medium text-[26px] md:text-[34px] leading-[1.08] mb-1.5" style={{ color: '#2b2620' }}>{data.heading}</h2>
+            <h2 className="font-serif font-medium text-[26px] md:text-[34px] leading-[1.08] mb-1.5" style={{ color: '#2b2620' }}>
+              {data.headingHref ? (
+                <a href={data.headingHref} target="_blank" rel="noopener noreferrer" className="hover:underline underline-offset-4 decoration-[1px]">{data.heading}</a>
+              ) : data.heading}
+            </h2>
             {data.description && (
               <p className="text-[14px] mb-4" style={{ color: '#8a8170' }}>{data.description}</p>
             )}

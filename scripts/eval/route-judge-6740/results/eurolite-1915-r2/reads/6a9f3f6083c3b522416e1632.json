@@ -1,0 +1,25 @@
+{
+ "page_id": "6a9f3f6083c3b522416e1632",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 15794,
+ "image_bytes": 756454,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Spanish</language>\n<script>printed</script>\n<page-type>text</page-type>\n<header>CONQUISTA DEL PERÚ 135</header>\n\nmuchas cosas le envió á decir, asegurandole para que viniese; porque él no podía ir á verse con él, porque habia mal camino para los caballos, y que en un pueblo que estaba en el camino, el que mas presto llegase aguardase al otro.\n\nChilicuchima envió á decir que él haria lo que el capitan mandaba, y que en ello no habria otra cosa.\n\nY así, el capitan se despachó del dicho pueblo de Xachacama para venir á juntarse con Chilicuchima, y por las mismas jornadas vino hasta el pueblo de Guarva que está en el llano junto á la mar, y allí dejó la costa y tornó á entrar por la tierra adentro.\n\nA 2 dias del mes de marzo salió el capitan Hernando Pizarro del dicho pueblo de Guarva, y caminó por un rio arriba, cercado de muchas arboledas, todo aquel dia, y á la noche fué á dormir á un pueblo que está en la ribera deste rio; este pueblo donde el capitan fué á dormir está subjecto al sobredicho pueblo de Guarva, y llámase Guaranga. El dia siguiente partió el capitan deste pueblo, y fué á dormir á otro pueblo pequeño que se dice Aillon, que está situado junto á la sierra, el cual es subjecto á otro pueblo mas principal llamado Aratambo, de muchos ganados y maíz.\n\n<vocab>Conquista del Perú, Chilicuchima, Hernando Pizarro, Xachacama, Guarva, Guaranga, Aillon, Aratambo</vocab>\n<<<END>>>",
+   "input_tokens": 5047,
+   "output_tokens": 408,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00187375,
+   "secs": 10.17,
+   "unwrap_problem": null
+  }
+ ]
+}

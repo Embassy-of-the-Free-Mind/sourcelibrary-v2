@@ -1,0 +1,359 @@
+{
+ "generated_by": "scripts/eval/route-judge-6740/paired-arm.mjs score (#6553)",
+ "recipe": {
+  "question": "model",
+  "issue": 1948,
+  "stage": "translation",
+  "languages": [
+   "la",
+   "de",
+   "fr",
+   "it",
+   "grc",
+   "es",
+   "pi"
+  ],
+  "baseline": "hydrogen-low",
+  "arms": [
+   "hydrogen-low",
+   "flash-lite",
+   "qwen4-35b",
+   "gemma-4-31b",
+   "gemma-4-26b",
+   "qwen4-max"
+  ],
+  "batch": {
+   "pages_per_call": 1,
+   "tested": null
+  },
+  "noise_floor": {
+   "repeat_kind": "repeat",
+   "from": null
+  },
+  "feeds": "route",
+  "router_evidence": "none — 70 pages over 7 languages, one draw; no language reaches a router cell's n (the #1476 write-up's reason, same pages)",
+  "notes": {
+   "hydrogen-low": "stored #1476 reads (agy, 2026-12-01), not re-run",
+   "flash-lite": "stored #1923 reads (paid API, 2026-12-07), not re-run",
+   "new_arms": "OpenRouter, 2026-12-08, byte-identical #1476 prompt, one endpoint pinned per arm, reasoning off (scripts/eval/qwen4-gemma4-tr-1948/arm.mjs)",
+   "lenient": "replies refused twice by the strict one-tag split are judged from the reply and counted as failures in the headline",
+   "source_and_image": "the transcription and image the #1476 judge read (/root/jobs/gemini4-1476/tr-judge)"
+  },
+  "waive": {}
+ },
+ "judges": {
+  "opus": {
+   "cells": {
+    "translation": {
+     "routes": {
+      "qwen4-35b": {
+       "n": 70,
+       "books": 70,
+       "unjudged": 0,
+       "accept": "18/70",
+       "accept_wilson": [
+        0.169,
+        0.37
+       ],
+       "accept_by_book": [
+        0.157,
+        0.357
+       ],
+       "wrong_text_pages": "43/70",
+       "wrong_text_wilson": [
+        0.497,
+        0.72
+       ],
+       "fidelity_mean": 3.13,
+       "counts": true,
+       "words": 31381,
+       "misleads_per_1k": 7.2,
+       "wrong_text_per_1k": 4.08
+      },
+      "qwen4-max": {
+       "n": 70,
+       "books": 70,
+       "unjudged": 0,
+       "accept": "44/70",
+       "accept_wilson": [
+        0.511,
+        0.732
+       ],
+       "accept_by_book": [
+        0.514,
+        0.743
+       ],
+       "wrong_text_pages": "15/70",
+       "wrong_text_wilson": [
+        0.134,
+        0.324
+       ],
+       "fidelity_mean": 3.87,
+       "counts": true,
+       "words": 32482,
+       "misleads_per_1k": 3.6,
+       "wrong_text_per_1k": 1.23
+      },
+      "flash-lite": {
+       "n": 70,
+       "books": 70,
+       "unjudged": 0,
+       "accept": "38/70",
+       "accept_wilson": [
+        0.427,
+        0.654
+       ],
+       "accept_by_book": [
+        0.429,
+        0.657
+       ],
+       "wrong_text_pages": "23/70",
+       "wrong_text_wilson": [
+        0.23,
+        0.445
+       ],
+       "fidelity_mean": 3.69,
+       "counts": true,
+       "words": 26374,
+       "misleads_per_1k": 3.94,
+       "wrong_text_per_1k": 1.71
+      },
+      "gemma-4-31b": {
+       "n": 70,
+       "books": 70,
+       "unjudged": 0,
+       "accept": "26/70",
+       "accept_wilson": [
+        0.268,
+        0.489
+       ],
+       "accept_by_book": [
+        0.257,
+        0.486
+       ],
+       "wrong_text_pages": "27/70",
+       "wrong_text_wilson": [
+        0.28,
+        0.503
+       ],
+       "fidelity_mean": 3.36,
+       "counts": true,
+       "words": 27270,
+       "misleads_per_1k": 5.9,
+       "wrong_text_per_1k": 3.01
+      },
+      "gemma-4-26b": {
+       "n": 70,
+       "books": 70,
+       "unjudged": 0,
+       "accept": "24/70",
+       "accept_wilson": [
+        0.242,
+        0.46
+       ],
+       "accept_by_book": [
+        0.229,
+        0.457
+       ],
+       "wrong_text_pages": "33/70",
+       "wrong_text_wilson": [
+        0.359,
+        0.587
+       ],
+       "fidelity_mean": 3.16,
+       "counts": true,
+       "words": 27710,
+       "misleads_per_1k": 8.73,
+       "wrong_text_per_1k": 4.51
+      },
+      "hydrogen-low": {
+       "n": 70,
+       "books": 70,
+       "unjudged": 0,
+       "accept": "57/70",
+       "accept_wilson": [
+        0.708,
+        0.888
+       ],
+       "accept_by_book": [
+        0.714,
+        0.9
+       ],
+       "wrong_text_pages": "11/70",
+       "wrong_text_wilson": [
+        0.09,
+        0.26
+       ],
+       "fidelity_mean": 4.17,
+       "counts": true,
+       "words": 27846,
+       "misleads_per_1k": 1.54,
+       "wrong_text_per_1k": 1.11
+      }
+     },
+     "controls": {
+      "qwen4-35b": {
+       "n": 6,
+       "passed": true
+      },
+      "qwen4-max": {
+       "n": 6,
+       "passed": true
+      },
+      "flash-lite": {
+       "n": 6,
+       "passed": true
+      },
+      "gemma-4-31b": {
+       "n": 6,
+       "passed": true
+      },
+      "gemma-4-26b": {
+       "n": 6,
+       "passed": true
+      },
+      "hydrogen-low": {
+       "n": 6,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 24,
+      "accept_flips": "1/24",
+      "flip_rate": 0.04,
+      "fidelity_abs_diff": 0.21
+     },
+     "against_baseline": {
+      "hydrogen-low -> qwen4-35b": {
+       "shared_pages": 70,
+       "better": "0/70",
+       "worse": "55/70",
+       "accept_gained": 0,
+       "accept_lost": 39,
+       "accept_sign_test_p": 0,
+       "fidelity_diff": -1.04,
+       "within_margin": {
+        "diff_points": -55.71,
+        "ci95_points": [
+         -67.35,
+         -44.08
+        ],
+        "p_within": 0,
+        "margin_points": 5,
+        "verdict": "stop-fail"
+       }
+      },
+      "hydrogen-low -> qwen4-max": {
+       "shared_pages": 70,
+       "better": "5/70",
+       "worse": "23/70",
+       "accept_gained": 2,
+       "accept_lost": 15,
+       "accept_sign_test_p": 0,
+       "fidelity_diff": -0.3,
+       "within_margin": {
+        "diff_points": -18.57,
+        "ci95_points": [
+         -29.26,
+         -7.88
+        ],
+        "p_within": 0.01,
+        "margin_points": 5,
+        "verdict": "stop-fail"
+       }
+      },
+      "hydrogen-low -> flash-lite": {
+       "shared_pages": 70,
+       "better": "2/70",
+       "worse": "33/70",
+       "accept_gained": 2,
+       "accept_lost": 21,
+       "accept_sign_test_p": 0,
+       "fidelity_diff": -0.49,
+       "within_margin": {
+        "diff_points": -27.14,
+        "ci95_points": [
+         -38.97,
+         -15.32
+        ],
+        "p_within": 0,
+        "margin_points": 5,
+        "verdict": "stop-fail"
+       }
+      },
+      "hydrogen-low -> gemma-4-31b": {
+       "shared_pages": 70,
+       "better": "1/70",
+       "worse": "44/70",
+       "accept_gained": 1,
+       "accept_lost": 32,
+       "accept_sign_test_p": 0,
+       "fidelity_diff": -0.81,
+       "within_margin": {
+        "diff_points": -44.29,
+        "ci95_points": [
+         -56.58,
+         -31.99
+        ],
+        "p_within": 0,
+        "margin_points": 5,
+        "verdict": "stop-fail"
+       }
+      },
+      "hydrogen-low -> gemma-4-26b": {
+       "shared_pages": 70,
+       "better": "2/70",
+       "worse": "55/70",
+       "accept_gained": 1,
+       "accept_lost": 34,
+       "accept_sign_test_p": 0,
+       "fidelity_diff": -1.01,
+       "within_margin": {
+        "diff_points": -47.14,
+        "ci95_points": [
+         -59.49,
+         -34.8
+        ],
+        "p_within": 0,
+        "margin_points": 5,
+        "verdict": "stop-fail"
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "rule": "R1",
+   "ok": true,
+   "detail": "6 arm(s), one page per book each",
+   "waived": false
+  },
+  {
+   "rule": "R2",
+   "ok": true,
+   "detail": "ids opaque, packet fields carry no arm name",
+   "waived": false
+  },
+  {
+   "rule": "R3",
+   "ok": true,
+   "detail": "controls for all 6 arm(s)",
+   "waived": false
+  },
+  {
+   "rule": "R4",
+   "ok": true,
+   "detail": "24 same-arm repeat rows",
+   "waived": false
+  },
+  {
+   "rule": "R5",
+   "ok": true,
+   "detail": "1 page a call",
+   "waived": false
+  }
+ ]
+}

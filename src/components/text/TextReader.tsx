@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { sourceRecordUrl } from '@/lib/source-record-url';
 
 /**
  * Text-only reader for works that have transcribed/transliterated text but no
@@ -72,10 +73,10 @@ export default function TextReader({
               ))}
             </p>
           )}
-          {src.source_url && (
+          {sourceRecordUrl(src) && (
             <p className="text-xs text-muted mt-4">
               Text from{' '}
-              <a href={src.source_url} className="text-accent-rust hover:underline" rel="noopener noreferrer">{src.provider_name || 'source'}</a>
+              <a href={sourceRecordUrl(src)} className="text-accent-rust hover:underline" rel="noopener noreferrer">{src.provider_name || 'source'}</a>
               {src.license ? ` · ${src.license}` : ''}. {src.attribution || ''}
             </p>
           )}

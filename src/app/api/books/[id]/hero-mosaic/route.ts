@@ -5,6 +5,7 @@ import sharp from 'sharp';
 // sharp + mongodb + node:crypto require the Node.js runtime (never edge).
 export const runtime = 'nodejs';
 import { getDb } from '@/lib/mongodb';
+import { isHiddenBook, canReadHiddenBook } from '@/lib/book-access';
 import { storagePut } from '@/lib/storage';
 import { images } from '@/lib/api-client/images';
 import { type PageImageFields } from '@/lib/page-image-url';
@@ -123,15 +124,32 @@ function absPageUrl(p: PageImageFields): string | null {
 }
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const seen = { hidden: false };
+  const res = await mosaicFor(request, id, seen);
+  // Every other answer here is cached at the edge for a week under the bare
+  // URL. What a signed-in editor gets for a hidden book must not be.
+  if (seen.hidden) res.headers.set('Cache-Control', 'private, no-store');
+  return res;
+}
+
+async function mosaicFor(request: NextRequest, id: string, seen: { hidden: boolean }): Promise<NextResponse> {
   try {
-    const { id } = await params;
     const db = await getDb();
 
     const book = await db.collection('books').findOne(
       { $or: [{ id }, { slug: id }] },
-      { projection: { _id: 0, id: 1, hero_mosaic_url: 1, hero_mosaic_version: 1, hero_mosaic_source: 1, hero_mosaic_built_from: 1 } },
+      { projection: { _id: 0, id: 1, visible: 1, hero_mosaic_url: 1, hero_mosaic_version: 1, hero_mosaic_source: 1, hero_mosaic_built_from: 1 } },
     );
     if (!book?.id) return NextResponse.json({ error: 'Book not found' }, { status: 404 });
+
+    // The mosaic is forty of the book's page scans, so it follows the book's
+    // reader gate (ops #31): a hidden book gets none, except for an editor or
+    // the pipeline, and theirs is not stored (see below).
+    seen.hidden = isHiddenBook(book);
+    if (seen.hidden && !(await canReadHiddenBook(request))) {
+      return NextResponse.json({ error: 'Book not found' }, { status: 404 });
+    }
 
     // Pages by default; an editor can set the book to tile its plates instead
     // (see lib/hero-mosaic-version). The setting is part of the cache key.
@@ -326,6 +344,16 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
       .resize({ width: Math.min(width, MAX_MOSAIC_W), withoutEnlargement: true })
       .avif({ quality: AVIF_QUALITY, effort: 5 })
       .toBuffer();
+
+    // A hidden book's mosaic is never stored. The stored file sits at a public
+    // address made from the book's id, and no purge of this route recalls it:
+    // 675 hidden books still had one on 2026-12-13 (ops issue 31). The editor
+    // or pipeline that asked gets the image itself (GET marks it no-store), so
+    // a hidden book's page still shows its hero to staff. It is composed again
+    // on each such view, and stored on the first view once the book is public.
+    if (seen.hidden) {
+      return new NextResponse(new Uint8Array(composed), { status: 200, headers: { 'Content-Type': 'image/avif' } });
+    }
 
     // The source is part of the object key: the stored image is treated as
     // immutable by every cache, so a book switched to plates must get a new

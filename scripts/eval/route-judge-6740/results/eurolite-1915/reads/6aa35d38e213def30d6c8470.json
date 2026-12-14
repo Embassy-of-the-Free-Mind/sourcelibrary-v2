@@ -1,0 +1,30 @@
+{
+ "page_id": "6aa35d38e213def30d6c8470",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 15984,
+ "image_bytes": 1297690,
+ "calls": [
+  {
+   "error": "Gemini 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+   "usd": 0,
+   "secs": 6.699
+  },
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Spanish</language>\n<script>printed</script>\n<page-type>text</page-type>\n<header>LOS SUEÑOS III</header>\n\n—Oyéndote ha desfallecido pasmada la admiración y la dotrina.\n\nEl tal señor, encantusado y dando dos ronquidos, parleros del ahito, con promesas de vómito, derramó con zollipo estas palabras: 5\n\n—Afligido me tiene la pérdida de las dos naves mías.\n\nEn oyéndolo, se afilaron los lisonjeros de embeleco, y, revistiéndoseles la mesma mentira, dijeron unos que “antes la pérdida le había sido 10 de autoridad y a pedir de boca, y que por útil debiera haber deseádola, pues le ocasionaba causa justa para romper con los amigos y vecinos que le habían robado, y que por dos les tomaría ducientos, y que esto él se obligaba a disponer- 15 lo”. Salpicó el detestable adulador este enredo de ejemplos.\n\nOtros dijeron “había sido la pérdida glorioso\n\n---\n\n3 *En-cant-usar*, engañar como con encant-os. L. RUEDA, I, 110: “Creo que algún bellaco y embaidor me la’ncantusado.”\n\n5 *Zollipo*, o sollipo o zolipo, de sollar e hipo, es el hipo (ROSAL). LAG. *Diosc.*, 2, 117: “Sana los sollipos y torcijones de vientre.” *Zollipar* es bostezar. HOROZCO, *Canc.*, p. 157: “¿Qué zollipas?—Tengo temor que las tripas | se me sequen de vacías.”\n\n9 *Se afilaron de embeleco*, sutilizaron y aguzaron su mentira o embeleco.\n\n16 Cuadro copiado del natural con verdad prodigiosa. La real cámara de Felipe IV, el Conde-Duque, en 1635 y en 1640, y todos los suyos, no pueden estar retratados con pincel más valiente.\n\n<vocab>lisonjeros, embeleco, zollipo, ahito, Felipe IV, Conde-Duque</vocab>\n<<<END>>>",
+   "input_tokens": 5150,
+   "output_tokens": 545,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.002105,
+   "secs": 4.775,
+   "unwrap_problem": null
+  }
+ ]
+}

@@ -435,7 +435,7 @@ export default function SacredBathsPage() {
 
         <div className="grid md:grid-cols-2 gap-6 my-8">
           <PageFigure
-            src="https://images.sourcelibrary.org/archived/6a1ed94509c2a0509ef9ebb6/17.jpg"
+            src="https://images.sourcelibrary.org/pages/6a1ed94509c2a0509ef9ebb6/0017.jpg"
             alt="Painting of a small Shinto shrine and a Benzaiten shrine among pine trees, with a torii gate, in the Atami guide"
             href={`/book/${ATAMI}?page=17`}
             source={<><em>Atami onsen zukō</em></>}
@@ -789,7 +789,7 @@ export default function SacredBathsPage() {
 
         <div className="grid md:grid-cols-2 gap-6 my-8">
           <PageFigure
-            src="https://images.sourcelibrary.org/archived/6a1ed94509c2a0509ef9ebb6/7.jpg"
+            src="https://images.sourcelibrary.org/pages/6a1ed94509c2a0509ef9ebb6/0007.jpg"
             alt="Painted interior of an Atami bathroom: a bather in a sunken plank tub fed by a spout, a wooden barrel with a tap hung above for pouring water on the head and shoulders"
             href={`/book/${ATAMI}?page=7`}
             source={<><em>Atami onsen zukō</em></>}

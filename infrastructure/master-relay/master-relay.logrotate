@@ -1,0 +1,10 @@
+# /etc/logrotate.d/master-relay on cloudlayer (#1977): one JSON line per request, no secrets in it.
+/var/log/sourcelibrary/master-relay.log {
+	weekly
+	rotate 8
+	compress
+	delaycompress
+	missingok
+	notifempty
+	copytruncate
+}

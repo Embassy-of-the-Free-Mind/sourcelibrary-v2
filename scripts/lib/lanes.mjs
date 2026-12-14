@@ -30,6 +30,7 @@
 // the page shows it as one. Pure data and pure functions, no imports: /admin/pipeline imports this file.
 
 import { AGY_TRANSLATE_ENGINE } from './translation-routing.mjs';   // the agy bulk engine (v3 #1472, moved by the #1599 swap)
+import { engineOffLine } from './engines.mjs';
 /** Steps a lane can serve (pipeline-next-step.mjs STEPS, minus `done`/`blocked`), plus `any` for collectors. */
 export const LANE_STEPS = ['archive', 'ocr', 'translate', 'enrich', 'images', 'any'];
 
@@ -290,6 +291,11 @@ export const LANES = [
     stamps: [{ field: 'translation', call_site: 'scripts/batch/cli-translate.mjs', engine: 'anthropic' }],
     routes: { hold: 'translate-cli-7075', engines: ['claude-opus-5-5'] },
     reason: 'It drains the books held FOR it. claudeBlocked() refuses the call on a spent account; the runner\'s quota gate (lane-quota.mjs) idles it at its share, paced over the week. No pause check: the subscription spends no dial money.', gap: true },
+  { name: 'flash-lite-gpu-correct', serves: 'ocr', files: ['scripts/batch/gpu-draft-api-correct.mjs', 'scripts/lib/gemini-batch-corrector.mjs', 'scripts/batch/cli-ocr-lane.mjs'],
+    selects: 'GPU drafts (LightOnOCR / PERO) of pages with no OCR in the armc euro cells (es19, fr19) and the JCB campaign frame: `cli-ocr-lane.mjs armc --corrector=flash-lite-batch|flash-lite-api` (v3 #1962)',
+    trigger: 'cron on gex45: the armc lines with --corrector=flash-lite-batch (v3 #1962); a hand pilot with flash-lite-api',
+    budget: 'envelope', respectsHold: false, pause: 'ocr',
+    reason: 'gemini-3.1-flash-lite only (assertCorrectorModel), on the paid Gemini API, Batch by default; funded by a lane-wide spend envelope (budgetAllowsDispatchScoped, label cli-ocr-lane:armc-flash-lite) and stopped by the ocr pause, both asked before every chunk. Writes go through cli-ocr.mjs apply with every guard (page_revisions, revert-run.mjs --run-id). No hold check: the frames it corrects are hidden books held for scans (the JCB campaign, euro cells); their holds stay and a write does not lift them.' },
   { name: 'claude-opus-ocr', serves: 'ocr', files: ['scripts/batch/claude-ocr.mjs', 'scripts/batch/claude-ocr-two-read.mjs', 'scripts/batch/cli-ocr.mjs', 'scripts/batch/refused-pages.mjs', 'scripts/lib/lane-quota.mjs'],
     selects: 'pages Gemini refused (routing row `refused-pages` fallback), manuscripts and Nahuatl/Mayan books (rows `manuscripts`, `nahuatl-mayan`), corrections of stored drafts, by list',
     trigger: 'cron on l7a every 3 h (refused-pages.mjs, #7170) + one-off claude-job runs (book list recorded per job until R6)',
@@ -297,6 +303,11 @@ export const LANES = [
     stamps: [{ field: 'ocr', call_site: 'scripts/batch/cli-ocr.mjs', engine: 'anthropic' }, { field: 'ocr', call_site: 'scripts/batch/claude-ocr-two-read.mjs' }],
     routes: { engines: ['claude-opus-5-5', 'claude-sonnet-5-5'] },
     reason: 'refused-pages reads held books on purpose (a page Gemini refused in a held book still needs text) and skips containment holds. claudeBlocked() refuses a call on a spent account; the quota gate idles the cron at its share. It calls no paid API.', gap: true },
+  { name: 'last-hour-opus-correct', serves: 'ocr', files: ['scripts/workers/last-hour-lane.mjs', 'scripts/batch/ocr-convergence/correct.mjs', 'scripts/batch/cli-ocr.mjs'],
+    selects: 'the daily worklist (ops_reports last-hour-worklist:latest): visible, unheld books whose OCR router cell binds an Opus or GPU>Opus route, stored drafts not yet read by this lane (last_hour_reads)',
+    trigger: 'cron on main 05:35 (build, no model call); spare-lane.py starts `run --until <reset>` per login in the last hour before that login\'s week resets (one runner per account across boxes: ops_reports claim row); by hand `run --login <dir> --minutes N`',
+    budget: 'quota-share', quota: { meter: 'climits', share: 0.99 }, respectsHold: 'marker', pause: null,
+    reason: 'Spends only quota that expires within the hour: it starts in the final hour before a login\'s week resets and stops at 99% of the week, on the first usage-limit exit (correct.mjs exit 3), or at the reset. Its gate reads each login\'s own climits row, not this box\'s, so it does not call claudeBlocked(). Holds are re-checked at the read and the apply. Its OCR writes go through cli-ocr.mjs apply with engine anthropic and are stamped as claude-opus-ocr. No pause key: the subscription spends no dial money; its STOP file (/root/claude-jobs/last-hour-lane.STOP) stops it. It calls no paid API.', gap: true },
   { name: 'agy-english-repair', serves: 'translate', files: ['scripts/batch/english-repair-lane.mjs', 'scripts/lib/english-repair.mjs', 'scripts/lib/agy-cli.mjs'],
     selects: 'served English a review pass corrects in place (#342): pages whose English predates their current transcription (`translation_stale` ocr_rewritten, then ocr_newer), then pages whose English a model check found a serious defect in (book_checks page_findings, stage translation, English unchanged since)',
     trigger: 'manual: by hand only, dry run by default; --apply waits on Derek\'s DECISION on #342 (it changes served English at scale)',
@@ -306,6 +317,12 @@ export const LANES = [
     reason: 'A quality lane: it yields to the finish-first reserve (agy-pools.mjs FINISH FIRST) and stops at the pool\'s quota floor. Every write goes through writePageTranslation (page_revisions snapshot, human-edit guard, the door\'s refusals) plus a page-text-writer row, so revert-run.mjs --run-id undoes a run.', gap: true },
 
   // ── translate ──────────────────────────────────────────────────────────────────────────────────
+  { name: 'leftover-translate', serves: 'translate', files: ['scripts/workers/leftover-translate.mjs', 'scripts/workers/last-hour-lane.mjs', 'scripts/batch/claude-translate.mjs', 'scripts/batch/cli-translate.mjs'],
+    selects: 'visible books held with CLI_TRANSLATE_HOLD whose routing row carries a tested `leftover` reader (Latin, Opus, v3 #633), one scan per work: their untranslated pages whose transcription is not an unchecked Flash-Lite draft (ops_reports last-hour-worklist:latest, `translate`)',
+    trigger: 'spare-lane.py, every 30 min, starts `last-hour-lane.mjs translate` per login in the last 48 h of its week, once per 3 h per account across boxes; the list is built by the 05:35 cron on main',
+    budget: 'quota-share', quota: { meter: 'climits', share: 0.88 }, respectsHold: false, pause: null,
+    routes: { engines: ['claude-opus-5-5'] },
+    reason: 'It translates books HELD for the suspended agy lane on purpose, and only that hold reason, re-checked before every read and write; it never places or lifts a hold. Its gate reads each login\'s own climits row and stops at 88% of the week, so the last 10% (#1952) is never drawn. It does not ask the translate brake, which stops the paid lanes (#7387): it has its own cell test and checks three pages a book before writing. Writes go through cli-translate.mjs apply with engine anthropic; revert-run.mjs --run-id undoes a run. The STOP file /root/claude-jobs/last-hour-lane.STOP stops it. It calls no paid API.', gap: true },
   { name: 'translate-worker', serves: 'translate', files: ['scripts/workers/translate-worker.mjs'],
     selects: '`processing_priority` ≥ 90 (realtime)', trigger: 'none since 2026-11-20 (#403): scheduler line removed',
     retired: '2026-11-20 (#403): 7 days, every start refused at the $0 dial, 0 pages written; removed from the scheduler, code kept',
@@ -348,6 +365,12 @@ export const LANES = [
     trigger: 'cron on gex45 hourly: catalogue-agy-lane.mjs, Gemini 3.8 Flash low; tier 2 batches 20 books a call from title + English summary, tier 3 reads the first 25 OCR pages of books with no summary; stops at its daily request cap, at the pool\'s quota floor (cli-ocr-lane.mjs quotaFloor) and at the first quota reply',
     budget: 'quota-share', quota: { meter: 'agy', share: 0.05 }, respectsHold: 'marker', pause: 'enrich',
     reason: 'Catalogue details (English title, language, subjects, description, dates) for books the paid Phase 1.6 never selects; subscription CLI only, no API fallback.' },
+
+  { name: 'claude-haiku-catalogue', serves: 'enrich', files: ['scripts/workers/catalogue-agy-lane.mjs', 'scripts/lib/catalogue-classify.mjs', 'scripts/lib/claude-cli.mjs'],
+    selects: 'the agy-flash-catalogue selection; with --spend-holds also books held under SPEND_HOLD_REASONS (holds waiting on a priced OCR or translation decision), minus contained books (withheld pages, a fix/wrong_page check, named on a contained issue)',
+    trigger: 'cron on gex45 hourly: catalogue-agy-lane.mjs --engine=claude, Claude Haiku on the dgmail subscription login through claude-pace-guard; same prompts and tiers; stops at its daily token cap (its own ledger; 12M tokens, about 6% of a week by #1380\'s list-price ratio), when the login is past its share (80%) of its week, and at the first limit or login reply',
+    budget: 'quota-share', quota: { meter: 'climits', share: 0.8 }, respectsHold: 'marker', pause: 'enrich',
+    reason: 'The agy accounts were suspended on 2026-12-07 and the catalogue lane made 0 calls (#1925). Subscription CLI only (claudeCall removes ANTHROPIC_API_KEY and passes an allowlisted env); writes catalogue fields and ai_metadata (with an out_of_scope flag for review), never collections or the hold.' },
 
   // ── images ─────────────────────────────────────────────────────────────────────────────────────
   { name: 'orchestrator-images', serves: 'images', files: [ORCH],
@@ -570,6 +593,7 @@ export const CRON_ROWS = [
   { id: 'main-morning-brief', box: 'main', match: { script: 'situation.mjs', has: ['--brief'] }, issue: 379, route: 'none (read-only report to ntfy)', owner: 'Derek', review_by: QUARTER, status: 'current', note: '07:23 Europe/Amsterdam, both 05:23Z and 06:23Z fire; the script sends only at 07 local' },
 
   // ── gex45 ──────────────────────────────────────────────────────────────────────────────────────────
+  { id: 'gex45-catalogue-claude', box: 'gex45', match: { script: 'catalogue-agy-lane.mjs', has: ['--engine=claude'] }, lane: 'claude-haiku-catalogue', issue: 1925, route: 'claude-haiku (subscription)', owner: 'Derek', review_by: QUARTER, status: 'current', note: 'catalogue details on Haiku while agy is suspended (Derek 2026-12-07); --spend-holds admits held books whose hold waits on a priced decision' },
   { id: 'gex45-catalogue-agy', box: 'gex45', match: { script: 'catalogue-agy-lane.mjs' }, lane: 'agy-flash-catalogue', issue: 494, route: 'agy', owner: 'Derek', review_by: QUARTER, status: 'current', note: 'English titles and catalogue details for books past archive_complete (Derek 2026-11-18)' },
   { id: 'cloudlayer-images-agy', box: 'cloudlayer', match: { script: 'images-agy-queue.mjs' }, lane: 'agy-flash-images', issue: 437, route: 'agy', owner: 'Derek', review_by: QUARTER, status: 'current', note: 'pictures queue on agy (Derek 2026-11-18 "get the images done")' },
   { id: 'gex45-cli-translate', box: 'gex45', match: { script: 'cli-translate-lane.mjs', mode: 'run' }, lane: 'agy-flash-translate', writes: 'agy-flash-translate', issue: 7075, route: 'agy', owner: 'Derek', review_by: QUARTER, status: 'current' },
@@ -813,7 +837,9 @@ export function judgeCronLine(box, line, { now = new Date(), laneTotals = null, 
   } else {
     if (row.status === 'retired') red.push({ flag: 'RETIRED BUT LIVE', why: row.note ?? `row ${row.id} is retired` });
     if (row.review_by && now.toISOString().slice(0, 10) > row.review_by) red.push({ flag: 'PAST REVIEW', why: `review_by ${row.review_by}${row.open ? `: ${row.open}` : ''}` });
-    if (row.status === 'current' && row.writes && laneTotals && !(laneTotals[row.writes] > 0)) red.push({ flag: 'IDLE 7 DAYS', why: `0 pages stamped ${row.writes} in 7 days` });
+    // #2182: a line whose own log ends on the engines.json skip line is off, not idle (pipeline-now-push marks it `off`)
+    const off = !(logSchedules && logSchedules.length > 1) && engineOffLine(logTail);
+    if (!off && row.status === 'current' && row.writes && laneTotals && !(laneTotals[row.writes] > 0)) red.push({ flag: 'IDLE 7 DAYS', why: `0 pages stamped ${row.writes} in 7 days` });
   }
   for (const p of RETIRED_PATTERNS) {
     if (p.test.test(String(line.cmd)) && !row?.allow?.[p.id]) red.push({ flag: 'MATCHES A RETIRED PATTERN', why: `${p.id}: ${p.why}` });

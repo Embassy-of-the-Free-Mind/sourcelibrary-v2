@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-13",
+  "kind": "fixed",
+  "topic": "reading",
+  "highlight": false,
+  "title": "Scans from: the library's own page, not a screen of code",
+  "text": "On about 31,000 books, the Scans from link opened a technical file instead of the holding library's page for the book. It now opens the book at the library. Where no such page can be found, the library is named without a link.",
+  "pr": 2352
+}

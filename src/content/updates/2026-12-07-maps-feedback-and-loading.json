@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-07",
+  "kind": "improved",
+  "topic": "explore",
+  "highlight": false,
+  "title": "Feedback button on the maps",
+  "text": "The Picture Map and Book Map now have a Feedback button, since the full-screen maps hide the footer that carried it. The Explore map and timeline show a loading screen while they arrive.",
+  "pr": 1903
+}

@@ -27,7 +27,7 @@ export const GET = withAdminAuth(async (request: NextRequest) => {
  * Body: {
  *   request_id: string,
  *   action: "approve" | "deny",
- *   tier?: DatasetTier,    // override requested tier (default: use what they asked for)
+ *   tier?: DatasetTier,    // the tier to mint (default: the free tier, whatever was asked for; #2223)
  *   notes?: string,        // optional admin notes
  * }
  *

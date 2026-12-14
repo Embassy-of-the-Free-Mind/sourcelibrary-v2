@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-09",
+  "kind": "improved",
+  "topic": "explore",
+  "highlight": false,
+  "title": "What's new: pictures, and a page for each update",
+  "text": "The larger updates now show a picture of the thing itself. Each update also has its own page with a Share button, so a link posted on social media shows that picture instead of the general site card.",
+  "href": "/updates",
+  "linkLabel": "See what's new"
+}

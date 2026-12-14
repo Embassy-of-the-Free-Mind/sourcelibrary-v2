@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb0ac2442d702bccb8e910",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16105,
+ "image_bytes": 1425117,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>printed</script>\n<page-type>text</page-type>\n<header>DE L'AMERIQUE. 167</header>\n<sig>I 4</sig>\n\non lui face, il se laisse mourir de despit. Cependant il s'en voit quelques vns par-deça, & croi que c'est de ceste beste, dequoi Marot fait mention: quand introduisant son seruiteur Fripelipes parlant à vn nommé Sagon qui l'auoit blas-mé, il dit ainsi,\n\n> Combien que Sagon soit vn mot\n> Et le nom d'vn petit Marmot.\n\nOr combien que ie confesse (nonobstant ma curiosité) n'auoir point si bien remarqué tous les animaux de ceste terre du Bresil que ie desirerois, si est-ce neatmoins que pour y mettre fin i'en veux encor descrire deux, lesquels sur tous les autres sont de forme estrange & bigearre.\n\n<margin>Hay, animal difforme qu'on n'a iamais veu manger. selon aucuns vit du vent.</margin>\nLe plus gros que les Sauuages appellent Hay, est de grandeur d'vn gros chien barbet, & a la face ainsi que la Guenon, approchante de celle de l'homme, le ventre pendant comme celui d'vne truye pleine de cochons, le poil gris enfumé ainsi que laine de mouton noir, la queuë fort courte, les iambes velues comme celles d'vn Ours, & les griffes fort longues. Et quoi que quand il est par les bois il soit fort farouche, tant y a qu'estant prins il n'est pas mal-aisé à appriuoiser. Vrai est qu'à cause de ses griffes si aiguës nos Tououpinambaoults, tousiours nuds qu'ils sont, ne prennent pas grand plaisir de se iouër auec lui. Mais au demeurant ( chose qui semblera possible fabuleuse) i'ai entendu non seulement des Sauuages, mais aussi des truchemens qui auoyent demeuré long temps en ce pais-là, que iamais\n\n<vocab>Amérique, Brésil, Marot, Sagon, Hay, Guenon, Ours, Tououpinambaoults, truchemens</vocab>\n<<<END>>>",
+   "input_tokens": 5147,
+   "output_tokens": 548,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00210875,
+   "secs": 7.875,
+   "unwrap_problem": null
+  }
+ ]
+}

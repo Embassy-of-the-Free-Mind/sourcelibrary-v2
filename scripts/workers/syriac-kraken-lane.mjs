@@ -184,7 +184,7 @@ async function plan() {
 async function fetchImage(url, dest) {
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
-      const res = await fetch(url, { signal: AbortSignal.timeout(90_000), headers: { 'User-Agent': 'sourcelibrary-syriac-kraken-lane/1 (derek@sourcelibrary.org)' } });
+      const res = await fetch(url, { signal: AbortSignal.timeout(90_000), headers: { 'User-Agent': 'sourcelibrary-syriac-kraken-lane/1 (+https://sourcelibrary.org)' } });
       if (res.status === 429 || res.status === 503) { await new Promise((r) => setTimeout(r, 15_000 * attempt)); continue; }
       if (!res.ok) return `HTTP ${res.status}`;
       const buf = Buffer.from(await res.arrayBuffer());

@@ -8,6 +8,7 @@ import { isHiddenBook, findVisibleDuplicateKeeper, findDeletedDuplicateKeeper } 
 import { pickArtworkRecord } from '@/lib/artwork-slug';
 import { resolveTitle, titleProvenanceNote } from '@/lib/title-provenance';
 import { jsonLdHtml } from '@/lib/json-ld';
+import { citationTags } from '@/lib/citation-tags';
 import { libraryRightsUri } from '@/lib/types/image-source';
 import { BASE_URL, PUBLIC_DOMAIN_MARK_URL, getLicenseUrl } from '@/components/seo/schema-utils';
 
@@ -139,14 +140,24 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const provenanceNote = titleProvenanceNote(artwork);
   const baseDescription =
     (artwork as any).commons_description?.slice(0, 200) || (artwork.author ? `${artwork.title} by ${artwork.author}` : artwork.title);
+  const path = `/artwork/${artwork.slug || slug}`;
+  // What the share menu's citation says, as tags, so a reference manager saves an
+  // artwork under its source record's title and maker (#2252 item 5).
+  // Rights are the record's own (Commons) statement, as in this page's JSON-LD, never
+  // our text licence: a 1550 painting is not CC BY-NC-SA.
+  const { scholar, dublinCore } = citationTags({ book: artwork, editor: artwork.editor, path });
+  const statedLicence = (artwork as { commons_license?: string }).commons_license?.trim();
+  if (statedLicence) dublinCore['DC.rights'] = statedLicence;
+  else delete dublinCore['DC.rights'];
   return {
     title: `${artworkTitle.display}${artwork.author ? `, ${artwork.author}` : ''} | Source Library`,
     description: artworkTitle.isDescriptive && provenanceNote
       ? `${provenanceNote} ${baseDescription}`
       : baseDescription,
     // ?from=<collection> nav-context URLs must not index as duplicates
-    alternates: { canonical: `/artwork/${artwork.slug || slug}` },
+    alternates: { canonical: path },
     robots: { index: true, follow: true },
+    other: { ...scholar, ...dublinCore },
     openGraph: {
       // "<label> by <author>" is a bibliographic claim. When the label is an AI
       // description of the picture, the card names the source record's title

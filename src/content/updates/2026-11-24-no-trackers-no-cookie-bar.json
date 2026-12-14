@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-24",
+  "kind": "improved",
+  "topic": "reading",
+  "highlight": false,
+  "title": "No cookie bar and no outside trackers",
+  "text": "The site no longer sends anything to Google Analytics, Ahrefs or PostHog, records no sessions, and asks nobody about cookies. We count readers with our own records. The privacy page names the one exception: an article that plays a YouTube video.",
+  "href": "/privacy",
+  "linkLabel": "Read the privacy page",
+  "pr": 809
+}

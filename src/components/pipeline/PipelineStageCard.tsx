@@ -103,7 +103,7 @@ export const STAGE_DETAILS: StageDetail[] = [
     model: 'gemini-3-flash-preview',
     notes: [
       'Books processed concurrently with Promise.allSettled + 120s per-book timeout',
-      'Also runs scoreBookQuality() for KDP publishing score',
+      'Also runs scoreBookQuality() for the book quality score',
       'Non-critical: persistent failure skips to next stage',
     ],
   },

@@ -4,7 +4,6 @@ import { useState, useEffect, useRef, useMemo, type ReactNode } from 'react';
 import { useParams, usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { useStableSession } from '@/hooks/useStableSession';
-import { resolveImprintPlace } from '@/lib/imprint';
 import { useBrowserTranslation } from '@/hooks/useBrowserTranslation';
 import { toast } from 'sonner';
 import Logo from '@/components/layout/Logo';
@@ -51,10 +50,10 @@ import { READER_STRINGS } from '@/lib/book-i18n';
 import { isNativeEdition, localizedTitle } from '@/lib/localized';
 import ShareButton from '@/components/ui/ShareButton';
 import CiteButton from '@/components/ui/CiteButton';
+import { citationBook, translationWrittenAt } from '@/lib/citation';
 import { prompts as promptsApi, analytics, pages as pagesApi, processing as processingApi } from '@/lib/api-client';
 import type { ApiClientError } from '@/lib/api-client';
 import LikeButton from '@/components/ui/LikeButton';
-import { getShortUrl } from '@/lib/shortlinks';
 import { getPageDisplayUrl, getPageThumbUrl, isUsableImageUrl } from '@/lib/utils';
 import type { Page, Book, Prompt, ContentSource } from '@/lib/types';
 import { GEMINI_MODELS, DEFAULT_MODEL } from '@/lib/types';
@@ -64,7 +63,7 @@ import { useIsEmbedded } from '@/hooks/useEmbedContext';
 import { shouldShowTranslationRequestCta } from '@/lib/translation-request-cta';
 import type { StoredTranslationState } from '@/lib/translation-completeness';
 import { hasNonLatinScript } from '@/lib/non-latin-scripts';
-import { citableUstcId } from '@/lib/ustc-citation';
+import { sourceRecordUrl } from '@/lib/source-record-url';
 
 
 /** Set when the anon-gate walls a signed-out reader; null otherwise. */
@@ -1785,19 +1784,10 @@ export default function TranslationEditor({
                   className="!p-1.5 !text-stone-500 hover:!text-stone-700 hover:!bg-stone-100 !rounded-full"
                 />
                 <CiteButton
-                  bookId={bookSlugOrId}
-                  title={book.title}
-                  displayTitle={book.display_title}
-                  author={book.author || 'Anonymous'}
-                  year={book.published}
-                  publisher={book.publisher}
-                  placePublished={resolveImprintPlace(book)?.display}
-                  format={book.format}
-                  ustcId={citableUstcId(book) ?? undefined}
-                  language={book.language}
-                  doi={book.doi}
-                  pageNumber={page.page_number}
-                  tenantSlug={params?.tenant || undefined}
+                  book={citationBook(book)}
+                  page={page}
+                  transcription={!page.translation?.data}
+                  translatedAt={translationWrittenAt(page)}
                   className="!p-1.5 !text-stone-500 hover:!text-stone-700 hover:!bg-stone-100 !rounded-full text-sm"
                 />
                 {/* Mobile home of the account menu — row 1 is too tight there (#4126). */}
@@ -1911,9 +1901,9 @@ export default function TranslationEditor({
                           {book.image_source?.provider_name && (
                             <>
                               <span aria-hidden="true">·</span>
-                              {book.image_source.source_url ? (
+                              {sourceRecordUrl(book.image_source) ? (
                                 <a
-                                  href={book.image_source.source_url}
+                                  href={sourceRecordUrl(book.image_source)}
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   className="hover:underline"

@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb0a4e442d702bccb8da75",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16021,
+ "image_bytes": 1298068,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>111</page-num>\n<header>De la tierce Decade.</header>\n\npain du pays obtenu en mendiant, sans chairs, sans fromages, sans vin, ou aultre quelcunque recreation, vng de leurs compaignons Diego Mèdes & deux de ses compaignons, prindrent vne canoe au port, & en la mer pleine de vndes se commirent a la volente de dieu, & iettez de rocher en rocher, de peril en peril, finalement appliquerent a la coste derniere de Lespaignole, distate quarante lieues de Iamaica. de la vindrent a pied iusques a la cite premiere de saincte Dominicque & feirent tant que leur compaignons eurent subsides pour retourner, eulx tous inualides, sans puissance, & attenuez pour lindigèce & faulte de biens. Et Coulon & tous ses compaignons retournerent de ces lieux fortunez, tousiours verdoyans, de air tressalubre, ou les habitans industrieux a ce (comme a nous les fossoyeurs de pierre & de fer) ne tirent pas lor sinon vne certaine partie de lan en laquelle se purifient, ieunâs, & se abstinés de cohabitation, & de oblectation de viandes & de breuuages, côme si aulcune diuinite estoit en lor, combien que nayet autre religion, sinon que hônorent le soleil & dient les habitans du grand fleune & treshaultes môtaignes Dabaiba, lequel fleuue a langle du sein de Vraba a de profondeur quarante ou cinquante aulnes & trois miliaires de largeur, dient estre assemble de quatre fleuues descendans des montaignes Dabaiba. Et de la cheent\n\n<margin>Diego Mendes.</margin>\n<margin>Se purifient cueillans lor</margin>\n\n<vocab>Diego Mendes, Lespaignole, Iamaica, saincte Dominicque, Coulon, Dabaiba, Vraba, or, religion, soleil</vocab>\n<<<END>>>",
+   "input_tokens": 5114,
+   "output_tokens": 508,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.0020405,
+   "secs": 4.262,
+   "unwrap_problem": null
+  }
+ ]
+}

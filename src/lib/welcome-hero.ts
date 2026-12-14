@@ -9,7 +9,7 @@ export type WelcomeHero = {
 
 // Locked hero — single chosen image for the welcome page. Metadata is fetched
 // from the gallery_images collection by URL so the attribution stays accurate.
-const HERO_IMAGE_URL = 'https://images.sourcelibrary.org/archived/69b525af95677df8153c6f62/66.jpg';
+const HERO_IMAGE_URL = 'https://images.sourcelibrary.org/pages/69b525af95677df8153c6f62/0066.jpg';
 
 // The archival original is a 26 MB full-resolution scan, and the welcome page
 // renders it full-bleed with `unoptimized` (the house convention — 27 other files

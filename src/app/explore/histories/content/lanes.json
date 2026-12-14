@@ -1,5 +1,5 @@
 {
- "_about": "Hand-placed: for a history that has an arc, the senses of the concept as lanes, and in each lane the claims that attest it. Sense assignments follow the history's own arc essay (sympathy: ideas/01-the-arc.md, its 'Where sympathy was located' table; bath: ideas/01-the-arc.md, its seven numbered sections). `date` is the date of the text or thinker the claim cites, not of the edition quoted; negative is BCE; `approx` prints as c. Claim text, status and link are resolved from <c>-claims.json at build time, so nothing here restates a claim; tests/unit/history-lanes.test.ts fails if a re-import drops one. `label` prints a name beside the dot: true for `who`, or a shorter string. `axis` (optional): the chart's own years, drawn evenly with no compressed stretch, for a history whose claims stop well before today.",
+ "_about": "Hand-placed: for a history that has an arc, the senses of the concept as lanes, and in each lane the claims that attest it. Sense assignments follow the history's own arc essay (sympathy: ideas/01-the-arc.md, its 'Where sympathy was located' table; bath: ideas/01-the-arc.md, its seven numbered sections; play: ideas/01-the-arc.md, its table of five jobs, with the refusals of its section 6 and the Indian refusals of section 3 as a lane set apart). `date` is the date of the text or thinker the claim cites, not of the edition quoted; negative is BCE; `approx` prints as c. Claim text, status and link are resolved from <c>-claims.json at build time, so nothing here restates a claim; tests/unit/history-lanes.test.ts fails if a re-import drops one. `label` prints a name beside the dot: true for `who`, or a shorter string. `axis` (optional): the chart's own years, drawn evenly with no compressed stretch, for a history whose claims stop well before today.",
  "concepts": {
   "sympathy": {
    "title": "Where sympathy was located",
@@ -163,6 +163,81 @@
      { "c": "bath", "id": "alch-rosarium-ablutio-dew-washes-the-black-body", "who": "Rosarium philosophorum", "date": 1550, "label": "Rosarium" },
      { "c": "bath", "id": "jew-shelah-immersion-returns-the-soul", "who": "Isaiah Horowitz, Shenei luhot ha-berit", "date": 1630, "approx": true },
      { "c": "bath", "id": "alch-communication-1700-martyr-made-to-assure", "who": "A chemical tract", "date": 1700 }
+    ] }
+   ]
+  },
+  "play": {
+   "title": "Five jobs for one word",
+   "finding": "The five are not stages of one idea, one replacing the last: they overlap from the oldest pages on, and one book, the Bhāgavata, uses play for three of them. The refusals are set apart at the foot. In India the answer “for play” was contested.",
+   "axis": { "start": -750, "end": 2000, "ticks": [-600, -300, 1, 300, 600, 900, 1200, 1500, 1800], "smallTicks": [-500, 1, 500, 1000, 1500, 1900] },
+   "lanes": [
+    { "key": "motive", "label": "A motive for making a world", "gloss": "action without need: why one who lacks nothing makes anything", "dots": [
+     { "c": "play", "id": "play-ved-bs-2-1-33-sankara-sport-breath", "who": "Śaṅkara, on Brahma Sūtra 2.1.33", "date": 750, "approx": true, "label": "Śaṅkara" },
+     { "c": "play", "id": "play-pur-bhp-10-2-39-birth-only-vinoda", "who": "Bhāgavata Purāṇa 10.2.39 (conventional date)", "date": 900, "approx": true, "label": "Bhāgavata" },
+     { "c": "play", "id": "play-sai-sivadrsti-1-38-king-plays-foot-soldier", "who": "Somānanda, Śivadṛṣṭi", "date": 900, "approx": true, "label": "Somānanda" },
+     { "c": "play", "id": "play-sai-tantraloka-1-101-play-is-overflow", "who": "Abhinavagupta, Tantrāloka", "date": 1000, "approx": true, "label": "Abhinavagupta" },
+     { "c": "play", "id": "play-ved-bs-2-1-33-ramanuja-sport-king-ball", "who": "Rāmānuja, on Brahma Sūtra 2.1.33", "date": 1100, "approx": true },
+     { "c": "play", "id": "play-sai-devibhp-12-12-intending-to-sport-divides-body", "who": "Devī Bhāgavata XII.12 (conventional date)", "date": 1100, "approx": true },
+     { "c": "play", "id": "play-isl-rumi-nard-of-worship-with-thyself", "who": "Rūmī, Mathnawī I", "date": 1260, "approx": true, "label": "Rūmī" },
+     { "c": "play", "id": "play-ger-boehme-mm54-man-created-for-the-spirits-play", "who": "Böhme, Mysterium Magnum", "date": 1623, "label": "Böhme" },
+     { "c": "play", "id": "play-ger-silesius-ii198-spiel-der-gottheit", "who": "Angelus Silesius", "date": 1657, "label": "Silesius" },
+     { "c": "play", "id": "play-mod-nietzsche-impulse-to-play-after-satiety", "who": "Nietzsche, on Heraclitus", "date": 1873, "label": "Nietzsche" },
+     { "c": "play", "id": "play-ori-eliot-1921-motiveless-action-as-sport", "who": "Charles Eliot", "date": 1921, "label": "Eliot" }
+    ] },
+    { "key": "status", "label": "How little the world, or we, weigh", "gloss": "the toy, the complaint, the passing world", "dots": [
+     { "c": "play", "id": "play-grk-iliad-15-apollo-like-child-with-sand", "who": "Iliad 15, Apollo like a child with sand", "date": -700, "approx": true, "label": "Iliad" },
+     { "c": "play", "id": "play-grk-heraclitus-b52-greek", "who": "Heraclitus, fragment 52", "date": -500, "approx": true, "label": "Heraclitus" },
+     { "c": "play", "id": "play-grk-plato-laws-803c-god-serious-man-toy", "who": "Plato, Laws 803c", "date": -350, "approx": true, "label": "Plato" },
+     { "c": "play", "id": "play-pur-mbh-3-31-draupadi-god-plays-with-creatures", "who": "Draupadī, in the Mahābhārata (conventional date)", "date": -200, "approx": true, "label": "Draupadī" },
+     { "c": "play", "id": "play-isl-q6-32-q29-64-dunya-is-la-ib-and-lahw", "who": "The Qur’an, 6:32 and 29:64", "date": 620, "approx": true, "label": "Qur’an" },
+     { "c": "play", "id": "play-grk-maximus-we-are-gods-plaything", "who": "Maximus the Confessor", "date": 630, "approx": true },
+     { "c": "play", "id": "play-pur-bhp-10-39-19-gopis-play-purposeless-like-a-child", "who": "The cowherd women, Bhāgavata Purāṇa 10.39.19 (conventional date)", "date": 900, "approx": true },
+     { "c": "play", "id": "play-isl-khayyam-chessboard-heaven-plays-literal", "who": "The quatrains under Khayyām’s name", "date": 1100, "approx": true, "label": "Khayyām" },
+     { "c": "play", "id": "play-sik-sukhmani-sport-closed-one-remains", "who": "Guru Arjan, Sukhmanī", "date": 1602, "approx": true, "label": "Ādi Granth" },
+     { "c": "play", "id": "play-ori-ramakrishna-1907-mother-sport-and-hide-and-seek", "who": "Ramakrishna, as recorded in English", "date": 1882, "approx": true, "label": "Ramakrishna" },
+     { "c": "play", "id": "play-mod-nietzsche-zarathustra-gods-dice-no-reason-spider", "who": "Nietzsche, Zarathustra III", "date": 1884 }
+    ] },
+    { "key": "story", "label": "A role taken up and shown", "gloss": "a life, a fight or a game told of a god", "dots": [
+     { "c": "play", "id": "play-pur-hv-65-31-kamsa-bala-lila", "who": "Harivaṃśa (conventional date)", "date": 100, "approx": true, "label": "Harivaṃśa" },
+     { "c": "play", "id": "play-grk-plutarch-is-os-12-hermes-plays-draughts", "who": "Plutarch, Isis and Osiris", "date": 100, "approx": true, "label": "Plutarch" },
+     { "c": "play", "id": "play-art-ns-lila-one-of-ten-graces", "who": "Nāṭyaśāstra (conventional date)", "date": 200, "approx": true },
+     { "c": "play", "id": "play-bud-lalitavistara-vikridita-display-in-the-harem", "who": "Lalitavistara (conventional date)", "date": 300, "approx": true, "label": "Lalitavistara" },
+     { "c": "play", "id": "play-pur-vp-5-13-gopis-enact-krishna-lila", "who": "Viṣṇu Purāṇa 5.13 (conventional date)", "date": 450, "approx": true, "label": "Viṣṇu Purāṇa" },
+     { "c": "play", "id": "play-nor-voluspa-8-gods-played-before-the-giants", "who": "Völuspá", "date": 1000, "approx": true, "label": "Völuspá" },
+     { "c": "play", "id": "play-sai-devibhp-9-1-kali-fights-for-sport-and-instruction", "who": "Devī Bhāgavata IX.1, Kālī (conventional date)", "date": 1100, "approx": true },
+     { "c": "play", "id": "play-pur-gg-keli-vilasa-krida-vocabulary", "who": "Jayadeva, Gīta Govinda", "date": 1180, "approx": true, "label": "Gīta Govinda" }
+    ] },
+    { "key": "delight", "label": "Delight in company", "gloss": "Wisdom before God, the freed self, the soul with its beloved", "dots": [
+     { "c": "play", "id": "play-ved-chand-8-12-3-freed-self-plays", "who": "Chāndogya Upaniṣad 8.12.3 (conventional date)", "date": -600, "approx": true, "label": "Chāndogya" },
+     { "c": "play", "id": "play-bib-prov8-30-31-hebrew", "who": "Proverbs 8:30-31, the Hebrew", "date": -400, "approx": true, "label": "Proverbs 8" },
+     { "c": "play", "id": "play-grk-philo-isaac-plays-with-perseverance", "who": "Philo", "date": 40, "approx": true, "label": true },
+     { "c": "play", "id": "play-grk-clement-heraclitus-zeus-plays", "who": "Clement of Alexandria", "date": 190, "approx": true },
+     { "c": "play", "id": "play-bib-prov8-30-31-vulgate", "who": "Jerome’s Vulgate, Proverbs 8:30-31", "date": 400, "approx": true, "label": "Vulgate" },
+     { "c": "play", "id": "play-kab-avodah-zarah-3b-plays-with-leviathan", "who": "Babylonian Talmud, Avodah Zarah 3b", "date": 500, "approx": true, "label": "Talmud" },
+     { "c": "play", "id": "play-pur-bhp-10-33-19-atmarama-yet-plays", "who": "Bhāgavata Purāṇa 10.33.19 (conventional date)", "date": 900, "approx": true },
+     { "c": "play", "id": "play-ger-mechthild-v35-eyes-spilen", "who": "Mechthild of Magdeburg", "date": 1270, "approx": true, "label": "Mechthild" },
+     { "c": "play", "id": "play-kab-zohar-achrei-mot-torah-sha-ashuim-delight-with-righteous", "who": "The Zohar", "date": 1290, "approx": true, "label": "Zohar" },
+     { "c": "play", "id": "play-kab-emek-ha-melekh-joy-in-the-righteous-before-creation", "who": "Emek ha-Melekh, in the Kabbala Denudata", "date": 1648, "label": "Emek ha-Melekh" }
+    ] },
+    { "key": "model", "label": "A model for human life", "gloss": "how a human being should live", "dots": [
+     { "c": "play", "id": "play-grk-plato-laws-803-804-live-in-play", "who": "Plato, Laws 803-804", "date": -350, "approx": true, "label": "Plato" },
+     { "c": "play", "id": "play-grk-epictetus-ench17-actor", "who": "Epictetus, Enchiridion 17", "date": 125, "approx": true, "label": "Epictetus" },
+     { "c": "play", "id": "play-bud-platform-sutra-youxi-sanmei-is-seeing-nature", "who": "The Platform Sūtra", "date": 780, "approx": true, "label": "Platform Sūtra" },
+     { "c": "play", "id": "play-lat-aquinas-hebd-prologue-contemplation-like-play", "who": "Aquinas, on Boethius", "date": 1260, "approx": true, "label": "Aquinas" },
+     { "c": "play", "id": "play-ger-cusa-ludo-globi-game-as-figure", "who": "Cusanus, De ludo globi", "date": 1463, "label": "Cusanus" },
+     { "c": "play", "id": "play-sik-life-a-dice-game-won-or-lost", "who": "The Ādi Granth", "date": 1604, "approx": true },
+     { "c": "play", "id": "play-mod-kant-kdu-9-free-play-of-cognitive-powers", "who": "Kant, Critique of Judgement §9", "date": 1790, "label": "Kant" },
+     { "c": "play", "id": "play-mod-schiller-man-plays-only-where-fully-human", "who": "Schiller, Letter 15", "date": 1795, "label": "Schiller" },
+     { "c": "play", "id": "play-mod-huizinga-play-older-than-culture", "who": "Huizinga, Homo Ludens", "date": 1938, "label": "Huizinga" }
+    ] },
+    { "key": "refused", "apart": true, "label": "Play refused", "gloss": "the motive refused: the world was not made for play, gain or delight", "dots": [
+     { "c": "play", "id": "play-grk-lucretius-v165-no-gain-no-novelty", "who": "Lucretius", "date": -55, "approx": true, "label": "Lucretius" },
+     { "c": "play", "id": "play-grk-cicero-nd-i22-velleius-delight-rejected", "who": "Cicero’s Epicurean, Velleius", "date": -45 },
+     { "c": "play", "id": "play-ved-gaudapada-mk-1-9-rival-views", "who": "Gauḍapāda (conventional date)", "date": 600, "approx": true, "label": "Gauḍapāda" },
+     { "c": "play", "id": "play-ved-uddyotakara-krida-refused", "who": "Uddyotakara", "date": 600, "approx": true },
+     { "c": "play", "id": "play-isl-q21-16-17-not-created-in-play", "who": "The Qur’an, 21:16-17", "date": 620, "approx": true, "label": "Qur’an" },
+     { "c": "play", "id": "play-ved-kumarila-amusement-against-contentment", "who": "Kumārila", "date": 650, "approx": true },
+     { "c": "play", "id": "play-bud-santaraksita-player-depends-on-toys", "who": "Śāntarakṣita", "date": 750, "approx": true, "label": "Śāntarakṣita" }
     ] }
    ]
   }

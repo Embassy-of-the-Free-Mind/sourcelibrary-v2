@@ -57,7 +57,7 @@ export default function TermsPage() {
         </p>
 
         <p className="text-sm text-muted">
-          <strong>Effective date:</strong> November 8, 2026
+          <strong>Effective date:</strong> December 13, 2026
           &middot; Operated by Stichting Het Wereldhart (Embassy of the Free Mind), Amsterdam, the Netherlands.
         </p>
 
@@ -146,14 +146,16 @@ export default function TermsPage() {
             these terms when you create a key or keep using one:
           </p>
           <ul className="list-disc pl-6 space-y-2 text-secondary mb-4">
-            <li><strong>One person, one key.</strong> Do not share or publish your key. An organisation,
+            <li><strong>One person, one account, one key.</strong> Do not open more than one account, and
+              do not share or publish your key. An organisation,
               a product or a service that many people use asks us for a key of its own.</li>
             <li><strong>Limits.</strong> Stay within the{' '}
               <Link href="/developers" className="text-accent-rust hover:underline">posted limits</Link>. Do not get
               around them with more accounts, keys or addresses.</li>
             <li><strong>Bulk copying.</strong> Quote, cite and work with what you read. Do not republish,
               redistribute or sell our text in bulk, or build a mirror or dataset of a collection or a large part
-              of the library, without written permission.</li>
+              of the library, without written permission. Small amounts taken again and again count together:
+              what matters is how much of the library you end up holding.</li>
             <li><strong>AI training.</strong> Training, fine-tuning or evaluating an AI model for a commercial
               product needs a{' '}
               <Link href="/licensing" className="text-accent-rust hover:underline">licence</Link>.</li>
@@ -161,11 +163,17 @@ export default function TermsPage() {
               transcriptions or translations.</li>
             <li><strong>The Embassy&rsquo;s collection.</strong> Its books also carry the{' '}
               <a href="#embassy-collection" className="text-accent-rust hover:underline">terms below</a>.</li>
+            <li><strong>A larger allowance.</strong> A key above the free allowance is given by hand, to a
+              named person, for a purpose we both put in writing. It covers that purpose only. The text is not
+              passed on, and is not kept once the work is over unless we have agreed that it may be.</li>
             <li><strong>Suspension.</strong> We may suspend or revoke a key that breaks these terms or strains
               the service. Where we can, we write to you first.</li>
             <li><strong>What we keep.</strong> When you agree, we record the date and these terms&rsquo; version
               on your key. For each call we log the time, the route, the pages served, your client&rsquo;s
-              description of itself and a hash of your network address, not the address.</li>
+              description of itself and a hash of your network address, not the address. We count how many
+              different books each key and account has taken.</li>
+            <li><strong>The mark.</strong> Translations we serve to a key can carry an invisible mark that names
+              the edition and the key. It is attribution, and it is how we tell where a copy came from.</li>
           </ul>
           <p className="text-secondary mb-4">
             We reserve commercial text and data mining under Article 4 of EU Directive 2019/790, in
@@ -173,7 +181,18 @@ export default function TermsPage() {
             header and <a href="/robots.txt" className="text-accent-rust hover:underline">robots.txt</a>.
             We may rate-limit or block automated traffic that strains the service or ignores these limits.
           </p>
-          <p className="text-sm text-muted">Version 2026-11-08.</p>
+          <p className="text-secondary mb-4">
+            The library as a whole is a database, and we reserve the database right in it (EU Directive
+            96/9/EC). Taking or re-using all or a substantial part of it needs our written permission. So does
+            taking small parts repeatedly and systematically.
+          </p>
+          <p className="text-sm text-muted">
+            Version 2026-11-08. On December 9, 2026 the first rule was changed to say one account for
+            each person. The Limits rule already ruled out using more accounts to get around the limits.
+            On December 13, 2026 we added four things that ask nothing new of a free key&rsquo;s holder: that
+            small amounts count together, the rule for a larger allowance, the mark and the book count, and
+            the database right, which this page already reserved.
+          </p>
         </section>
 
         {/* ── The Embassy's collection. Asked for by src/lib/partner-terms.ts; a change of substance here needs a new PARTNER_TERMS_VERSION. ── */}

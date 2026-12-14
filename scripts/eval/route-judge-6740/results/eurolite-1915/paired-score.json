@@ -1,0 +1,204 @@
+{
+ "generated_by": "scripts/eval/route-judge-6740/paired-arm.mjs score (#6553)",
+ "recipe": {
+  "question": "route",
+  "issue": 1915,
+  "stage": "ocr",
+  "languages": [
+   "es",
+   "fr",
+   "la"
+  ],
+  "baseline": "gpu>agy-flash-low",
+  "arms": [
+   "gpu-draft",
+   "gpu>agy-flash-low",
+   "gpu>flash-lite-api"
+  ],
+  "batch": {
+   "pages_per_call": 1,
+   "tested": null
+  },
+  "noise_floor": {
+   "repeat_kind": "repeat",
+   "from": null
+  },
+  "feeds": "route",
+  "router_evidence": "none — the European GPU-draft lanes are ocr-filler / armc lanes outside router_cells; the router table is not edited (brief)",
+  "waive": {}
+ },
+ "judges": {
+  "opus": {
+   "cells": {
+    "euro": {
+     "routes": {
+      "gpu-draft": {
+       "n": 30,
+       "books": 30,
+       "unjudged": 0,
+       "accept": "20/30",
+       "accept_wilson": [
+        0.488,
+        0.808
+       ],
+       "accept_by_book": [
+        0.5,
+        0.833
+       ],
+       "wrong_text_pages": "4/30",
+       "wrong_text_wilson": [
+        0.053,
+        0.297
+       ],
+       "fidelity_mean": 4.07,
+       "counts": true,
+       "words": 7129,
+       "misleads_per_1k": 4.21,
+       "wrong_text_per_1k": 0.7
+      },
+      "gpu>agy-flash-low": {
+       "n": 30,
+       "books": 30,
+       "unjudged": 0,
+       "accept": "30/30",
+       "accept_wilson": [
+        0.886,
+        1
+       ],
+       "accept_by_book": [
+        1,
+        1
+       ],
+       "wrong_text_pages": "0/30",
+       "wrong_text_wilson": [
+        0,
+        0.114
+       ],
+       "fidelity_mean": 4.67,
+       "counts": true,
+       "words": 7784,
+       "misleads_per_1k": 0.51,
+       "wrong_text_per_1k": 0
+      },
+      "gpu>flash-lite-api": {
+       "n": 29,
+       "books": 29,
+       "unjudged": 0,
+       "accept": "27/29",
+       "accept_wilson": [
+        0.78,
+        0.981
+       ],
+       "accept_by_book": [
+        0.828,
+        1
+       ],
+       "wrong_text_pages": "0/29",
+       "wrong_text_wilson": [
+        0,
+        0.117
+       ],
+       "fidelity_mean": 4.45,
+       "counts": true,
+       "words": 7492,
+       "misleads_per_1k": 0.93,
+       "wrong_text_per_1k": 0
+      }
+     },
+     "controls": {
+      "gpu-draft": {
+       "n": 2,
+       "passed": true
+      },
+      "gpu>agy-flash-low": {
+       "n": 2,
+       "passed": true
+      },
+      "gpu>flash-lite-api": {
+       "n": 2,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 5,
+      "accept_flips": "1/5",
+      "flip_rate": 0.2,
+      "fidelity_abs_diff": 0.2
+     },
+     "against_baseline": {
+      "gpu>agy-flash-low -> gpu-draft": {
+       "shared_pages": 30,
+       "better": "1/30",
+       "worse": "17/30",
+       "accept_gained": 0,
+       "accept_lost": 10,
+       "accept_sign_test_p": 0,
+       "fidelity_diff": -0.6,
+       "within_margin": {
+        "diff_points": -33.33,
+        "ci95_points": [
+         -50.2,
+         -16.46
+        ],
+        "p_within": 0,
+        "margin_points": 5,
+        "verdict": "stop-fail"
+       }
+      },
+      "gpu>agy-flash-low -> gpu>flash-lite-api": {
+       "shared_pages": 29,
+       "better": "4/29",
+       "worse": "10/29",
+       "accept_gained": 0,
+       "accept_lost": 2,
+       "accept_sign_test_p": 0.5,
+       "fidelity_diff": -0.21,
+       "within_margin": {
+        "diff_points": -6.9,
+        "ci95_points": [
+         -16.12,
+         2.33
+        ],
+        "p_within": 0.34,
+        "margin_points": 5,
+        "verdict": "extend to 60"
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "rule": "R1",
+   "ok": true,
+   "detail": "3 arm(s), one page per book each",
+   "waived": false
+  },
+  {
+   "rule": "R2",
+   "ok": true,
+   "detail": "ids opaque, packet fields carry no arm name",
+   "waived": false
+  },
+  {
+   "rule": "R3",
+   "ok": true,
+   "detail": "controls for all 3 arm(s)",
+   "waived": false
+  },
+  {
+   "rule": "R4",
+   "ok": true,
+   "detail": "5 same-arm repeat rows",
+   "waived": false
+  },
+  {
+   "rule": "R5",
+   "ok": true,
+   "detail": "1 page a call",
+   "waived": false
+  }
+ ]
+}

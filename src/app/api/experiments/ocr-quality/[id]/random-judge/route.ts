@@ -196,7 +196,8 @@ Which is more accurate? Reply: A, B, or TIE`;
           comparison_type: 'random',
           winner,
           judge_type: 'ai',
-          judge_model: JUDGE_MODEL,
+          judge_model: result.model,
+          judge_model_requested: JUDGE_MODEL,
           ai_response: response,
           created_at: new Date().toISOString(),
         });

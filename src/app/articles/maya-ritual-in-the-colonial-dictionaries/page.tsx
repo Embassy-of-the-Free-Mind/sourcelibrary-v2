@@ -6,7 +6,7 @@ import SourceQuote from '@/components/articles/SourceQuote';
 import PageFigure from '@/components/articles/PageFigure';
 import BacabYears from './BacabYears';
 
-const HEADER_IMAGE = 'https://images.sourcelibrary.org/archived/69dfd990220eedf04e13b0cf/40.jpg';
+const HEADER_IMAGE = 'https://images.sourcelibrary.org/pages/69dfd990220eedf04e13b0cf/0040.jpg';
 
 export const metadata: Metadata = withArticleMeta('maya-ritual-in-the-colonial-dictionaries', {
   title: 'Maya Religion in the Colonial Sources - Articles - Source Library',
@@ -27,7 +27,7 @@ export const metadata: Metadata = withArticleMeta('maya-ritual-in-the-colonial-d
   },
 });
 
-const A = 'https://images.sourcelibrary.org/archived/';
+const A = 'https://images.sourcelibrary.org/pages/';
 const P = 'https://images.sourcelibrary.org/pages/';
 
 const MOTUL_1 = '6acc3d5f230e9a56175cc731';
@@ -88,7 +88,7 @@ export default function MayaReligionPage() {
           original="Hallamosles grande numero de libros destas sus letras, y porque no tenian cosa en que no uviesse supersticion y falsedades del demonio se les quemamos todos, lo qual a maravilla sentian, y les dava pena."
           book={LANDA}
           page={439}
-          src={`${A}${LANDA}/439.jpg`}
+          src={`${A}${LANDA}/0439.jpg`}
           pageAlt="Page 316 of Landa's Relación: the katun idols, and the paragraph on burning the books"
           source={<>Diego de Landa, <em>Relación de las cosas de Yucatán</em>, c. 1566</>}
           printedPage="316"
@@ -100,15 +100,15 @@ export default function MayaReligionPage() {
           The next sentence begins: &ldquo;De sus letras porne aqui un a, b, c&rdquo;, of their letters I will set down an a, b, c. Two pages later Landa writes <em>Ma in kati</em>, &ldquo;I don&rsquo;t want to&rdquo;, in Maya signs. The man who burned the books left the key that, four centuries later, let them be read again.
         </Para>
 
-        <Fig solo book={LANDA} page={441} src={`${A}${LANDA}/441.jpg`} alt="Page 318 of Landa's Relación, with Maya signs set into the Spanish text, ending with ma in kati" caption={<>Two pages later: <em>Ma in kati</em>, &ldquo;no quiero&rdquo;, written in Maya signs in the Spanish text.</>} />
+        <Fig solo book={LANDA} page={441} src={`${A}${LANDA}/0441.jpg`} alt="Page 318 of Landa's Relación, with Maya signs set into the Spanish text, ending with ma in kati" caption={<>Two pages later: <em>Ma in kati</em>, &ldquo;no quiero&rdquo;, written in Maya signs in the Spanish text.</>} />
 
         <Para>
           Much of what is known of Maya religion at the conquest comes this way, from the people who set out to end it. Landa, the dean of Mérida Pedro Sánchez de Aguilar, and the friars who compiled the great Yucatec dictionaries had to name what they were suppressing. Beside them sit books the Maya wrote for themselves: the <em>Ritual of the Bacabs</em>, the books of Chilam Balam, wills, land titles, and the letters of the Caste War.
         </Para>
 
         <FigRow cols={3}>
-          <Fig book="69dfd990220eedf04e13b0cf" page={40} src={`${A}69dfd990220eedf04e13b0cf/40.jpg`} alt="A page of the Dresden Codex with glyph columns and two descending serpents" caption={<>The Dresden Codex. Four painted Maya books survive.</>} />
-          <Fig book="69dfdec78e5ccd1c891f0cd4" page={10} src={`${A}69dfdec78e5ccd1c891f0cd4/10.jpg`} alt="An opening of the Paris Codex, worn at the edges, with traces of painted figures and columns of glyphs" caption={<>The Paris Codex.</>} />
+          <Fig book="69dfd990220eedf04e13b0cf" page={40} src={`${A}69dfd990220eedf04e13b0cf/0040.jpg`} alt="A page of the Dresden Codex with glyph columns and two descending serpents" caption={<>The Dresden Codex. Four painted Maya books survive.</>} />
+          <Fig book="69dfdec78e5ccd1c891f0cd4" page={10} src={`${A}69dfdec78e5ccd1c891f0cd4/0010.jpg`} alt="An opening of the Paris Codex, worn at the edges, with traces of painted figures and columns of glyphs" caption={<>The Paris Codex.</>} />
           <Fig book={BACABS} page={11} src={`${P}${BACABS}/0011.jpg`} alt="A ragged leaf of the Ritual of the Bacabs manuscript in Maya" caption={<>The <em>Ritual of the Bacabs</em>, eighteenth-century Yucatec incantations.</>} />
         </FigRow>
 
@@ -118,7 +118,7 @@ export default function MayaReligionPage() {
           original="Entre la muchedumbre de dioses que esta gente adorava, adoravan quatro llamados Bacab cada uno dellos. Estos dezian eran quatro hermanos a los quales puso Dios quando crio el mundo a las quatro partes del, sustentando el cielo no se cayesse. Dezian tambien destos Bacabes que escaparon quando el mundo fue del diluvio destruido."
           book={LANDA}
           page={329}
-          src={`${A}${LANDA}/329.jpg`}
+          src={`${A}${LANDA}/0329.jpg`}
           pageAlt="Page 206 of Landa's Relación, with the four year-bearer signs Kan, Muluc, Ix and Cauac above the passage on the Bacabs"
           source="Landa"
           printedPage="206"
@@ -132,13 +132,13 @@ export default function MayaReligionPage() {
 
         <BacabYears />
 
-        <Fig solo book={LANDA} page={331} src={`${A}${LANDA}/331.jpg`} alt="Page 208 of Landa's Relación: each year-bearer sign printed beside the names of its Bacab and his quarter of the world" caption={<>Landa, two pages on: Kan with Hobnil and the south, Muluc with Canzienal and the east, Ix with Zaczini and the north, Cauac with Hozanek and the west.</>} />
+        <Fig solo book={LANDA} page={331} src={`${A}${LANDA}/0331.jpg`} alt="Page 208 of Landa's Relación: each year-bearer sign printed beside the names of its Bacab and his quarter of the world" caption={<>Landa, two pages on: Kan with Hobnil and the south, Muluc with Canzienal and the east, Ix with Zaczini and the north, Cauac with Hozanek and the west.</>} />
 
         <Para>
           Of death, Landa writes that those who hanged themselves went to rest carried by &ldquo;la diosa de la horca que llamavan Ixtab&rdquo;, the goddess of the gallows (<Leaf book={LANDA} page={325}>p. 202</Leaf>). Sánchez de Aguilar says the Maya &ldquo;hablavan con el demonio, a quien llamavan Xibilba, que quiere dezir el que se desaparece, o desvanece&rdquo;, spoke with the devil, whom they called Xibilba, the one who vanishes (<Leaf book={SANCHEZ} page={198}>p. 198</Leaf>). Two centuries on, a book of sermons printed in Mérida in 1846 calls the serpent of Eden <em>uchben x kukican</em>, the old feathered serpent (<Leaf book={SERMONES} page={25}>p. 25</Leaf>).
         </Para>
 
-        <Fig solo book={SERMONES} page={25} src={`${A}${SERMONES}/25.jpg`} alt="A printed page of Maya-language sermons, Mérida 1846, in which the words uchben x kukican appear" caption={<>The Mérida sermons of 1846: <em>uchben x kukican</em>, the old feathered serpent, in the last paragraph.</>} />
+        <Fig solo book={SERMONES} page={25} src={`${A}${SERMONES}/0025.jpg`} alt="A printed page of Maya-language sermons, Mérida 1846, in which the words uchben x kukican appear" caption={<>The Mérida sermons of 1846: <em>uchben x kukican</em>, the old feathered serpent, in the last paragraph.</>} />
 
         <H2>The count of days</H2>
 
@@ -146,13 +146,13 @@ export default function MayaReligionPage() {
           Landa gives the 365-day year as eighteen months of twenty days, with twenty signs for the days, &ldquo;dexando de poner nombre a los demas cinco, porque los tenian por aciagos y malos&rdquo;, leaving the last five without names, because they held them to be unlucky and bad (<Leaf book={LANDA} page={327}>p. 204</Leaf>). The Maya scribe of the <em>Chilam Balam of Kaua</em> writes the same days in his own language: &ldquo;hopel chich aban kin ti ma kaba kin&rdquo;, five days without names (<Leaf book={KAUA} page={73}>p. 73</Leaf>). Sánchez de Aguilar, copying the months from a confiscated book, counts six, &ldquo;Vayeab, por otro nombre Vtuç Kin Vlobol Kin&rdquo; (<Leaf book={SANCHEZ} page={196}>p. 196</Leaf>).
         </Para>
 
-        <Fig solo book={LANDA} page={327} src={`${A}${LANDA}/327.jpg`} alt="Page 204 of Landa's Relación with the twenty Maya day signs drawn in a grid, each with its name above" caption={<>Landa: the twenty day signs, Kan to Akbal, after the sentence on the five unnamed days.</>} />
+        <Fig solo book={LANDA} page={327} src={`${A}${LANDA}/0327.jpg`} alt="Page 204 of Landa's Relación with the twenty Maya day signs drawn in a grid, each with its name above" caption={<>Landa: the twenty day signs, Kan to Akbal, after the sentence on the five unnamed days.</>} />
 
         <SourceQuote
           original="llegando estos lustros a cinco, que hazen veinte años, llamavan Katun, y ponian vna piedra labrada sobre otra piedra labrada fixada con cal y arena en las paredes de sus templos"
           book={SANCHEZ}
           page={198}
-          src={`${A}${SANCHEZ}/198.jpg`}
+          src={`${A}${SANCHEZ}/0198.jpg`}
           pageAlt="Printed page of Sánchez de Aguilar's Informe on the books burned, Xibilba, and the katun of carved stones"
           source={<>Pedro Sánchez de Aguilar, <em>Informe contra idolorum cultores</em>, 1639</>}
         >
@@ -167,7 +167,7 @@ export default function MayaReligionPage() {
           original="por vno destos libros que quitè a vnos Idolatras, vi y supe, que a vna peste llamaron Mayacimil, y a otra Ocna Kuchil, que quiere dezir muertes repentinas, y tiempos en que los cuerbos se entraron a comer los cadaueres en las casas. Y la inundacion, o huracan llamaron Hunyecil, anegacion de arboles."
           book={SANCHEZ}
           page={196}
-          src={`${A}${SANCHEZ}/196.jpg`}
+          src={`${A}${SANCHEZ}/0196.jpg`}
           pageAlt="Printed page of Sánchez de Aguilar's Informe describing the confiscated book and listing the Maya months"
           source={<>Sánchez de Aguilar</>}
         >
@@ -179,7 +179,7 @@ export default function MayaReligionPage() {
         </Para>
 
         <div className="max-w-md mx-auto">
-          <Fig book={KAUA} page={11} src={`${A}${KAUA}/11.jpg`} alt="Photograph of an opening of the Book of Chilam Balam of Kaua: day names beside saints' names" caption={<>Kaua: the day names beside the saints.</>} />
+          <Fig book={KAUA} page={11} src={`${A}${KAUA}/0011.jpg`} alt="Photograph of an opening of the Book of Chilam Balam of Kaua: day names beside saints' names" caption={<>Kaua: the day names beside the saints.</>} />
         </div>
 
         <H2>Rites</H2>
@@ -188,7 +188,7 @@ export default function MayaReligionPage() {
           original="Sangrandose en la lengua, y orejas, y ofreciendo en sus patenas de tablillas su sangre, y la de sus hijos, como lo auerigue muchas vezes en sus confessiones judiciales; y de sus ofrendas, y tortas reparten a todos, y a sus enfermos, y consortes por via de comunion."
           book={SANCHEZ}
           page={184}
-          src={`${A}${SANCHEZ}/184.jpg`}
+          src={`${A}${SANCHEZ}/0184.jpg`}
           pageAlt="Printed page of Sánchez de Aguilar's Informe, with the margin note Se sangran la lengua y las orejas"
           source={<>Sánchez de Aguilar</>}
         >
@@ -203,7 +203,7 @@ export default function MayaReligionPage() {
           Christianity was absorbed as well as resisted. Around 1600 two men, Alonso Chablé and Francisco Canul, proclaimed themselves Pope and Bishop among the Maya, said Mass at night before idols on the altar, ordained priests for the idols by anointing their hands with oil and chrism, wore mitre and staff, and poured their <em>balché</em> to the idols. The margin of the report says: &ldquo;Nunca tal se ha visto en la Nueva-España&rdquo;, nothing like it has been seen in New Spain (<Leaf book={SANCHEZ} page={214}>p. 214</Leaf>).
         </Para>
 
-        <Fig solo book={SANCHEZ} page={214} src={`${A}${SANCHEZ}/214.jpg`} alt="Latin page of Sánchez de Aguilar's Informe on Alonso Chablé and Francisco Canul, with Spanish notes in the margin" caption={<>Sánchez de Aguilar on Chablé and Canul. The margin notes name them as Pope and Bishop, then &ldquo;Ordenan Sacerdotes para sus idolos&rdquo;, &ldquo;Nunca tal se ha visto en la Nueva-España&rdquo;, and the <em>balché</em> offered to the idols.</>} />
+        <Fig solo book={SANCHEZ} page={214} src={`${A}${SANCHEZ}/0214.jpg`} alt="Latin page of Sánchez de Aguilar's Informe on Alonso Chablé and Francisco Canul, with Spanish notes in the margin" caption={<>Sánchez de Aguilar on Chablé and Canul. The margin notes name them as Pope and Bishop, then &ldquo;Ordenan Sacerdotes para sus idolos&rdquo;, &ldquo;Nunca tal se ha visto en la Nueva-España&rdquo;, and the <em>balché</em> offered to the idols.</>} />
 
         <H2>Healers, diviners, conjurers</H2>
 
@@ -215,15 +215,15 @@ export default function MayaReligionPage() {
           A diviner cast lots with a handful of maize, counting by twos. When a girl ran away from home her mother called one, who &ldquo;echò suertes sobre los caminos&rdquo;, cast lots over the roads, and she was found in the town at the end of the road the lot chose. Sánchez punished him, and recorded the only words he said over the maize: &ldquo;Huylan nones: Caylan pares&rdquo;, away the odd, stay the even (<Leaf book={SANCHEZ} page={171}>p. 171</Leaf>).
         </Para>
 
-        <Fig solo book={SANCHEZ} page={171} src={`${A}${SANCHEZ}/171.jpg`} alt="Printed page of Sánchez de Aguilar's Informe on diviners who cast lots with maize, margin note Sortilegos" caption={<>Sánchez de Aguilar on the diviners who count maize by twos, with the runaway girl and &ldquo;Huylan nones: Caylan pares&rdquo; halfway down.</>} />
+        <Fig solo book={SANCHEZ} page={171} src={`${A}${SANCHEZ}/0171.jpg`} alt="Printed page of Sánchez de Aguilar's Informe on diviners who cast lots with maize, margin note Sortilegos" caption={<>Sánchez de Aguilar on the diviners who count maize by twos, with the runaway girl and &ldquo;Huylan nones: Caylan pares&rdquo; halfway down.</>} />
 
         <Para>
           The Motul dictionary names the specialists: <em>ah kinyah</em>, who casts lots; <em>ah cunal can, ceh, balam</em>, &ldquo;encantador, o hechizero, que encanta culebras, venados&rdquo;, who charms snakes, deer and jaguars (<Leaf book={MOTUL_1} page={31}>f. 12</Leaf>); and the conjurings themselves, &ldquo;Conjurar nublados: tzac&rdquo;, &ldquo;Conjuro de venados: cunal ceh&rdquo;, &ldquo;Conjuros de aues: u cunal chich&rdquo; (<Leaf book={MOTUL_2} page={132}>Spanish–Maya volume</Leaf>). Pío Pérez prints <em>tzac</em> twice in a row: &ldquo;un pececillo así llamado&rdquo;, a small fish, and &ldquo;conjurar temporales&rdquo;, to conjure storms (<Leaf book={PIO_PEREZ} page={400}>Pío Pérez</Leaf>), the pairing behind the fish-in-hand sign read <em>tzak</em>, to conjure, in Classic inscriptions. Under the Church the word turned: <em>tzacomtah</em>, &ldquo;conjurar, maldecir, excomulgar, anatematizar&rdquo; (<Leaf book={PIO_PEREZ} page={401}>p. 360</Leaf>).
         </Para>
 
         <FigRow>
-          <Fig book={PIO_PEREZ} page={400} src={`${A}${PIO_PEREZ}/400.jpg`} alt="Printed page of Pío Pérez's dictionary opening the letter TZ, with TZAC: un pececillo and TZAC: conjurar temporales" caption={<>Pío Pérez: <em>tzac</em>, a small fish; <em>tzac</em>, to conjure storms.</>} />
-          <Fig book={MOTUL_2} page={132} src={`${A}${MOTUL_2}/132.jpg`} alt="Manuscript leaf of the Motul dictionary, entries Congregar to Consentir, including Conjurar nublados: tzac" caption={<>Motul: the conjurings of clouds, deer and birds.</>} />
+          <Fig book={PIO_PEREZ} page={400} src={`${A}${PIO_PEREZ}/0400.jpg`} alt="Printed page of Pío Pérez's dictionary opening the letter TZ, with TZAC: un pececillo and TZAC: conjurar temporales" caption={<>Pío Pérez: <em>tzac</em>, a small fish; <em>tzac</em>, to conjure storms.</>} />
+          <Fig book={MOTUL_2} page={132} src={`${A}${MOTUL_2}/0132.jpg`} alt="Manuscript leaf of the Motul dictionary, entries Congregar to Consentir, including Conjurar nublados: tzac" caption={<>Motul: the conjurings of clouds, deer and birds.</>} />
         </FigRow>
 
         <Para>
@@ -237,8 +237,8 @@ export default function MayaReligionPage() {
         </Para>
 
         <FigRow>
-          <Fig book={MOTUL_2} page={423} src={`${A}${MOTUL_2}/423.jpg`} alt="Manuscript leaf of the Spanish–Maya Motul dictionary with the entries for visión and visiones" caption={<>Motul: <em>Visiones ver como entre sueños: uay</em>.</>} />
-          <Fig book={PIO_PEREZ} page={416} src={`${A}${PIO_PEREZ}/416.jpg`} alt="Printed page of Pío Pérez's dictionary, entries UAYAB to UAYUN-AK" caption={<>Pío Pérez: <em>uayak</em>, <em>uayinah</em>, <em>uaytal</em>, <em>uaytan</em>.</>} />
+          <Fig book={MOTUL_2} page={423} src={`${A}${MOTUL_2}/0423.jpg`} alt="Manuscript leaf of the Spanish–Maya Motul dictionary with the entries for visión and visiones" caption={<>Motul: <em>Visiones ver como entre sueños: uay</em>.</>} />
+          <Fig book={PIO_PEREZ} page={416} src={`${A}${PIO_PEREZ}/0416.jpg`} alt="Printed page of Pío Pérez's dictionary, entries UAYAB to UAYUN-AK" caption={<>Pío Pérez: <em>uayak</em>, <em>uayinah</em>, <em>uaytal</em>, <em>uaytan</em>.</>} />
         </FigRow>
 
         <H2>The people who kept it</H2>

@@ -1,3 +1,4 @@
+import { isBookIdReadable } from '@/lib/book-access';
 import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/mongodb';
 import { anonActionGate, SIGNIN_URL } from '@/lib/anon-gate';
@@ -65,6 +66,11 @@ export async function POST(
     // Fetch the page
     const page = await db.collection('pages').findOne({ id });
     if (!page) {
+      return NextResponse.json({ error: 'Page not found' }, { status: 404 });
+    }
+    // A hidden book's page is not found for anyone but staff (src/lib/book-access.ts), the same
+    // answer the pages API gives: what this route returns is that page's text, rewritten.
+    if (!(await isBookIdReadable(db, page.book_id, request))) {
       return NextResponse.json({ error: 'Page not found' }, { status: 404 });
     }
     // A transliteration is the page's text in another script: past the metered
@@ -184,6 +190,11 @@ export async function GET(
 
     const page = await db.collection('pages').findOne({ id });
     if (!page) {
+      return NextResponse.json({ error: 'Page not found' }, { status: 404 });
+    }
+    // A hidden book's page is not found for anyone but staff (src/lib/book-access.ts), the same
+    // answer the pages API gives: what this route returns is that page's text, rewritten.
+    if (!(await isBookIdReadable(db, page.book_id, request))) {
       return NextResponse.json({ error: 'Page not found' }, { status: 404 });
     }
     // A transliteration is the page's text in another script: past the metered

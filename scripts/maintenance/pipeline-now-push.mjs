@@ -49,6 +49,7 @@ import { windowOf, ocrStageWindows, GPU_DRAFT_LANE_RE, ARMC_LANE, evaluateStalls
 import { ntfyFetch, ntfyUrl } from '../lib/ntfy-send.mjs';
 import { collectTakenDefaults } from '../lib/taken-defaults.mjs';
 import { AGY_BULK_MODEL } from '../lib/agy-bulk-model.mjs';
+import { engineOffLine } from '../lib/engines.mjs';
 
 export const COLLECTION = 'ops_reports';
 export const TYPE = 'pipeline-now';
@@ -224,6 +225,8 @@ export function pipelineLines(text, { box = null, now = new Date(), laneTotals =
         registry: reg ? { id: reg.id, status: reg.status, issue: reg.issue ?? null, route: reg.route ?? null, review_by: reg.review_by ?? null, open: reg.open ?? null } : null,
         red: stage === OTHER_STAGE ? (failing ? [failing] : [])
           : judgeCronLine(box, line, { now, laneTotals, logAt: row.log ? logAtOf(row.log) : null, logSchedules: logSchedulesOf, logTail }),
+        // #2182: its last run ended on the infrastructure/engines.json skip line (only where the log is this line's alone)
+        off: !(logSchedulesOf && logSchedulesOf.length > 1) ? engineOffLine(logTail) : null,
       });
     }
     rows.push(row);
@@ -298,6 +301,7 @@ function gpuQueue() {
 async function agyPools() {
   if (!hasCmd('agy')) return null;
   const { readPools, poolName, weeklyFloor } = await import('../lib/agy-pools.mjs');
+  const { agyTosSuspended } = await import('../lib/agy-cli.mjs');
   return readPools({ model: AGY_BULK_MODEL }).map(p => ({
     pool: poolName(p),
     busy: Boolean(p.busy),
@@ -306,6 +310,9 @@ async function agyPools() {
     floor: weeklyFloor(p.home) || null,
     five_hour: p.reading?.fiveHour ?? null, five_hour_reset: p.reading?.fiveHourReset ?? null,
     claude: p.reading?.claude ?? null,
+    // This box's ToS flag for the login (v3 #182; agy-guard.sh writes it): the timestamp, or null. situation compares it
+    // with infrastructure/engines.json (#2182 step 2: the file says available while every login is flagged).
+    tos_suspended: agyTosSuspended(p.home ?? ''),
   }));
 }
 

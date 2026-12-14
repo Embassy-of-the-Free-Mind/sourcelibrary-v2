@@ -1,5 +1,5 @@
 {
-  "_doc": "PRIOR ART: scripts/maintenance/set-pipeline-priority.mjs — boosts named BOOK ids by hand, once; it cannot name an author or a subject, and a boost it set never updates as new books arrive. Named shelves for queue priority v2 (#7502, scripts/maintenance/priority-v2.mjs). A book on a shelf gets a fixed bonus to its value, on top of demand and importance. Every shelf names who asked for it and when; a shelf without that line does not belong here. Match is on books.author_id, an author-name pattern (for books with no author_id), categories, or collections.",
+  "_doc": "PRIOR ART: scripts/maintenance/set-pipeline-priority.mjs — boosts named BOOK ids by hand, once; it cannot name an author or a subject, and a boost it set never updates as new books arrive. Named shelves for queue priority v2 (#7502, scripts/maintenance/priority-v2.mjs). A book on a shelf gets a fixed bonus to its value, on top of demand and importance. Every shelf names who asked for it and when; a shelf without that line does not belong here. Match is on books.author_id, an author-name pattern (for books with no author_id), categories, collections, or book_ids (named scans, for a list that has no reader-facing tag).",
   "bonus": 0.25,
   "shelves": [
     {
@@ -48,6 +48,11 @@
       "collections": ["neoplatonism", "florentine-neoplatonism", "ficinos-florence", "ficinos-circle"],
       "author_ids": ["marsilio-ficino", "marsile-ficin", "giovanni-pico-della-mirandola", "giovanni-francesco-pico-della-mirandola", "agnolo-poliziano", "cristoforo-landino", "lorenzo-de-medici", "girolamo-benivieni", "gemistus-pletho", "basilios-bessarion", "johann-reuchlin", "plotinus", "proclus", "porphyry", "iamblichus", "iamblichus-chalcidensis-250-325", "michael-psellos", "synesius-of-cyrene"],
       "author_pattern": "ficin|pico della mirandola|poliziano|politian|landino|plotin|proclus|iamblich"
+    },
+    {
+      "id": "invention-map",
+      "asked": "Derek's brief for job invention-gaps, #2049, 2026-12-09: \"Then put the book at the front of its lane through the existing mechanism (find it: the priority queue / finish-first / reader-request tiers ...). Do not invent a new priority field.\" One chosen scan per work on /explore/histories/invention/sources; volumes held only for a cited part (Statutes of the Realm IV.2, Turgot Oeuvres II, Encyclopedie t.I, Vives Opera, Bodin, Herder, Der Islam 8, Lettres edifiantes) are left off, since a shelf skips the size penalty. Remove this shelf when #2049 closes.",
+      "book_ids": ["6b19751c51fbef08f2d495af", "6b19752051fbef08f2d497ca", "6b19752551fbef08f2d498e1", "6b19752f51fbef08f2d49c09", "6b19753451fbef08f2d49d42", "6b19754451fbef08f2d4a2be", "6b1979fae0c9ae6b90f440b2", "6b197b16e0c9ae6b90f443a0", "6adea559850d435075860207", "6adeb404a765b2fd7a095a90", "6ae0954f16de29adc66efab3", "6adf146dbf12d2ef2056b284", "6ac51f1ced10b8de50977472", "6a3c66e8af3c49b59c5ce754", "6a3c66e939b4508b04e369cb", "6a3c66ecaf3c49b59c5ce8d2", "6a3c66ecaf3c49b59c5ce957", "6a3c66edaf3c49b59c5ce9da", "69b6f0ceb1a3146c0527006d", "6a0a26c2489395e89e449c50", "6a0b2c7d620b66ad8f2348ee", "6acc2d2c3daf4001ed9fffb4", "6a426faee0c18453d9388ee3", "6ad832cc0a79ec6fc00ed82f"]
     }
   ]
 }

@@ -1,0 +1,197 @@
+{
+ "source": "v3#2264 section D, issuecomment-7621339452 (2026-12-11): each USTC number the repair leaves out, read by Opus readers against the book’s own title page (18053504 read by the job). match | other edition | other work | cannot tell.",
+ "verdicts": {
+  "18053504": {
+   "ustc": "2020434",
+   "verdict": "other work"
+  },
+  "20488476": {
+   "ustc": "2534958",
+   "verdict": "match"
+  },
+  "21460051": {
+   "ustc": "2531722",
+   "verdict": "match"
+  },
+  "21460089": {
+   "ustc": "2106102",
+   "verdict": "cannot tell"
+  },
+  "21460100": {
+   "ustc": "1026945",
+   "verdict": "match"
+  },
+  "21460144": {
+   "ustc": "2053456",
+   "verdict": "other edition"
+  },
+  "21460166": {
+   "ustc": "1561959",
+   "verdict": "cannot tell"
+  },
+  "21460184": {
+   "ustc": "667610",
+   "verdict": "other edition"
+  },
+  "21461153": {
+   "ustc": "661981",
+   "verdict": "cannot tell"
+  },
+  "21461169": {
+   "ustc": "663720",
+   "verdict": "cannot tell"
+  },
+  "21461313": {
+   "ustc": "2588950",
+   "verdict": "other edition"
+  },
+  "21461319": {
+   "ustc": "764965",
+   "verdict": "cannot tell"
+  },
+  "21461351": {
+   "ustc": "992049",
+   "verdict": "cannot tell"
+  },
+  "21461365": {
+   "ustc": "604944",
+   "verdict": "other work"
+  },
+  "21461369": {
+   "ustc": "699083",
+   "verdict": "other edition"
+  },
+  "21461382": {
+   "ustc": "2537424",
+   "verdict": "match"
+  },
+  "21461390": {
+   "ustc": "701265",
+   "verdict": "other work"
+  },
+  "21471870": {
+   "ustc": "3006198",
+   "verdict": "cannot tell"
+  },
+  "21471890": {
+   "ustc": "2134679",
+   "verdict": "other edition"
+  },
+  "21471905": {
+   "ustc": "1744483",
+   "verdict": "match"
+  },
+  "21471968": {
+   "ustc": "2156417",
+   "verdict": "match"
+  },
+  "21472037": {
+   "ustc": "2056152",
+   "verdict": "other edition"
+  },
+  "21472068": {
+   "ustc": "748765",
+   "verdict": "other edition"
+  },
+  "21472096": {
+   "ustc": "1752741",
+   "verdict": "match"
+  },
+  "21472116": {
+   "ustc": "625649",
+   "verdict": "cannot tell"
+  },
+  "21472161": {
+   "ustc": "2132646",
+   "verdict": "other work"
+  },
+  "21472235": {
+   "ustc": "550000",
+   "verdict": "match"
+  },
+  "21472267": {
+   "ustc": "6015125",
+   "verdict": "other edition"
+  },
+  "21472378": {
+   "ustc": "1744483",
+   "verdict": "match"
+  },
+  "21472469": {
+   "ustc": "743492",
+   "verdict": "cannot tell"
+  },
+  "21472551": {
+   "ustc": "137628",
+   "verdict": "cannot tell"
+  },
+  "21472608": {
+   "ustc": "2094778",
+   "verdict": "cannot tell"
+  },
+  "21472627": {
+   "ustc": "145535",
+   "verdict": "cannot tell"
+  },
+  "21472650": {
+   "ustc": "151744",
+   "verdict": "other work"
+  },
+  "21472680": {
+   "ustc": "6016443",
+   "verdict": "other edition"
+  },
+  "21472688": {
+   "ustc": "2082520",
+   "verdict": "cannot tell"
+  },
+  "21472716": {
+   "ustc": "147176",
+   "verdict": "other edition"
+  },
+  "21472759": {
+   "ustc": "4025330",
+   "verdict": "other edition"
+  },
+  "21472767": {
+   "ustc": "610637",
+   "verdict": "other work"
+  },
+  "21472776": {
+   "ustc": "3057847",
+   "verdict": "other work"
+  },
+  "21472783": {
+   "ustc": "408135",
+   "verdict": "other edition"
+  },
+  "21472789": {
+   "ustc": "2133729",
+   "verdict": "match"
+  },
+  "21472812": {
+   "ustc": "626531",
+   "verdict": "cannot tell"
+  },
+  "21472826": {
+   "ustc": "1791955",
+   "verdict": "other work"
+  },
+  "21472839": {
+   "ustc": "411668",
+   "verdict": "cannot tell"
+  },
+  "21472868": {
+   "ustc": "6003786",
+   "verdict": "match"
+  },
+  "21472875": {
+   "ustc": "631708",
+   "verdict": "other work"
+  },
+  "21472912": {
+   "ustc": "856042",
+   "verdict": "other edition"
+  }
+ }
+}

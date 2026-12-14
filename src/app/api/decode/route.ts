@@ -8,12 +8,19 @@
  * The tag is 48 bits, so guessing is hopeless at any human rate, and the
  * shared (Mongo-backed) limiter keeps it so across every serverless instance.
  * The in-memory limiter would not: each lambda counts alone.
+ *
+ * Signed-in staff (editor and above) also get `passage_match`: whether the wording is one of our
+ * translations, and of which page (#2208). It is never computed, mentioned or hinted at for anyone
+ * else: a public matcher would let a copier test whether an edit still evades it.
  */
 import { NextRequest, NextResponse } from 'next/server';
 import { checkRateLimitShared, getClientIp } from '@/lib/rate-limit';
 import { decodePastedText, MAX_DECODE_CHARS } from '@/lib/mark-decoder';
 import { getReadDb } from '@/lib/mongodb';
 import { bookUrl } from '@/lib/slugify';
+import { auth } from '@/lib/auth';
+import { sessionHasRole } from '@/lib/auth-helpers';
+import { findPassageSource } from '@/lib/passage-source';
 
 export const dynamic = 'force-dynamic';
 
@@ -86,16 +93,32 @@ export async function POST(request: NextRequest) {
     }
   }
 
-  return NextResponse.json(
-    {
-      status: result.status,
-      zero_width: result.zeroWidth,
-      edition: result.editionId,
-      message: result.message,
-      signed_reference: result.signedReference,
-      books,
-      books_sharing_code: shared,
-    },
-    { headers: NO_STORE },
-  );
+  const body: Record<string, unknown> = {
+    status: result.status,
+    zero_width: result.zeroWidth,
+    edition: result.editionId,
+    message: result.message,
+    signed_reference: result.signedReference,
+    books,
+    books_sharing_code: shared,
+  };
+
+  if (await isStaff()) {
+    try {
+      body.passage_match = await findPassageSource(await getReadDb(), text);
+    } catch {
+      body.passage_match = { unavailable: true };
+    }
+  }
+
+  return NextResponse.json(body, { headers: NO_STORE });
+}
+
+/** Editor or above, from the session cookie. Any failure reads as "not staff". */
+async function isStaff(): Promise<boolean> {
+  try {
+    return sessionHasRole(await auth(), 'editor');
+  } catch {
+    return false;
+  }
 }

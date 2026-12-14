@@ -1,0 +1,484 @@
+{
+ "note": "Written by scripts/maintenance/update-log-stats.mjs; how each figure is measured is in that file.",
+ "generated": "2026-12-14",
+ "weeks": {
+  "2024-11-18": {
+   "commits": 0,
+   "books_added": 1,
+   "books_total": 1
+  },
+  "2025-05-26": {
+   "commits": 0,
+   "books_added": 1,
+   "books_total": 2
+  },
+  "2025-06-23": {
+   "commits": 0,
+   "books_added": 1,
+   "books_total": 3
+  },
+  "2025-06-30": {
+   "commits": 0,
+   "books_added": 7,
+   "books_total": 10
+  },
+  "2025-09-22": {
+   "commits": 0,
+   "books_added": 1,
+   "books_total": 11
+  },
+  "2025-10-20": {
+   "commits": 0,
+   "books_added": 5,
+   "books_total": 16
+  },
+  "2025-10-27": {
+   "commits": 0,
+   "books_added": 1,
+   "books_total": 17
+  },
+  "2025-11-03": {
+   "commits": 0,
+   "books_added": 24,
+   "books_total": 41
+  },
+  "2025-11-10": {
+   "commits": 0,
+   "books_added": 1,
+   "books_total": 42
+  },
+  "2025-12-08": {
+   "commits": 10
+  },
+  "2025-12-15": {
+   "commits": 73,
+   "books_added": 3,
+   "books_total": 45
+  },
+  "2025-12-22": {
+   "commits": 321,
+   "books_added": 81,
+   "books_total": 126
+  },
+  "2025-12-29": {
+   "commits": 162,
+   "books_added": 809,
+   "books_total": 935
+  },
+  "2026-01-05": {
+   "commits": 42,
+   "books_added": 3,
+   "books_total": 938
+  },
+  "2026-01-12": {
+   "commits": 18,
+   "books_added": 13,
+   "books_total": 951
+  },
+  "2026-01-19": {
+   "commits": 9,
+   "books_added": 128,
+   "books_total": 1079
+  },
+  "2026-01-26": {
+   "commits": 5,
+   "books_added": 469,
+   "books_total": 1548
+  },
+  "2026-02-02": {
+   "commits": 21,
+   "books_added": 333,
+   "books_total": 1881
+  },
+  "2026-02-09": {
+   "commits": 85,
+   "books_added": 1299,
+   "books_total": 3180
+  },
+  "2026-02-16": {
+   "commits": 164,
+   "books_added": 977,
+   "books_total": 4157,
+   "collections_added": 19,
+   "collections_total": 19
+  },
+  "2026-02-23": {
+   "commits": 230,
+   "books_added": 99,
+   "books_total": 4256,
+   "collections_added": 1,
+   "collections_total": 20
+  },
+  "2026-03-02": {
+   "commits": 252,
+   "books_added": 569,
+   "books_total": 4825,
+   "collections_added": 1,
+   "collections_total": 21
+  },
+  "2026-03-09": {
+   "commits": 500,
+   "books_added": 18511,
+   "books_total": 23336,
+   "collections_added": 7,
+   "collections_total": 28
+  },
+  "2026-03-16": {
+   "commits": 381,
+   "books_added": 630,
+   "books_total": 23966,
+   "collections_added": 113,
+   "collections_total": 141
+  },
+  "2026-03-23": {
+   "commits": 399,
+   "books_added": 1549,
+   "books_total": 25515,
+   "collections_added": 32,
+   "collections_total": 173
+  },
+  "2026-03-30": {
+   "commits": 291,
+   "books_added": 69,
+   "books_total": 25584,
+   "collections_added": 48,
+   "collections_total": 221
+  },
+  "2026-04-06": {
+   "commits": 344,
+   "books_added": 1047,
+   "books_total": 26631,
+   "collections_added": 22,
+   "collections_total": 243
+  },
+  "2026-04-13": {
+   "commits": 237,
+   "books_added": 619,
+   "books_total": 27250,
+   "collections_added": 46,
+   "collections_total": 289
+  },
+  "2026-04-20": {
+   "commits": 147,
+   "books_added": 1907,
+   "books_total": 29157,
+   "collections_added": 18,
+   "collections_total": 307
+  },
+  "2026-04-27": {
+   "commits": 195,
+   "books_added": 922,
+   "books_total": 30079,
+   "collections_added": 5,
+   "collections_total": 312
+  },
+  "2026-05-04": {
+   "commits": 82,
+   "sessions": 16,
+   "prompts": 269,
+   "hours": 11,
+   "books_added": 12,
+   "books_total": 30091
+  },
+  "2026-05-11": {
+   "commits": 174,
+   "sessions": 56,
+   "prompts": 1087,
+   "hours": 40,
+   "books_added": 1231,
+   "books_total": 31322,
+   "collections_added": 7,
+   "collections_total": 319
+  },
+  "2026-05-18": {
+   "commits": 88,
+   "sessions": 62,
+   "prompts": 702,
+   "hours": 29,
+   "books_added": 195,
+   "books_total": 31517,
+   "collections_added": 6,
+   "collections_total": 325
+  },
+  "2026-05-25": {
+   "commits": 290,
+   "sessions": 110,
+   "prompts": 1795,
+   "hours": 63,
+   "books_added": 327,
+   "books_total": 31844,
+   "collections_added": 3,
+   "collections_total": 328
+  },
+  "2026-06-01": {
+   "commits": 216,
+   "sessions": 70,
+   "prompts": 746,
+   "hours": 26,
+   "books_added": 712,
+   "books_total": 32556,
+   "collections_added": 6,
+   "collections_total": 334
+  },
+  "2026-06-08": {
+   "commits": 50,
+   "sessions": 19,
+   "prompts": 193,
+   "hours": 12,
+   "books_added": 2358,
+   "books_total": 34914
+  },
+  "2026-06-15": {
+   "commits": 143,
+   "sessions": 55,
+   "prompts": 1092,
+   "hours": 39,
+   "books_added": 154,
+   "books_total": 35068,
+   "collections_added": 8,
+   "collections_total": 342
+  },
+  "2026-06-22": {
+   "commits": 214,
+   "sessions": 65,
+   "prompts": 823,
+   "hours": 29,
+   "books_added": 12515,
+   "books_total": 47583,
+   "collections_added": 2,
+   "collections_total": 344
+  },
+  "2026-06-29": {
+   "commits": 136,
+   "sessions": 51,
+   "prompts": 529,
+   "hours": 36,
+   "books_added": 6419,
+   "books_total": 54002,
+   "collections_added": 2,
+   "collections_total": 346
+  },
+  "2026-07-06": {
+   "commits": 150,
+   "sessions": 38,
+   "prompts": 266,
+   "hours": 19,
+   "books_added": 6440,
+   "books_total": 60442,
+   "collections_added": 2,
+   "collections_total": 348
+  },
+  "2026-07-13": {
+   "commits": 143,
+   "sessions": 45,
+   "prompts": 488,
+   "hours": 26,
+   "books_added": 51,
+   "books_total": 60493,
+   "collections_added": 2,
+   "collections_total": 350
+  },
+  "2026-07-20": {
+   "commits": 157,
+   "sessions": 31,
+   "prompts": 315,
+   "hours": 19,
+   "books_added": 9,
+   "books_total": 60502
+  },
+  "2026-07-27": {
+   "commits": 218,
+   "sessions": 76,
+   "prompts": 785,
+   "hours": 34,
+   "books_added": 1,
+   "books_total": 60503
+  },
+  "2026-08-03": {
+   "commits": 194,
+   "sessions": 56,
+   "prompts": 708,
+   "hours": 32,
+   "books_added": 29,
+   "books_total": 60532,
+   "collections_added": 1,
+   "collections_total": 351
+  },
+  "2026-08-10": {
+   "commits": 109,
+   "sessions": 26,
+   "prompts": 307,
+   "hours": 17,
+   "books_added": 16,
+   "books_total": 60548
+  },
+  "2026-08-17": {
+   "commits": 153,
+   "sessions": 54,
+   "prompts": 439,
+   "hours": 23,
+   "books_added": 16,
+   "books_total": 60564,
+   "collections_added": 2,
+   "collections_total": 353
+  },
+  "2026-08-24": {
+   "commits": 161,
+   "sessions": 44,
+   "prompts": 420,
+   "hours": 21,
+   "books_added": 552,
+   "books_total": 61116,
+   "collections_added": 2,
+   "collections_total": 355
+  },
+  "2026-08-31": {
+   "commits": 123,
+   "sessions": 47,
+   "prompts": 553,
+   "hours": 26,
+   "books_added": 97,
+   "books_total": 61213,
+   "collections_added": 1,
+   "collections_total": 356
+  },
+  "2026-09-07": {
+   "commits": 105,
+   "sessions": 84,
+   "prompts": 658,
+   "hours": 31,
+   "books_added": 330,
+   "books_total": 61543
+  },
+  "2026-09-14": {
+   "commits": 67,
+   "sessions": 84,
+   "prompts": 418,
+   "hours": 23,
+   "books_added": 63,
+   "books_total": 61606
+  },
+  "2026-09-21": {
+   "commits": 153,
+   "sessions": 110,
+   "prompts": 717,
+   "hours": 28,
+   "books_added": 1630,
+   "books_total": 63236,
+   "collections_added": 1,
+   "collections_total": 357
+  },
+  "2026-09-28": {
+   "commits": 440,
+   "sessions": 199,
+   "prompts": 1247,
+   "hours": 44,
+   "books_added": 473,
+   "books_total": 63709,
+   "collections_added": 3,
+   "collections_total": 360
+  },
+  "2026-10-05": {
+   "commits": 541,
+   "sessions": 88,
+   "prompts": 962,
+   "hours": 41,
+   "books_added": 6977,
+   "books_total": 70686,
+   "collections_added": 4,
+   "collections_total": 364
+  },
+  "2026-10-12": {
+   "commits": 360,
+   "sessions": 43,
+   "prompts": 524,
+   "hours": 21,
+   "books_added": 371,
+   "books_total": 71057,
+   "collections_added": 1,
+   "collections_total": 365
+  },
+  "2026-10-19": {
+   "commits": 382,
+   "sessions": 64,
+   "prompts": 794,
+   "hours": 36,
+   "books_added": 74,
+   "books_total": 71131
+  },
+  "2026-10-26": {
+   "commits": 482,
+   "sessions": 98,
+   "prompts": 1062,
+   "hours": 50,
+   "books_added": 344,
+   "books_total": 71475,
+   "collections_added": 3,
+   "collections_total": 368,
+   "readable_total": 22537
+  },
+  "2026-11-02": {
+   "commits": 484,
+   "sessions": 93,
+   "prompts": 1068,
+   "hours": 47,
+   "books_added": 42,
+   "books_total": 71517,
+   "collections_added": 1,
+   "collections_total": 369,
+   "readable_added": 142,
+   "readable_total": 22679
+  },
+  "2026-11-09": {
+   "commits": 436,
+   "sessions": 112,
+   "prompts": 725,
+   "hours": 32,
+   "books_added": 17,
+   "books_total": 71534,
+   "readable_added": 1522,
+   "readable_total": 24201
+  },
+  "2026-11-16": {
+   "commits": 232,
+   "sessions": 75,
+   "prompts": 551,
+   "hours": 28,
+   "collections_added": 1,
+   "collections_total": 370,
+   "readable_added": 2310,
+   "readable_total": 26511
+  },
+  "2026-11-23": {
+   "commits": 421,
+   "sessions": 81,
+   "prompts": 837,
+   "hours": 48,
+   "books_added": 152,
+   "books_total": 71686,
+   "collections_added": 1,
+   "collections_total": 371,
+   "readable_added": 2184,
+   "readable_total": 28695
+  },
+  "2026-11-30": {
+   "commits": 377,
+   "sessions": 82,
+   "prompts": 613,
+   "hours": 36,
+   "books_added": 64,
+   "books_total": 71750,
+   "readable_added": 1030,
+   "readable_total": 29725
+  },
+  "2026-12-07": {
+   "commits": 372,
+   "books_added": 13,
+   "books_total": 71763,
+   "collections_added": 8,
+   "collections_total": 379,
+   "readable_added": 10,
+   "readable_total": 29735
+  }
+ }
+}

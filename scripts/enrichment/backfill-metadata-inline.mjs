@@ -14,7 +14,10 @@ const DRY_RUN = args.includes('--dry-run');
 const limitArg = args.find(a => a.startsWith('--limit'));
 const LIMIT = limitArg ? parseInt(limitArg.split('=')[1] || args[args.indexOf('--limit') + 1]) : 500;
 
-const SUPABASE_URL = 'https://ykhxaecbbxaaqlujuzde.supabase.co';
+// No default address: this script once had Supabase's built in and could only fail after the
+// 2026-11-28 switch; now it must be told which database to use (#943).
+const SUPABASE_URL = process.env.SUPABASE_URL;
+if (!SUPABASE_URL) throw new Error('SUPABASE_URL is not set: run with node --env-file=<env file>');
 const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY;
 
 function metaNormalize(text) {

@@ -34,6 +34,7 @@ import { isPaused } from '../lib/pause.mjs';
 import { NOT_HELD } from '../lib/pipeline-hold.mjs';
 import { readQueueRanks, queueRankOrder, REQUEST_PRIORITY } from '../lib/priority-queue.mjs';
 import { writeCronRun } from '../lib/cron-run.mjs';
+import { skipIfEngineUnavailable } from '../lib/engines.mjs';
 
 export const SWEEP = 'images-agy-queue';
 export const QUEUE_FILTER = Object.freeze({
@@ -55,6 +56,7 @@ const args = process.argv.slice(2);
 const argOf = (name, dflt) => { const i = args.indexOf(`--${name}`); return i >= 0 && args[i + 1] ? args[i + 1] : dflt; };
 
 async function main() {
+  skipIfEngineUnavailable('agy', 'images-agy-queue');
   const books = Number(argOf('books', 40));
   const capDay = Number(argOf('max-calls-day', 3000));
   const cooldownDays = Number(argOf('cooldown-days', 3));

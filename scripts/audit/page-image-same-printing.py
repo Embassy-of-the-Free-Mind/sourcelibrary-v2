@@ -48,7 +48,7 @@ from pymongo import MongoClient
 RELS = [0.12, 0.24, 0.36, 0.48, 0.60, 0.72, 0.84, 0.94]
 SAME, DIFF, MIN_SCORED = 40, 15, 4
 MIN_SPREAD = 0.08  # share of the leaf the inliers' central 80% box must cover
-UA = 'SourceLibrary page-image-same-printing (team@sourcelibrary.org)'
+UA = 'SourceLibrary page-image-same-printing (+https://sourcelibrary.org)'
 
 
 def image_url(p):

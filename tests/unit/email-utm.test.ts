@@ -1,5 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
-import { tagEmailLinks, readUtm, campaignSlug } from '@/lib/email-utm';
+import { tagEmailLinks, readUtm, campaignSlug, rememberVisitCampaign, visitCampaign } from '@/lib/email-utm';
 
 // Newsletter clicks arrive with no referrer (mail apps strip it), so without
 // utm tags a letter's traffic reads as "direct". These pin which links get
@@ -47,5 +48,32 @@ describe('readUtm', () => {
     expect(readUtm('')).toBeNull();
     expect(readUtm('?page=4')).toBeNull();
     expect(readUtm('?utm_source=<script>')).toBeNull();
+  });
+});
+
+describe('a version of a letter', () => {
+  it('is carried as utm_content, and only when there is one', () => {
+    const a = '<a href="https://sourcelibrary.org/give?amount=50">x</a>';
+    expect(tagEmailLinks(a, 'year-end', 'Story')).toContain('utm_campaign=year-end&amp;utm_content=story"');
+    expect(tagEmailLinks(a, 'year-end')).not.toContain('utm_content');
+  });
+});
+
+describe('visitCampaign', () => {
+  it('is empty until a tagged page is opened, then names the letter on later pages', () => {
+    expect(visitCampaign('')).toEqual({});
+    rememberVisitCampaign('?utm_campaign=year-end&utm_content=story');
+    rememberVisitCampaign(''); // the next page has no tag and must not clear it
+    expect(visitCampaign('')).toEqual({ campaign: 'year-end', content: 'story' });
+  });
+  it('takes the address over what was kept, without mixing the two', () => {
+    rememberVisitCampaign('?utm_campaign=old&utm_content=story');
+    expect(visitCampaign('?utm_campaign=new')).toEqual({ campaign: 'new' });
+  });
+  it('stores nothing in the browser: /privacy says our counting does not', () => {
+    for (const f of ['src/lib/email-utm.ts', 'src/components/donate/ThanksArrival.tsx', 'src/components/donate/GiveForm.tsx', 'src/components/reader/PageTracker.tsx']) {
+      const code = readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+      expect(code, f).not.toMatch(/sessionStorage|localStorage|document\.cookie/);
+    }
   });
 });

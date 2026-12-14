@@ -7,5 +7,7 @@
   "text": "More than 17,000 readable books on one map, each placed near the books whose pages say similar things and coloured by the language it was first written in. Zoom in and the points become title pages. A row of ready-made searches lights up the 200 books closest to a word or phrase.",
   "href": "/explore/book-map",
   "linkLabel": "Open the Book Map",
+  "image": "/updates/2026-11-19-book-map.jpg",
+  "imageAlt": "The Book Map: points coloured by language, clustered and labelled by subject on a dark field",
   "pr": 560
 }

@@ -156,6 +156,10 @@ export const SEARCH_ENGINES = [
   { agent: 'InternetArchiveBot', asns: [14907, 7941, 399784] }, // IABot's UA also names this, so its requests show under both rows
   { agent: 'archive.org_bot', asns: [7941, 399784] },
   { agent: 'Wikidata', asns: [14907] },
+  // Wikipedia's citation tool (2026-12-11, #2247): the skip rule passes its two names from Wikimedia's
+  // network on /book/* of the main host. Edge log that day: both from AS14907, refused before the change.
+  { agent: 'Citoid', asns: [14907] },
+  { agent: 'ZoteroTranslationServer', asns: [14907] }, // Wikimedia's Zotero server, which reads the citation tags for Citoid
 ].map((engine) => ({ ...engine, role: 'engine' }));
 
 // Counted in LOGGED requests, not Cloudflare's estimate: one logged request at a sample interval of

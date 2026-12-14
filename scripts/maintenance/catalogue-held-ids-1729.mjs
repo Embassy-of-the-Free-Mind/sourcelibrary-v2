@@ -58,7 +58,8 @@ export function rejectReason(book, { withheld = new Set(), badChecks = new Set()
   return null;
 }
 
-function containedIdsFromIssues() {
+/** Book ids named on any issue labelled `contained` (v3 and v2). Throws on none. Exported for catalogue-agy-lane. */
+export function containedIdsFromIssues() {
   const ids = new Set();
   for (const repo of ['Embassy-of-the-Free-Mind/sourcelibrary-v3', 'Embassy-of-the-Free-Mind/sourcelibrary-v2']) {
     const nums = execFileSync('gh', ['api', `repos/${repo}/issues?labels=contained&state=all&per_page=100`, '--paginate', '--jq', '.[].number'], { encoding: 'utf8', maxBuffer: 1 << 28 })
@@ -73,7 +74,8 @@ function containedIdsFromIssues() {
   return ids;
 }
 
-async function containmentSets(db, ids) {
+/** Of `ids`: books with withheld pages, and books with a fix/do_not_show/wrong_page check. Exported for the lane. */
+export async function containmentSets(db, ids) {
   const withheld = new Set(await db.collection('pages').distinct('book_id', { book_id: { $in: ids }, translation_withheld: { $exists: true } }));
   const badChecks = new Set();
   for (const r of await db.collection('book_checks').find({ book_id: { $in: ids } }).toArray()) {

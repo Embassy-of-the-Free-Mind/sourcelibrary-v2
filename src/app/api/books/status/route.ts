@@ -1,6 +1,7 @@
 import { NextResponse, NextRequest } from 'next/server';
 import { getReadDb } from '@/lib/mongodb';
 import { getTenantContextFromRequest } from '@/lib/tenant-context';
+import { withAuth } from '@/lib/auth-helpers';
 
 interface BookStatus {
   id: string;
@@ -17,8 +18,13 @@ interface BookStatus {
   can_generate_summary: boolean;
 }
 
-// GET /api/books/status - Get summary readiness status for all books
-export async function GET(request: NextRequest) {
+// GET /api/books/status - Get summary readiness status for all books in a room.
+//
+// Editors only. It joins every page of every book in the room into one
+// aggregation to count them, which is far too heavy to leave open to anyone,
+// and it lists the room's books whether or not they are published. Nothing in
+// the app calls it today (the client helper `books.status` has no caller).
+export const GET = withAuth(async (request: NextRequest) => {
   try {
     const db = await getReadDb();
     const { id: tenantId } = getTenantContextFromRequest(request);
@@ -141,4 +147,4 @@ export async function GET(request: NextRequest) {
       { status: 500 }
     );
   }
-}
+}, { minRole: 'editor' });

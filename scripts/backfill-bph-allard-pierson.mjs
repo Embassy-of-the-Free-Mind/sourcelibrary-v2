@@ -38,7 +38,7 @@
 
 import { MongoClient } from 'mongodb';
 
-const SUPABASE_URL = process.env.SUPABASE_URL || 'https://ykhxaecbbxaaqlujuzde.supabase.co';
+const SUPABASE_URL = process.env.SUPABASE_URL || 'https://pg-api.sourcelibrary.org';
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_KEY;
 const MONGODB_URI = process.env.MONGODB_URI;
 const DRY_RUN = process.argv.includes('--dry-run');

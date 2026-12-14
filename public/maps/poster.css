@@ -20,3 +20,14 @@
 /* The site footer sits under the full-screen map, unseen, yet Next.js prefetched every link in it: 38
    requests competing with the map's own data on a phone (#1574). Hidden, its links are never prefetched. */
 body:has(#pm) footer, body:has(#bm) footer { display: none; }
+
+/* Feedback entry (src/components/feedback/MapFeedbackButton.tsx): the footer is hidden above, so the
+   maps carry their own. Bottom-left, over the map layer (z-index 60); on a phone the hint is lifted
+   clear of it. (#1897) */
+.map-feedback { position: fixed; left: 28px; bottom: 22px; z-index: 70; padding: 6px 13px; border-radius: 14px;
+  font: 400 13px var(--font-sans); color: #f6f0e2; background: rgba(26,22,18,.85); border: 1px solid rgba(201,168,108,.5); cursor: pointer; }
+.map-feedback:hover { border-color: #c9a86c; background: rgba(201,168,108,.25); }
+@media (max-width: 640px) {
+  .map-feedback { left: 12px; bottom: 12px; }
+  #pm #hint { bottom: 54px; }
+}

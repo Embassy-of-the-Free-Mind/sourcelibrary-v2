@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb0b3a442d702bccb90438",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 15485,
+ "image_bytes": 1496487,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Latin</language>\n<script>printed</script>\n<page-type>text</page-type>\n\n<image-desc size=\"large\" type=\"decorative\" significance=\"low\">Decorative border surrounding the text block</image-desc>\n\nIn cacumine; quæ hostibus superbis\nEripis; galeas, micantiores\nEt enses, clypeos, acuta tela,\nQuæ facti monimenta sint probati.\nEuoe, mens trepidat; caput corymbis\nDum ornatum video: trahisque tecum\nEt Bacchas, Satyrosque: percutisque\nTerram; è qua exilit & merum, sapore\nGratum: mel quoq;, lacq;. Sed iuuat me,\nBacche, nunc memorare, quàm feroci\nMarte tu dederis neci virorum\nSuperbum genus, India profectum:\nDuctus cùm pietate subleuandi\nGentes quaslibet, vndecumque quæris,\nQuanam sis ratione id assecutus.\nSpernebat nimis arroganter illa\nNatio Tityros tuos; iocumque\nNumen Bassaricum putabat esse:\nElata atq; animis, sibique fidens,\nManum conseruisse vult: choreis,\nFalsò dum putat, esse te aptiorem.\nCampo vix acies stetisse scimus.\nCum tu protinus irruens in hostem\n(Puluis concutitur velut furenti\nNoto) horum agmina disgregas; manuq;\n\n<vocab>Bacchus, Satyri, India, Tityri, Bassaricum, Numen</vocab>\n<<<END>>>",
+   "input_tokens": 5033,
+   "output_tokens": 407,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00186875,
+   "secs": 5.425,
+   "unwrap_problem": null
+  }
+ ]
+}

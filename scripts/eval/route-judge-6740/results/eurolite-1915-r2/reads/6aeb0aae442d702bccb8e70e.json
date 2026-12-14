@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb0aae442d702bccb8e70e",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16034,
+ "image_bytes": 1676560,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>217</page-num>\n<header>II. PARTIE, LIV. II.</header>\n<sig>Oo</sig>\n\nurent sçauoir la cause, bien qu'ils s'en enqui-\nnt diligemment. <margin>en guerre, les\nquels estoyent</margin>\nuez à la garde de ce Viceroy, comme ils ont coustume de faire en la Chine\nuant ce qui a esté dict en la 1. partie liu. 3. chap. 5. En quoy notera le lecteur\nmme ils se seruent d'estrangers en leurs corps de garde, ainsi que l'on fait en\nance, & en plusieurs autres lieux : & que mesme en ladite Chine, le Roy\ndes Alemans soudoyez sur les frontieres de Tartarie, pour luy garder\nassage, selonque l'escrit le P. Gaspard de la Croix, en son traitté de la Chi\nen Portugais, chap. 13.\n\ns Espagnols ont entree chez le Viceroy, & parlent à\nluy. Il leur fait quelques demandes, puis les renuoye\nau Timpintao, qui estoit son Lieutenant lequel les\nrecent humainement, & leur donna de bonnes pa-\nroles.\n\n### CHAP. VIII.\n\n<image-desc size=\"small\" type=\"decorative\" significance=\"low\">Decorative initial S</image-desc>STANT sorty vn domestique du\nViceroy personnage d'authorité,\nlequel leur fit signe qu'ils entraf-\nsent dedans la sale, & les aduer- <margin>Aduertisse-\nment.</margin>\ntit qu'il s'agenouillassent à l'en-\ntree, ce qu'ils firent incontinent, & comme ils\nestoient à plus de cent piez loing du siege, le Vi-\neroy leur fit signe auec la main qu'vn des Re-\nigieux vinst plus prés: ce que fit le Pere Gardi-\nen, se remettant à genoux aupres de la table.\nqui estoit là deuant luy.\n\nSi s'arresta quelque peu le Viceroy à le con-\ntempler & auisager, puis luy demanda auec vne <margin>Demande.</margin>\ngrand'grauité d'où ils estoyent, & ce qu'ils ve-\nnoient chercher en celuy Royaume, où per-\n\n<vocab>Viceroy, Chine, Tartarie, Gaspard de la Croix, Timpintao, Espagnols, Pere Gardien</vocab>\n<<<END>>>",
+   "input_tokens": 5155,
+   "output_tokens": 626,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00222775,
+   "secs": 4.581,
+   "unwrap_problem": null
+  }
+ ]
+}

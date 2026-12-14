@@ -11,7 +11,7 @@
  */
 import { describe, it, expect } from 'vitest';
 import {
-  EXTERNAL_REF, OWN_TOOL_UA, likelyHumanDailyChunked, median, mergeDaily,
+  EXTERNAL_REF, OWN_TOOL_UA, isReferredRow, likelyHumanDailyChunked, median, mergeDaily,
 } from '../../scripts/lib/likely-human.mjs';
 
 const DAY = 864e5;
@@ -37,6 +37,24 @@ describe('a referrer from another site', () => {
   });
   it('does not count direct visits or our own hosts', () => {
     for (const r of ['direct', 'sourcelibrary.org', 'bph.sourcelibrary.org', 'localhost', '127.0.0.1']) expect(external.test(r)).toBe(false);
+  });
+});
+
+describe('a referral on desktop Linux is not evidence (v2, v3#810)', () => {
+  const linux = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36';
+  const windows = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36';
+  const android = 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Mobile Safari/537.36';
+  const chromeos = 'Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36';
+  it('drops the forged google.com referral on desktop Linux', () => {
+    expect(isReferredRow('google.com', linux)).toBe(false);
+  });
+  it('keeps referrals on Windows, Android and ChromeOS', () => {
+    for (const ua of [windows, android, chromeos]) expect(isReferredRow('google.com', ua)).toBe(true);
+  });
+  it('still refuses direct and our own hosts', () => {
+    expect(isReferredRow('direct', windows)).toBe(false);
+    expect(isReferredRow(undefined, windows)).toBe(false);
+    expect(isReferredRow('bph.sourcelibrary.org', windows)).toBe(false);
   });
 });
 

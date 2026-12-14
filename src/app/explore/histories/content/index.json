@@ -2197,6 +2197,243 @@
    }
   },
   {
+   "slug": "invention",
+   "title": "Invention and progress",
+   "question": "How did writers from Pliny and the Chinese classics to Condorcet explain where new things come from: gods and first finders, the sages’ making, wit, chance, method, institutions or the press? When did novelty become a good, and what did it cost?",
+   "map": "/explore/histories/invention/sources",
+   "essays": [
+    {
+     "slug": "01-the-arc",
+     "title": "The arc: where the finding of new things was located, Pliny to Condorcet"
+    },
+    {
+     "slug": "02-what-this-says-to-progress-studies",
+     "title": "What this history says to progress studies"
+    }
+   ],
+   "keepTerms": [
+    {
+     "term": "inventio",
+     "translit": "inventio",
+     "lang": "la",
+     "gloss": "finding: in rhetoric the devising of true or truth-like things to say; in the catalogues the finding of an art or thing that was there to be found",
+     "avoid": [
+      "invention (as creation from nothing)",
+      "innovation"
+     ],
+     "evidence": "/explore/histories/invention/claims/rhetoric#ant-herennium-inventio-excogitatio"
+    },
+    {
+     "term": "inventor",
+     "translit": "inventor",
+     "lang": "la",
+     "gloss": "the finder of a thing or art; the person to whom its first finding is credited",
+     "avoid": [
+      "inventor (as patent-holding originator)"
+     ],
+     "evidence": "/explore/histories/invention/claims/theology#ren-vergil-gods-treated-as-mortals"
+    },
+    {
+     "term": "πρῶτος εὑρετής",
+     "translit": "protos heuretes",
+     "lang": "grc",
+     "gloss": "the first finder; the figure a Greek or Roman list credits with an art (gods, heroes, peoples, named men)",
+     "avoid": [
+      "inventor"
+     ],
+     "evidence": "/explore/histories/invention/claims/history-of-invention#ant-pliny-nh7-56-inventa-of-each"
+    },
+    {
+     "term": "εὕρημα",
+     "translit": "heurema",
+     "lang": "grc",
+     "gloss": "a thing found; Peri heurematon ('On things found') is the Greek title of the genre Clement names",
+     "avoid": [
+      "invention"
+     ],
+     "evidence": "/explore/histories/invention/claims/history-of-invention#ant-clement-peri-heurematon-authors"
+    },
+    {
+     "term": "μηχανή",
+     "translit": "mechane",
+     "lang": "grc",
+     "gloss": "a contrivance or device, and the cunning that makes it; Latin machina, machinatio",
+     "avoid": [
+      "machine (as powered apparatus)",
+      "technology"
+     ],
+     "evidence": "/explore/histories/invention/claims/mechanics-and-machines#ant-vitruvius-x1-machinatio-from-nature"
+    },
+    {
+     "term": "ingenium",
+     "translit": "ingenium",
+     "lang": "la",
+     "gloss": "native wit, inborn capacity; the quick wit that contrives (Seneca's sagacitas is near it)",
+     "avoid": [
+      "genius"
+     ],
+     "evidence": "/explore/histories/invention/claims/theology#ren-vergil-bombard-demon-not-ingenium"
+    },
+    {
+     "term": "novitas",
+     "translit": "novitas",
+     "lang": "la",
+     "gloss": "newness; in church and moral writing usually a fault (profanae novitates), the departure from what was handed down",
+     "avoid": [
+      "innovation",
+      "novelty (as a good)"
+     ],
+     "evidence": "/explore/histories/invention/claims/theology#med-lerins-antiquity-retained-novelty-rejected"
+    },
+    {
+     "term": "res novae",
+     "translit": "res novae",
+     "lang": "la",
+     "gloss": "new things; in politics, revolution or sedition; in the catalogues, things found within recent memory",
+     "avoid": [
+      "innovations",
+      "revolution (outside politics)"
+     ],
+     "evidence": "/explore/histories/invention/claims/history-of-invention#ren-vergil-iii18-recent-finds-without-authors"
+    },
+    {
+     "term": "nova reperta",
+     "translit": "nova reperta",
+     "lang": "la",
+     "gloss": "things newly found; Stradanus's print-series title and Panciroli's second book: things unknown to the ancients",
+     "avoid": [
+      "new inventions",
+      "innovations"
+     ],
+     "evidence": "/explore/histories/invention/claims/history-of-invention#ren-stradanus-nova-reperta-hidden-from-ancients"
+    },
+    {
+     "term": "progressus",
+     "translit": "progressus",
+     "lang": "la",
+     "gloss": "a going forward: a step in an argument or journey, or the advance of a science; not yet a law of history",
+     "avoid": [
+      "progress (as a law of history)"
+     ],
+     "evidence": "/explore/histories/invention/claims/philosophy-of-history#sev-bacon-progressus-in-scientiis"
+    },
+    {
+     "term": "secretum",
+     "translit": "secretum",
+     "lang": "la",
+     "gloss": "a hidden thing: a recipe or process kept by a craftsman, or a hidden power of nature to be found out",
+     "avoid": [
+      "secret (as only a withheld fact)"
+     ],
+     "evidence": "/explore/histories/invention/claims/natural-magic-and-secrets#ren-porta-magic-investigates-secrets"
+    },
+    {
+     "term": "Erfindung",
+     "translit": "Erfindung",
+     "lang": "de",
+     "gloss": "a finding-out; in Becher a contrived device or scheme offered to a prince",
+     "avoid": [
+      "invention (as patented device)"
+     ],
+     "evidence": "/explore/histories/invention/claims/political-economy#sev-becher-foolish-wisdom-succeeded"
+    },
+    {
+     "term": "Projekt / project",
+     "translit": "Projekt",
+     "lang": "de",
+     "gloss": "a scheme proposed for profit or public use, often to a prince or investors; Defoe's 'project'",
+     "avoid": [
+      "project (as neutral plan)",
+      "startup"
+     ],
+     "evidence": "/explore/histories/invention/claims/political-economy#enl-defoe-1697-projecting-age"
+    },
+    {
+     "term": "Projektmacher / projector",
+     "translit": "Projektmacher",
+     "lang": "de",
+     "gloss": "a maker of projects: one who proposes schemes; in 1660-1730 often a term of contempt (Defoe's 'Despicable Title', Swift's Lagado)",
+     "avoid": [
+      "entrepreneur",
+      "innovator"
+     ],
+     "evidence": "/explore/histories/invention/claims/rhetoric#enl-defoe-1697-despicable-title-projector"
+    },
+    {
+     "term": "perfectibilité",
+     "translit": "perfectibilite",
+     "lang": "fr",
+     "gloss": "the capacity to be improved; for Condorcet 'indefinite', with no assignable limit",
+     "avoid": [
+      "perfection"
+     ],
+     "evidence": "/explore/histories/invention/claims/philosophy-of-history#enl-condorcet-1795-perfectibility-indefinite"
+    },
+    {
+     "term": "作",
+     "translit": "zuo",
+     "lang": "zh",
+     "gloss": "to make, to arise and make: what the sages do when they bring tools and institutions into being",
+     "avoid": [
+      "invent",
+      "create (ex nihilo)"
+     ],
+     "evidence": "/explore/histories/invention/claims/history-of-invention#ant-xici-sages-make-tools-from-hexagrams"
+    },
+    {
+     "term": "聖人",
+     "translit": "shengren",
+     "lang": "zh",
+     "gloss": "the sages: the ancient rulers credited with making tools and institutions",
+     "avoid": [
+      "saints",
+      "holy men"
+     ],
+     "evidence": "/explore/histories/invention/claims/history-of-invention#ant-xici-sages-make-tools-from-hexagrams"
+    },
+    {
+     "term": "巧",
+     "translit": "qiao",
+     "lang": "zh",
+     "gloss": "skill, deftness: the craftsman who transmits and keeps what the knowing created (Kaogongji)",
+     "avoid": [
+      "ingenuity (as inventiveness)",
+      "cleverness (pejorative)"
+     ],
+     "evidence": "/explore/histories/invention/claims/history-of-invention#ant-kaogongji-zhizhe-chuangwu"
+    },
+    {
+     "term": "adulterina",
+     "translit": "adulterina",
+     "lang": "la",
+     "gloss": "'adulterate', counterfeit: Hugh's word for the mechanical arts, which imitate nature's work",
+     "avoid": [
+      "adulterous",
+      "inferior"
+     ],
+     "evidence": "/explore/histories/invention/claims/mechanics-and-machines#med-hugh-mechanica-adulterina-seven"
+    }
+   ],
+   "domains": [
+    "history-of-invention",
+    "philosophy-of-history",
+    "mechanics-and-machines",
+    "rhetoric",
+    "critique",
+    "political-economy",
+    "institutions",
+    "theology",
+    "natural-magic-and-secrets"
+   ],
+   "counts": {
+    "verified": 129,
+    "partial": 17,
+    "dropped": 9,
+    "essays": 2
+   },
+   "audit": null
+  },
+  {
    "slug": "magic",
    "title": "Magic",
    "question": "What counted as magic, how was it said to work, and who drew the line? Hidden virtues and sympathy, stars and images, spirits, words and names, divination, the witch and her trial, and the power of mind.",
@@ -3689,6 +3926,360 @@
     "date": "2026-10-28",
     "corrected": true
    }
+  },
+  {
+   "slug": "play",
+   "title": "Divine play",
+   "question": "When a tradition says that God, or the world, plays, what problem is the word solving, and is it the same problem each time? A motive for making a world, a measure of how little we weigh, a role acted out, delight in company, or a model for human life: from Heraclitus’s child at his game and Wisdom playing before God to līlā in the Brahma Sūtra, the Qur’an’s denial, Böhme and Schiller.",
+   "map": null,
+   "essays": [
+    {
+     "slug": "01-the-arc",
+     "title": "The arc: what problem \"play\" solves when God, or the world, plays"
+    },
+    {
+     "slug": "02-what-this-says-to-play-theory",
+     "title": "What this history says to play theory"
+    }
+   ],
+   "keepTerms": [
+    {
+     "term": "लीला",
+     "translit": "līlā",
+     "lang": "sa",
+     "gloss": "the effortless act of one who lacks nothing (Vedānta); a role or life taken up and shown (Purāṇa, drama theory); later also the play of God with the soul",
+     "avoid": [
+      "illusion",
+      "amusement",
+      "pastime"
+     ],
+     "evidence": "/explore/histories/play/claims/vedanta#play-ved-bs-2-1-33-sankara-sanskrit-words"
+    },
+    {
+     "term": "क्रीडा",
+     "translit": "krīḍā",
+     "lang": "sa",
+     "gloss": "playing, a game, sport in a pleasure-ground; the word in the list of motives for creation and in ātmakrīḍa, 'playing with the Self'",
+     "avoid": [
+      "diversion",
+      "revels",
+      "delights"
+     ],
+     "evidence": "/explore/histories/play/claims/vedanta#play-ved-gaudapada-mk-1-9-rival-views"
+    },
+    {
+     "term": "विक्रीडित",
+     "translit": "vikrīḍita",
+     "lang": "sa",
+     "gloss": "the play of a bodhisattva or of Kṛṣṇa as a display of mastery; also the word that closes the Bhāgavata's dance chapter",
+     "avoid": [
+      "frolic",
+      "recreation"
+     ],
+     "evidence": "/explore/histories/play/claims/buddhist#play-bud-lalitavistara-vikridita-display-in-the-harem"
+    },
+    {
+     "term": "ललित",
+     "translit": "lalita",
+     "lang": "sa",
+     "gloss": "graceful, playful; a dancer's or lover's grace, and the first word of the Lalitavistara's title",
+     "avoid": [
+      "recreation",
+      "lolling"
+     ],
+     "evidence": "/explore/histories/play/claims/purana-and-bhakti#play-pur-vp-5-13-gopis-enact-krishna-lila"
+    },
+    {
+     "term": "विलास",
+     "translit": "vilāsa",
+     "lang": "sa",
+     "gloss": "dalliance, the play of manner between lovers; one of the ten graces in drama theory",
+     "avoid": [
+      "sport"
+     ],
+     "evidence": "/explore/histories/play/claims/purana-and-bhakti#play-pur-gg-keli-vilasa-krida-vocabulary"
+    },
+    {
+     "term": "स्वभाव",
+     "translit": "svabhāva",
+     "lang": "sa",
+     "gloss": "own nature; the answer that stands beside līlā in Śaṅkara and in place of krīḍā in Gauḍapāda",
+     "avoid": [
+      "instinct",
+      "mere nature"
+     ],
+     "evidence": "/explore/histories/play/claims/vedanta#play-ved-bs-2-1-33-sankara-sanskrit-words"
+    },
+    {
+     "term": "आप्तकाम",
+     "translit": "āptakāma",
+     "lang": "sa",
+     "gloss": "one whose wishes are already fulfilled; the premise of the motive question, in philosophy and in the Bhāgavata's story",
+     "avoid": [
+      "perfect",
+      "satisfied"
+     ],
+     "evidence": "/explore/histories/play/claims/vedanta#play-ved-bs-2-1-33-sankara-sanskrit-ultimate"
+    },
+    {
+     "term": "नास्तिक्य",
+     "translit": "nāstikya",
+     "lang": "sa",
+     "gloss": "denial, unbelief: what Yudhiṣṭhira calls Draupadī's speech that God plays with creatures",
+     "avoid": [
+      "atheism"
+     ],
+     "evidence": "/explore/histories/play/claims/purana-and-bhakti#play-pur-mbh-3-32-yudhisthira-calls-it-nastikya"
+    },
+    {
+     "term": "παιδιά",
+     "translit": "paidia",
+     "lang": "grc",
+     "gloss": "play, a child's game, a light thing done (set against spoudē, seriousness)",
+     "avoid": [
+      "amusement",
+      "recreation"
+     ],
+     "evidence": "/explore/histories/play/claims/greek-and-roman#play-grk-plato-laws-803-804-live-in-play"
+    },
+    {
+     "term": "παίγνιον",
+     "translit": "paignion",
+     "lang": "grc",
+     "gloss": "a thing made to be played with, a plaything; in Maximus a word said of God to point to excess",
+     "avoid": [
+      "puppet",
+      "toy"
+     ],
+     "evidence": "/explore/histories/play/claims/greek-and-roman#play-grk-plato-laws-803c-god-serious-man-toy"
+    },
+    {
+     "term": "παίζειν",
+     "translit": "paizein",
+     "lang": "grc",
+     "gloss": "to play, sport or jest",
+     "avoid": [
+      "rejoice",
+      "amuse oneself"
+     ],
+     "evidence": "/explore/histories/play/claims/greek-and-roman#play-grk-proclus-demiurge-plays-reported"
+    },
+    {
+     "term": "αἰών",
+     "translit": "aiōn",
+     "lang": "grc",
+     "gloss": "lifetime, age or time; the child who plays in Heraclitus B52",
+     "avoid": [
+      "eternity",
+      "God"
+     ],
+     "evidence": "/explore/histories/play/claims/greek-and-roman#play-grk-heraclitus-b52-greek"
+    },
+    {
+     "term": "ludens",
+     "translit": "ludens",
+     "lang": "la",
+     "gloss": "playing: Jerome's word for Wisdom in Proverbs 8, twice",
+     "avoid": [
+      "rejoicing"
+     ],
+     "evidence": "/explore/histories/play/claims/hebrew-bible-and-kabbalah#play-bib-prov8-30-31-vulgate"
+    },
+    {
+     "term": "ludus",
+     "translit": "ludus",
+     "lang": "la",
+     "gloss": "play, a game; in Aquinas what is sought for its own sake",
+     "avoid": [
+      "amusement"
+     ],
+     "evidence": "/explore/histories/play/claims/christian-latin-and-german#play-lat-aquinas-hebd-prologue-contemplation-like-play"
+    },
+    {
+     "term": "מְשַׂחֶקֶת",
+     "translit": "meśaḥeqet",
+     "lang": "he",
+     "gloss": "playing (root śḥq, which also means to laugh); Wisdom before God, and God with Leviathan",
+     "avoid": [
+      "rejoicing"
+     ],
+     "evidence": "/explore/histories/play/claims/hebrew-bible-and-kabbalah#play-bib-prov8-30-31-hebrew"
+    },
+    {
+     "term": "שעשועים",
+     "translit": "sha'ashu'im",
+     "lang": "he",
+     "gloss": "delights; the other word of Proverbs 8:30, taken up by the Zohar for God's joy with the righteous",
+     "avoid": [
+      "play",
+      "pleasure"
+     ],
+     "evidence": "/explore/histories/play/claims/hebrew-bible-and-kabbalah#play-bib-prov8-30-31-hebrew"
+    },
+    {
+     "term": "لاعبين",
+     "translit": "lā'ibīn",
+     "lang": "ar",
+     "gloss": "as ones who play, in play: what God was not doing when he made heaven and earth",
+     "avoid": [
+      "in jest",
+      "for sport"
+     ],
+     "evidence": "/explore/histories/play/claims/islam#play-isl-q21-16-17-not-created-in-play"
+    },
+    {
+     "term": "عبث",
+     "translit": "'abath",
+     "lang": "ar",
+     "gloss": "to no purpose, in vain; not a word for play",
+     "avoid": [
+      "sport",
+      "play"
+     ],
+     "evidence": "/explore/histories/play/claims/islam#play-isl-q23-115-abath-palmer-sport"
+    },
+    {
+     "term": "Spiel",
+     "translit": "Spiel",
+     "lang": "de",
+     "gloss": "play, game, drama, or the sounding of an instrument",
+     "avoid": [
+      "amusement"
+     ],
+     "evidence": "/explore/histories/play/claims/christian-latin-and-german#play-ger-silesius-ii198-spiel-der-gottheit"
+    },
+    {
+     "term": "Spieltrieb",
+     "translit": "Spieltrieb",
+     "lang": "de",
+     "gloss": "play-drive: in Schiller the drive that joins the sensuous drive and the form drive",
+     "avoid": [
+      "play instinct"
+     ],
+     "evidence": "/explore/histories/play/claims/modern-philosophy#play-mod-schiller-man-plays-only-where-fully-human"
+    },
+    {
+     "term": "遊",
+     "translit": "you",
+     "lang": "zh",
+     "gloss": "to wander or roam at ease; in Zhuangzi with the Maker of things as companion",
+     "avoid": [
+      "play",
+      "enjoyment"
+     ],
+     "evidence": "/explore/histories/play/claims/chinese#play-chn-zhuangzi-6-you-with-the-maker"
+    },
+    {
+     "term": "རོལ་པ",
+     "translit": "rol pa",
+     "lang": "bo",
+     "gloss": "play, display: the Tibetan for lalita in a title, and for the play of appearances in the mind",
+     "avoid": [
+      "game",
+      "recreation"
+     ],
+     "evidence": "/explore/histories/play/claims/buddhist#play-bud-lalitavistara-title-recreations-rolpa"
+    },
+    {
+     "term": "स्वातन्त्र्य",
+     "translit": "svātantrya",
+     "lang": "sa",
+     "gloss": "freedom, not depending on another; in the Śaiva texts the ground of God's play, and Jayaratha's gloss for līlā",
+     "avoid": [
+      "independence of character",
+      "whim"
+     ],
+     "evidence": "/explore/histories/play/claims/shaiva-and-shakta#play-sai-tantraloka-4-138-lila-glossed-as-freedom"
+    },
+    {
+     "term": "கூத்து",
+     "translit": "kūttu",
+     "lang": "ta",
+     "gloss": "dance, drama: what Śiva does and makes others do in Māṇikkavāsagar; not a word for play",
+     "avoid": [
+      "play",
+      "cosmic dance",
+      "puppet show"
+     ],
+     "evidence": "/explore/histories/play/claims/shaiva-and-shakta#play-sai-manikkavacakar-god-makes-each-dance-i-and-mine"
+    },
+    {
+     "term": "exhilaratio",
+     "translit": "exhilaratio",
+     "lang": "la",
+     "gloss": "gladdening: the Latin of the Kabbala Denudata for the Infinite's joy before creation, probably for sha'ashua",
+     "avoid": [
+      "play",
+      "exhilaration"
+     ],
+     "evidence": "/explore/histories/play/claims/critique#play-kab-crit-exhilaratio-probably-renders-sha-ashua"
+    },
+    {
+     "term": "ਖੇਲੁ",
+     "translit": "khel",
+     "lang": "pa",
+     "gloss": "play, game: in Trumpp's account the Gurus' word for the world as the Absolute's play",
+     "avoid": [
+      "sporting propensity",
+      "amusement"
+     ],
+     "evidence": "/explore/histories/play/claims/modern-philosophy#play-sik-trumpp-no-teleology-sporting-propensity"
+    },
+    {
+     "term": "遊戲",
+     "translit": "youxi",
+     "lang": "zh",
+     "gloss": "play: in Buddhist Chinese the bodhisattva's or adept's free use of powers, done without difficulty and, in Kumārajīva's gloss, not real (非真)",
+     "avoid": [
+      "play of the truth"
+     ],
+     "evidence": "/explore/histories/play/claims/buddhist#play-bud-kumarajiva-youxi-easy-and-not-real"
+    },
+    {
+     "term": "विनोद",
+     "translit": "vinoda",
+     "lang": "sa",
+     "gloss": "diversion, pastime: the gods' only cause for Kṛṣṇa's birth in Bhāgavata 10.2.39",
+     "avoid": [
+      "amusement",
+      "whim"
+     ],
+     "evidence": "/explore/histories/play/claims/purana-and-bhakti#play-pur-bhp-10-2-39-birth-only-vinoda"
+    },
+    {
+     "term": "نرد",
+     "translit": "nard",
+     "lang": "fa",
+     "gloss": "backgammon: the game of worship God plays with himself through the selves in Rūmī (Mathnawī I), per Nicholson's footnote",
+     "avoid": [
+      "chess"
+     ],
+     "evidence": "/explore/histories/play/claims/islam#play-isl-rumi-nard-of-worship-with-thyself"
+    }
+   ],
+   "domains": [
+    "greek-and-roman",
+    "christian-latin-and-german",
+    "hebrew-bible-and-kabbalah",
+    "critique",
+    "modern-philosophy",
+    "shaiva-and-shakta",
+    "purana-and-bhakti",
+    "islam",
+    "norse",
+    "sikh",
+    "buddhist",
+    "chinese",
+    "vedanta",
+    "arts-and-performance"
+   ],
+   "counts": {
+    "verified": 242,
+    "partial": 4,
+    "dropped": 0,
+    "essays": 2
+   },
+   "audit": null
   },
   {
    "slug": "soul",

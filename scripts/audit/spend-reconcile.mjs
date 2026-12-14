@@ -621,7 +621,7 @@ export async function meteredMongo(db, win = { start, end }) {
  * an unordered range samples the query plan rather than the population.
  */
 export async function meteredSupabase(win = { start, end }) {
-  const url = process.env.SUPABASE_URL || 'https://ykhxaecbbxaaqlujuzde.supabase.co';
+  const url = process.env.SUPABASE_URL || 'https://pg-api.sourcelibrary.org';
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!key) return { error: 'SUPABASE_SERVICE_ROLE_KEY not set' };
   const groups = new Map();

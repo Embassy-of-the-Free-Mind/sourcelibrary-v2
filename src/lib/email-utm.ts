@@ -30,10 +30,12 @@ export function campaignSlug(text: string): string {
  * Add utm_source=newsletter, utm_medium=email, utm_campaign=<campaign> to every
  * href pointing at sourcelibrary.org. Other hosts (YouTube, archives) are left
  * alone, as are links that already carry a utm_ parameter and Resend's
- * unsubscribe merge tag.
+ * unsubscribe merge tag. `content` adds utm_content: which version of the letter, when a
+ * campaign goes out in more than one.
  */
-export function tagEmailLinks(html: string, campaign: string): string {
+export function tagEmailLinks(html: string, campaign: string, content?: string): string {
   const slug = campaignSlug(campaign);
+  const version = campaignSlug(content || '');
   if (!slug) return html;
   return html.replace(/href=(["'])(.*?)\1/gi, (whole: string, quote: string, url: string) => {
     if (!OWN_HOST.test(url) || /[?&]utm_/i.test(url)) return whole;
@@ -42,7 +44,7 @@ export function tagEmailLinks(html: string, campaign: string): string {
     if (/^https?:\/\/[^/?]+$/i.test(base)) base += '/';
     const hash = hashAt === -1 ? '' : url.slice(hashAt);
     const sep = base.includes('?') ? '&amp;' : '?';
-    const tags = `utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=${slug}`;
+    const tags = `utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=${slug}${version ? `&amp;utm_content=${version}` : ''}`;
     return `href=${quote}${base}${sep}${tags}${hash}${quote}`;
   });
 }
@@ -103,4 +105,36 @@ export function readUtm(search: string | null | undefined): UtmTags | null {
     if (value && /^[\w.\-]{1,60}$/.test(value)) out[key] = value;
   }
   return Object.keys(out).length ? out : null;
+}
+
+/**
+ * The campaign a visit arrived on, so a press of Donate three pages later still says which
+ * letter brought the reader. Before 2026-12-13 a press carried no campaign, and could be
+ * joined to a letter only through the visit key, which is one browser on one day (#658).
+ *
+ * KEPT IN MEMORY ONLY, never in a cookie, sessionStorage or localStorage: /privacy says our
+ * counting stores nothing in the reader's browser. It lives as long as the open page does
+ * (in-site links keep it, a reload or a new tab drops it), and then the visit key is the join.
+ */
+let arrivedOn: { campaign?: string; content?: string } = {};
+
+function campaignIn(search: string | null | undefined): { campaign?: string; content?: string } | null {
+  const tags = readUtm(search);
+  if (!tags?.campaign) return null;
+  return { campaign: tags.campaign, ...(tags.content ? { content: tags.content } : {}) };
+}
+
+/** Called on every page view. A tagged address replaces what was kept; an untagged one leaves it. */
+export function rememberVisitCampaign(search: string | null | undefined): void {
+  arrivedOn = campaignIn(search) ?? arrivedOn;
+}
+
+/** The address first, then what this page load remembers. Empty when the visit came on no campaign. */
+export function visitCampaign(search: string | null | undefined): { campaign?: string; content?: string } {
+  return campaignIn(search) ?? arrivedOn;
+}
+
+/** visitCampaign() for the page we are on. */
+export function currentVisitCampaign(): { campaign?: string; content?: string } {
+  return typeof window === 'undefined' ? {} : visitCampaign(window.location.search);
 }

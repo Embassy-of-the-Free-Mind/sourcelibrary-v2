@@ -5,7 +5,7 @@ import BlogPostSchema from '@/components/seo/BlogPostSchema';
 import { withArticleMeta } from '@/lib/article-metadata';
 import ArticleImage from '@/components/articles/ArticleImage';
 
-const HERO = 'https://images.sourcelibrary.org/archived/6992c88d4f3a879124230200/346.jpg';
+const HERO = 'https://images.sourcelibrary.org/pages/6992c88d4f3a879124230200/0346.jpg';
 
 export const metadata: Metadata = withArticleMeta('reading-classical-chinese', {
   title: 'Can AI Read Classical Chinese? An OCR and Translation Benchmark - Source Library',

@@ -193,7 +193,7 @@ then Vercel.
 
 **What counts as a box failure** (#904 items 2, 3, 7): a thrown fetch (a `ProxyError` or a network error); no headers within
 `FIRST_BOX_TIMEOUT_MS` (1.5 s, the first box tried; `FAR_FIRST_BOX_TIMEOUT_MS`, 3 s, from a data
-centre in `FAR_COLOS`, default `HKG`, #834) or `BOX_TIMEOUT_MS` (3 s, the next); a
+centre in `FAR_COLOS`, `HKG,BKK,KIX,NRT` in `wrangler.toml` (the code's default is `HKG`), #834, #2293) or `BOX_TIMEOUT_MS` (3 s, the next); a
 5xx; a page answer without `X-SL-Origin: box` (Caddy adds it to every answer from Next and
 to nothing else, so its own 403 for a wrong secret, its 404 for an unmatched path, or a
 Cloudflare block page all count as failures, not pages); the page body not whole by the
@@ -244,6 +244,36 @@ box was wrong).
 
 Each Worker isolate skips a box that failed 3 times in a row for 30 s (one try after
 that; one more failure skips it again). A dead box then stops costing readers the timeout.
+
+### The hedged first try (#1554, `HEDGE_MS`)
+
+**Why.** From 9 December one path, Cloudflare LAX → `sl-web-2`, timed out 3.6% of first tries at
+`FIRST_BOX_TIMEOUT_MS` (1.5 s) while `sl-web-3` from LAX timed out 0.1% and both boxes logged no 5xx. A
+restart of web2's tunnel did not change it (2.7% after it), and the cause is not found. Readers were covered
+by failover but waited the 1.5 s first, and the stop's per-box rule held every automatic raise.
+
+**How.** For a GET or HEAD page or API call, if the first box tried has sent no headers after `HEDGE_MS`
+(800), the same request goes to the next box too, and the first whole, checked answer is the reader's; the
+other request is aborted. One hedge per request, on the first box binding tried (after a failed shared copy
+too); never for `/_box` files, images (a second resize), the app box, or any other method. A first box
+that fails before `HEDGE_MS` is followed by the other box as before. A hedge at or above the try's own
+header time never fires. Successful LAX answers measured p50 about 500 ms, and about 5% of them took over
+800 ms whole (10 December), so expect a few percent of first tries to be asked twice.
+
+**Counted.** blob12 says how a hedge ended (`first`: the first box answered after all; `second`: the other
+box did; `none`: both failed), blob13 the first box; blob4 is still the box that answered. On a hedged point
+blob11 is written too ('' on `/book`). A first box that only lost the race is not in blob6 and the point's
+reason is not `failover`: it did not time out, and the reader waited `HEDGE_MS`, not the timeout. It does
+count one failure toward that box's breaker, so a hung box still opens it and the stop sees `breaker_open`.
+A first box that reaches its own timeout, or fails, while the hedge is in flight is in blob6 as before.
+
+```sql
+SELECT blob10 AS colo, blob13 AS first_box, blob12 AS hedge, SUM(_sample_interval * double3) AS n
+FROM sl_web_origin WHERE timestamp > NOW() - INTERVAL '1' DAY AND blob12 != ''
+GROUP BY colo, first_box, hedge ORDER BY n DESC
+```
+
+**Undo.** `npx wrangler deploy --var HEDGE_MS:0`, then `HEDGE_MS = "0"` in `wrangler.toml` by PR.
 
 ## Edge cache for box pages
 
@@ -585,7 +615,7 @@ volume, about $1.35 on Workers Paid). To take the routes out as well: remove the
 
 ## The API slice (#1539)
 
-**State: `API_PERCENT = 25` since 2026-12-03 08:43 UTC** (version `d8c1617a`; Derek's yes; both gates of
+**State: `API_PERCENT = 50` since 2026-12-08 (taken after an independent read, #1554; crawlers on families `all=25`, home/search/library 0).** Before that, `API_PERCENT = 25` since 2026-12-03 08:43 UTC (version `d8c1617a`; Derek's yes; both gates of
 #1554 met: the alarm of PR #1553 on main's cron, and every run of the stop ok from 1 December). Next: 50 after a
 clean 24 h, with the 2 December Vercel bill read first. Before that: `API_PERCENT = 10` since 2026-12-02 07:14 UTC (version `f66881f4`; Derek's "defaults" to the
 job's DECISION on #1539). Caddy on both boxes carries `@api` (installed 07:0x UTC, backup
@@ -628,7 +658,7 @@ Back: `npx wrangler deploy --var API_PERCENT:0` (under a minute).
 
 ## The image slice (#1561)
 
-**State: `IMAGE_PERCENT = 25` since 2026-12-03 21:28 UTC** (version `4371c545`; taken after an
+**State: `IMAGE_PERCENT = 50` since 2026-12-08 (taken after an independent read, #1554; crawlers on families `all=25`, home/search/library 0).** Before that, `IMAGE_PERCENT = 25` since 2026-12-03 21:28 UTC (version `4371c545`; taken after an
 independent read, as #1554 sets for a reversible step; at 10 the stop counted 0 failed of 250 box image
 answers in 30 hours). Next: 50 after a clean 24 h. The slice is small: about 700 eligible calls a day on
 3 December, against about 4,800 signed calls that stay on Vercel, so this dial moves little of the bill.
@@ -730,7 +760,7 @@ may stay as they are at 0: nothing is sent to them.
 
 ## Page families (#1538)
 
-**State: `FAMILY_PERCENT = all=25` since 2026-12-03 08:43 UTC** (version `d8c1617a`; Derek's yes; both
+**State: `FAMILY_PERCENT = all=50` since 2026-12-08 (taken after an independent read, #1554; crawlers on families `all=25`, home/search/library 0).** Before that, `FAMILY_PERCENT = all=25` since 2026-12-03 08:43 UTC (version `d8c1617a`; Derek's yes; both
 gates of #1554 met). Next: 50 after a clean 24 h, with the 2 December Vercel bill read first.
 
 **Crawlers: `FAMILY_BOT_PERCENT = all=10,home=0,search=0,library=0` since 2026-12-03 22:55 UTC** (version
@@ -935,6 +965,40 @@ copies already kept stay in the Cache API until their week is up or a purge clea
 them, and a Worker without this code (a rollback) does not know their key. `purge_everything` empties
 them at once if wanted.
 
+## The app box (#1987)
+
+Everything a reader box must never do goes to a separate **app box** (`infrastructure/app-box/README.md`):
+sign-in (`/api/auth/*`, `/login`, `/auth/*`, `/oauth/*`, `/welcome`), a signed-in reader (any Auth.js session
+cookie, on a path this Worker runs on), `/admin`, `/platform`, `/account`, `/favorites`, `/reading-history`,
+`/upload`, MCP (`/api/mcp`), any `/api` call with an `Authorization` header, and any write (a method other than
+GET, HEAD or OPTIONS, on any routed path). `isAppRequest()` in `src/index.ts`.
+
+| Setting | Meaning |
+|---|---|
+| `APP_PERCENT` | `0` (shipped, and the undo): nothing new runs; every app request is answered exactly as before. `staff`: staff-cookie requests only. `1`-`100`: that share by address bucket. No bot rule (a keyed client is a script). |
+| `APP_BINDINGS` | `APP_APP1=https://<the box's SL_APP_SITE host>`, with a `[[vpc_services]]` entry `APP_APP1`. Empty until the box exists. A reader box's binding is refused here (`check-config.mjs`). |
+| `APP_SECRET` | Worker secret = the box's `SL_APP_SECRET`. Never `BOX_SECRET`. |
+| `APP_TIMEOUT_MS` | Time to the app's response headers (default 10000). The body streams (MCP, downloads). |
+| `APP_MAX_BODY_BYTES` | Bodies up to this (default 4.5 MB, Vercel's own cap) go to the box, buffered so they can be replayed; a bigger one, or one with no `Content-Length`, stays on Vercel. |
+
+`/_app/*` (the app build's own files and `/_app/healthz`, the uptime probe `app_box`) goes to the app box whenever
+`APP_BINDINGS` names one, at any `APP_PERCENT`: it exists nowhere else. Until then it is passed on untouched.
+
+**Fallback.** A read (GET, HEAD, OPTIONS) is asked of Vercel on any failure (thrown, timed out, an answer without
+`X-SL-Origin: app`, a 5xx). A write is replayed on Vercel only when the box was certainly not reached: the breaker is
+open, the tunnel is down (`proxy_destination_unavailable`), nothing listens behind it (`proxy_connection_refused`), or
+Caddy refused it before Next (an answer under 500 without `X-SL-Origin: app`). Any other failure of a write (a
+timeout, a broken connection, Caddy's 502) may have written, so the caller gets a 502 `X-SL-Origin: app-failed` and
+nothing is sent twice. The app's own answers, 4xx and a write's 5xx included, are passed on. Counted as kind `app`;
+the stop pages "set APP_PERCENT to 0" when only the app box fails.
+
+**Routes.** `/api/*` and the app pages are routed to this Worker (`wrangler.toml`), so every API call now runs it,
+not only the slices: at the request price of Workers Paid, beyond the plan's included requests. A signed-in reader
+on a path with no route stays on Vercel.
+
+**Returning to Vercel** (#1986 piece 7): `npx wrangler deploy --var APP_PERCENT:0`. From then on every app request
+is answered by Vercel untouched, as before the app box existed. Sessions survive both ways (same cookie, same secret).
+
 ## The automatic stop
 
 The rule (#904 item 4): more than 2% (and at least 3) of the requests sent to a box in
@@ -1049,6 +1113,37 @@ by id, which never changes; a box answers an id with a 301 to the slug, and the 
 follows that once, on the same host and under `/book` only, with its unique query put back.
 The live crontab is changed by hand on the box; a change to this line goes there and, by
 PR, into `scripts/workers/crontab.production`.
+
+## The automatic raise (#1554)
+
+Since 8 December 2026 the main box holds a deploy token (`/root/.cf-web-origin-token`: account Workers Scripts
+Edit and Connectivity Directory Bind, zone Workers Routes Edit; usable only from main's addresses; it can change
+every Worker on the account), and `scripts/maintenance/web-origin-raise.mjs` raises the shares itself,
+hourly at :35, one step of [`raise-ladder.json`](raise-ladder.json) per clean day.
+
+**A clean day:** the live Worker deployed 24 h ago or more; the stop ran through the day (276 runs or more, no
+gap over 15 min) and every run was `ok` on its announced level, on its own reading, and on the stop's rule
+applied to every failed/sent pair the line prints (per box and per family too: a single bad run prints the
+announced `ok`); the standby `ok` on every run; no minute at 30% of a web box's cores (a step doubles a slice), outside the 25 minutes
+after a release (a box build pegs the CPU); and nothing on main the live Worker lacks (any `[vars]` value, a
+commit to `src/`, a non-comment non-var line of `wrangler.toml`).
+
+**Two halves**, so nothing is deployed that is not on main: the job opens a PR changing the step's lines of
+`wrangler.toml` (titled `web-origin raise: …`, tier:auto, merges itself); a later run, the day still clean and
+not in a release window, deploys a fresh origin/main tree, reads every var back, comments on #1554 and sends a
+default-priority ntfy. A failed deploy or read-back pages high once and pauses the job on main until `--resume`. Its log: `/var/log/sourcelibrary/web-origin-raise.log`.
+
+**It leaves to a person:** a live deployment that is not a plain wrangler deploy (a rollback or dashboard deploy
+can put older code live with a newer date, and its "nothing undeployed" test reads dates); main a step ahead by
+any commit but its own raise; any other difference between main and live. **After a rollback, or a deploy
+from an old tree, set `"paused": true` too**: the job sees only how the last deployment was made, not what it held.
+
+**To stop it:** `"paused": true` in the ladder by PR, or `blocked` on its open PR (closing its PR also makes it
+wait a week). **Undo a raise:** on main,
+`node scripts/maintenance/web-origin-raise.mjs --lower` (deploys origin/main with the last raised step back at
+its first values, reads back, and pauses the job on that box), then revert the line on main by PR, then
+`--resume`. What it never does: lower a share on a stop failure (the stop pages a person), or touch `home`,
+`search` and `library` for crawlers (each needs its own parity run).
 
 ## The standby canary (#1601)
 

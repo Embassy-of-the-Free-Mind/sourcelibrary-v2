@@ -10,8 +10,6 @@ import { jsonLdHtml } from '@/lib/json-ld';
 import { freeMaxPage, meteredReaderEnabled } from '@/lib/free-preview';
 import { schemaInLanguage } from '@/components/seo/SchemaOrgMetadata';
 import ConditionalSiteHeader from '@/components/layout/ConditionalSiteHeader';
-import { READER_UI_STRINGS } from '@/lib/reader-strings';
-import { isUnreviewedMachineTranslation, textProducedAt } from '@/lib/text-provenance';
 import {
   CHAPTER_BOOK_PROJECTION, bookHasChapterPages, buildChapterDescription, buildChapterJsonLd,
   buildChapterSeoTitle, loadChapterPages, matchSectionSummary, pickChapterExcerpt, resolveChapterParam,
@@ -133,9 +131,6 @@ export default async function ChapterPage({ params }: Props) {
   const pagesCount = book.pages_count || 0;
   const freeMax = freeMaxPage(pagesCount);
   const runsPastFree = meteredReaderEnabled() && entry.endPage > freeMax;
-  const t = READER_UI_STRINGS.en.info;
-  const machine = excerpt ? isUnreviewedMachineTranslation(excerpt.page) : false;
-  const machineAt = excerpt && machine ? textProducedAt(excerpt.page, 'translation') : null;
   const jsonLd = buildChapterJsonLd({
     baseUrl: BASE_URL, bookId: book.id, bookUrl: `${BASE_URL}${bookHref}`, chapterUrl: `${BASE_URL}${entry.path}`,
     chapterTitle: entry.titleEn, originalChapterTitle: original || null, bookTitle, author, year,
@@ -194,11 +189,6 @@ export default async function ChapterPage({ params }: Props) {
               <Link href={pageHref(excerpt.pageId)} className="text-[13px] font-medium whitespace-nowrap" style={{ color: '#a5503d' }}>
                 {excerpt.truncated ? `Continue on page ${excerpt.pageNumber}` : `Read page ${excerpt.pageNumber}`}
               </Link>
-              {machine && (
-                <span data-machine-draft="" className="font-sans text-[11.5px] leading-snug" style={{ color: 'var(--accent-gold-dark)' }}>
-                  {machineAt ? t.machineDraftNoticeDated(t.producedMonth(machineAt)) : t.machineDraftNotice}
-                </span>
-              )}
             </p>
           </section>
         )}

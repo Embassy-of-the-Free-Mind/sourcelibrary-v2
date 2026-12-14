@@ -97,11 +97,29 @@ Gates, all from the box's own climits poll (/root/.claude-limits/latest.json):
   stop running jobs     weekly >= 92% or session >= 85%, so the account is never run dry
                         for interactive use or pushed into extra usage
   drain (last 6 h)      start while weekly < 99% and session < 70%, stop at 99%: what is left then
-                        expires unused, and an unused point costs the same fee as a used one. No start
-                        in the final hour, when a job would spill into the new week. It passes the job
+                        expires unused, and an unused point costs the same fee as a used one. No JOB
+                        starts in the final hour, when a job would spill into the new week: that hour is
+                        the last-hour runner's (below). It passes the job
                         wrapper's 90% refusal (JOB_IGNORE_LIMIT). Extra usage is off on every account.
                         The work is the window's (re-check, the week's paired-fifths round, a route test, a repair
                         wave; v3#1409), never an issue.
+  last hour (v3 #1950)  for EVERY Claude login on the box (/root/.claude and each /root/.claude-*), not only
+                        the box's own, and whatever the box's own login decides: at the run where that
+                        login's reset is 90 min away or less, schedule scripts/workers/last-hour-lane.mjs
+                        (systemd-run, once per account-week here; across boxes the runner claims email|reset in
+                        Mongo, so a login on several boxes gets one runner) to start at reset - 1 h. It is no job session:
+                        Opus corrects stored OCR against the image in the router cells that bind an Opus
+                        correction route, chunk by chunk, until the reset, 99% of the week, the 5-hour window
+                        at 70% (nor start above it), or the first usage-limit exit. Every page is
+                        written under one run id (revert-run.mjs --run-id <id>-ocr). Its worklist is built
+                        daily on main (last-hour-lane.mjs build). Not the Fable bar: #233 is still gated.
+                        With agy suspended (#182) this is the only page work the drain can do: the repair
+                        waves, re-checks and every non-Pali translation need agy calls.
+  leftover week (#633)  for every Claude login on the box in its last 48 hours and under 88% of its week: start
+                        last-hour-lane.mjs `translate` once per 3 hours (one per account across boxes). Opus
+                        translates the books held for the suspended agy lane, at most 150 pages a run, three
+                        pages a book checked against the image before anything is written
+                        (scripts/workers/leftover-translate.mjs).
   box                   `claude-job.sh where` says ready=yes (#70: the wrapper's one answer to "may a job
                         start here now?": setup, root disk 15% free, 5-minute load at most 1.5 per core, the
                         account's week), at most MAX_JOBS lane jobs (1 on the shared guest boxes),
@@ -176,6 +194,174 @@ def parse_iso(s):
 
 def sh(*cmd, timeout=60) -> str:
     return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout).stdout
+
+
+# The last hour (v3 #1950). A job session cannot start in an account's final hour (DRAIN_LAST_START_S), so at the run
+# where a login's weekly reset is LAST_HOUR_SCHEDULE_S away or less, the lane schedules scripts/workers/last-hour-lane.mjs
+# (no agent session: Opus page corrections in the router's Opus cells, applied chunk by chunk, killable at any moment) to
+# start at reset - 1 h, for EVERY Claude login on the box (/root/.claude and each /root/.claude-*), once per account-week.
+LAST_HOUR = "scripts/workers/last-hour-lane.mjs"
+LAST_HOUR_SCHEDULE_S = 90 * 60  # the lane runs every 30 min: any reset in the next 90 min is scheduled on time
+LAST_HOUR_S = 3600
+LAST_HOUR_LOG = "/data/scratch/sl/logs/spare-lane.log" if GUEST else "/var/log/sourcelibrary/spare-lane.log"
+
+
+def box_logins(home: str = "/root") -> list[tuple[str, str]]:
+    """Every Claude login on this box as (config dir, email): /root/.claude (its account in /root/.claude.json) and each
+    /root/.claude-* holding .claude.json and .credentials.json. One dir per email, the first in sorted order whose
+    sign-in can still be renewed: /root/.claude-derek expired 2026-11-28 and hid the live /root/.claude-team (v3 #633)."""
+    def live(d):
+        try:
+            end = (json.load(open(os.path.join(d, ".credentials.json"))).get("claudeAiOauth") or {}).get("refreshTokenExpiresAt")
+        except (OSError, ValueError, AttributeError):
+            return False
+        return not end or end / 1000 > NOW.timestamp()  # a file that gives no end is taken at its word
+    def email_in(f):
+        try:
+            return ((json.load(open(f)).get("oauthAccount") or {}).get("emailAddress") or "").lower() or None
+        except (OSError, ValueError):
+            return None
+    out: list[tuple[str, str]] = []
+    e = email_in(os.path.join(home, ".claude.json"))
+    if e and live(os.path.join(home, ".claude")):
+        out.append((os.path.join(home, ".claude"), e))
+    try:
+        names = sorted(n for n in os.listdir(home) if n.startswith(".claude-"))
+    except OSError:
+        names = []
+    for n in names:
+        d = os.path.join(home, n)
+        e = email_in(os.path.join(d, ".claude.json")) if live(d) else None
+        if e and all(e != x for _, x in out):
+            out.append((d, e))
+    return out
+
+
+def read_poll() -> dict | None:
+    """The whole climits poll (every account): this box's own file when fresh (main), else the one main publishes."""
+    latest = read_fresh_local()
+    if latest is not None:
+        return latest
+    try:
+        r = subprocess.run(SHARE + ["pull"], cwd=SL, capture_output=True, text=True, timeout=90)
+        latest = json.loads(r.stdout)
+    except (subprocess.TimeoutExpired, ValueError, OSError):
+        return None
+    return latest if (NOW - parse_iso(latest["checked_at"])).total_seconds() <= 45 * 60 else None
+
+
+def last_hour_due(logins: list[tuple[str, str]], poll: dict | None, done: dict) -> list[dict]:
+    """What the last-hour branch does for each login now (pure). Each: {dir, email, key, act, delay_s, until, why}.
+    act: 'schedule' (start the runner after delay_s), 'skip' (logged once: nothing to spend), or 'wait'/'done' (no log)."""
+    out = []
+    for d, email in logins:
+        acct = next((a for a in (poll or {}).get("accounts", []) if a.get("ok") and str(a.get("email")).lower() == email), None)
+        week = next((l for l in (acct or {}).get("limits", []) if l.get("key") == "weekly_all:all"), None)
+        reset = parse_iso((week or {}).get("resets_at"))
+        if not reset:
+            continue
+        left = (reset - NOW).total_seconds()
+        key = f"{email}|{reset + dt.timedelta(minutes=30):%Y-%m-%dT%H}"
+        base = {"dir": d, "email": email, "key": key, "until": reset.isoformat(), "delay_s": 0}
+        if left <= 0 or left > LAST_HOUR_SCHEDULE_S:
+            out.append({**base, "act": "wait", "why": f"{left / 3600:.1f} h to reset"})
+        elif key in done:
+            out.append({**base, "act": "done", "why": "already scheduled this account-week"})
+        elif (week.get("percent") or 0) >= DRAIN_STOP_PCT:
+            out.append({**base, "act": "skip", "why": f"week {week.get('percent')}%: nothing left to spend"})
+        else:
+            out.append({**base, "act": "schedule", "delay_s": int(max(0, left - LAST_HOUR_S)),
+                        "why": f"week {week.get('percent')}% with {left / 60:.0f} min to reset"})
+    return out
+
+
+def start_runner(it: dict, mode: str, label: str) -> bool:
+    """Start last-hour-lane.mjs `mode` for one login in its own systemd unit. False (and a log line) when refused."""
+    unit = f"{label}-{re.sub(r'[^a-z0-9]+', '-', it['email'])}-{NOW:%Y%m%d%H%M}"
+    if DRY:
+        return True
+    cmd = ["systemd-run", f"--unit={unit}", "--collect", f"--on-active={max(1, it['delay_s'])}s",
+           *(["--slice=sourcelibrary.slice"] if GUEST else []), "--setenv=HOME=/root",
+           "--setenv=PATH=/usr/local/bin:/usr/bin:/bin:/root/.local/bin", f"--setenv=LAST_HOUR_BASE={JOBS_BASE}/last-hour-lane",
+           f"--working-directory={os.path.realpath(SL)}", f"--property=StandardOutput=append:{LAST_HOUR_LOG}",
+           f"--property=StandardError=append:{LAST_HOUR_LOG}", "/usr/bin/node", "--no-warnings", "--env-file=.env.production.local",
+           LAST_HOUR, mode, f"--login={it['dir']}", f"--until={it['until']}"]
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+        if r.returncode == 0:
+            return True
+        log(f"{label} {it['email']}: systemd-run refused ({(r.stderr or r.stdout).strip()[-200:]}); next run tries again")
+    except (subprocess.TimeoutExpired, OSError) as e:
+        log(f"{label} {it['email']}: systemd-run failed ({type(e).__name__}); next run tries again")
+    return False
+
+
+def last_hour_tick(state: dict):
+    """Schedule the last-hour runner for every login on the box whose reset is near (v3 #1950), and the leftover-week
+    translation for every login in its last 48 hours (v3 #633). Never raises."""
+    try:
+        logins, poll = box_logins(), read_poll()
+        due = [("last_hour", "last-hour", "run", it) for it in last_hour_due(logins, poll, state.get("last_hour") or {})]
+        due += [("leftover", "leftover-translate", "translate", it) for it in leftover_due(logins, poll, state.get("leftover") or {})]
+    except Exception as e:  # the lane's own work must not depend on this branch
+        log(f"last-hour: could not read the logins or the poll ({type(e).__name__}: {e})")
+        return
+    for kind, label, mode, it in due:
+        if it["act"] in ("wait", "done"):
+            continue
+        if it["act"] == "skip":
+            log(f"{label} {it['email']}: {it['why']}")
+        else:
+            start = NOW + dt.timedelta(seconds=it["delay_s"])
+            log(f"{label} {it['email']}: {it['why']} — runner for {it['dir']} at {start:%H:%MZ} until {it['until'][:16]}Z")
+            if not start_runner(it, mode, label):
+                continue
+        if not DRY:
+            done = state.setdefault(kind, {})
+            done[it["key"]] = {"at": NOW.isoformat(), "act": it["act"], "dir": it["dir"], "why": it["why"]}
+            state[kind] = dict(list(done.items())[-50:])
+            save_state(state)
+
+
+# ── Leftover weeks (v3 #633) ──
+# The books held for the suspended agy translation lane, translated by Opus in a login's last 48 hours while its week is
+# under LEFTOVER_STOP_PCT (last-hour-lane.mjs `translate`, scripts/workers/leftover-translate.mjs, which checks the same
+# bars again itself). One start per login per 3-hour slot; the runner takes the slot in Mongo, so a login signed in on two
+# boxes gets one run. The bars here must equal the runner's: tests/unit/leftover-translate.test.ts compares them.
+LEFTOVER_FROM_S = 48 * 3600
+LEFTOVER_TO_S = 3600
+LEFTOVER_STOP_PCT = 88
+LEFTOVER_SLOT_H = 3
+# The reserve hours (Derek 2026-12-12, #1950): in the last 2 hours the runner may go to 99% when login-watch.mjs sees
+# nobody on the login. The lane only offers the start (a new key every 30 minutes, the runner takes one reserve slot in Mongo); the
+# runner asks whether a person is on the login, so a login in use is refused there, not here.
+LEFTOVER_RESERVE_S = 2 * 3600
+LEFTOVER_RESERVE_STOP_PCT = 99
+
+
+def leftover_due(logins: list[tuple[str, str]], poll: dict | None, done: dict) -> list[dict]:
+    """What the leftover-week branch does for each login now (pure). Same rows as last_hour_due()."""
+    out = []
+    for d, email in logins:
+        acct = next((a for a in (poll or {}).get("accounts", []) if a.get("ok") and str(a.get("email")).lower() == email), None)
+        week = next((l for l in (acct or {}).get("limits", []) if l.get("key") == "weekly_all:all"), None)
+        reset, pct = parse_iso((week or {}).get("resets_at")), (week or {}).get("percent")
+        if not reset or pct is None:
+            continue
+        left = (reset - NOW).total_seconds()
+        slot = NOW.replace(hour=NOW.hour - NOW.hour % LEFTOVER_SLOT_H)
+        key = f"{email}|{slot:%Y-%m-%dT%H}"
+        base = {"dir": d, "email": email, "key": key, "until": (reset - dt.timedelta(seconds=LEFTOVER_TO_S)).isoformat(), "delay_s": 0}
+        reserve = left <= LEFTOVER_RESERVE_S
+        if reserve:  # one key per tick: a start the runner refused (a person on the login) is offered again
+            base["key"] = f"{email}|reserve-{reset + dt.timedelta(minutes=30):%Y-%m-%dT%H}-{NOW:%H}{NOW.minute // 30}"
+        if left <= LEFTOVER_TO_S + 600 or left > LEFTOVER_FROM_S or pct >= (LEFTOVER_RESERVE_STOP_PCT if reserve else LEFTOVER_STOP_PCT):
+            out.append({**base, "act": "wait", "why": f"{left / 3600:.1f} h to reset, week {pct}%"})
+        elif base["key"] in done:  # the reserve key in the reserve hours (#2318 read 2)
+            out.append({**base, "act": "done", "why": "already started this slot"})
+        else:
+            out.append({**base, "act": "schedule", "why": f"week {pct}% with {left / 3600:.1f} h to reset"})
+    return out
 
 
 def lane_jobs() -> list[str]:
@@ -256,7 +442,7 @@ def decide(limits: dict) -> tuple[str, str]:
         if w >= DRAIN_STOP_PCT or s >= 85:
             return "stop", f"draining, weekly {w}% / session {s}%"
         if left_h * 3600 <= DRAIN_LAST_START_S:
-            return "idle", f"draining, but {left_h:.1f} h left is too late to start a job"
+            return "idle", f"draining, but {left_h:.1f} h left is too late to start a job (the last-hour runner spends it, v3 #1950)"
         if s < 70:
             return "start", f"last {left_h:.1f} h of the week at {w}% — drain what would expire"
         return "idle", f"draining, but session {s}%"
@@ -1132,6 +1318,8 @@ def post_pooled_audits(state: dict, running: list[str]):
 def main():
     if os.path.exists(STATE):
         post_pooled_audits(load_state(), lane_jobs())
+    if not AS:
+        last_hour_tick(load_state())  # every login on the box, whatever this box's own login decides (v3 #1950)
     if not AS and not this_box_account():
         # Without this, the fallback below would take main's account from the shared poll, start a job,
         # and the wrapper's login preflight would refuse it and page high every 30 min (gex45, #5660).

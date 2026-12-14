@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-03",
+  "kind": "improved",
+  "topic": "reading",
+  "highlight": false,
+  "title": "Help when sign-in fails",
+  "text": "If you cancel at Google, you return to the sign-in form instead of an error page. Every sign-in page now has a link for readers who still cannot sign in, and it reaches us straight away.",
+  "pr": 1732
+}

@@ -44,7 +44,7 @@ import { MongoClient } from 'mongodb';
 import fs from 'node:fs';
 import { anchorProblem } from '../lib/author-anchor-classes.mjs';
 
-const UA = 'SourceLibrary-author-anchor-audit/1.0 (https://sourcelibrary.org; team@sourcelibrary.org)';
+const UA = 'SourceLibrary-author-anchor-audit/1.0 (+https://sourcelibrary.org)';
 const MIN_BOOKS = parseInt((process.argv.find(a => a.startsWith('--min-books=')) || '').split('=')[1]
   || process.argv[process.argv.indexOf('--min-books') + 1] || '0', 10) || 0;
 const QIDS_FILE = process.argv.includes('--qids-file') ? process.argv[process.argv.indexOf('--qids-file') + 1] : null;

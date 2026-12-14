@@ -11,11 +11,11 @@ export const metadata: Metadata = withArticleMeta('man-his-own-maker', {
     title: 'Man, His Own Maker',
     description:
       'A long read on Leo XIV&rsquo;s AI encyclical Magnifica Humanitas, Pico della Mirandola&rsquo;s banned Oration on the Dignity of Man, and what artificial intelligence forces us to decide about the soul.',
-    images: [{ url: 'https://images.sourcelibrary.org/archived/adad5f6d-4f68-4009-9406-d0e083cf0acc/3.jpg', width: 1200, height: 630 }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/adad5f6d-4f68-4009-9406-d0e083cf0acc/0003.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
-    images: [{ url: 'https://images.sourcelibrary.org/archived/adad5f6d-4f68-4009-9406-d0e083cf0acc/3.jpg' }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/adad5f6d-4f68-4009-9406-d0e083cf0acc/0003.jpg' }],
   },
   alternates: {
     canonical: '/articles/man-his-own-maker',
@@ -31,7 +31,7 @@ export default function ManHisOwnMakerPage() {
         <ContentHeader feature headerVariant="dark"
           title="Man, His Own Maker"
           subtitle="Leo XIV&rsquo;s AI encyclical is the grandchild of the first book the Church ever banned"
-          image="https://images.sourcelibrary.org/archived/adad5f6d-4f68-4009-9406-d0e083cf0acc/3.jpg"
+          image="https://images.sourcelibrary.org/pages/adad5f6d-4f68-4009-9406-d0e083cf0acc/0003.jpg"
           imageAlt="Title page of an early printed edition of Pico della Mirandola&rsquo;s collected works, listing the Heptaplus, the Apologia for the thirteen condemned theses, De Ente et Uno, and the Oration"
         >
           <p className="text-stone-400 text-sm mt-4">30 May 2026 &middot; 15 min read</p>

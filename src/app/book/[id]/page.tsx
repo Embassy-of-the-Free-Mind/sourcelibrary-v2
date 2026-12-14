@@ -12,7 +12,8 @@ import { Book, Page, TranslationEdition, imageAccessFor } from '@/lib/types';
 import { findBookByIdOrSlug } from '@/lib/book-lookup';
 import { tenantCatalogReferencesBook } from '@/lib/tenant-catalog-books';
 import { resolveImprintPlace } from '@/lib/imprint';
-import { displayPublished, citationYear, assertableYear, historicalTimelineDate } from '@/lib/publication-date';
+import { statedName } from '@/lib/imprint-statement';
+import { displayPublished, historicalTimelineDate } from '@/lib/publication-date';
 import { localizeDateDisplay, localizePublished, translatedAbbr } from '@/lib/book-labels';
 import { bylineDynasty, sibuClass, sibuRowForWork } from '@/lib/sibu-catalogue';
 import { isHiddenBook, findVisibleDuplicateKeeper, findDeletedDuplicateKeeper } from '@/lib/book-access';
@@ -68,6 +69,9 @@ import { filterPublishedEntityTerms } from '@/lib/entity-publish';
 import LikeButton from '@/components/ui/LikeButton';
 import SaveToListButton from '@/components/ui/SaveToListButton';
 import CiteButton from '@/components/ui/CiteButton';
+import { citationBook, newestTranslationDate } from '@/lib/citation';
+import { getCitedBook } from '@/lib/cited-book';
+import { articlePublishedTime, citationTags } from '@/lib/citation-tags';
 import { BookShare } from '@/components/ui/ShareButton';
 import { AuthCheck } from '@/components/auth/AuthCheck';
 import EmbedNavigationReporter from '@/components/embed/EmbedNavigationReporter';
@@ -93,6 +97,7 @@ import BookBiblioPanel from '@/components/book/BookBiblioPanel';
 import PlusToggle from '@/components/book/PlusToggle';
 import BookLibrarySection, { type LibrarySectionData } from '@/components/book/BookLibrarySection';
 import { getPartnerByProvider, getProviderKeys } from '@/lib/library-partners';
+import { bookRecordUrl } from '@/lib/source-record-url';
 import { resolveBookProvenance, provenanceSentence, type ProvenanceSource } from '@/lib/book-provenance';
 import { getRelatedBooks, relatedPoolInputs, relatedPoolsKey, relatedYearOf, startRelatedPools, type RelatedPools } from '@/lib/related-books';
 import { getIndexCatalogStatusOnce } from '@/lib/index-catalog-status';
@@ -121,6 +126,7 @@ import { markPageForReader } from '@/lib/provenance';
 import { serveEnglishOriginalPage } from '@/lib/english-original-text';
 import { resolvePageIdsByNumber, pageNumberHref } from '@/lib/page-number-resolve';
 import { getBookIndexFields, type BookIndexProjectionField } from '@/lib/book-index';
+import { fenceSafeImageUrl } from '@/lib/fenced-image-url';
 import { citableUstcId } from '@/lib/ustc-citation';
 import { getPrintersForBook, type PrinterLink } from '@/lib/printers';
 
@@ -321,7 +327,8 @@ async function getBookForMetadata(id: string, tenantId?: string | null, tenantSl
 
 
 
-export async function generateMetadata({ params, lang = 'en' }: PageProps): Promise<Metadata> {
+
+export async function generateMetadata({ params, lang = 'en', tenantContext }: PageProps): Promise<Metadata> {
   const { id } = await params;
   let book: Book | null;
   try {
@@ -460,13 +467,9 @@ export async function generateMetadata({ params, lang = 'en' }: PageProps): Prom
   }
   const localizedTitleText = lang === 'en' ? null : localizedTitle(book, lang);
 
-  // Get publication date for OG tags
-  const currentEdition = (book.editions as TranslationEdition[] | undefined)?.find(e => e.status === 'published') || (book.editions as TranslationEdition[] | undefined)?.find(e => e.status === 'draft');
-  const publishedDate = currentEdition?.published_at
-    ? new Date(currentEdition.published_at).toISOString()
-    : book.created_at
-      ? new Date(book.created_at).toISOString()
-      : undefined;
+  // The day our published edition came out, never the day the record was added:
+  // Wikipedia's Cite tool dates the citation by this tag (articlePublishedTime).
+  const publishedDate = articlePublishedTime(book.editions as TranslationEdition[] | undefined);
   const modifiedDate = book.updated_at
     ? new Date(book.updated_at).toISOString()
     : undefined;
@@ -489,26 +492,15 @@ export async function generateMetadata({ params, lang = 'en' }: PageProps): Prom
    */
   const bylineIsAuthor = bylineClaimsAuthorship(book.author);
 
-  // Google Scholar meta tags for academic discoverability
+  // Google Scholar and Zotero: what the Cite menu on this page says, as tags (#2181).
   // https://scholar.google.com/intl/en/scholar/inclusion.html#indexing
-  //
-  // citation_author covers both authors and editors for compilations — Google
-  // Scholar doesn't have a separate citation_editor tag, but the `(ed.)`
-  // suffix is the standard convention and is preserved through search results.
-  // It has no tag for a holder or an issuer either, hence the omission above.
-  const scholarMeta: Record<string, string | string[]> = {
-    'citation_title': book.title,
-    ...(bylineIsAuthor && { 'citation_author': bylineLabel }),
-    'citation_fulltext_html_url': `https://sourcelibrary.org${bookUrl}`,
-  };
-  // Only a bare year may be asserted here. A century or range is real knowledge
-  // but not a publication date, and this field cannot express the hedge —
-  // emitting nothing beats fabricating a precision the source never had.
-  const citeYear = citationYear(book.published);
-  if (citeYear) scholarMeta['citation_publication_date'] = citeYear;
-  if (book.language) scholarMeta['citation_language'] = book.language;
-  if (book.publisher) scholarMeta['citation_publisher'] = book.publisher;
-  if (book.doi) scholarMeta['citation_doi'] = book.doi;
+  // Scholar has no editor tag, so an editor stands as "X (ed.)" where no author is named.
+  const cited = lang === 'en' ? await getCitedBook(book) : book;
+  const { scholar: scholarMeta } = citationTags({
+    book: cited,
+    editor: cited.editor,
+    room: tenantContext?.slug,
+  });
 
   // Don't index books with no meaningful content for search engines. The rule
   // (and why an unknown OCR count stays indexable) lives in book-indexable.ts,
@@ -556,7 +548,8 @@ export async function generateMetadata({ params, lang = 'en' }: PageProps): Prom
       ...(modifiedDate && { modifiedTime: modifiedDate }),
       // og `authors` becomes <meta property="article:author"> — an authorship
       // claim, so it is omitted for a holder or an issuer. See bylineIsAuthor.
-      ...(bylineIsAuthor && { authors: [bylineLabel] }),
+      // Never a placeholder: "Unknown" here is saved by Zotero as a creator named Unknown (#2265).
+      ...(bylineIsAuthor && statedName(bylineName) && { authors: [bylineLabel] }),
     },
     twitter: {
       card: 'summary_large_image',
@@ -803,6 +796,9 @@ async function getBook(id: string, tenantId?: string, tenantSlug?: string): Prom
   // Serialize MongoDB objects to plain JavaScript objects
   const serializedBook = JSON.parse(JSON.stringify(book));
   const serializedPages = JSON.parse(JSON.stringify(pagesRaw)) as Page[];
+  // 4,943 translated books carry no `last_translation_at` (2026-12-11, #2181), so their citation had
+  // no year for our edition. Their pages are dated: take the newest of those loaded here.
+  serializedBook.last_translation_at ??= newestTranslationDate(serializedPages);
 
   // Infer crop data for uncropped pages in spread books.
   // The crop pipeline skips covers/blanks, leaving them as full spreads.
@@ -1091,6 +1087,8 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
   const englishOriginalHere = !isEmbedded && !tenantSlug && !!translationState?.english_original;
   const imageCount = galleryImageCount || galleryImages.length;
   const currentEdition = (book.editions as TranslationEdition[] | undefined)?.find(e => e.status === 'published') || (book.editions as TranslationEdition[] | undefined)?.find(e => e.status === 'draft');
+  // The DOI the Cite menu prints.
+  const citedDoi = (currentEdition?.status === 'published' && currentEdition.doi) || book.doi;
 
   // Progression: OCR → Translation → Summary → Ask AI / Publish
   const hasOcr = ocrCount > 0;
@@ -1104,10 +1102,10 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
   //  - 'open': PD / CC-BY / BPH / pre-1930 → flows through the normal member/pay gate
   //  - 'nc-free': the library restricts reuse → free for any signed-in user, never charged
   //  - 'blocked': modern + unknown license + non-BPH → withheld entirely
-  // DC.date is a bibliographic claim, so it must not carry a year the record's
-  // own provenance marks as an import placeholder (#3307). The image-access
-  // rule below keeps the raw `year`: it is a rights heuristic, not a claim.
-  const dcYear = assertableYear(book as unknown as Parameters<typeof assertableYear>[0]);
+  const { dublinCore, citeAs } = citationTags({
+    book, editor: book.editor, room: tenantSlug, rights: book.dublin_core?.dc_rights,
+  });
+  // The image-access rule reads the raw `year`: it is a rights heuristic, not a claim (#3307).
   const imageAccess = imageAccessFor(book as unknown as Parameters<typeof imageAccessFor>[0]);
   const imageRestricted = imageAccess === 'blocked';
   const candidate = (book as unknown as { summary_candidate?: { brief?: string; abstract?: string; detailed?: string } }).summary_candidate;
@@ -1252,7 +1250,9 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
     // back to the first non-blank page scan (the title page), which is rehosted
     // and shows the actual scan at its true dimensions.
     const storedCover = getBookThumbnailUrl(book as Parameters<typeof getBookThumbnailUrl>[0], 'display') ?? undefined;
-    const coverRenderable = isRenderableCoverUrl(storedCover);
+    // A master-scan cover comes back as a same-origin /api/image URL (#1464): it
+    // renders, so it must not fall through to the page-scan stand-in.
+    const coverRenderable = isRenderableCoverUrl(storedCover) || !!storedCover?.startsWith('/api/image?');
     // Best cover-scan candidate: OCR-scored (same scorer as pipeline Phase
     // 8.9 — decorated title pages and frontispieces win, blanks / stamps /
     // scanner's-hand shots are rejected), falling back to the type-priority
@@ -1313,11 +1313,11 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
       .map(p => getPageImageUrl(p as Parameters<typeof getPageImageUrl>[0], 'display'))
       .filter((u): u is string => !!u);
     const galleryPlates: Plate[] = galleryImages.map((img): Plate | null => {
-      const src = img.thumbnail_url || img.extracted_url || img.image_url;
+      const src = img.thumbnail_url || img.extracted_url || fenceSafeImageUrl(img.image_url, 600);
       if (!src) return null;
       const pageId = img.id.match(/^(.+)[:\-]\d+$/)?.[1];
       const href = pageId ? lpv(`/book/${bookSlug}/page/${pageId}`) : isEmbedded ? undefined : `/gallery/image/${img.id}`;
-      return { src, fallback: img.extracted_url || img.image_url, href, label: img.description };
+      return { src, fallback: img.extracted_url || fenceSafeImageUrl(img.image_url, 600), href, label: img.description };
     }).filter((p): p is Plate => p !== null);
     const { readLabel, lpRead: lpReadBare } = readLinks(book);
     const lpRead = (href: string) => embedPathPrefix + lpReadBare(href);
@@ -1348,6 +1348,8 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
           language: book.language,
           year: relatedYear,
           place: resolveImprintPlace(book)?.display, // family resolver, #4043
+          work_id: (book as unknown as { work_id?: string | null }).work_id ?? null,
+          title: book.title,
         }, renderableCover, 12, relatedPoolsFor(book as unknown as Record<string, unknown>)).catch(() => [] as CatalogBook[])
       : Promise.resolve([] as CatalogBook[]);
 
@@ -1401,15 +1403,17 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
       const explore = shelfPartner && shelf.total > 1 && covers.length >= 4
         ? { href: `/libraries/${shelfPartner.slug}`, label: `Explore ${shelf.total.toLocaleString('en')} items from ${prov.holder ? label : `${label} scans`}` }
         : undefined;
-      // One link to the original record. Left out when the heading already
-      // names the platform ("From the scans on Internet Archive" + button).
-      const via = !prov.sourceUrl ? undefined
-        : !hasScans ? { label: 'Text from', host: prov.host || prov.holder || '', href: prov.sourceUrl }
-        : prov.host && prov.holder ? { label: 'Scans from', host: prov.host, href: prov.sourceUrl }
-        : undefined;
+      // One link to the original record, on every book that has one. A library that
+      // holds AND digitised its book (the Laurenziana) used to get no link here.
+      const recordUrl = bookRecordUrl(book);
+      const via = !recordUrl ? undefined
+        : !hasScans ? { label: 'Text from', host: prov.host || prov.holder || '', href: recordUrl }
+        : prov.host && prov.holder ? { label: 'Scans from', host: prov.host, href: recordUrl }
+        : { label: 'Original record at', host: prov.holder || prov.host || '', href: recordUrl };
       const ownCover = (book as unknown as { thumbnail?: string }).thumbnail;
       return {
         heading: prov.holder || (hasScans ? `From the scans on ${prov.host}` : prov.host || ''),
+        headingHref: prov.holderUrl,
         description: prov.description,
         sentence,
         covers,
@@ -1430,7 +1434,7 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
       const gated = { ...(book as unknown as ChapterBook), tenantId: chapterGate.tenantId, pipeline_auto: chapterGate.held ? { hold: true } : null };
       for (const e of selectChapterPages(gated)) chapterHrefs[e.n - 1] = e.path;
     }
-    const { book: bookWarning, checked: bookChecked } = qualityWarnings;
+    const { book: bookWarning } = qualityWarnings;
     // No passage from a book a stored check found serious errors in, nor from a page with a warning.
     const bookPassages = showOpeningPassage
       ? pickBookPassages(openingCandidates, openingPassageBook, {
@@ -1521,7 +1525,7 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
       const plate = galleryImages.find(g => isRepresentativePlate(g.description) && notCover(g.thumbnail_url || g.extracted_url || g.image_url));
       if (plate) {
         // Hi-res first: the extracted crop / full image, not the small thumbnail.
-        const src = plate.extracted_url || plate.image_url || plate.thumbnail_url;
+        const src = plate.extracted_url || fenceSafeImageUrl(plate.image_url, 1200) || plate.thumbnail_url;
         if (src) {
           const pageId = plate.id.match(/^(.+)[:\-]\d+$/)?.[1];
           return { src, href: pageId ? lpv(`/book/${bookSlug}/page/${pageId}`) : isEmbedded ? undefined : `/gallery/image/${plate.id}`, caption: plate.description };
@@ -1717,7 +1721,7 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
             <PublicBookHistory bookId={book.id} />
             <AuthCheck role="inner_circle">
               <div className="space-y-3">
-                {!!book.editions?.length && <EditionsPanel bookId={book.id} editions={book.editions as TranslationEdition[]} />}
+                {!!book.editions?.length && <EditionsPanel bookId={book.id} book={citationBook(book)} editions={book.editions as TranslationEdition[]} />}
                 <BookHistory bookId={book.id} />
               </div>
             </AuthCheck>
@@ -1927,21 +1931,14 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
           quotations={schemaQuotationsFromPassages(bookPassages, (p) => `/book/${bookSlug}/page/${p.pageId}`)}
         />
         <DublinCoreMeta
-          title={book.title}
-          displayTitle={book.display_title}
-          author={book.author}
-          language={book.language}
-          year={dcYear}
+          tags={dublinCore}
           description={book.ai_metadata?.description as string | undefined}
           categories={book.categories}
           keywords={(book as unknown as { subject_keywords?: string[] }).subject_keywords}
-          publisher={book.dublin_core?.dc_publisher || book.image_source?.provider_name}
-          rights={book.dublin_core?.dc_rights}
-          identifier={`https://sourcelibrary.org/book/${book.slug || book.id}`}
-          source={book.image_source?.source_url}
+          source={bookRecordUrl(book)}
           pageCount={totalPages}
-          doi={book.doi}
           ustcSn={(book as unknown as { ustc_sn?: string }).ustc_sn}
+          citeAs={citeAs}
         />
 
         {/* This book is showing a page-scan in place of a stored cover. Persist
@@ -1976,9 +1973,9 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
                 </Link>
               )}
               {/* SaveToListButton renders nothing in an embed (no account inside a partner frame), so the bar drops its cell. */}
-              <div className={`w-1/3 flex-shrink-0 ml-auto grid ${isEmbedded ? 'grid-cols-3' : 'grid-cols-4'} rounded overflow-hidden divide-x [&_svg]:!w-[15px] [&_svg]:!h-[15px] [&_button]:!p-0 [&_button]:!w-full [&_button]:!h-full [&_button]:!justify-center [&_button]:!rounded-none`} style={{ border: '1px solid rgba(245,240,232,0.2)', borderColor: 'rgba(245,240,232,0.2)' }}>
+              <div className={`w-1/3 flex-shrink-0 ml-auto grid ${isEmbedded ? 'grid-cols-3' : 'grid-cols-4'} rounded overflow-hidden divide-x [&_svg]:!w-[15px] [&_svg]:!h-[15px] [&_button:not([data-in-menu])]:!p-0 [&_button:not([data-in-menu])]:!w-full [&_button:not([data-in-menu])]:!h-full [&_button:not([data-in-menu])]:!justify-center [&_button:not([data-in-menu])]:!rounded-none`} style={{ border: '1px solid rgba(245,240,232,0.2)', borderColor: 'rgba(245,240,232,0.2)' }}>
                 {[
-                  <CiteButton key="cite" bookId={book.slug || book.id} title={book.title} displayTitle={book.display_title} author={book.author} year={shownPublished} publisher={book.publisher} placePublished={resolveImprintPlace(book)?.display} format={book.format} ustcId={citableUstcId(book) ?? undefined} language={book.language} doi={book.doi} holdingLibrary={book.image_source?.contributing_library} shelfmark={book.image_source?.shelfmark} editionVersion={currentEdition?.version} tenantSlug={tenantSlug || undefined} className="!text-stone-100" iconOnly />,
+                  <CiteButton key="cite" book={citationBook(book)} className="!text-stone-100" iconOnly />,
                   <DownloadButton key="dl" bookId={book.id} bookTitle={book.display_title || book.title} hasTranslations={hasTranslations} hasOcr={hasOcr} hasImages={pages.length > 0} imageRestricted={imageRestricted} imageAccess={imageAccess} bookTenantId={book.tenantId} variant="header" iconOnly />,
                   ...(isEmbedded ? [] : [<SaveToListButton key="save" targetType="book" targetId={book.id} size="sm" className="!text-stone-100" />]),
                   <LikeButton key="like" targetType="book" targetId={book.id} size="sm" showCount={false} className="!text-stone-100" />,
@@ -2163,23 +2160,9 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
                 </p>
               )}
 
-              {/* A check with findings whose verdict is not `fix` (#1259): the review is named and linked, in
-                  the calm style of the line below. The reader still notes each flagged page beside its text. */}
-              {bookWarning && bookWarning.verdict !== 'fix' && (
-                <p role="note" data-quality-check="reviewed" className="mt-3 max-w-xl text-[12px] md:text-[13.5px] leading-snug" style={{ color: 'rgba(245,240,232,0.6)' }}>
-                  {qualityStrings.qualityReviewed({ ai: bookWarning.reader !== 'human', image: bookWarning.imageOpened, read: bookWarning.pagesRead, date: qualityDate(bookWarning.date, lang) })}
-                  {!isEmbedded && <>{' '}<Link href={`/book/${book.slug || book.id}/checks#${bookWarning.anchor}`} className="underline underline-offset-2">{qualityStrings.qualitySeeReview}</Link></>}
-                </p>
-              )}
-
-              {/* A completed check with no serious finding (#7896). A book with no check says nothing here:
-                  the notice beside the text in the reader already says it is an unreviewed AI translation. */}
-              {!bookWarning && hasOcr && bookChecked && (
-                <p role="note" data-quality-check="checked" className="mt-3 max-w-xl text-[12px] md:text-[13.5px] leading-snug" style={{ color: 'rgba(245,240,232,0.6)' }}>
-                  {qualityStrings.qualityChecked({ ai: bookChecked.reader !== 'human', image: bookChecked.imageOpened, read: bookChecked.pagesRead, date: qualityDate(bookChecked.date, lang) })}
-                  {!isEmbedded && <>{' '}<Link href={`/book/${book.slug || book.id}/checks#${bookChecked.anchor}`} className="underline underline-offset-2">{qualityStrings.qualitySeeReview}</Link></>}
-                </p>
-              )}
+              {/* A review whose verdict is not `fix`, or one that found nothing serious, says nothing here (#2095):
+                  a blanket grade is not a notice. Its record stays at /book/<id>/checks, and each flagged page
+                  carries its own line in the reader. */}
 
               {/* Preview badge — a partial scan of a larger work (e.g. only a
                   few page images of a longer manuscript). A calm note, not an
@@ -2208,7 +2191,7 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
                       <span className="flex items-center gap-1.5 px-3 py-1.5 cursor-not-allowed text-[13px]" style={{ color: 'rgba(245,240,232,0.4)' }} title="Complete OCR, translation & summary first"><BookMarked className="w-4 h-4" />Publish</span>
                     )}
                   </AuthCheck>
-                  <CiteButton bookId={book.slug || book.id} title={book.title} displayTitle={book.display_title} author={book.author} year={shownPublished} publisher={book.publisher} placePublished={resolveImprintPlace(book)?.display} format={book.format} ustcId={citableUstcId(book) ?? undefined} language={book.language} doi={book.doi} holdingLibrary={book.image_source?.contributing_library} shelfmark={book.image_source?.shelfmark} editionVersion={currentEdition?.version} tenantSlug={tenantSlug || undefined} className="!text-stone-100 hover:!text-white hover:!bg-white/15" />
+                  <CiteButton book={citationBook(book)} className="!text-stone-100 hover:!text-white hover:!bg-white/15" />
                   <DownloadButton bookId={book.id} bookTitle={book.display_title || book.title} hasTranslations={hasTranslations} hasOcr={hasOcr} hasImages={pages.length > 0} imageRestricted={imageRestricted} imageAccess={imageAccess} bookTenantId={book.tenantId} variant="header" />
                   {/* Cover maker (concepts, admin only): sourcelibrary.org only, never on a partner embed or tenant room. */}
                   {!isEmbedded && !tenantSlug && pages.length > 0 && (
@@ -2227,6 +2210,15 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
                   </div>
                 </div>
               </div>
+
+              {/* The DOI, under the bar that holds Cite. A partner's frame links nowhere outside itself. */}
+              {citedDoi && (
+                <p className="mt-3 font-sans text-[12.5px] [overflow-wrap:anywhere]" style={{ color: 'rgba(245,240,232,0.75)' }}>
+                  DOI: {embedPolicy.showExternalLinks
+                    ? <a href={`https://doi.org/${citedDoi}`} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-white">{citedDoi}</a>
+                    : citedDoi}
+                </p>
+              )}
 
               {/* NOTE: the old staff-only "✎ Edit" link here pointed at
                   /book/[id]/edit, which doesn't exist (dead 404), and popping in
@@ -2372,21 +2364,14 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
       />
       {/* Dublin Core meta tags for library crawlers */}
       <DublinCoreMeta
-        title={book.title}
-        displayTitle={book.display_title}
-        author={book.author}
-        language={book.language}
-        year={dcYear}
+        tags={dublinCore}
         description={book.ai_metadata?.description as string | undefined}
         categories={book.categories}
         keywords={(book as unknown as { subject_keywords?: string[] }).subject_keywords}
-        publisher={book.dublin_core?.dc_publisher || book.image_source?.provider_name}
-        rights={book.dublin_core?.dc_rights}
-        identifier={`https://sourcelibrary.org/book/${book.slug || book.id}`}
-        source={book.image_source?.source_url}
+        source={bookRecordUrl(book)}
         pageCount={totalPages}
-        doi={book.doi}
         ustcSn={(book as unknown as { ustc_sn?: string }).ustc_sn}
+        citeAs={citeAs}
       />
 
       {/* Cross-book citation_reference meta tags + related books stream in separately */}
@@ -2705,21 +2690,7 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
                   {/* Utility actions */}
                   <div className="flex items-center gap-1 rounded-lg bg-white/5 px-1 py-0.5">
                     <CiteButton
-                      bookId={book.slug || book.id}
-                      title={book.title}
-                      displayTitle={book.display_title}
-                      author={book.author}
-                      year={shownPublished}
-                      publisher={book.publisher}
-                      placePublished={resolveImprintPlace(book)?.display}
-                      format={book.format}
-                      ustcId={citableUstcId(book) ?? undefined}
-                      language={book.language}
-                      doi={book.doi}
-                      holdingLibrary={book.image_source?.contributing_library}
-                      shelfmark={book.image_source?.shelfmark}
-                      editionVersion={currentEdition?.version}
-                      tenantSlug={tenantSlug || undefined}
+                      book={citationBook(book)}
                       className="text-stone-300 hover:text-white hover:bg-white/10"
                     />
                     <DownloadButton
@@ -2897,6 +2868,7 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
             {book.editions?.length ? (
               <EditionsPanel
                 bookId={book.id}
+                book={citationBook(book)}
                 editions={book.editions as TranslationEdition[]}
               />
             ) : null}
@@ -2944,7 +2916,7 @@ async function BookInfo({ id, tenantId, tenantSlug, embedPolicy, isEmbedded = fa
                 </div>
                 <div className="flex gap-3 overflow-x-auto pb-2 -mx-1 px-1 scrollbar-thin">
                   {galleryImages.map((img) => {
-                    const src = img.extracted_url || img.thumbnail_url || img.image_url;
+                    const src = img.extracted_url || img.thumbnail_url || fenceSafeImageUrl(img.image_url, 600);
                     if (!src) return null;
                     const pageId = img.id.match(/^(.+)[:\-]\d+$/)?.[1];
                     const href = pageId

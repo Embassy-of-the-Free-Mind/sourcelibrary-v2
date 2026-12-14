@@ -1,0 +1,10 @@
+{
+  "date": "2026-08-21",
+  "kind": "new",
+  "topic": "assistants",
+  "highlight": true,
+  "title": "The Librarian in Spanish",
+  "text": "Ask the Librarian in Spanish and it answers in Spanish, quoting the Spanish edition of a page where one exists and saying so when only the English is there. Page links open the Spanish site.",
+  "href": "/es/librarian",
+  "linkLabel": "Ask in Spanish"
+}

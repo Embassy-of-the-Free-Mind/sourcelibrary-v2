@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useState, useCallback } from 'react';
+import { getReaderStrings } from '@/lib/reader-strings';
+import type { PageOutcome, PageReportState } from '@/lib/page-report-status';
 
 interface FeedbackItem {
   _id: string;
@@ -28,6 +30,42 @@ interface FeedbackItem {
   replies?: { message: string | null; link?: string | null; to: string; by?: string; at: string; kind?: string }[];
   /** Public R2 URLs written by /api/feedback/upload; absent on rows without pictures. */
   images?: string[];
+  /** Set on the reader's "Report a problem with this page" rows. */
+  page_report?: { book_id?: string; page_id?: string; page_number?: number; kind?: string | null };
+  /** What readers are told on that page (v3#2307): set here, shown there. */
+  page_outcome?: PageOutcome | null;
+  /** Computed by GET /api/feedback for page reports: the state behind the sentence readers see. */
+  page_status?: PageReportState;
+}
+
+const OUTCOME_LABEL: Record<PageOutcome, string> = {
+  fixed: 'Fixed',
+  no_problem_found: 'Checked, no problem',
+  confirmed: 'Confirmed, not yet fixed',
+};
+
+/** The sentence readers see on the page, in English, as the reader page builds it. */
+function readerSentence(item: FeedbackItem): string | null {
+  const st = item.page_status;
+  if (!st) return null;
+  const t = getReaderStrings('en').pageReport.status;
+  const day = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+  const outcome =
+    st.state === 'open' ? t.open
+    : st.state === 'confirmed' ? t.confirmed
+    : st.state === 'fixed' ? t.fixed(day(st.at))
+    : st.state === 'revised' ? t.revised(day(st.at))
+    : st.state === 'no_problem_found' ? t.noProblem(day(st.at))
+    : t.lookedInto(day(st.at));
+  return `${t.reported(day(item.created_at))} ${outcome}`;
+}
+
+/** One plain answer to "has this been dealt with?". */
+function statusOf(item: FeedbackItem): { label: string; className: string } {
+  if (item.addressed) return { label: 'Done', className: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
+  if (item.reply_draft) return { label: 'Not done · waiting on your reply', className: 'bg-amber-50 text-amber-800 border-amber-200' };
+  if (item.read) return { label: 'Not done · open', className: 'bg-stone-100 text-stone-700 border-stone-200' };
+  return { label: 'Not done · new', className: 'bg-accent-rust/10 text-accent-rust border-accent-rust/30' };
 }
 
 type Tab = 'unread' | 'read' | 'addressed';
@@ -162,6 +200,10 @@ export default function AdminFeedbackPage() {
     }
   }
 
+  async function setOutcome(item: FeedbackItem, outcome: PageOutcome | null) {
+    if (await patch(item._id, { page_outcome: outcome })) load();
+  }
+
   async function reopen(id: string) {
     if (await patch(id, { addressed: false })) load();
   }
@@ -169,7 +211,7 @@ export default function AdminFeedbackPage() {
   return (
     <div className="max-w-5xl mx-auto px-6 py-10">
       <h1 className="text-2xl font-semibold mb-2">Feedback</h1>
-      <p className="text-sm text-stone-500 mb-4">From the &quot;Give Feedback&quot; button in the site footer and the public MCP <code>submit_feedback</code> tool. A <em>note</em> stays inside: the team and the next triage job read it. A <em>reply</em> is emailed to the submitter and leaves the item open. <em>Mark done</em> can email them too; <em>Reopen</em> undoes it.</p>
+      <p className="text-sm text-stone-500 mb-4">From the &quot;Give Feedback&quot; button in the site footer and the public MCP <code>submit_feedback</code> tool. Each card says first whether it is done. On a page report, the grey box shows the line readers see on that page; the outcome buttons change it (the page updates within a day). A <em>note</em> stays inside: the team and the next triage job read it. A <em>reply</em> is emailed to the submitter and leaves the item open. <em>Mark done</em> can email them too; <em>Reopen</em> undoes it.</p>
 
       <div className="flex gap-1 mb-4">
         {([['web', `Humans (${channelCounts.web})`], ['mcp', `Agents (${channelCounts.mcp})`], ['all', 'All']] as [Channel, string][]).map(([c, label]) => (
@@ -205,6 +247,9 @@ export default function AdminFeedbackPage() {
           <article key={item._id} className="border border-stone-200 rounded-lg p-4 bg-white">
             <header className="flex items-baseline justify-between gap-4 mb-2">
               <div className="text-xs text-stone-500 truncate">
+                {(() => { const st = statusOf(item); return (
+                  <span className={`mr-2 px-1.5 py-0.5 rounded border text-[10px] font-medium align-middle ${st.className}`}>{st.label}</span>
+                ); })()}
                 <span>{formatDate(item.created_at)}</span>
                 {item.name && <span> · <span className="text-stone-700">{item.name}</span></span>}
                 {item.email && <span className="text-stone-400"> &lt;{item.email}&gt;</span>}
@@ -232,6 +277,26 @@ export default function AdminFeedbackPage() {
                   </li>
                 ))}
               </ul>
+            )}
+
+            {item.page_report?.page_id && (
+              <div className="mt-3 text-xs bg-stone-50 border border-stone-200 rounded px-3 py-2 text-stone-700">
+                <span className="text-stone-400">Readers see on the page</span>
+                <p className="mt-0.5 italic">{readerSentence(item) ?? '…'}</p>
+                <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                  <span className="text-stone-400">Outcome:</span>
+                  {(Object.keys(OUTCOME_LABEL) as PageOutcome[]).map(o => (
+                    <button
+                      key={o}
+                      onClick={() => setOutcome(item, item.page_outcome === o ? null : o)}
+                      aria-pressed={item.page_outcome === o}
+                      className={`px-2 py-1 rounded border transition-colors ${item.page_outcome === o ? 'border-accent-rust bg-accent-rust/10 text-accent-rust' : 'border-stone-200 bg-white text-stone-600 hover:text-stone-900'}`}
+                    >
+                      {OUTCOME_LABEL[o]}
+                    </button>
+                  ))}
+                </div>
+              </div>
             )}
 
             {item.notes && item.notes.length > 0 && (

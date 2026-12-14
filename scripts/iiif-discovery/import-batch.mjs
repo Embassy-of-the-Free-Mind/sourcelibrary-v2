@@ -179,7 +179,7 @@ for (const candidate of candidates) {
     // Fetch IIIF manifest
     const manifestRes = await fetchMindingErara(manifest_url, {
       headers: {
-        'User-Agent': 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org)',
+        'User-Agent': 'SourceLibrary/1.0 (+https://sourcelibrary.org)',
         'Accept': 'application/json, application/ld+json',
       },
       signal: AbortSignal.timeout(30000),

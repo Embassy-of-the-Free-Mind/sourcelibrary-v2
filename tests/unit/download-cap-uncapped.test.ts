@@ -9,6 +9,7 @@ const rows: Row[] = [];
 
 vi.mock('@/lib/mongodb', () => {
   const coll = {
+    findOne: async () => null, // users.download_hold lookup (#2041): no hold
     distinct: async (_f: string, q: { user_id: string; capped?: { $ne: boolean } }) => [
       ...new Set(
         rows

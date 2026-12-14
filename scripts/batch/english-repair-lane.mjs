@@ -68,6 +68,7 @@ import { fetchPageImage } from '../lib/master-read.mjs';  // e-rara through its 
 import { geminiEngine, engineNameForCli, translationInput, notRecorded, codeVersion, host, contentHash } from '../lib/write-provenance.mjs';
 import { buildTextRevision, newRunId, priorFieldFromRevision, textHash } from '../lib/page-text-writer.mjs';
 import { recordSweepAction } from '../lib/sweep-log.mjs';
+import { skipIfEngineUnavailable } from '../lib/engines.mjs';
 
 const CALL_SITE = 'scripts/batch/english-repair-lane.mjs';
 const SWEEP = 'english-repair-342';
@@ -162,6 +163,7 @@ const readLedger = (f) => new Set(fs.existsSync(f) ? fs.readFileSync(f, 'utf8').
 async function run() {
   const OUT = arg('out') && path.resolve(arg('out'));
   if (!OUT) { console.error('run needs --out=DIR'); process.exit(2); }
+  skipIfEngineUnavailable('agy', 'english-repair run');
   const SLICE = arg('slice', 'all'), MAX = Number(arg('max-pages', 50)), CONC = Number(arg('concurrency', 2)), floor5h = Number(arg('floor-5h', 0.25));
   if (!['all', 'stale', 'finding'].includes(SLICE) || !(CONC >= 1 && CONC <= 6)) { console.error('--slice all|stale|finding, --concurrency 1..6'); process.exit(2); }
   const onlyBooks = arg('book') ? new Set(arg('book').split(',')) : null;

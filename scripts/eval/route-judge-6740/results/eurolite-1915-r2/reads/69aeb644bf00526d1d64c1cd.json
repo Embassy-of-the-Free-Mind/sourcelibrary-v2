@@ -1,0 +1,25 @@
+{
+ "page_id": "69aeb644bf00526d1d64c1cd",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16052,
+ "image_bytes": 472638,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>printed</script>\n<page-type>preface</page-type>\n<meta>Library stamp at top: \"THE GIP... LIBRARY REV NO... INDIA\"</meta>\n\n# PRÉFACE\n\nCe livre n’a pas la prétention d’offrir un tableau de la chute du paganisme. Il n’y faudra pas chercher des considérations générales sur les causes profondes qui amenèrent le succès des cultes orientaux en Italie ; nous n’essayerons pas d’y montrer comment leurs doctrines, ferment de dissolution bien plus actif que les théories des philosophes, décomposèrent les croyances nationales sur lesquelles reposaient l’État romain et toute la vie antique, et comment la destruction de l’édifice qu’elles avaient désagrégé, fut achevée par le christianisme. Nous n’entreprendrons pas d’y suivre les phases diverses de la lutte entre l’idolâtrie et l’Église grandissante : ce vaste sujet, que nous ne désespérons pas de pouvoir aborder un jour, n’est pas celui que nous avions à traiter dans cette monographie. Elle ne s’occupe que d’un épisode de cette révolution décisive : elle essaie de montrer avec toute la précision possible comment et pourquoi une secte du mazdéisme faillit sous les Césars devenir la religion prédominante de l’empire.\n\nLa civilisation hellénique ne parvint jamais à s’implanter chez les Perses, et les Romains ne réussirent pas davantage à se soumettre les Parthes. Le grand fait qui domine toute l’histoire de l’Asie antérieure, c’est que le monde iranien et le monde gréco-latin restèrent toujours rebelles à une assimilation réciproque, séparés par une répulsion instinctive autant que par une hostilité héréditaire.\n\n<vocab>paganisme, cultes orientaux, Italie, État romain, christianisme, mazdéisme, Césars, empire, civilisation hellénique, Perses, Romains, Parthes, Asie antérieure, monde iranien, monde gréco-latin</vocab>\n<<<END>>>",
+   "input_tokens": 5046,
+   "output_tokens": 485,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.001989,
+   "secs": 3.772,
+   "unwrap_problem": null
+  }
+ ]
+}

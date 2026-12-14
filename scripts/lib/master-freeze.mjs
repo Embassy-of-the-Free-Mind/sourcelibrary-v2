@@ -34,8 +34,8 @@
  * Cost: one HEAD (Class B, $0.36/M) per master write; a GET and a PUT (Class A, $4.50/M) per real
  * overwrite, plus the frozen bytes at $0.015/GB-month. Rewriting identical bytes freezes nothing.
  *
- * MOVED MASTERS (#1637). A master folder recorded in scripts/lib/moved-masters.mjs has left R2 for the Storage Box
- * and e2. Every write to a master-shaped key, and to a BPH `archive/<book>/` JP2 key, first reads its folder's
+ * MOVED MASTERS (#1637). A master folder recorded in scripts/lib/moved-masters.mjs has left R2 for a Storage Box
+ * (sl-masters-1 or sl-masters-2). Every write to a master-shaped key, and to a BPH `archive/<book>/` JP2 key, first reads its folder's
  * record (one GET per folder per process, cached); a moved folder REFUSES the write (MovedMasterError). Without
  * this, an R2 404 on a moved master reads as "empty" and the write re-creates it, out of step with the copies.
  */

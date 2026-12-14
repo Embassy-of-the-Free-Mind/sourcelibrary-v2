@@ -227,6 +227,20 @@ def expand_by_script(P):
     return out
 
 
+def route_draws(rng, ab, N, own=None, shared=None, seed=None):
+    """N draws of a route's acceptance from Beta(*ab). The routes share one stream in table order, so a new route or new
+    evidence shifts every later cell's draws and flips near-ties it says nothing about (#1961: five cells, 28K waiting pages,
+    none of them with new evidence; the nightly bind would have acted on them). rules.json `own_draws` on a route gives it its
+    own stream instead: "route" = a new route, which the shared stream never sees; "evidence" = entries marked own_draws
+    were added to a route already in the table, and the shared stream takes the draws it took before them (`shared`)."""
+    if not own: return [rng.betavariate(*ab) for _ in range(N)]
+    if own not in ('route', 'evidence'): raise ValueError(f'own_draws: {own!r} is neither "route" nor "evidence"')
+    if own == 'evidence':
+        for _ in range(N): rng.betavariate(*shared)
+    g = random.Random(seed)
+    return [g.betavariate(*ab) for _ in range(N)]
+
+
 def paired_draws(c, N, rng, scale=1.0):
     """PAIRED evidence (#7701): two routes judged on the SAME pages. c = {both, a_only, b_only, neither} accepted-page
     counts; Dirichlet(1 + scale x counts) over the four outcomes; returns N draws of acc_a - acc_b = p(a_only) - p(b_only).
@@ -742,7 +756,12 @@ def main():
                 ke, ne, we = x['eff']; wrate = we / ne
                 a, b = a + ke, b + (ne - ke)
                 top = sorted(x['classes_k_of_n'].items(), key=lambda kv: -int(kv[1].split('/')[0]))[:3]
-            dr = [rng.betavariate(a, b) for _ in range(N)]; m = sum(dr) / N; u = usd_per_page(st, rates)
+            shared = (a, b)
+            if r.get('own_draws') == 'evidence':
+                x0 = evidence(cell, dict(r, evidence=[e for e in r['evidence'] if not e.get('own_draws')]))
+                shared = (a0 + x0['eff'][0], b0 + x0['eff'][1] - x0['eff'][0]) if x0 else (a0, b0)
+            dr = route_draws(rng, (a, b), N, own=r.get('own_draws'), shared=shared, seed=f"{P['seed']}:{cell['id']}:{r['id']}:draws")
+            m = sum(dr) / N; u = usd_per_page(st, rates)
             rs.append(dict(id=r['id'], stage=r['stage'], channel=st['channel'], lane=st.get('lane'),
                            _bar=P['switch'].get('bar') == 'opus' and st['channel'] == 'claude' and not st.get('candidate') and not (cell.get('script') == 'manuscript' and P['switch'].get('bar_scope') == 'print'), candidate=bool(st.get('candidate')), points=st.get('points'), points_flat=st0.get('points'),
                            size=None if not sp else {k: round(v, 5) for k, v in sp.items()}, tested=bool(x), prior=[round(a0, 2), round(b0, 2)], prior_model=dict(zip(('mean', 'basis'), pb[cell['id'], r['id']])),

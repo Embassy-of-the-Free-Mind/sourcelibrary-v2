@@ -15,6 +15,7 @@ import { CONTENT_LICENSE } from '@/lib/license-info';
 import { FREE_PAGE_PERCENT, freeMaxPage } from '@/lib/free-preview';
 import { provableClaimIn, verifyCrawlerClaim } from '@/lib/crawler-verify';
 import { getClientIp } from '@/lib/rate-limit';
+import { recordCrawlerVerdict } from '@/lib/bot-access-log';
 import { namesListedClient, provenByPublishedList } from '@/lib/assistant-fetchers';
 import { inProcessCaller } from '@/lib/inprocess-caller';
 import { hasMcpProof } from '@/lib/mcp-self-proof';
@@ -149,9 +150,27 @@ export async function isTrustedBot(request: Request): Promise<boolean> {
       if (provenByPublishedList(ua, getClientIp(request))) return true;
     } else {
       const claim = provableClaimIn(ua);
-      // Reverse DNS: an inconclusive lookup keeps the name's trust, so a resolver
-      // failing never costs a real crawler the index (#8098).
-      if (claim && (await verifyCrawlerClaim(claim, getClientIp(request))) !== 'forged') return true;
+      // Reverse DNS: only a positive verification earns the name's trust. An
+      // inconclusive lookup ('unknown': timeout, resolver failure) is unverified
+      // for this request, or anyone could claim "Googlebot" whenever DNS is slow
+      // (#1470 finding 7). The cost to a real crawler is that this request is
+      // treated as any anonymous caller: the free sample on text routes, the
+      // anonymous image budget, a refusal where a page route refuses anonymous
+      // callers. crawler-verify caches 'unknown' for 60 seconds only, so its
+      // next request re-verifies. No address at all also reads as 'unknown'.
+      // Only googlebot and bingbot reach this branch: Applebot is not in
+      // SEARCH_CRAWLERS, so its name was never trusted here.
+      if (claim) {
+        const ip = getClientIp(request);
+        const verdict = await verifyCrawlerClaim(claim, ip);
+        // Counted, never awaited and never a reason to fail: how often the lookup is
+        // inconclusive is what #1470 finding 7 needs to know. No address means no lookup
+        // was made, so it is not counted.
+        if (ip && ip !== 'unknown') {
+          void recordCrawlerVerdict({ claim, verdict, path: new URL(request.url).pathname }).catch(() => {});
+        }
+        if (verdict === 'verified') return true;
+      }
     }
   }
 

@@ -53,7 +53,7 @@ function persistResolveCache() {
   writeFileSync(RESOLVE_CACHE, JSON.stringify(Object.fromEntries(resolveCache), null, 2));
 }
 
-const UA = 'SourceLibrary-TranslationCensus/1.0 (derek@sourcelibrary.org)';
+const UA = 'SourceLibrary-TranslationCensus/1.0 (+https://sourcelibrary.org)';
 const GBOOKS_KEY = process.env.GOOGLE_BOOKS_API_KEY;
 const GEMINI_KEY = process.env.GEMINI_API_KEY;
 const GEMINI_MODEL = 'gemini-3.1-flash-lite';

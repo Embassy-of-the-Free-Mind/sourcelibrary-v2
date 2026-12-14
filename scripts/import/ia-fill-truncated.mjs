@@ -45,7 +45,7 @@ const DERIVED = ['summary', 'reading_summary', 'summary_candidate', 'chapters', 
   'quality_score', 'quality_assessment', 'metadata_quality', 'scan_quality', 'is_fully_translated',
   'over_90_translated', 'cover_page', 'cover_selected_at'];
 
-const UA = 'SourceLibrary acquisition (contact: derek@sourcelibrary.org)';
+const UA = 'SourceLibrary acquisition (+https://sourcelibrary.org)';
 const get = (url, ms = 90000) => fetch(url, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(ms) });
 
 // Measured 2026-11-27 on the Loeb PDF uploads (#1216): their IIIF manifest lists ONE canvas while the

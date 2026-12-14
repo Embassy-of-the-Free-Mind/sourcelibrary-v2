@@ -7,13 +7,13 @@ export const metadata: Metadata = withArticleMeta('incunabula-knowledge-graph', 
   title: 'Mapping the Incunabula: A Knowledge Graph of the First Printed Books - Articles - Source Library',
   description: 'An interactive force-directed graph connecting nearly 1,000 incunabula by author, printer, place, and subject, revealing the networks behind the printing revolution.',
   openGraph: {
-    images: [{ url: 'https://images.sourcelibrary.org/archived/6909d654cf28baa1b4cb0269/4.jpg', alt: 'Allegorical printing press vignette from Zimmermann, 1751' }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/6909d654cf28baa1b4cb0269/0004.jpg', alt: 'Allegorical printing press vignette from Zimmermann, 1751' }],
     title: 'Mapping the Incunabula: A Knowledge Graph of the First Printed Books',
     description: 'An interactive force-directed graph connecting nearly 1,000 incunabula by author, printer, place, and subject.',
   },
   twitter: {
     card: 'summary_large_image',
-    images: [{ url: 'https://images.sourcelibrary.org/archived/6909d654cf28baa1b4cb0269/4.jpg', alt: 'Allegorical printing press vignette from Zimmermann, 1751' }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/6909d654cf28baa1b4cb0269/0004.jpg', alt: 'Allegorical printing press vignette from Zimmermann, 1751' }],
   },
   alternates: {
     canonical: '/articles/incunabula-knowledge-graph',
@@ -27,7 +27,7 @@ export default function IncunabulaKnowledgeGraphPage() {
         <ContentHeader feature headerVariant="dark"
           title="Mapping the Incunabula"
           subtitle="A knowledge graph of the first printed books"
-          image="https://images.sourcelibrary.org/archived/6909d654cf28baa1b4cb0269/4.jpg"
+          image="https://images.sourcelibrary.org/pages/6909d654cf28baa1b4cb0269/0004.jpg"
           imageAlt="Allegorical printing press vignette from Zimmermann, 1751"
         >
           <p className="text-stone-400 text-sm mt-4">22 April 2026 &middot; 8 min read</p>

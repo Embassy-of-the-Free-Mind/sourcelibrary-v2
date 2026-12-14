@@ -5,7 +5,7 @@ import PageFigure from '@/components/articles/PageFigure';
 import { withArticleMeta } from '@/lib/article-metadata';
 import { ByLanguageChart, LatinShareChart } from './Charts';
 
-const HERO = 'https://images.sourcelibrary.org/archived/6a19bfb49b13f9ea2b27283f/13.jpg';
+const HERO = 'https://images.sourcelibrary.org/pages/6a19bfb49b13f9ea2b27283f/0013.jpg';
 const HERO_ALT =
   'Title page of The Divine Pymander of Hermes Mercurius Trismegistus (London, 1650), in a printed border: translated formerly out of the Arabick into Greek, thence into Latine and Dutch, and now into English by Doctor Everard.';
 const TITLE = 'How Many Old Books Have Been Translated into English?';
@@ -191,7 +191,7 @@ export default function HowManyTranslatedPage() {
           </p>
           <div className="max-w-md mx-auto">
             <PageFigure
-              src="https://images.sourcelibrary.org/archived/69ee4f2e6dd925d126f430a7/11.jpg"
+              src="https://images.sourcelibrary.org/pages/69ee4f2e6dd925d126f430a7/0011.jpg"
               alt="Title page of The Historie of the World, Commonly Called the Naturall Historie of C. Plinius Secundus, translated into English by Philemon Holland, London, Adam Islip, 1601, with an engraved oval of the heavens."
               href="/book/the-historie-of-the-world-commonly-called-the-naturall-trans?page=11"
               source={<>Pliny the Elder, <em>The Historie of the World</em>, translated by Philemon Holland (London, 1601)</>}

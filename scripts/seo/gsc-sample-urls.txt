@@ -1,19 +1,13 @@
-book/sochineniia-i-pisma-vol-1-chaadaev/page/69adea345bc19ec9b2edb746
-book/dell-elixir-vitae-on-the-elixir-of-life-d-eremita/page/69b52bf1a2d71b015aa974c7
-book/book-of-rulers-lauterbeck/page/6988bf7e27ebe552c629b4e1
-book/kanze-ryu-utaibon-vol-18-school/page/69e75d1ccc48e59ad74eb53a
-book/sancai-tuhui-juan-83/page/6992ce393ea667fbac82887e
-book/cicero-letters-to-atticus-vol-i-books-1-6-winstedt/page/6a089ad2c00e102b3bb23960
-book/hebrew-sha-arei-orah-gikatilla/page/699f01b8e5f5a6d44c16e800
-book/vases-candelabra-sarcophagi-and-ancient-ornaments-piranesi/page/69b33682fe4656c3777f39d5
-gallery/image/69af0de6067c0c26ee26da39-0
-gallery/image/69af0c1d0b28ecdd1331d67d-0
-gallery/image/69b6b8cc8566c838146284e7-0
-gallery/image/69b52c263dd6d9423027e370-1
-gallery/image/6ab6d1c08a91de9cd82fc929-0
-gallery/image/69a5d8254d84314297c09130-0
-gallery/image/69d38fe508f8cf983e114109-0
-gallery/image/69b52597cced70d8e6d72bf9-0
+# Fixed URL Inspection sample for scripts/seo/gsc-snapshot.py. One path per line;
+# an optional second word is the row label in the report (default: the first path
+# segment). Lines starting with # are ignored.
+#
+# Drawn 2026-10-20: 8 per page type. Changed 2026-12-08 (#1092): the 8 reader pages
+# (robots.txt disallows /book/*/page/) and the 8 gallery images (canonical to their
+# book) could never be indexed, so 16 of 48 slots measured nothing. They are now 8
+# highlight pages (the reader pages crawlers may read, src/generated/highlight-pages.json)
+# and 8 books from the priority sitemap chunk (/sitemap-900.xml), both drawn at random.
+# The 32 artwork, author, book and work URLs are unchanged since 2026-10-20.
 book/vol-11-1782363655875
 book/de-fortitudine-togata-disputabit-ferdinandus-adamus-omeis
 book/vol-19-55
@@ -46,3 +40,19 @@ work/kr1e0034
 work/boltzmann-lectures-on-gas-theory-vol-2
 work/wace-nicene-and-post-nicene-fathers-series-2-vol-1
 work/kr1g0020
+book/corpus-scriptorum-ecclesiasticorum-latinorum-vol-lvi-augustine-goldbacher/page/69af4521e9a2e38648e400b1 highlight
+book/the-mirror-of-simple-souls-porete/page/695906a9736e8b2e7a261996 highlight
+book/hinduism-and-buddhism-an-historical-sketch-vol-ii-eliot/page/69b99da81f30176bf4d3723c highlight
+book/universal-music-making-musurgia-universalis-volume-i-kircher/page/69520510ab34727b1f0421e7 highlight
+book/claudii-galeni-opera-omnia-vol-10-ed/page/69b008ddbfca0364b2a0931b highlight
+book/informe-contra-idolorum-cultores-del-obispado-de-yucatan-aguilar/page/69f8c1170c0c281d4bd327d9 highlight
+book/li-bassirilievi-antichi-di-roma-tomo-i-zoega/page/69bd93932d11455793b3f76b highlight
+book/the-book-of-chilam-balam-of-chumayel-gordon/page/699259a03d2d40d1b0592d75 highlight
+book/guang-yu-tu-enlarged-territorial-atlas priority-book
+book/opera-in-lucem-redacta-avicenna priority-book
+book/the-signature-of-all-things-de-signatura-rerum-boehme priority-book
+book/astrologia-confutata-savonarola priority-book
+book/the-kabbala-or-the-true-science-of-light-an-introduction-to-pancoast priority-book
+book/a-dissertation-on-the-eleusinian-and-bacchic-mysteries-taylor priority-book
+book/bodleian-library-ms-bodl-764-anonymous priority-book
+book/de-aeris-transmutationibus-porta priority-book

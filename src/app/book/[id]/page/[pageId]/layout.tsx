@@ -11,10 +11,9 @@ import { getPageData, getTrimmedPageId } from './page-data';
 import { type Locale, localePath } from '@/lib/locale-path';
 import { READER_STRINGS } from '@/lib/book-i18n';
 import { localizedTitle, hasLocalizedEdition } from '@/lib/localized';
-import { bylineClaimsAuthorship } from '@/lib/corporate-bylines';
+import { translationWrittenAt } from '@/lib/citation';
+import { citationTags } from '@/lib/citation-tags';
 import { headOfTitle } from '@/lib/book-seo';
-import { citationYear } from '@/lib/publication-date';
-import { getShortUrl } from '@/lib/shortlinks';
 import type { PrintedPage } from '@/lib/types';
 import { readerPageSeo } from '@/lib/single-page-crawlers';
 
@@ -103,28 +102,28 @@ export async function generateMetadata({ params, lang = 'en' }: LayoutProps & { 
     urlPageId: pageId,
   });
 
-  // Reference managers read these to save a page with its book, author and page
-  // (#8161). Same rules as the book page's scholarMeta: a holder or issuer is no
-  // author, and only a bare year is a date. `citation_firstpage` is the number
-  // printed on the leaf; a scan index is not a page anyone can find, so a page
-  // without one says nothing. A partner's reading room keeps its own links.
-  const printedLabel = (page as unknown as { printed_page?: PrintedPage }).printed_page?.label?.trim();
-  const citeYear = citationYear(book.published);
-  const scholarMeta: Record<string, string> = ctx?.id ? {} : {
-    citation_title: book.title,
-    ...(book.author && bylineClaimsAuthorship(book.author) ? { citation_author: book.author } : {}),
-    ...(citeYear ? { citation_publication_date: citeYear } : {}),
-    ...(book.language ? { citation_language: book.language } : {}),
-    ...(printedLabel ? { citation_firstpage: printedLabel } : {}),
-    citation_fulltext_html_url: `https://sourcelibrary.org${pageUrl}`,
-    citation_public_url: getShortUrl((book as unknown as { id: string }).id, pageNum, pageId),
-  };
+  // Reference managers read these to save a page with its book, author and page (#8161):
+  // the facts of the Cite panel on this page, as tags (#2181). A partner's reading room
+  // gets them too, on its own host (tenant-lockdown.md, invariant 4).
+  // Only on the partner's own host: any other tenant context (a path-embedded frame, a
+  // context mined from the Referer) keeps the empty result it had before, so no tag in a
+  // partner's frame links out of it to the main site.
+  const inRoomOffHost = !!ctx && ctx.source !== 'subdomain';
+  const { scholar, dublinCore } = inRoomOffHost ? { scholar: {}, dublinCore: {} } : citationTags({
+    book,
+    page: { id: pageId, page_number: pageNum, printed_page: (page as unknown as { printed_page?: PrintedPage }).printed_page },
+    transcription: !page.translation?.data,
+    translatedAt: translationWrittenAt(page),
+    editor: book.editor,
+    rights: book.dublin_core?.dc_rights,
+    room: ctx?.source === 'subdomain' ? ctx.slug : null,
+  });
 
   return {
     title: `${title} - Source Library`,
     description,
     robots: { index: seo.index, follow: true },
-    other: scholarMeta,
+    other: { ...scholar, ...dublinCore },
     alternates: {
       canonical: seo.canonical,
       ...(seo.languages ? { languages: seo.languages } : {}),

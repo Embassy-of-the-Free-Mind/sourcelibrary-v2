@@ -9,11 +9,11 @@ export const metadata: Metadata = withArticleMeta('autonomous-agents', {
   openGraph: {
     title: 'How We Added 950 Books in a Weekend',
     description: 'A human curator and three autonomous AI agents working in parallel imported 950 books in a single weekend. The architecture and the lessons.',
-    images: [{ url: 'https://images.sourcelibrary.org/archived/695230c6ab34727b1f044784/9.jpg', width: 1200, height: 630 }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/695230c6ab34727b1f044784/0009.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
-    images: [{ url: 'https://images.sourcelibrary.org/archived/695230c6ab34727b1f044784/9.jpg' }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/695230c6ab34727b1f044784/0009.jpg' }],
   },
   alternates: {
     canonical: '/articles/autonomous-agents',
@@ -24,7 +24,7 @@ export default function AutonomousAgentsPage() {
   return (
     <ContentPageLayout
       header={
-        <ContentHeader feature image="https://images.sourcelibrary.org/archived/695230c6ab34727b1f044784/9.jpg" imageAlt={"The opening of Hero of Alexandria's Pneumatica in a 16th-century Greek manuscript: a red interlace headpiece and initial over Greek minuscule."} headerVariant="dark"
+        <ContentHeader feature image="https://images.sourcelibrary.org/pages/695230c6ab34727b1f044784/0009.jpg" imageAlt={"The opening of Hero of Alexandria's Pneumatica in a 16th-century Greek manuscript: a red interlace headpiece and initial over Greek minuscule."} headerVariant="dark"
           title="How We Added 950 Books in a Weekend"
           subtitle="A human curator and three AI agents, working in parallel"
         >
@@ -456,7 +456,7 @@ export default function AutonomousAgentsPage() {
         </p>
 
         <p className="text-secondary leading-relaxed mb-8">
-          We will run the agent experiment again, next time with more agents, different themes, and better coordination between agents and human sessions. The processing pipeline has no bottleneck at this scale; the limit is how fast the source libraries can serve images. The goal is a collection of 10,000 books by mid-2026, covering the full breadth of pre-modern intellectual history in original languages with AI translations. The weekend got us nearly a thousand books closer.
+          We will run the agent experiment again, next time with more agents, different themes, and better coordination between agents and human sessions. The processing pipeline has no bottleneck at this scale; the limit is how fast the source libraries can serve images. The goal is a collection of 10,000 books by mid-2026, covering the full breadth of pre-modern intellectual history in original languages with English translations. The weekend got us nearly a thousand books closer.
         </p>
 
         {/* --- Method reproducibility --- */}

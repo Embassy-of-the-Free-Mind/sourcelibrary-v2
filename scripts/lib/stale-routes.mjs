@@ -18,6 +18,8 @@
  *   tables      scripts/lib routing tables older than the pointer
  *   pointer     the pointer has not moved for POINTER_DAYS while newer builds exist (one finding for the table)
  * Ordered: production, waiver, evidence, thin, then undecided and the table-wide ones, biggest queue first in each.
+ * A cell whose decided route runs on an engine infrastructure/engines.json marks unavailable (the push's `engine_off`,
+ * #2182 step 2) keeps its findings, each ending "engine off: <ids>": the route waits, it is not rerouted or dropped.
  */
 
 export const WAIVER_DAYS = 7;
@@ -39,6 +41,7 @@ export function staleRoutes(board, { today = new Date().toISOString().slice(0, 1
   const out = [];
   const add = (cell, rule, why, pages = 0) => out.push({ cell, rule, why, pages_waiting: pages || 0 });
   for (const c of board?.cells ?? []) {
+    const first = out.length;
     const decided = c.status !== 'undecided';
     const n = c.evidence?.n ?? null;
     const routeIds = new Set((c.routes || []).map((r) => r.id));
@@ -71,6 +74,7 @@ export function staleRoutes(board, { today = new Date().toISOString().slice(0, 1
       const hint = nb?.decision && /^(keep|switch)$/.test(nb.decision) ? `; ${nb.table} would ${nb.decision} ${nb.route}` : '';
       add(c.cell, 'undecided', `${k(c.pages_waiting)} pages waiting, decision ${c.decision || 'none'}${n != null ? ` (best route ${c.evidence.k_of_n})` : ''}${hint}`, c.pages_waiting);
     }
+    if (c.engine_off?.length) for (const f of out.slice(first)) f.why += `; engine off: ${c.engine_off.join(', ')} (infrastructure/engines.json)`;
   }
   for (const t of board?.routing_tables ?? []) {
     if (t.days_behind_pointer != null && t.days_behind_pointer > 0) add(null, 'tables', `${String(t.file).split('/').pop()} is ${t.days_behind_pointer} days older than the pointer (${board.pointer_set})`);

@@ -277,7 +277,7 @@ export function RecordFigure({ r }: { r: PageRecord }) {
 
 /* ── Figure 5: where people come in ─────────────────────────────────────────── */
 
-export function PeopleFigure({ draftLabel }: { draftLabel: string }) {
+export function PeopleFigure() {
   const box = 'rounded-sm border px-4 py-4';
   return (
     <Figure
@@ -309,11 +309,10 @@ export function PeopleFigure({ draftLabel }: { draftLabel: string }) {
           </p>
         </div>
         <div className={`${box} border-border-light bg-white`}>
-          <div className="font-sans text-xs font-semibold uppercase tracking-[0.1em] text-accent-rust mb-2">Always · what the reader is told</div>
+          <div className="font-sans text-xs font-semibold uppercase tracking-[0.1em] text-accent-rust mb-2">Always · what the reader can check</div>
           <p className="font-sans text-sm text-secondary leading-relaxed">
-            Until a page has been reviewed, its English carries the label:
+            Every page shows the scan beside the original and the English, and says how its text was made and when.
           </p>
-          <p className="mt-2 text-base italic text-primary">“{draftLabel}”</p>
           <p className="font-sans text-sm text-secondary leading-relaxed mt-2">Any reader can report a problem on any page.</p>
         </div>
       </div>

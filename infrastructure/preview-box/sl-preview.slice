@@ -1,0 +1,13 @@
+# Every preview process and build (#1988). The box is sl-web-4, the CI, previews and restore-test box: this cap keeps previews from
+# taking the memory or CPU it holds for the Mongo restore test and its CI runners (cirunners.slice).
+#
+# The address filter is the wall between unreviewed code and the private network the box shares with the database
+# (the write guard lives inside Node and a child process or an install script steps around it). Every private,
+# link-local and shared range is refused; the database members are allowed by a drop-in written at bring-up,
+# /etc/systemd/system/sl-preview.slice.d/db.conf (`IPAddressAllow=<member> <member>`, addresses never in this
+# repository). The public internet stays open: npm needs it, and a preview holds no key that spends.
+[Slice]
+MemoryMax=14G
+CPUQuota=800%
+IPAddressDeny=10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 100.64.0.0/10 169.254.0.0/16 fc00::/7 fe80::/10
+IPAddressAllow=localhost

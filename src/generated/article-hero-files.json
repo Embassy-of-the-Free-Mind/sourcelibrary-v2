@@ -155,6 +155,18 @@
    }
   ]
  },
+ "/articles/what-has-reached-english/gemma-staff-river.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/e0f8c23ab3b6-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/e0f8c23ab3b6-1920.avif",
+    "w": 1880
+   }
+  ]
+ },
  "/articles/what-the-bath-does-doctors-of-water/sudatorium.jpg": {
   "srcset": [
    {
@@ -164,54 +176,6 @@
    {
     "src": "/articles/heroes/210762e54fd5-1920.avif",
     "w": 1151
-   }
-  ]
- },
- "/articles/what-the-bath-does-held-by-others/public-bath-japan.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/a46ac2883cda-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/a46ac2883cda-1920.avif",
-    "w": 1920
-   }
-  ]
- },
- "/articles/what-the-bath-does-spring-that-heals/bursa-yeni-kaplica.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/db5da1552560-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/db5da1552560-1920.avif",
-    "w": 1458
-   }
-  ]
- },
- "/articles/what-the-bath-does-water-is-someone/forum-vulcani.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/f31162512552-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/f31162512552-1920.avif",
-    "w": 1620
-   }
-  ]
- },
- "/articles/what-the-bath-does-where-insight-comes/archimedes-tub.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/fc8afb78c6af-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/fc8afb78c6af-1920.avif",
-    "w": 1458
    }
   ]
  },
@@ -299,558 +263,6 @@
    }
   ]
  },
- "https://images.sourcelibrary.org/archived/4d4089b9-9227-4cc5-b0a2-9b06ee731061/2.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/cbcf3631f472-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/cbcf3631f472-1920.avif",
-    "w": 1920
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/6867c580aadfee9e955eca92/4.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/a6c59c8323a8-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/a6c59c8323a8-1920.avif",
-    "w": 1920
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/6909aba7cf28baa1b4caef69/5.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/dcded147d5e3-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/dcded147d5e3-1920.avif",
-    "w": 1920
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/6909d654cf28baa1b4cb0269/4.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/ef3b1df1ad8b-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/ef3b1df1ad8b-1920.avif",
-    "w": 1920
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/695201a9ab34727b1f041826/250.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/03c273f7ed18-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/03c273f7ed18-1920.avif",
-    "w": 1920
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/69520c46ab34727b1f044141/7.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/f60e9be7e8c8-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/f60e9be7e8c8-1920.avif",
-    "w": 1920
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/695230c6ab34727b1f044784/9.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/f2b9b76c67d9-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/f2b9b76c67d9-1920.avif",
-    "w": 1920
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/695230c6ab34727b1f044784/93.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/2a9f3a6e06ef-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/2a9f3a6e06ef-1920.avif",
-    "w": 1920
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/6952587bab34727b1f045546/3.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/d8e633d73e55-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/d8e633d73e55-1920.avif",
-    "w": 1920
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/69527350ab34727b1f048c2e/78.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/823f7e66b906-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/823f7e66b906-1920.avif",
-    "w": 1659
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/69528b19ab34727b1f04f2fe/8.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/6b27b3357019-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/6b27b3357019-1920.avif",
-    "w": 1920
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/6952dac677f38f6761bc683a/13.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/043373bf2223-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/043373bf2223-1920.avif",
-    "w": 1920
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/6953b56577f38f6761bd979d/62.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/ff38e14037cf-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/ff38e14037cf-1920.avif",
-    "w": 1920
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/6953cc3677f38f6761be156e/383.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/dabaf0604890-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/dabaf0604890-1920.avif",
-    "w": 1920
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/6955739df63a7571091720cf/80.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/42be92fcd1c8-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/42be92fcd1c8-1920.avif",
-    "w": 1379
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/695573e7f63a757109172b1d/293.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/246b1aada08c-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/246b1aada08c-1920.avif",
-    "w": 1920
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/695591547bd6d2cd1d618a62/154.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/4234bd72af96-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/4234bd72af96-1920.avif",
-    "w": 1920
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/695592c47bd6d2cd1d61b10b/209.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/22810e640d46-1280.avif",
-    "w": 1124
-   },
-   {
-    "src": "/articles/heroes/22810e640d46-1920.avif",
-    "w": 1124
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/695677fdbe7c607c5f03b2d9/717.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/e9ee4d18b823-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/e9ee4d18b823-1920.avif",
-    "w": 1920
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/6956eaf4f23ebf30578dba35/221.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/29a2c0984334-1280.avif",
-    "w": 1076
-   },
-   {
-    "src": "/articles/heroes/29a2c0984334-1920.avif",
-    "w": 1076
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/69904dd67d19f3f2aac1d49d/99.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/55ddedbcdc49-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/55ddedbcdc49-1920.avif",
-    "w": 1571
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/6990505e7d19f3f2aac1e2b7/5.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/4e0bb172d7a6-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/4e0bb172d7a6-1920.avif",
-    "w": 1893
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/6990601f8cbcc9a4dba2c624/7.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/80e5f816b7c1-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/80e5f816b7c1-1920.avif",
-    "w": 1699
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/6990630be7b7642c081de08b/8.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/f8c33d42f4dd-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/f8c33d42f4dd-1920.avif",
-    "w": 1920
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/6990631aef12272ffdc8f4aa/324.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/3998c8f666bd-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/3998c8f666bd-1920.avif",
-    "w": 1920
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/699065973dc2ed39a49f1e71/4.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/b3082711445f-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/b3082711445f-1920.avif",
-    "w": 1920
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/699068948034a3640265b709/311.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/47964f54bd35-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/47964f54bd35-1920.avif",
-    "w": 1920
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/6992c88d4f3a879124230200/346.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/ebb92efc7057-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/ebb92efc7057-1920.avif",
-    "w": 1920
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/6992cac0d4d545ae73feea71/6.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/ef9c5180284f-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/ef9c5180284f-1920.avif",
-    "w": 1920
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/69938e765d28b693146d0f99/19.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/49981af87dc4-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/49981af87dc4-1920.avif",
-    "w": 1920
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/699fcd499ff0f1d2c4518062/498.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/d5c5f9e646f3-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/d5c5f9e646f3-1920.avif",
-    "w": 1920
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/69a5e9bb787d6e9b8d42e183/120.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/94faea1b12cb-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/94faea1b12cb-1920.avif",
-    "w": 1500
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/69a99ce86c7545e2236e12de/100.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/88f93ab4ebcf-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/88f93ab4ebcf-1920.avif",
-    "w": 1920
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/69af0a0a4c57359b8d2d0f49/8.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/9f7e2f8c57d4-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/9f7e2f8c57d4-1920.avif",
-    "w": 1920
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/69b2f434f9f1ad2b3b15154a/9.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/580364b15a20-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/580364b15a20-1920.avif",
-    "w": 1529
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/69b51d1f47b06ecd58183e84/9.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/31fa6959fcea-1280.avif",
-    "w": 1000
-   },
-   {
-    "src": "/articles/heroes/31fa6959fcea-1920.avif",
-    "w": 1000
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/69bd9ca46120d54bd037001f/6.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/8dd2f60a72fb-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/8dd2f60a72fb-1920.avif",
-    "w": 1920
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/69dfd990220eedf04e13b0cf/27.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/6ea68f18cdb6-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/6ea68f18cdb6-1920.avif",
-    "w": 1920
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/69dfd990220eedf04e13b0cf/40.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/03afa9eccf79-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/03afa9eccf79-1920.avif",
-    "w": 1920
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/69ef286185daccce30f2ca01/389.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/f3f087e3b91e-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/f3f087e3b91e-1920.avif",
-    "w": 1920
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/6a19bfb49b13f9ea2b27283f/13.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/c9c0bcf14b7e-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/c9c0bcf14b7e-1920.avif",
-    "w": 1920
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/6a26c3beaad44c98627cb64a/25.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/c1ff44470321-1280.avif",
-    "w": 1075
-   },
-   {
-    "src": "/articles/heroes/c1ff44470321-1920.avif",
-    "w": 1075
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/86fe639a-5f3d-4e9e-9d99-128742a10809/84.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/4209801cd1a5-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/4209801cd1a5-1920.avif",
-    "w": 1920
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/9cafe1ee-dd5a-4dcf-ac9a-803ca75f5bb4/12.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/d277049fe794-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/d277049fe794-1920.avif",
-    "w": 1336
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/adad5f6d-4f68-4009-9406-d0e083cf0acc/3.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/c68dadc34c8e-1280.avif",
-    "w": 1098
-   },
-   {
-    "src": "/articles/heroes/c68dadc34c8e-1920.avif",
-    "w": 1098
-   }
-  ]
- },
- "https://images.sourcelibrary.org/archived/adefe2d5-88a7-4595-9885-903a93abee51/391.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/2dac23f6c815-1280.avif",
-    "w": 1280
-   },
-   {
-    "src": "/articles/heroes/2dac23f6c815-1920.avif",
-    "w": 1920
-   }
-  ]
- },
  "https://images.sourcelibrary.org/artwork/art-a-group-of-men-at-right-pushing-philosophers-toward-a-fire-with-burning-books-at.jpg": {
   "srcset": [
    {
@@ -932,6 +344,18 @@
    {
     "src": "/articles/heroes/0812ed16e5fd-1920.avif",
     "w": 1750
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/artwork/art-musicians-from-the-de-rerum-naturis-manuscript-monte-cassino-ms-casin-132.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/9427765a8a21-1280.avif",
+    "w": 1260
+   },
+   {
+    "src": "/articles/heroes/9427765a8a21-1920.avif",
+    "w": 1260
    }
   ]
  },
@@ -1115,6 +539,18 @@
    }
   ]
  },
+ "https://images.sourcelibrary.org/pages/4d4089b9-9227-4cc5-b0a2-9b06ee731061/0002.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/a45f381cfc3b-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/a45f381cfc3b-1920.avif",
+    "w": 1920
+   }
+  ]
+ },
  "https://images.sourcelibrary.org/pages/606a74d7-2ac1-420b-924d-de761439fb3f/0034.jpg": {
   "srcset": [
    {
@@ -1127,6 +563,114 @@
    }
   ]
  },
+ "https://images.sourcelibrary.org/pages/6867c580aadfee9e955eca92/0004.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/5e0ad6b76f9b-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/5e0ad6b76f9b-1920.avif",
+    "w": 1920
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/6909aba7cf28baa1b4caef69/0005.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/95ddf07c22b6-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/95ddf07c22b6-1920.avif",
+    "w": 1920
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/6909d654cf28baa1b4cb0269/0004.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/25cc151f845c-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/25cc151f845c-1920.avif",
+    "w": 1920
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/695201a9ab34727b1f041826/0250.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/bba351bce675-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/bba351bce675-1920.avif",
+    "w": 1920
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/69520c46ab34727b1f044141/0007.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/3cb4e90db3c8-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/3cb4e90db3c8-1920.avif",
+    "w": 1920
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/695230c6ab34727b1f044784/0009.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/84cff48a22f8-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/84cff48a22f8-1920.avif",
+    "w": 1920
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/695230c6ab34727b1f044784/0093.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/ca1ed16c94df-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/ca1ed16c94df-1920.avif",
+    "w": 1920
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/6952587bab34727b1f045546/0003.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/b58683c9826e-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/b58683c9826e-1920.avif",
+    "w": 1920
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/69527350ab34727b1f048c2e/0078.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/e03462f3c91e-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/e03462f3c91e-1920.avif",
+    "w": 1659
+   }
+  ]
+ },
  "https://images.sourcelibrary.org/pages/69527376ab34727b1f04948a/0446.jpg": {
   "srcset": [
    {
@@ -1135,6 +679,138 @@
    },
    {
     "src": "/articles/heroes/8fc93f3a827e-1920.avif",
+    "w": 1920
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/69528b19ab34727b1f04f2fe/0008.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/3ff6e992abc1-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/3ff6e992abc1-1920.avif",
+    "w": 1920
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/6952dac677f38f6761bc683a/0013.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/09ab3eacadbc-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/09ab3eacadbc-1920.avif",
+    "w": 1920
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/6953b56577f38f6761bd979d/0062.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/0708271d063d-1280.avif",
+    "w": 1200
+   },
+   {
+    "src": "/articles/heroes/0708271d063d-1920.avif",
+    "w": 1200
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/6953cc3677f38f6761be156e/0383.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/8145b7db192b-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/8145b7db192b-1920.avif",
+    "w": 1920
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/6955739df63a7571091720cf/0080.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/21dd58a036fb-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/21dd58a036fb-1920.avif",
+    "w": 1379
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/695573e7f63a757109172b1d/0293.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/343fd499bed2-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/343fd499bed2-1920.avif",
+    "w": 1920
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/695591547bd6d2cd1d618a62/0154.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/f326b27ec383-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/f326b27ec383-1920.avif",
+    "w": 1920
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/695592c47bd6d2cd1d61b10b/0209.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/59e357883cdd-1280.avif",
+    "w": 1124
+   },
+   {
+    "src": "/articles/heroes/59e357883cdd-1920.avif",
+    "w": 1124
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/695677fdbe7c607c5f03b2d9/0717.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/f899e5260ba8-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/f899e5260ba8-1920.avif",
+    "w": 1920
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/6956eaf4f23ebf30578dba35/0221.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/228faa7ea2c4-1280.avif",
+    "w": 1076
+   },
+   {
+    "src": "/articles/heroes/228faa7ea2c4-1920.avif",
+    "w": 1076
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/6970e3729b09d309d780a2a0/plate-6974f8b6501ac7478d4455a3-display.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/e702b3242c28-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/e702b3242c28-1920.avif",
     "w": 1920
    }
   ]
@@ -1163,6 +839,162 @@
    }
   ]
  },
+ "https://images.sourcelibrary.org/pages/69904dd67d19f3f2aac1d49d/0099.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/4b1cf1b71387-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/4b1cf1b71387-1920.avif",
+    "w": 1571
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/6990505e7d19f3f2aac1e2b7/0005.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/eba7d69970e0-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/eba7d69970e0-1920.avif",
+    "w": 1893
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/6990601f8cbcc9a4dba2c624/0007.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/7489b4a33fac-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/7489b4a33fac-1920.avif",
+    "w": 1699
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/6990630be7b7642c081de08b/0008.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/8e13996b2077-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/8e13996b2077-1920.avif",
+    "w": 1920
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/6990631aef12272ffdc8f4aa/0324.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/82821bf8c22c-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/82821bf8c22c-1920.avif",
+    "w": 1920
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/699065973dc2ed39a49f1e71/0004.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/2eaaf33bc7a7-1280.avif",
+    "w": 1200
+   },
+   {
+    "src": "/articles/heroes/2eaaf33bc7a7-1920.avif",
+    "w": 1200
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/699068948034a3640265b709/0311.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/e5c7f9284103-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/e5c7f9284103-1920.avif",
+    "w": 1920
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/6992c88d4f3a879124230200/0346.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/02afc8109382-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/02afc8109382-1920.avif",
+    "w": 1920
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/6992cac0d4d545ae73feea71/0006.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/fb894f90dff1-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/fb894f90dff1-1920.avif",
+    "w": 1920
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/69938e765d28b693146d0f99/0019.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/2ad1dfcc362c-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/2ad1dfcc362c-1920.avif",
+    "w": 1920
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/699fcd499ff0f1d2c4518062/0498.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/b4d38d68d3f5-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/b4d38d68d3f5-1920.avif",
+    "w": 1920
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/69a5e9bb787d6e9b8d42e183/0120.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/8bc825523ec6-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/8bc825523ec6-1920.avif",
+    "w": 1500
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/69a99ce86c7545e2236e12de/0100.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/cda6dc917634-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/cda6dc917634-1920.avif",
+    "w": 1920
+   }
+  ]
+ },
  "https://images.sourcelibrary.org/pages/69a99ce86c7545e2236e12de/0300.jpg": {
   "srcset": [
    {
@@ -1171,6 +1003,18 @@
    },
    {
     "src": "/articles/heroes/3030ace1392e-1920.avif",
+    "w": 1920
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/69af0a0a4c57359b8d2d0f49/0008.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/ee48871bc31c-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/ee48871bc31c-1920.avif",
     "w": 1920
    }
   ]
@@ -1199,6 +1043,54 @@
    }
   ]
  },
+ "https://images.sourcelibrary.org/pages/69b2f434f9f1ad2b3b15154a/0009.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/8641544dd770-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/8641544dd770-1920.avif",
+    "w": 1529
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/69b51d1f47b06ecd58183e84/0009.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/1cefa9de72a1-1280.avif",
+    "w": 1000
+   },
+   {
+    "src": "/articles/heroes/1cefa9de72a1-1920.avif",
+    "w": 1000
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/69b5258c2379d2fed6c28e3b/0102.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/e223b7873102-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/e223b7873102-1920.avif",
+    "w": 1920
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/69bd9ca46120d54bd037001f/0006.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/0ab09777c00a-1280.avif",
+    "w": 1200
+   },
+   {
+    "src": "/articles/heroes/0ab09777c00a-1920.avif",
+    "w": 1200
+   }
+  ]
+ },
  "https://images.sourcelibrary.org/pages/69bd9e336120d54bd037bf37/0009.jpg": {
   "srcset": [
    {
@@ -1223,6 +1115,42 @@
    }
   ]
  },
+ "https://images.sourcelibrary.org/pages/69dfd990220eedf04e13b0cf/0027.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/f461f53f4cac-1280.avif",
+    "w": 1200
+   },
+   {
+    "src": "/articles/heroes/f461f53f4cac-1920.avif",
+    "w": 1200
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/69dfd990220eedf04e13b0cf/0040.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/d87ab0aeb2c4-1280.avif",
+    "w": 1200
+   },
+   {
+    "src": "/articles/heroes/d87ab0aeb2c4-1920.avif",
+    "w": 1200
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/69ef286185daccce30f2ca01/0389.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/b4773161831f-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/b4773161831f-1920.avif",
+    "w": 1920
+   }
+  ]
+ },
  "https://images.sourcelibrary.org/pages/6a06d1f39a48d51399960d08/0020.jpg": {
   "srcset": [
    {
@@ -1232,6 +1160,18 @@
    {
     "src": "/articles/heroes/14e51f281a75-1920.avif",
     "w": 1920
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/6a19bfb49b13f9ea2b27283f/0013.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/25d49523afd5-1280.avif",
+    "w": 1200
+   },
+   {
+    "src": "/articles/heroes/25d49523afd5-1920.avif",
+    "w": 1200
    }
   ]
  },
@@ -1247,15 +1187,75 @@
    }
   ]
  },
- "https://images.sourcelibrary.org/uploads/69804b952c52aad359879321/69804ceaefc8a337f6e2717b.jpg": {
+ "https://images.sourcelibrary.org/pages/6a26c3beaad44c98627cb64a/0025.jpg": {
   "srcset": [
    {
-    "src": "/articles/heroes/73cdfc673439-1280.avif",
+    "src": "/articles/heroes/50bc034898a8-1280.avif",
+    "w": 1075
+   },
+   {
+    "src": "/articles/heroes/50bc034898a8-1920.avif",
+    "w": 1075
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/86fe639a-5f3d-4e9e-9d99-128742a10809/0084.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/8143e9073fd7-1280.avif",
     "w": 1280
    },
    {
-    "src": "/articles/heroes/73cdfc673439-1920.avif",
+    "src": "/articles/heroes/8143e9073fd7-1920.avif",
     "w": 1920
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/9cafe1ee-dd5a-4dcf-ac9a-803ca75f5bb4/0012.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/8240f1498a5f-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/8240f1498a5f-1920.avif",
+    "w": 1336
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/adad5f6d-4f68-4009-9406-d0e083cf0acc/0003.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/e38c385849c0-1280.avif",
+    "w": 1098
+   },
+   {
+    "src": "/articles/heroes/e38c385849c0-1920.avif",
+    "w": 1098
+   }
+  ]
+ },
+ "https://images.sourcelibrary.org/pages/adefe2d5-88a7-4595-9885-903a93abee51/0391.jpg": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/f174c4f37a14-1280.avif",
+    "w": 1280
+   },
+   {
+    "src": "/articles/heroes/f174c4f37a14-1920.avif",
+    "w": 1920
+   }
+  ]
+ },
+ "https://sourcelibrary.org/api/image?url=https%3A%2F%2Fimages.sourcelibrary.org%2Fuploads%2F69804b952c52aad359879321%2F69804ceaefc8a337f6e2717b.jpg&w=1200&q=85": {
+  "srcset": [
+   {
+    "src": "/articles/heroes/65676aa6a402-1280.avif",
+    "w": 1200
+   },
+   {
+    "src": "/articles/heroes/65676aa6a402-1920.avif",
+    "w": 1200
    }
   ]
  },
@@ -1268,18 +1268,6 @@
    {
     "src": "/articles/heroes/292e01114521-1920.avif",
     "w": 1920
-   }
-  ]
- },
- "https://images.sourcelibrary.org/artwork/art-musicians-from-the-de-rerum-naturis-manuscript-monte-cassino-ms-casin-132.jpg": {
-  "srcset": [
-   {
-    "src": "/articles/heroes/9427765a8a21-1280.avif",
-    "w": 1260
-   },
-   {
-    "src": "/articles/heroes/9427765a8a21-1920.avif",
-    "w": 1260
    }
   ]
  }

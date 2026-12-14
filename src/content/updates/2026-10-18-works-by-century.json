@@ -1,0 +1,10 @@
+{
+  "date": "2026-10-18",
+  "kind": "new",
+  "topic": "explore",
+  "highlight": true,
+  "title": "Browse by when a work was written",
+  "text": "Pick a century, or open the Works by century page, to find books by when the work was written rather than when our copy was printed. Each date is marked as sourced or estimated.",
+  "href": "/timeline/written",
+  "linkLabel": "Browse by century"
+}

@@ -9,6 +9,7 @@ import { describe, expect, it } from 'vitest';
 import {
   ALARM,
   WORKER_ANSWERED,
+  BOX_OVER_ZONE,
   HISTORY_FIELDS,
   bookReading,
   FROM_CACHE,
@@ -298,5 +299,35 @@ describe('reader speed by origin (v3 #1093)', () => {
     expect(digestLine(base)).not.toMatch(/reader speed/);
     const withSpeed = { ...base, speed: summariseSpeed([{ path: 'vercel_reader', n: 10, points: 100, p50: 300, p95: 5000, p99: 1, slow: 1 }]) };
     expect(digestLine(withSpeed)).toMatch(/reader speed p50\/p95: Vercel 300\/5000 ms, box none/);
+  });
+});
+
+// 2026-12-08 (#1051): the alarm paged "book pages 1.0% on 2026-12-07 against a usual 12.0%". From 5 December the zone
+// stopped labelling Worker answers `none`, so the `none` rule read the zone again. Row as stored on main (ops_reports).
+const DEC7 = { day: '2026-12-07', complete: true, errors: {},
+  book: zoneBook({ miss: 160925, none: 52655, expired: 9078, bypass: 3264, hit: 1973, updating: 325 }, 2298, 200000),
+  box: { requests: 316573, shared: 243916, shared_hit: 1860, shared_points: 203846 } };
+const DEC4 = { day: '2026-12-04', complete: true, errors: {},
+  book: zoneBook({ none: 211419, hit: 31014, miss: 27099, expired: 1171, bypass: 300, updating: 221, dynamic: 114 }, 32406, 200000),
+  box: { requests: 116539, shared: 55216, shared_hit: 1202, shared_points: 45192 } };
+
+describe('a day the zone no longer labels the Worker\'s answers (#1051, 2026-12-08)', () => {
+  it('reads the Worker when its box pages outnumber the zone\'s book pages, even with `none` under half', () => {
+    expect(BOX_OVER_ZONE).toBe(1);
+    const r = bookReading(DEC7);
+    expect(r.worker_answered).toBeLessThan(WORKER_ANSWERED);
+    expect(r.source).toBe('worker');
+    expect(r.share).toBeCloseTo(1860 / 243916, 6);
+    expect(r.box_over_zone).toBeGreaterThan(1.3);
+  });
+  it('keeps the zone on a day the box pages were under the zone\'s count and `none` was under half (30 Nov)', () => {
+    expect(bookReading(NOV30).source).toBe('zone');
+    expect(bookReading(DEC4).source).toBe('worker');
+  });
+  it('does not page 7 December against the Vercel-era zone median', () => {
+    const v = judgeDay(DEC7, [...history, NOV30, DEC1, DEC2, DEC4, DEC7]);
+    expect(v.source).toBe('worker');
+    expect(v.state).not.toBe('low');
+    expect(v.line).toMatch(/sent 1\.\d\dx the zone's book pages to a box/);
   });
 });

@@ -60,9 +60,11 @@ import { laneForWrite } from '../lib/lanes.mjs';
 import { recordLaneBooks, laneJob } from '../lib/lane-book-list.mjs';
 import { keepRead, findRead, reuseInto, reuseHash, wantsFresh, hasKeptReads } from '../lib/candidate-reads.mjs';
 import { claudeEnv } from '../lib/claude-cli-env.mjs';  // allowlist, not a strip (#636)
+import { claudeEffort } from '../lib/claude-effort.mjs';  // effort pinned and recorded (#2151)
 
 const READ_SITE = 'scripts/batch/claude-ocr.mjs';
 const CLI = 'claude';
+const EFFORT = claudeEffort(); // the CLI's default effort comes from a served catalogue; pin it so it cannot move (#2151)
 
 /**
  * The letters of each language's colonial orthography that are LETTERS, not abbreviations. The live prompt tells the
@@ -126,7 +128,7 @@ export function claudeCall(prompt, model, cwd) {
   if (blocked) return Promise.resolve({ text: '', model: null, usage: null, code: null, cls: 'usage_limit', err: blocked.reason, secs: 0, not_called: true, until: blocked.until });
   return new Promise((resolve) => {
     const t0 = Date.now();
-    const child = spawn(CLI, ['-p', prompt, '--model', model, '--restricted', '--tools', 'Read', '--allowedTools', 'Read', '--strict-mcp-config', '--no-session-persistence', '--output-format', 'json'], { cwd, stdio: ['ignore', 'pipe', 'pipe'], env: claudeEnv() });
+    const child = spawn(CLI, ['-p', prompt, '--model', model, '--effort', EFFORT, '--restricted', '--tools', 'Read', '--allowedTools', 'Read', '--strict-mcp-config', '--no-session-persistence', '--output-format', 'json'], { cwd, stdio: ['ignore', 'pipe', 'pipe'], env: claudeEnv() });
     let out = '', err = '';
     child.stdout.on('data', (d) => { out += d; });
     child.stderr.on('data', (d) => { err += d; });
@@ -260,7 +262,7 @@ async function main() {
     const texts = r.cls ? null : splitPages(r.text, group.length);
     fs.appendFileSync(callLog, JSON.stringify({ ts: new Date().toISOString(), call_id: callId, book_id: group[0].book_id, pages: group.map((p) => p.page_number), model: r.model, secs: Math.round(r.secs), cls: r.cls || (texts ? null : 'page_count_mismatch'), usage: r.usage }) + '\n');
     if (r.cls === 'usage_limit') { stop = `usage limit: ${r.err || r.text.slice(0, 200)}`; return 'failed'; }
-    const common = { model: r.model || MODEL, model_requested: MODEL, call_id: callId, call_pages: group.length, started_at: t0.toISOString(), finished_at: new Date().toISOString(), prompt_sent_chars: sent.length, prompt_sent_hash: sentHash, prompt_sent_file: promptFile, language: slotLanguage(books.get(group[0].book_id)?.language ?? null, LANGUAGE), book_language: books.get(group[0].book_id)?.language ?? null, language_override: !!LANGUAGE, call_usage: r.usage };
+    const common = { model: r.model || MODEL, model_requested: MODEL, effort: EFFORT, call_id: callId, call_pages: group.length, started_at: t0.toISOString(), finished_at: new Date().toISOString(), prompt_sent_chars: sent.length, prompt_sent_hash: sentHash, prompt_sent_file: promptFile, language: slotLanguage(books.get(group[0].book_id)?.language ?? null, LANGUAGE), book_language: books.get(group[0].book_id)?.language ?? null, language_override: !!LANGUAGE, call_usage: r.usage };
     if (r.cls || !texts) {
       if (attempt > 0) group.forEach((p, i) => writePage(p, '', { ...common, call_position: i + 1, exit: r.code === null ? -9 : (r.code || 1), error_class: r.cls || 'page_count_mismatch', stderr_tail: r.err, image_url: imgs[i].src, image_bytes: imgs[i].buf.length, image_sha256: imgs[i].sha }));
       console.log(`  ${group[0].book_id} p.${group[0].page_number}-${group[group.length - 1].page_number}: ${r.cls || 'page markers do not match: call refused'} (${Math.round(r.secs)}s)`);

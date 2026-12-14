@@ -140,7 +140,7 @@ if (STAGE === 'read') {
   const version = spawnSync(CLI, ['--version'], { encoding: 'utf8' }).stdout?.trim() || (REUSE_ONLY ? 'not needed (reuse-only)' : '');
   if (!version) { console.error(`${CLI} is not installed or not on PATH`); process.exit(1); }
   const prompts = await loadTranslationPrompts(db);
-  // #1434: PLAIN (translation only) for the cells v2#7499 passed; its notes come from the notes step at apply.
+  // #1434, #2166: PLAIN (translation only) on every model but promptArmFor's measured opt-outs; its notes come from the notes step at apply.
   const plain = await loadPlainPrompt(db);
   if (!plain) console.log('PLAIN prompt row missing or altered: every page gets the default prompt');
   const promptsFor = (book) => translationPromptsFor({ prompts, plain, model: MODEL, book });

@@ -16,6 +16,8 @@ import { jsonLdHtml } from '@/lib/json-ld';
 import { bookNodeId, personNodeId, workNodeId } from '@/lib/jsonld';
 import LocusJumpBox from '@/components/work/LocusJumpBox';
 import { isPublishedFirstTranslation } from '@/lib/book';
+import { buildWorkVolumeSet, volumeTail, type WorkVolumeSet } from '@/lib/volume-set';
+import { isEnglishOriginal } from '@/lib/page-counts';
 import { workWikidataId, wikidataItemUrl } from '@/lib/work-wikidata';
 
 // Must be a finite number — `false` would cache a bad-render fallback forever
@@ -33,6 +35,8 @@ interface PageProps {
 type WorkEdition = Book & {
   image_source?: { provider_name?: string };
   work_slug?: string;
+  edition_key?: string | null;
+  duplicate_of?: string | null;
 };
 
 const EDITION_PROJECTION = {
@@ -44,6 +48,8 @@ const EDITION_PROJECTION = {
   thumbnail_blob: 1, thumbnail: 1, image_display: 1, image_thumb: 1, pages_count: 1, pages_ocr: 1,
   pages_translated: 1, resource_type: 1, work_title: 1, work_slug: 1, work_id: 1,
   is_first_translation: 1,
+  // volume-set detection (#2026): the same fields the book page's strip reads
+  edition_key: 1, duplicate_of: 1,
 };
 
 // cache(): generateMetadata and the page body both need the editions, and a cold
@@ -60,6 +66,13 @@ const getWorkEditions = cache(async (idOrSlug: string) => {
   ).toArray();
   return byChronology(editions as unknown as WorkEdition[]);
 });
+
+// The multi-volume set inside the work (#2026), built from the reader-safe books
+// only, the book page strip's own filter. cache(): metadata and page both need it,
+// and the 514-volume set measured ~100 ms of title parsing (2026-12-09).
+const getWorkVolumeSet = cache(async (idOrSlug: string) =>
+  buildWorkVolumeSet((await getWorkEditions(idOrSlug)).filter((e) => (e.pages_count || 0) > 0 && !e.duplicate_of)),
+);
 
 /**
  * Chronological order, replacing the old `sort: { published: 1 }`. `published`
@@ -232,11 +245,22 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const author = workAuthorFromEditions(editions);
   const libraries = new Set(editions.map(e => e.image_source?.provider_name).filter(Boolean));
   const editionWord = editions.length === 1 ? 'edition' : 'editions';
+  const canonical = `/work/${editions.find(e => e.work_slug)?.work_slug || id}`;
+
+  const set = await getWorkVolumeSet(id);
+  if (set && set.volumes.length >= editions.length - set.memberIds.size) {
+    const n = set.volumes.length;
+    return {
+      title: `${title}${author ? `, ${author}` : ''}: ${n} volumes | Source Library`,
+      description: `${n} volumes of ${title}${author ? ` by ${author}` : ''}, in volume order. Read the scans with page-level translations.`,
+      alternates: { canonical },
+    };
+  }
 
   return {
     title: `${title}${author ? `, ${author}` : ''}: ${editions.length} ${editionWord} | Source Library`,
     description: `${editions.length} ${editionWord} of ${title}${author ? ` by ${author}` : ''} across ${libraries.size} ${libraries.size === 1 ? 'library' : 'libraries'}. Read the scans with page-level translations.`,
-    alternates: { canonical: `/work/${editions.find(e => e.work_slug)?.work_slug || id}` },
+    alternates: { canonical },
   };
 }
 
@@ -300,6 +324,91 @@ function EditionRow({ book }: { book: WorkEdition }) {
   );
 }
 
+/* ── Multi-volume sets (#2026) ──
+ * When the work's books are the volumes of one set, the page is about the SET:
+ * volumes in volume order, the numbers we do not hold, and how far the English
+ * goes. Every count is of what we HOLD. Numbers above the highest volume held
+ * are unknown, so the page never says "of N" or "complete". */
+
+function volRange([a, b]: [number, number]): string {
+  return a === b ? `vol. ${a}` : `vols. ${a}–${b}`;
+}
+
+function translatedPct(b: WorkEdition): number | null {
+  if (isEnglishOriginal(b.language)) return null;
+  const pct = Math.round((100 * (b.pages_translated || 0)) / Math.max(1, b.pages_count || 0));
+  return pct > 0 ? pct : null;
+}
+
+function VolumeSetSection({ set, asPage }: { set: WorkVolumeSet<WorkEdition>; asPage: boolean }) {
+  const books = set.volumes.map((v) => v.book);
+  const first = set.volumes[0];
+  const low = first.volume;
+  const nonEnglish = books.filter((b) => !isEnglishOriginal(b.language));
+  const ntPages = nonEnglish.reduce((s, b) => s + (b.pages_count || 0), 0);
+  const trPages = nonEnglish.reduce((s, b) => s + Math.min(b.pages_translated || 0, b.pages_count || 0), 0);
+  const setPct = ntPages > 0 ? Math.round((100 * trPages) / ntPages) : 0;
+  const held = set.volumes.length;
+
+  // Interleave the gaps with the volumes so a missing run sits where it belongs.
+  type Row = { kind: 'vol'; volume: number; book: WorkEdition } | { kind: 'gap'; range: [number, number] };
+  const rows: Row[] = [];
+  let g = 0;
+  for (const v of set.volumes) {
+    while (g < set.gaps.length && set.gaps[g][1] < v.volume) rows.push({ kind: 'gap', range: set.gaps[g++] });
+    rows.push({ kind: 'vol', volume: v.volume, book: v.book });
+  }
+
+  return (
+    <section className="mb-12" aria-labelledby="volumes-heading">
+      <h2 id="volumes-heading" className="text-lg font-medium text-stone-700 mb-2">
+        {asPage ? 'Volumes' : 'Volumes of the set'}
+      </h2>
+      <p className="text-sm text-stone-600 mb-1">
+        {held} {held === 1 ? 'volume' : 'volumes'} in the library, numbered {low} to {set.highest}.
+        {set.gaps.length === 0 ? (low === 1 ? ' None is missing in that range.' : '')
+          : ` Not in the library: ${set.gaps.map(volRange).join(', ')}.`}
+      </p>
+      {setPct > 0 && (
+        <p className="text-sm text-stone-600 mb-1">{setPct}% of the set&apos;s pages have an English translation.</p>
+      )}
+      <p className="text-xs text-stone-400 mb-5">
+        Volume numbers are read from the titles. Volumes after {set.highest} may exist that we do not hold.
+      </p>
+
+      <div className="mb-6">
+        <ReadNowCard book={first.book} lane={`Start with volume ${first.volume}`} />
+      </div>
+
+      <ol className="divide-y divide-stone-200 border-y border-stone-200">
+        {rows.map((r) => r.kind === 'gap' ? (
+          <li key={`gap-${r.range[0]}`} className="py-2 pl-1 text-sm text-stone-400 italic">
+            {volRange(r.range).replace(/^v/, 'V')}: not in the library
+          </li>
+        ) : (() => {
+          const tail = volumeTail(r.book);
+          const year = bookYearLabel(r.book);
+          const pct = translatedPct(r.book);
+          return (
+            <li key={r.book.id}>
+              <Link href={bookUrl(r.book)} className="flex items-baseline gap-3 py-2 pl-1 text-sm group hover:bg-stone-50/60">
+                <span className="w-16 flex-shrink-0 font-medium text-stone-700 group-hover:underline underline-offset-2">Vol. {r.volume}</span>
+                <span className="min-w-0 flex-1 truncate text-stone-600">{tail || r.book.display_title || r.book.title}</span>
+                <span className="hidden sm:inline flex-shrink-0 text-stone-400">
+                  {[year, r.book.pages_count ? `${r.book.pages_count} pp` : null].filter(Boolean).join(' · ')}
+                </span>
+                {pct && (
+                  <span className="flex-shrink-0 text-emerald-600 text-xs">{pct >= 99 ? 'translated' : `${pct}% translated`}</span>
+                )}
+              </Link>
+            </li>
+          );
+        })())}
+      </ol>
+    </section>
+  );
+}
+
 export default async function WorkPage({ params }: PageProps) {
   const { id: rawId } = await params;
   const id = decodeURIComponent(rawId);
@@ -355,6 +464,11 @@ export default async function WorkPage({ params }: PageProps) {
   const canonAuthorUrl = canon ? authorUrl(canon.author, canon.authorId) : null;
   const readNow = canon ? pickReadNow(canon, editions) : null;
   const sameBook = !!(readNow?.original && readNow.original === readNow.english);
+  // Canon works keep their own originals/translations layout.
+  const volumeSet = canon ? null : await getWorkVolumeSet(id);
+  const otherEditions = volumeSet ? editions.filter((e) => !volumeSet.memberIds.has(e.id)) : editions;
+  // The set IS the page when it holds at least as many books as everything else.
+  const setIsPage = !!volumeSet && volumeSet.volumes.length >= otherEditions.length;
 
   return (
     <ContentPageLayout
@@ -363,6 +477,8 @@ export default async function WorkPage({ params }: PageProps) {
           title={title}
           subtitle={canon
             ? `${canon.originalTitle} · ${canon.author} · ${canon.era}`
+            : setIsPage
+            ? `A multi-volume set${author ? ` by ${author}` : ''}: ${volumeSet!.volumes.length} volumes in the library`
             : `${editions.length} editions across ${libraries.length} ${libraries.length === 1 ? 'library' : 'libraries'}`}
         />
       }
@@ -398,7 +514,14 @@ export default async function WorkPage({ params }: PageProps) {
           {formatYearSpan(earliest, latest) && <span>{formatYearSpan(earliest, latest)}</span>}
           {languages.length > 0 && <span>{languages.join(', ')}</span>}
           <span>{totalPages.toLocaleString('en-US')} pages</span>
-          <span>{editions.length} editions</span>
+          {volumeSet ? (
+            <span>
+              {volumeSet.volumes.length} volumes
+              {otherEditions.length > 0 ? ` · ${otherEditions.length} other ${otherEditions.length === 1 ? 'edition' : 'editions'}` : ''}
+            </span>
+          ) : (
+            <span>{editions.length} editions</span>
+          )}
           {canonAuthorUrl && (
             <Link href={canonAuthorUrl} className="text-stone-600 hover:text-stone-800 underline underline-offset-2">
               More by {canon!.author}
@@ -493,7 +616,19 @@ export default async function WorkPage({ params }: PageProps) {
               )}
             </>
           );
-        })() : (
+        })() : volumeSet ? (
+          <>
+            <VolumeSetSection set={volumeSet} asPage={setIsPage} />
+            {otherEditions.length > 0 && (
+              <div className="mt-12 pt-8 border-t border-border-light">
+                <h2 className="text-lg font-medium text-stone-700 mb-4">Other editions of this work</h2>
+                <div className="grid gap-4">
+                  {otherEditions.map((book) => <EditionRow key={book.id} book={book} />)}
+                </div>
+              </div>
+            )}
+          </>
+        ) : (
           <div className="grid gap-4">
             {editions.map((book) => <EditionRow key={book.id} book={book} />)}
           </div>

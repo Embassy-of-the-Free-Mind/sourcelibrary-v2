@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-09",
+  "kind": "new",
+  "topic": "reading",
+  "highlight": false,
+  "title": "A page for each multi-volume set",
+  "text": "A volume of a multi-volume set now links to a page for the whole set: every volume we hold in order, which numbers are missing, how much of each is translated, and where to start.",
+  "pr": 2027
+}

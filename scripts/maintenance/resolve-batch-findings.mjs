@@ -87,7 +87,7 @@ async function download(db, keys) {
   const windowH = Number(arg('window-h') || 168);
   const listing = await listAllBatches(clients, { keys, sinceMs: now.getTime() - windowH * 3600e3, log: (m) => console.error(m) });
   if (listing.unknown.length) { console.error(`listing incomplete: ${listing.unknown.join('; ')}`); process.exitCode = 2; }
-  const supabaseUsage = makeSupabaseUsageReader({ url: clean(process.env.SUPABASE_URL) || 'https://ykhxaecbbxaaqlujuzde.supabase.co', key: clean(process.env.SUPABASE_SERVICE_ROLE_KEY) });
+  const supabaseUsage = makeSupabaseUsageReader({ url: clean(process.env.SUPABASE_URL) || 'https://pg-api.sourcelibrary.org', key: clean(process.env.SUPABASE_SERVICE_ROLE_KEY) });
   const records = await readLedgerRecords(db, listing.jobs, { supabaseUsage, log: (m) => console.error(m) });
   const res = classifyLedger({ jobs: listing.jobs, records, now });
   // --jobs: also save these named jobs, whatever the ledger says of them (e.g. an eval row the

@@ -2,24 +2,27 @@
 // Exchanges an authorization code for a bearer token.
 // Verifies PKCE (S256) to prevent code interception.
 
-import { createHmac, createHash } from 'crypto';
+import { createHmac, createHash, timingSafeEqual } from 'crypto';
 import { randomUUID } from 'crypto';
 import {
   MCP_ACCOUNT_TOKEN_TTL_SECONDS,
   mcpAccountSigninEnabled,
+  oauthCodeKey,
   codeClaimsAccount,
   mintMcpAccountToken,
   openCodeAccount,
 } from '@/lib/oauth/mcp-account-token';
 
-const SECRET = process.env.OAUTH_SECRET || process.env.NEXTAUTH_SECRET || 'source-library-mcp-oauth-2026';
-
 function verifyCode(code: string): Record<string, string> | null {
+  // No signing secret configured: nothing verifies (see oauthCodeKey).
+  const key = oauthCodeKey();
+  if (!key) return null;
   const parts = code.split('.');
   if (parts.length !== 2) return null;
   const [b64, sig] = parts;
-  const expected = createHmac('sha256', SECRET).update(b64).digest('base64url');
-  if (sig !== expected) return null;
+  const expected = Buffer.from(createHmac('sha256', key).update(b64).digest('base64url'));
+  const given = Buffer.from(sig);
+  if (given.length !== expected.length || !timingSafeEqual(given, expected)) return null;
   try {
     return JSON.parse(Buffer.from(b64, 'base64url').toString());
   } catch {

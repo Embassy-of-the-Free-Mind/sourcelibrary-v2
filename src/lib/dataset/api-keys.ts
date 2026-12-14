@@ -139,11 +139,41 @@ export function checkKeyRequestRate(doc: ApiKeyDoc): { allowed: boolean; retryAf
   return rl.allowed ? { allowed: true } : { allowed: false, retryAfter: rl.retryAfter };
 }
 
-/** Revoke a key */
+/**
+ * Why an account may not make a free key now, or null when it may (#2037).
+ * A suspension outlives the key: until this check, a holder whose key we had
+ * stopped could make a new one in one click, so stopping a key stopped nothing.
+ */
+export function freeKeyRefusal(
+  existing: Array<Pick<ApiKeyDoc, 'tier' | 'status'>>,
+): { status: 403 | 409; error: string; suspended?: true } | null {
+  if (existing.some((k) => k.status === 'suspended')) {
+    return {
+      status: 403,
+      suspended: true,
+      error: 'API access on this account is suspended. Write to team@sourcelibrary.org to ask about it.',
+    };
+  }
+  // One active free key per account: the daily page cap is per key, so unlimited
+  // self-serve keys would be an uncapped bulk route around it.
+  if (existing.some((k) => k.tier === 'explorer' && k.status === 'active')) {
+    return {
+      status: 409,
+      error: 'This account already has a free key. Revoke it to make a new one, or write to team@sourcelibrary.org if you need more.',
+    };
+  }
+  return null;
+}
+
+/**
+ * Revoke a key: the holder's own act, on a key that is still active. A suspended
+ * key stays suspended; were a holder able to turn it into a revoked one, the
+ * account would look clean to freeKeyRefusal and could make a new key (#2037).
+ */
 export async function revokeApiKey(keyId: string, userId: string): Promise<boolean> {
   const db = await getDb();
   const result = await db.collection(COLLECTION).updateOne(
-    { ...keyIdFilter(keyId), user_id: userId },
+    { ...keyIdFilter(keyId), user_id: userId, status: 'active' },
     { $set: { status: 'revoked' } }
   );
   return result.modifiedCount > 0;

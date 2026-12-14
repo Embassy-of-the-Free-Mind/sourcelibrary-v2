@@ -8,22 +8,24 @@ import { isAcceptableRedirect } from '@/lib/oauth/redirects';
 import { BOOK_CORPUS_STATS, IMAGE_CORPUS_STATS } from '@/lib/public-stats';
 import {
   mcpAccountSigninEnabled,
+  oauthCodeKey,
   mintConsentToken,
   sealCodeAccount,
   verifyConsentToken,
   type ConsentBinding,
 } from '@/lib/oauth/mcp-account-token';
 
-const SECRET = process.env.OAUTH_SECRET || process.env.NEXTAUTH_SECRET || 'source-library-mcp-oauth-2026';
-
-function signCode(payload: Record<string, string>): string {
+/** A signed code, or null when no signing secret is configured (see oauthCodeKey). */
+function signCode(payload: Record<string, string>): string | null {
+  const key = oauthCodeKey();
+  if (!key) return null;
   const data = JSON.stringify(payload);
   const b64 = Buffer.from(data).toString('base64url');
-  const sig = createHmac('sha256', SECRET).update(b64).digest('base64url');
+  const sig = createHmac('sha256', key).update(b64).digest('base64url');
   return `${b64}.${sig}`;
 }
 
-export { SECRET, signCode };
+export { signCode };
 
 function escAttr(s: string): string {
   return s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -297,6 +299,7 @@ function approve(redirect_uri: string, state: string, code_challenge: string, us
     payload.acct_sig = sealed.acct_sig;
   }
   const code = signCode(payload);
+  if (!code) return refused('Source Library cannot connect just now. Try again later.', 503);
 
   const callback = new URL(redirect_uri);
   callback.searchParams.set('code', code);

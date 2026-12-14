@@ -28,6 +28,9 @@
 #   put <path> (stdin)        write a file (<= 20 MB) under a job dir; logged with its size and hash
 #   gpu-add <name> (stdin)    queue a GPU task (<= 200 KB, needs a '# issue: NNNN' line) through gpu-queue.sh add
 #   ledger                    the last 300 job-ledger records here (job-ledger.sh, #8606): start/done/stopped, who launched it
+#   login-note (stdin)        APPEND up to 200 lines (<= 64 KB) to /var/log/sl-logins/from-<caller's address>.log: the caller's
+#                             SSH login record and heartbeat (ssh-login-watch.sh, #2343). Append-only and keyed by the
+#                             pinned address, so an intruder on one box can add lines to its copy here but never erase them.
 #   start <name> (stdin)      start a job from the brief on stdin (≤ 200 KB, with Lands:/PR: header lines).
 #                             Refuses a name already used here, and more than $MESH_MAX_STARTS_PER_HOUR remote starts an hour.
 # Exit codes: 0 ok, 2 bad request, 3 refused, 4 failed.
@@ -122,6 +125,13 @@ case "$verb" in
     if [ "$verb" = ls ]; then ls -la -- "$p" 2>&1 | head -n 500
     else n=${req[2]:-100}; [[ "$n" =~ ^[0-9]{1,4}$ ]] || die 2 bad "lines must be 1-9999"; [ -f "$p" ] || die 3 refused "no file $p"; tail -n "$n" -- "$p"; fi
     exit 0 ;;
+  login-note)
+    d=${BOX_RPC_LOGIN_DIR:-/var/log/sl-logins}; mkdir -p "$d" || die 4 failed "cannot make $d"
+    f="$d/from-${caller//[^0-9a-fA-F.:]/_}.log"; n=0
+    while IFS= read -r line && [ $n -lt 200 ]; do
+      line=${line//[^[:print:]]/?}; echo "$(date -u +%FT%TZ) ${line:0:400}" >> "$f"; n=$((n + 1))
+    done < <(head -c 65536)
+    log "login-note $n lines"; echo "ok $n"; exit 0 ;;
   put)
     [ -n "$arg" ] || die 2 bad "usage: put <path under a job dir> (file on stdin, <= 20 MB)"
     p=$(realpath -m -- "$arg"); under "$p" $PUT_ROOTS || die 3 refused "put only writes under a job dir ($PUT_ROOTS)"

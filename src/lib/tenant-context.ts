@@ -103,6 +103,16 @@ export function getTenantContextFromRequest(
   return readHeadersObject(headersObj);
 }
 
+/**
+ * Whether a tenant context lifts the free-sample wall and the reader-page budget.
+ * A `Referer` header is forgeable by any caller on the bare apex, so a context
+ * mined from it (`source: 'referer'`) must never grant the exemption; it still
+ * scopes the query. Subdomain, path, api-segment and embed-path sources are kept.
+ */
+export function tenantExemptsReaderGate(ctx: { id: string | null; source: TenantSource | null }): boolean {
+  return !!ctx.id && ctx.source !== 'referer';
+}
+
 function readTenantContextFromHeaders(h: Headers): TenantContext | null {
   const ctx = readHeadersObject(h);
   return ctx.id || ctx.slug ? ctx : null;

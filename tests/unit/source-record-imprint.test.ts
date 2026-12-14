@@ -8,6 +8,8 @@ import {
   parseEraraManifest,
   parseGoettingenManifest,
   parseIaMetadata,
+  parseHeidelbergManifest,
+  parseVaticanManifest,
   cleanImprintValue,
   finishImprint,
   splitImprintStatement,
@@ -91,6 +93,10 @@ describe('Internet Archive metadata', () => {
   it('a publisher with no colon stays a publisher, and a scanner is never an imprint', () => {
     expect(parseIaMetadata({ metadata: { publisher: 'Oxford University Press', date: '1912' } })).toMatchObject({ place: null, publisher: 'Oxford University Press' });
     expect(parseIaMetadata({ metadata: { publisher: 'Digital Library of India', date: '1912' } }).publisher).toBeNull();
+    expect(parseIaMetadata({ metadata: { publisher: 'University Microfilms', date: '1904' } }).publisher).toBeNull();
+    // the uploader's own year is not the edition's (carlyle-signs-of-the-times-1829: date 2023, added 2023)
+    expect(parseIaMetadata({ metadata: { date: '2023', addeddate: '2023-12-29 20:18:16', publisher: 'X' } }).year).toBeNull();
+    expect(parseIaMetadata({ metadata: { date: '2006', addeddate: '2019-01-01', publisher: 'New York : Penguin Books' } }).year).toBe(2006);
   });
 });
 
@@ -114,6 +120,17 @@ describe('cleaning', () => {
     expect(place('Impressum ... per Johannem Gregorium de gregorijs fratres').reason).toBe('place-not-a-place-name');
     expect(place('Venedig Andreas Torresanus und Bartholomaeus de Blavis').reason).toBe('place-not-a-place-name');
     expect(place('In vrbe moguntina inclite nacionis germanice').reason).toBe('place-not-a-place-name');
+    expect(place('Imprinted at London').reason).toBe('place-not-a-place-name');
+    expect(place('Imprynted at London').reason).toBe('place-not-a-place-name');
+    expect(place('Con privilegio. En Madrid').reason).toBe('place-not-a-place-name');
+    expect(place('Getruckt zü Strassburg').reason).toBe('place-not-a-place-name');
+    expect(place('Drukowano w Krolewcu').reason).toBe('place-not-a-place-name');
+    expect(place('Excussum opus Mexici').reason).toBe('place-not-a-place-name');
+    expect(place('In Cesena MDCCLXXX-MDCCLXXXI').reason).toBe('place-not-a-place-name');
+    expect(place('England').reason).toBe('place-is-a-country');
+    expect(place('Korea').reason).toBe('place-is-a-country');
+    expect(place('En Mexico').value).toBe('Mexico');
+    expect(place('(Paris)').value).toBe('Paris');
     expect(place('London u.a').value).toBe('London');
     expect(place('Halle an der Saale').value).toBe('Halle an der Saale');
     expect(place('London; New York').value).toBe('London; New York');
@@ -185,5 +202,92 @@ describe('planFill — only where empty, and only for the same edition', () => {
     const undated = { ...parsed, year: null, published: null };
     expect(planFill({ year: 1695 }, undated, { provider: 'internet_archive' }).fields).toEqual({});
     expect(planFill({ year: 1695 }, undated, { provider: 'mdz' }).fields).toEqual({ place_of_publication: 'Cassellae', publisher: 'Jacob Estienne' });
+  });
+});
+
+describe('Heidelberg manifests (Location / Date)', () => {
+  it('reads a printed book: bracketed Location is the place, no publisher (ernesti1691)', () => {
+    const r = parseHeidelbergManifest(fx('heidelberg-ernesti1691.json'));
+    expect(r).toMatchObject({ place: 'Leipzig', publisher: null, year: 1691 });
+    expect(r.manuscript).toBeUndefined();
+  });
+
+  it('splits "Place: Printer" packed into Location', () => {
+    const r = parseHeidelbergManifest({ '@id': 'https://digi.ub.uni-heidelberg.de/diglit/iiif/x/manifest', metadata: [
+      { label: 'Location', value: ['Eylenburgk: Widemar'] }, { label: 'Date', value: ['1524'] },
+      { label: 'Shelfmark', value: ['Heidelberg, Universitätsbibliothek Heidelberg, Salem 89,18 RES'] }] });
+    expect(r).toMatchObject({ place: 'Eylenburgk', publisher: 'Widemar', year: 1524 });
+    expect(r.manuscript).toBeUndefined();
+  });
+
+  it('marks a Cod. Pal. germ. codex and a Universitätsarchiv charter as manuscripts, so no place is filled', () => {
+    for (const f of ['heidelberg-cpg128.json', 'heidelberg-uah_XII-2_96.json']) {
+      const r = parseHeidelbergManifest(fx(f));
+      expect(r.manuscript).toBe(true);
+      expect(planFill({ year: null }, r, { provider: 'heidelberg' }).fields.place_of_publication).toBeUndefined();
+    }
+  });
+});
+
+describe('Heidelberg-hosted codices of other libraries', () => {
+  it('a British Library or Mainz codex, or a century date, is a manuscript', () => {
+    const m = (id: string, date: string) => ({ '@id': `https://digi.ub.uni-heidelberg.de/diglit/iiif/${id}/manifest`, metadata: [
+      { label: 'Location', value: ['Deutschland'] }, { label: 'Date', value: [date] }] });
+    expect(parseHeidelbergManifest(m('bl_add21160', '1480')).manuscript).toBe(true);
+    expect(parseHeidelbergManifest(m('mzstb_hs_i_36', '1480')).manuscript).toBe(true);
+    expect(parseHeidelbergManifest(m('x1480', '3. Viertel 15. Jh.')).manuscript).toBe(true);
+    expect(parseHeidelbergManifest(m('alberti1540', 'Anno M.D.XL.')).manuscript).toBeUndefined();
+  });
+  it('drops a leading preposition from a place ("A Paris", "In Venetia")', () => {
+    expect(cleanImprintValue('A Paris', { role: 'place' }).value).toBe('Paris');
+    expect(cleanImprintValue('In Venetia', { role: 'place' }).value).toBe('Venetia');
+    expect(cleanImprintValue('Amstelodami', { role: 'place' }).value).toBe('Amstelodami');
+  });
+  it('refuses "Erscheinungsort nicht ermittlbar" (sic)', () => {
+    expect(cleanImprintValue('Erscheinungsort nicht ermittlbar', { role: 'place' }).value).toBeNull();
+  });
+});
+
+describe('Vatican manifests', () => {
+  it('a manuscript (MSS_) gives a year and no place', () => {
+    const r = parseVaticanManifest(fx('vatican-MSS_Vat.ebr.166.json'));
+    expect(r).toMatchObject({ place: null, year: 1487, manuscript: true });
+  });
+
+  it('an incunable (Inc.) is not a manuscript; the edition guard still holds a mismatched year', () => {
+    const r = parseVaticanManifest(fx('vatican-Inc.IV.369_7.json'));
+    expect(r.manuscript).toBeUndefined();
+    expect(r.year).toBe(1485);
+    expect(planFill({ year: 1240 }, r, { provider: 'vatican' }).fields).toEqual({});
+  });
+
+  it('a "14th century" date gives no year', () => {
+    expect(parseVaticanManifest({ '@id': 'https://digi.vatlib.it/iiif/MSS_Vat.ebr.33/manifest.json', metadata: [{ label: 'Date', value: ['14th century'] }] }).year).toBeNull();
+  });
+});
+
+describe('e-rara stored dublin_core.dc_publisher', () => {
+  const asManifest = (v: string) => ({ metadata: [{ label: 'Impressum', value: v }] });
+  it('parses the Impressum the importer copied', () => {
+    expect(parseEraraManifest(asManifest('Basileae Rauracorum : Typis Ioannis Schroeteri, Anno 1606')))
+      .toMatchObject({ place: 'Basileae Rauracorum', publisher: 'Typis Ioannis Schroeteri', year: 1606 });
+  });
+  it('refuses the provider name an importer wrote when it had no Impressum', () => {
+    expect(parseEraraManifest(asManifest('e-rara (Swiss rare books)'))).toMatchObject({ place: null, publisher: null, year: null });
+  });
+  it('strips an "anno …, mense …" date tail and refuses a bare "nicht ermittelbar"', () => {
+    expect(parseEraraManifest(asManifest('Tiguri : in aedibus Christophori Froschouer, anno 1524, mense Augusto')))
+      .toMatchObject({ place: 'Tiguri', publisher: 'in aedibus Christophori Froschouer' });
+    expect(parseEraraManifest(asManifest('Tiguri : excudebat Froschouerus, anno47')).publisher).toBe('excudebat Froschouerus');
+    expect(cleanImprintValue('nicht ermittelbar').value).toBeNull();
+  });
+  it('refuses a year, an i.e. gloss or a quoted false imprint as a place', () => {
+    for (const v of ['1619', 'Bassani i.e.Bassano del Grappa', 'Genève; « Lyon »', 'Quae omnia venundantur Parrhisiis']) {
+      expect(cleanImprintValue(v, { role: 'place' }).value).toBeNull();
+    }
+  });
+  it('refuses a cataloguer\'s either/or place', () => {
+    expect(parseEraraManifest(asManifest('[Bern oder Genf] : excudebat Ioannes le Preux, 1600')))
+      .toMatchObject({ place: null, publisher: 'excudebat Ioannes le Preux', year: 1600 });
   });
 });

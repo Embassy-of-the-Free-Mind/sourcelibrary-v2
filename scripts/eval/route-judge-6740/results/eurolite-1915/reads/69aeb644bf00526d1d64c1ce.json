@@ -1,0 +1,30 @@
+{
+ "page_id": "69aeb644bf00526d1d64c1ce",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 17201,
+ "image_bytes": 758891,
+ "calls": [
+  {
+   "error": "Gemini 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+   "usd": 0,
+   "secs": 2.749
+  },
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>X</page-num>\n<header>MONUMENTS RELATIFS AU CULTE DE MITHRA</header>\n\nToutefois, la religion des mages, qui fut la plus haute expression du génie de l'Iran, influa à trois reprises sur la culture occidentale. Le parsisme avait eu d'abord une action très sensible sur la formation du judaïsme, et quelques unes de ses doctrines cardinales furent répandues par l'intermédiaire des colonies juives dans tout le bassin de la Méditerranée, et se firent plus tard accepter par l'orthodoxie catholique.\n\nLe mazdéisme agit plus directement sur la pensée européenne, lorsque Rome eut conquis l'est de l'Asie-Mineure. Depuis un temps immémorial des colonies de mages, émigrés de Babylone, y vivaient obscurément et, combinant leurs croyances traditionnelles avec les conceptions helléniques, elles avaient élaboré peu à peu dans ces régions barbares un culte original malgré sa complexité. On le vit au début de notre ère surgir brusquement de l'ombre et s'avancer simultanément dans les vallées du Danube et du Rhin et jusqu'au cœur de l'Italie. Les peuples d'Occident sentirent fortement la supériorité de la foi mazdéenne sur leurs vieilles pratiques nationales, et les foules accoururent vers les autels du dieu exotique. Mais les progrès du conquérant furent arrêtés lorsqu'il prit contact avec le christianisme. Les deux adversaires reconnurent avec étonnement les similitudes qui les rapprochaient, sans en apercevoir l'origine, et ils accusèrent l'Esprit de mensonge d'avoir voulu parodier la sainteté de leurs rites. Le conflit entre eux était inévitable, duel ardent, implacable, car son enjeu était la domination du monde. Personne ne nous en a raconté les péripéties, et notre imagination se représente seule les drames ignorés qui agitèrent l'âme des multitudes alors qu'elles hésitaient entre Ormuzd et la Trinité. Nous ne connaissons que le résultat de la lutte : le mithriacisme fut vaincu, et sans doute il devait l'être. Son échec n'est pas dû uniquement à la supériorité de la morale évangélique ou de la doctrine apostolique sur l'enseignement des mystères, il n'a pas péri seulement parce qu'il était encombré par l'héritage onéreux d'un passé suranné, mais aussi parce que sa liturgie et sa théologie étaient restées trop asiatiques, pour que l'esprit latin les accueillit sans répugnance. Pour une raison inverse, la même guerre, engagée à la même époque dans l'Iran entre les deux rivaux resta pour les chrétiens sans succès sinon sans honneur, et dans les états des Sassanides, le zoroastrisme ne se laissa jamais sérieusement entamer.\n\nMais la défaite de Mithra n'anéantit pas sa puissance. Il avait préparé les\n\n<vocab>Mithra, mazdéisme, parsisme, judaïsme, christianisme, Asie-Mineure, Sassanides, zoroastrisme, Ormuzd</vocab>\n<<<END>>>",
+   "input_tokens": 5346,
+   "output_tokens": 759,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.002475,
+   "secs": 3.658,
+   "unwrap_problem": null
+  }
+ ]
+}

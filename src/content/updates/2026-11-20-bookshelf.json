@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-20",
+  "kind": "new",
+  "topic": "collections",
+  "highlight": true,
+  "title": "The Bookshelf: every book we have made",
+  "text": "Our articles that have become books now sit on one shelf, newest first, each as an EPUB, as a Kindle and e-ink edition, and to read online. Each article that has a book links to the shelf.",
+  "href": "/shelf",
+  "linkLabel": "Open the Bookshelf",
+  "image": "/updates/2026-11-20-bookshelf.jpg",
+  "imageAlt": "The Bookshelf: covers of three books made from Source Library articles",
+  "pr": 582
+}

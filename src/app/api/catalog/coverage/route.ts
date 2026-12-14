@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getReadDb } from '@/lib/mongodb';
 import { supabase } from '@/lib/supabase';
+import { withAuth } from '@/lib/auth-helpers';
 
 export const dynamic = 'force-dynamic';
 // No maxDuration was previously set (defaulted to the plan default). The
@@ -34,8 +35,13 @@ function isMongoTimeout(err: unknown): boolean {
  *
  * GET /api/catalog/coverage?mode=works&language=Latin
  *   Returns work-level (deduplicated) coverage stats
+ *
+ * Signed-in editors only (#2013). The rows are a copy of the USTC catalogue
+ * (University of St Andrews), whose reuse terms we have asked about and not
+ * yet heard; serving them to anyone would be re-utilisation of its database.
+ * The only caller is /admin/catalog-coverage.
  */
-export async function GET(request: NextRequest) {
+export const GET = withAuth(async (request: NextRequest) => {
   try {
     const db = await getReadDb();
     const { searchParams } = new URL(request.url);
@@ -66,7 +72,7 @@ export async function GET(request: NextRequest) {
       { status: 500, headers: { 'Cache-Control': 'no-store' } },
     );
   }
-}
+}, { minRole: 'editor' });
 
 async function handleSummary(_db: any) {
   // Query coverage stats from Supabase (migrated from Atlas catalog_coverage_meta)

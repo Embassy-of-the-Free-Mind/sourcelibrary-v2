@@ -39,7 +39,7 @@ import { NEXT_STEP_PROJECTION, PIPELINE_NEXT_VERSION, buildPipelineNext, pipelin
 // Supabase is the source of truth for gemini_usage since 2026-04-10 (Issue #567).
 // MongoDB now only catches ~half the writes, so the daily rollup must read from
 // Supabase. We reuse the same env vars as scripts/workers/lib/supabase-usage-logger.mjs.
-const SUPABASE_URL = process.env.SUPABASE_URL || 'https://ykhxaecbbxaaqlujuzde.supabase.co';
+const SUPABASE_URL = process.env.SUPABASE_URL || 'https://pg-api.sourcelibrary.org';
 const SUPABASE_SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const SUPABASE_PAGE_SIZE = 1000; // PostgREST hard cap per request — paginate beyond it.
 

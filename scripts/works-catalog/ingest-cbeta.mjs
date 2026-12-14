@@ -18,7 +18,7 @@
  */
 import { pgClient, normalizeCjk, fetchRetry, upsertWorks, upsertSources } from './lib.mjs';
 
-const UA = { headers: { 'User-Agent': 'SourceLibrary-WorksCatalog/1.0 (derek@sourcelibrary.org)' } };
+const UA = { headers: { 'User-Agent': 'SourceLibrary-WorksCatalog/1.0 (+https://sourcelibrary.org)' } };
 const REPO = 'DILA-edu/cbeta-metadata';
 
 // canon edition tags; preference order for dedup (earlier = kept)

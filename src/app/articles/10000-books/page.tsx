@@ -17,7 +17,7 @@ export const metadata: Metadata = withArticleMeta('10000-books', {
       'Champier\'s Four Volumes of Divine and Human Marvels (1517), translated into English for the first time.',
     images: [
       {
-        url: 'https://images.sourcelibrary.org/archived/6909aba7cf28baa1b4caef69/5.jpg',
+        url: 'https://images.sourcelibrary.org/pages/6909aba7cf28baa1b4caef69/0005.jpg',
         width: 1200,
         height: 630,
       },
@@ -25,7 +25,7 @@ export const metadata: Metadata = withArticleMeta('10000-books', {
   },
   twitter: {
     card: 'summary_large_image',
-    images: [{ url: 'https://images.sourcelibrary.org/archived/6909aba7cf28baa1b4caef69/5.jpg' }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/6909aba7cf28baa1b4caef69/0005.jpg' }],
   },
   alternates: {
     canonical: '/articles/10000-books',
@@ -40,14 +40,14 @@ export default function TenThousandBooksPage() {
         title="10,000 Books"
         description="Source Library passed 10,000 books. The 10,000th: Champier's Four Volumes of Divine and Human Marvels (1517), a Renaissance encyclopedia never before translated into English."
         datePublished="2026-04-13"
-        image="https://images.sourcelibrary.org/archived/6909aba7cf28baa1b4caef69/5.jpg"
+        image="https://images.sourcelibrary.org/pages/6909aba7cf28baa1b4caef69/0005.jpg"
       />
     <ContentPageLayout
       header={
         <ContentHeader feature headerVariant="dark"
           title="10,000 Books"
           subtitle="And the Renaissance encyclopedia that nobody translated for 509 years"
-          image="https://images.sourcelibrary.org/archived/6909aba7cf28baa1b4caef69/5.jpg"
+          image="https://images.sourcelibrary.org/pages/6909aba7cf28baa1b4caef69/0005.jpg"
           imageAlt="Woodcut dedication page from Champier's Mirabilium divinorum, 1517"
         >
           <p className="text-stone-400 text-sm mt-4">13 April 2026 &middot; 4 min read</p>
@@ -76,7 +76,7 @@ export default function TenThousandBooksPage() {
         {/* Hero image */}
         <figure className="my-10">
           <div className="max-w-2xl mx-auto">
-            <ArticleImage src="https://images.sourcelibrary.org/archived/6909aba7cf28baa1b4caef69/5.jpg" alt="Woodcut dedication page from Champier's Mirabilium divinorum humanorumque volumina quattuor, 1517, showing Christ enthroned within a celestial scene" sizes="(max-width: 768px) 100vw, 672px" />
+            <ArticleImage src="https://images.sourcelibrary.org/pages/6909aba7cf28baa1b4caef69/0005.jpg" alt="Woodcut dedication page from Champier's Mirabilium divinorum humanorumque volumina quattuor, 1517, showing Christ enthroned within a celestial scene" sizes="(max-width: 768px) 100vw, 672px" />
           </div>
           <figcaption className="text-center text-sm text-muted mt-3 italic">
             Symphorien Champier, <em>Mirabilium divinorum humanorumque volumina quattuor</em> (1517).
@@ -143,7 +143,7 @@ export default function TenThousandBooksPage() {
 
           <figure className="my-6">
             <div className="max-w-2xl mx-auto">
-              <ArticleImage src="https://images.sourcelibrary.org/archived/69a5b99ed76b98f272fced25/40.jpg" alt="Dürer's woodcut plan for an ideal fortified city, showing geometric bastions and defensive structures" sizes="(max-width: 768px) 100vw, 672px" />
+              <ArticleImage src="https://images.sourcelibrary.org/pages/69a5b99ed76b98f272fced25/0040.jpg" alt="Dürer's woodcut plan for an ideal fortified city, showing geometric bastions and defensive structures" sizes="(max-width: 768px) 100vw, 672px" />
             </div>
             <figcaption className="text-center text-sm text-muted mt-3 italic">
               D&uuml;rer&apos;s plan for an ideal fortified city. Getty Research Institute, via Internet Archive.
@@ -166,7 +166,7 @@ export default function TenThousandBooksPage() {
 
           <figure className="my-6">
             <div className="max-w-2xl mx-auto">
-              <ArticleImage src="https://images.sourcelibrary.org/archived/69a5b99ed76b98f272fced25/22.jpg" alt="Woodcut elevation of a fortification bastion with arched casemates" sizes="(max-width: 768px) 100vw, 672px" />
+              <ArticleImage src="https://images.sourcelibrary.org/pages/69a5b99ed76b98f272fced25/0022.jpg" alt="Woodcut elevation of a fortification bastion with arched casemates" sizes="(max-width: 768px) 100vw, 672px" />
             </div>
             <figcaption className="text-center text-sm text-muted mt-3 italic">
               Elevation of a fortification bastion with arched casemates.
@@ -214,7 +214,7 @@ export default function TenThousandBooksPage() {
 
           <figure className="my-6">
             <div className="max-w-2xl mx-auto">
-              <ArticleImage src="https://images.sourcelibrary.org/archived/6952062dab34727b1f0432ef/4.jpg" alt="Page from Reuchlin's De rudimentis hebraicis showing Hebrew text and Latin commentary" sizes="(max-width: 768px) 100vw, 672px" />
+              <ArticleImage src="https://images.sourcelibrary.org/pages/6952062dab34727b1f0432ef/0004.jpg" alt="Page from Reuchlin's De rudimentis hebraicis showing Hebrew text and Latin commentary" sizes="(max-width: 768px) 100vw, 672px" />
             </div>
             <figcaption className="text-center text-sm text-muted mt-3 italic">
               Johann Reuchlin, <em>De rudimentis hebraicis</em> (1506). Bibliotheca Philosophica Hermetica.

@@ -19,6 +19,15 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { getPageSource } from '../lib/page-image-url.mjs';
 
+// DISABLED (#1470 finding 5, policy #1464): this script writes UNMARKED
+// `…-hires.jpg` crops up to 5000 px and records them as hires_url. Policy: an
+// anonymous visitor gets at most 1600 px; larger images are watermarked
+// (finalizeMarkedJpeg, src/lib/image-marks.ts) and unmarked large files go to
+// no one. Re-enable only after it writes `…-hires-marked.jpg` through
+// finalizeMarkedJpeg, as src/app/api/gallery/image/[id]/hires/route.ts does.
+console.error('backfill-hires-gallery: refusing to run, writes unmarked large files (#1470 finding 5, #1464).');
+process.exit(1);
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.join(__dirname, '..', '..', '.env.production.local') });
 

@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb0e66442d702bccb9582c",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 15840,
+ "image_bytes": 1013741,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Latin</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>31</page-num>\n<header>TIT. I.</header>\n\nat: & indubitatum sit, Carthaginesium\nnavigationem non ad Occidentem, sed ad Au-\nstrum fuisse directam: sicuti scriptum reliquit Cor-\nnelius Vuytfliet in Descriptionis Ptolomai-\naugmento. fol. 13. illud etiam fol. 96. adijciens,\nCarthaginenses ad has Occidentis sive Ame-\nrice terras delatos fuisse, neque credibile esse,\nneque veritatis apparentiam habere: propter\nmaris longinquitatem, & ingentem procellosi\naequoris à Continente distantiam: cum neque\nremibus, neque minoribus navigiis eò trans-\nportari potuisse certum sit. Atqui Veteres si-\nne remis nusquam navigare solitos, quòd\noras ferè terrarum legerent, viri docti senti-\nunt. Id quod & divina scriptura insinuat in\nea illa navigatione à Jona suscepta: ubi\nad terram Nautas tempestate compulsos\nnavigasse narrat. Hinc est, quòd Salo-\nmoniam illam classem, quam Sacrorum li-\nbrum annales Regum 3. cap. 9. & 10. in Ophir\nTharsis missam, aurum & argentum cum\nlignis Thyinis, ebore, simiis, & pavis attulis-\nse referunt, non in Occidentalem Indiam,\nsed Orientalem vela intendisse, multis se\nsignisque argumentis duci Cornelius\nVuytfliet existimat, loco paulò antè cita-\nto. Præterquam enim quòd neque ligna\nThyina, neq; ebur ex America hactenus alla-\n\n<margin>Veterum na-\nvigatio non\nabsque remis.</margin>\n\n<margin>Salomonis\nclassis an ad\nnovum hunc\norbem delata\nfuerit.</margin>\n\n<margin>Negatur.</margin>\n\n<vocab>Carthaginenses, Cornelius Vuytfliet, Ptolomaeus, America, Salomon, Ophir, Tharsis, navigatio</vocab>\n<<<END>>>",
+   "input_tokens": 5212,
+   "output_tokens": 566,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.002152,
+   "secs": 3.82,
+   "unwrap_problem": null
+  }
+ ]
+}

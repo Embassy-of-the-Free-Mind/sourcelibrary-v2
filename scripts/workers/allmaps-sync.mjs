@@ -52,7 +52,7 @@ const LIMIT = Number(argv.find((a) => a.startsWith('--limit='))?.split('=')[1] |
 const ONLY_BOOK = argv.find((a) => a.startsWith('--book='))?.split('=')[1] || null;
 const SWEEP = 'allmaps-sync';
 const SNAPSHOT_ID = 'allmaps_sync_snapshot';
-const USER_AGENT = 'SourceLibrary allmaps-sync (https://sourcelibrary.org; derek@sourcelibrary.org)';
+const USER_AGENT = 'SourceLibrary allmaps-sync (+https://sourcelibrary.org)';
 
 function log(...args) { console.log(`[allmaps-sync]`, ...args); }
 

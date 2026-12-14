@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb0aa2442d702bccb8e513",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16069,
+ "image_bytes": 1223521,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>printed</script>\n<page-type>text</page-type>\n<header>HISTOIRE</header>\n\nauec les autres, le tout fut demouré en tresgrad\ndanger de mort. Et pource que ce liure contiēt\nla mort d'aucūs d'iceux, ausquels Villegaignon\nà voulu impoſer le crime de trahiſon, comme\neſtans enuoyéz par le Pont & Richer pour ef-\npies, iay voulu commencer ce Second liure du\ndepartement de leur nauire pour retourner en\nla terre du Breſil, afin que tout le monde iuge\nſi ce que dict ledict Villeg. eſt croyable ou nō.\n\nL'ors que ceux du baſteau ſe departirent du\nnauire, ils pouuoyent eſtre loing de terre dix-\nhuict ou vingt lieuës. Ceſt adieu fut fort grief\naux vns & aux autres: mais le peril qui eſtoit\npreſques égal tant d'une part que d'autre, cau-\nſoit ceſte griefue departie. Or ceux qui entrerēt\ndans le bateau pour retouner au Breſil, eſtoyēt\ntotalement ignorans de la nauigation, pource\nqu'ils n'auoyent hanté la mer, que depuis qu'ils\neſtoyent paſsés de France en ladicte terre du\nBreſil. Et à peine entendoyent-ils quelle part\nil failloit mettre la proue de ladicte barque, &\nicelle conduire pour paruëuir à quelque port.\nDauantage, ladicte barque n'auoit ne mats, voi-\nles, cordaiges, n'autres appareilleures neceſſai-\nres à la nauigation: car quand ils departirent de\nleur nauire, chacū eſtoit ſi empeſché à cercher\nles moyens pour eſtancher l'eau, qu'on ne leur\npeut donner ce qui leur eſtoit neceſſaire, & eux\nmeſmes eſtoyent ſi eſperdus, qu'ils n'auoyent\nſouuenance de ce qui leur eſtoit propre. Les\nplus aduiſés d'entre eux planterent vn auiron\n\n<vocab>Villegaignon, trahison, Brésil, navigation, nauire, barque</vocab>\n<<<END>>>",
+   "input_tokens": 5117,
+   "output_tokens": 569,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00213275,
+   "secs": 5.333,
+   "unwrap_problem": null
+  }
+ ]
+}

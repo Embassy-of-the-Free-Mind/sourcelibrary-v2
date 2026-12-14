@@ -57,6 +57,7 @@ export default function ApiKeysAdminPage() {
   const [genPagesPerDay, setGenPagesPerDay] = useState('');
   const [genExpiryDays, setGenExpiryDays] = useState('90');
   const [genPurpose, setGenPurpose] = useState('');
+  const [genContact, setGenContact] = useState('');
   const [generating, setGenerating] = useState(false);
 
   // Inline rename
@@ -111,7 +112,7 @@ export default function ApiKeysAdminPage() {
       if (action === 'approve' && data.key) {
         setActionResult({
           type: 'success',
-          message: `Key minted for ${data.email}: ${data.key}`,
+          message: `${data.tier === 'explorer' ? 'Free' : data.tier} key minted for ${data.email}: ${data.key}`,
         });
       } else {
         setActionResult({ type: 'success', message: `Request ${action}d.` });
@@ -156,6 +157,7 @@ export default function ApiKeysAdminPage() {
           ...(genPagesPerDay.trim() ? { pages_per_day: Number(genPagesPerDay) } : {}),
           expires_in_days: Number(genExpiryDays || 0),
           ...(genPurpose.trim() ? { purpose: genPurpose.trim() } : {}),
+          ...(genContact.trim() ? { contact: genContact.trim() } : {}),
         }),
       });
       const data = await res.json();
@@ -172,6 +174,7 @@ export default function ApiKeysAdminPage() {
         setGenPagesPerDay('');
         setGenExpiryDays('90');
         setGenPurpose('');
+        setGenContact('');
         setShowGenerate(false);
         fetchData();
       }
@@ -291,6 +294,13 @@ export default function ApiKeysAdminPage() {
               placeholder="What is it for?"
               value={genPurpose}
               onChange={e => setGenPurpose(e.target.value)}
+              className="px-3 py-2 text-sm rounded-lg border border-stone-200 outline-none focus:border-stone-400"
+            />
+            <input
+              type="text"
+              placeholder="Who to write to (needed for a paid tier)"
+              value={genContact}
+              onChange={e => setGenContact(e.target.value)}
               className="px-3 py-2 text-sm rounded-lg border border-stone-200 outline-none focus:border-stone-400"
             />
           </div>
@@ -432,7 +442,7 @@ export default function ApiKeysAdminPage() {
                   <p className="text-sm text-stone-600 mb-2">{r.email}</p>
                   <p className="text-sm text-stone-700">{r.use_case}</p>
                   <p className="text-xs text-stone-400 mt-2">
-                    Requested: {new Date(r.created_at).toLocaleDateString()} · Tier: {r.requested_tier}
+                    Requested: {new Date(r.created_at).toLocaleDateString()} · Asked for: {r.requested_tier}
                     {r.reviewed_at && ` · Reviewed: ${new Date(r.reviewed_at).toLocaleDateString()} by ${r.reviewed_by}`}
                     {r.api_key_prefix && ` · Key: ${r.api_key_prefix}`}
                   </p>
@@ -442,8 +452,9 @@ export default function ApiKeysAdminPage() {
                     <button
                       onClick={() => handleAction(r._id, 'approve')}
                       className="px-3 py-1.5 bg-green-600 text-white text-sm rounded-lg hover:bg-green-700 transition-colors"
+                      title="Mints a free key whatever tier was asked for. A paid tier is made in the form above."
                     >
-                      Approve
+                      Approve, free key
                     </button>
                     <button
                       onClick={() => handleAction(r._id, 'deny')}

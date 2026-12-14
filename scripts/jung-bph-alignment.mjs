@@ -25,7 +25,7 @@ import * as path from 'node:path';
 
 const OAI_BASE = 'https://www.e-rara.ch/oai';
 const OAI_SET = process.env.OAI_SET || 'cgj';
-const SUPABASE_URL = process.env.SUPABASE_URL || 'https://ykhxaecbbxaaqlujuzde.supabase.co';
+const SUPABASE_URL = process.env.SUPABASE_URL || 'https://pg-api.sourcelibrary.org';
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY;
 
 if (!SUPABASE_KEY) {
@@ -121,7 +121,7 @@ async function harvestCgj() {
   const all = [];
   while (url) {
     const res = await fetch(url, {
-      headers: { 'User-Agent': 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org) jung-bph-alignment' },
+      headers: { 'User-Agent': 'SourceLibrary/1.0 (+https://sourcelibrary.org) jung-bph-alignment' },
       signal: AbortSignal.timeout(60000),
     });
     if (!res.ok) {

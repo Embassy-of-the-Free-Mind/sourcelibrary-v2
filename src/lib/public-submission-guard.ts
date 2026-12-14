@@ -30,7 +30,10 @@ export type PublicSubmissionRoute =
   | 'share-findings'
   | 'collection-proposals'
   | 'page-corrections'
-  | 'pledge';
+  | 'pledge'
+  | 'review-submit'
+  | 'wikipedia-event'
+  | 'view-count';
 
 const LIMITS: Record<PublicSubmissionRoute, number> = {
   // A reader flagging translation issues page by page is doing exactly what we
@@ -53,9 +56,38 @@ const LIMITS: Record<PublicSubmissionRoute, number> = {
   // A pledge from /pledge. Each one rings a phone and asks a person to write a letter,
   // so more than a few an hour from one address is not a donor.
   pledge: 5,
+  // One volunteer judgment per call (/api/review/submit). The quick yes/no
+  // queues are fast on purpose: the busiest hour in the 30 days to 2026-12-11
+  // was 272 ratings, and review shifts run through the MCP server arrive from
+  // the server's own address and share one window. So this is a ceiling on a
+  // script, set well above any person: one rating every three seconds for an hour.
+  'review-submit': 1200,
+  // A state change in the Wikipedia playbook (claimed, posted, merged…): a
+  // handful per article per person.
+  'wikipedia-event': 120,
+  // One counted view of a gallery image (/api/views). Not an inbox: nobody reads
+  // these, but the count is shown on the image's page and each new target is a
+  // new row. A reader flipping through a lightbox sends one every few seconds;
+  // ten a minute for a whole hour is above that, and far below a script. The
+  // whole collection held 120,760 views on 61,652 images on 2026-12-13.
+  'view-count': 600,
 };
 
 const WINDOW_SECONDS = 3600;
+
+/**
+ * True when a caller-supplied JSON value is small enough to store. The public
+ * inboxes keep a free-form `detail` object beside their validated fields; this
+ * is its size cap. `null`/absent passes.
+ */
+export function jsonFitsWithin(value: unknown, maxChars: number): boolean {
+  if (value == null) return true;
+  try {
+    return JSON.stringify(value).length <= maxChars;
+  } catch {
+    return false;
+  }
+}
 
 /**
  * Returns a 429 response to send back, or `null` when the caller may proceed.

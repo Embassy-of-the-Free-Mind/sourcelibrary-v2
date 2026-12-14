@@ -1,0 +1,139 @@
+{
+ "note": "Primary sources cited in SHWEP 224-226 (Ja'far al-Sadiq; Umayyad astrological history) and Fall of Civilizations 21 (Majapahit), plus earlier original-language versions found on the Internet Archive (Balinese palm-leaf copies of the Pararaton and Kidung Sunda; the Siku Quanshu Yuan shi juan 206-210, which holds the Java chapter, juan 210). Holdings checked by title and author and by library search on 2026-12-13. Fall of Civilizations publishes no source list; its works were chosen from the episode outline. No collections are assigned: shelves are curated by hand (#1922).",
+ "campaign": "podcast-sources-shwep-majapahit-2026-12-13",
+ "issue": 2367,
+ "hold_release": "Held at import (#2367): hidden scans of sources cited in SHWEP 224-226 and Fall of Civilizations 21. Release with --to queued once a reading job is assigned, so OCR runs from scratch.",
+ "sweep": "podcast-sources-shwep-majapahit-import",
+ "collections": [],
+ "BOOKS": [
+  {
+   "id": "10249851bsb",
+   "title": "Religionspartheien und Philosophen-Schulen, Teil 1 (Kitab al-Milal wa-l-Nihal, tr. Haarbrücker)",
+   "author": "Muhammad ibn Abd al-Karim al-Shahrastani",
+   "year": 1850,
+   "lang": "German",
+   "note": "SHWEP 225, 226 works cited; BSB A.or. 1716-1"
+  },
+  {
+   "id": "10249852bsb",
+   "title": "Religionspartheien und Philosophen-Schulen, Teil 2 (Kitab al-Milal wa-l-Nihal, tr. Haarbrücker)",
+   "author": "Muhammad ibn Abd al-Karim al-Shahrastani",
+   "year": 1851,
+   "lang": "German",
+   "note": "SHWEP 225, 226 works cited; BSB A.or. 1716-2"
+  },
+  {
+   "id": "kitbalmilalwaal00curegoog",
+   "title": "Kitab al-Milal wa-l-Nihal: Book of Religious and Philosophical Sects (ed. Cureton)",
+   "author": "Muhammad ibn Abd al-Karim al-Shahrastani",
+   "year": 1846,
+   "lang": "Arabic",
+   "note": "SHWEP 225, 226; editio princeps of the Arabic text, London 1842-46. IA labels it Volume 2; the other part was not found on the Archive"
+  },
+  {
+   "id": "arabische-alchemisten_-_gafar_alsadiq__q127",
+   "title": "Arabische Alchemisten II: Ja'far al-Sadiq, der sechste Imam",
+   "author": "Julius Ruska",
+   "year": 1924,
+   "lang": "German",
+   "note": "SHWEP 226 works cited: the alchemical treatise attributed to Ja'far al-Sadiq"
+  },
+  {
+   "id": "verhandelinge49189697bata",
+   "title": "Pararaton (Ken Arok), of het boek der koningen van Tumapel en van Majapahit (ed. Brandes)",
+   "author": "J. L. A. Brandes",
+   "year": 1896,
+   "lang": "Dutch",
+   "languages": [
+    "Dutch",
+    "Javanese"
+   ],
+   "note": "Fall of Civilizations 21; Verhandelingen van het Bataviaasch Genootschap deel 49 (1896-97)"
+  },
+  {
+   "id": "pararaton",
+   "title": "Pararaton (Balinese palm-leaf manuscript)",
+   "author": "Anonymous",
+   "year": null,
+   "lang": "Javanese",
+   "note": "Fall of Civilizations 21; lontar copy digitized in the Bali collection; Middle Javanese in Balinese script (IA language code ban); date not established"
+  },
+  {
+   "id": "paparikan-pararaton",
+   "title": "Paparikan Pararaton (Balinese palm-leaf manuscript)",
+   "author": "Anonymous",
+   "year": null,
+   "lang": "Balinese",
+   "note": "Fall of Civilizations 21; lontar in the Bali collection; a reworking of the Pararaton; language per IA code ban, to confirm at OCR; date not established"
+  },
+  {
+   "id": "kidung-sunda",
+   "title": "Kidung Sunda (Balinese palm-leaf manuscript)",
+   "author": "Anonymous",
+   "year": null,
+   "lang": "Javanese",
+   "note": "Fall of Civilizations 21 (Bubat); lontar in the Bali collection; Middle Javanese in Balinese script (IA code ban); date not established"
+  },
+  {
+   "id": "notes-on-the-malay-archipelago",
+   "title": "Notes on the Malay Archipelago and Malacca Compiled from Chinese Sources",
+   "author": "Willem Pieter Groeneveldt",
+   "year": 1876,
+   "lang": "English",
+   "note": "Fall of Civilizations 21: Yuan shi on the Mongol invasion of Java; Ma Huan and Fei Xin on Java"
+  },
+  {
+   "id": "supplementary-jottings-malay-archipelago",
+   "title": "Supplementary Jottings to the Notes on the Malay Archipelago and Malacca Compiled from Chinese Sources",
+   "author": "Willem Pieter Groeneveldt",
+   "year": 1896,
+   "lang": "English",
+   "note": "Fall of Civilizations 21; companion to Groeneveldt 1876"
+  },
+  {
+   "id": "06056944.cn",
+   "title": "Yuan shi, juan 206-210 (Siku Quanshu edition; juan 210 holds the Java chapter)",
+   "author": "Song Lian",
+   "year": null,
+   "lang": "Chinese",
+   "note": "Fall of Civilizations 21: the Mongol expedition to Java, 1292-93; Siku Quanshu manuscript copy with Wang Zugeng's kaozheng; China-America Digital Academic Library scan"
+  },
+  {
+   "id": "biostor-283431",
+   "title": "A Romanized Version of the Hikayat Raja-Raja Pasai",
+   "author": "J. P. Mead",
+   "year": 1914,
+   "lang": "Malay",
+   "note": "Fall of Civilizations 21; Journal of the Straits Branch of the Royal Asiatic Society 66 (1914)"
+  },
+  {
+   "id": "10218710bsb",
+   "title": "Kitab al-Milal wa-l-Nihal: Book of Religious and Philosophical Sects (ed. Cureton), both parts",
+   "author": "Muhammad ibn Abd al-Karim al-Shahrastani",
+   "year": 1846,
+   "lang": "Arabic",
+   "allow_duplicate": "the copy imported earlier (kitbalmilalwaal00curegoog) holds one part only; this BSB copy (4 A.or. 100-3) holds both",
+   "note": "SHWEP 225, 226; complete editio princeps, London 1842-46"
+  },
+  {
+   "id": "verhandelinge54190204bata",
+   "title": "Nagarakretagama: lofdicht van Prapanjtja op koning Rasadjanagara, Hajam Wuruk, van Madjapahit (ed. Brandes)",
+   "author": "Prapanca; J. L. A. Brandes (ed.)",
+   "year": 1902,
+   "lang": "Dutch",
+   "languages": [
+    "Dutch",
+    "Javanese"
+   ],
+   "note": "Fall of Civilizations 21; editio princeps of the Nagarakretagama, in Verhandelingen van het Bataviaasch Genootschap deel 54 (1902-04); the library holds Kern's 1919 edition"
+  },
+  {
+   "id": "nlc-892-cbm1218-371016",
+   "title": "Xingcha shenglan, in Gujin shuohai vol. 10 (Ming Jiajing printing)",
+   "author": "Fei Xin; Lu Ji (comp.)",
+   "year": 1544,
+   "lang": "Chinese",
+   "note": "Fall of Civilizations 21: Zheng He's voyages; Fei Xin's account, juan 17-20 of the Gujin shuohai; this volume runs from Fei Xin's preface to the Tianfang entry (checked by eye, first and last leaves); National Library of China scan via Wikimedia Commons"
+  }
+ ]
+}

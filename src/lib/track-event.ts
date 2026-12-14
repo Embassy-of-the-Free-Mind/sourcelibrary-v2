@@ -55,6 +55,9 @@ export function trackEvent(
     // The pledge itself, with the person's name, is in the `pledges` collection;
     // this event carries no name or email.
     | 'pledge_submit'
+    // give_step / give_thanks_view: see analytics-event-allowlist.ts.
+    | 'give_step'
+    | 'give_thanks_view'
     // Page measures (#804), sent by PageMeasures: no ip or user agent is stored.
     | 'web_vitals'
     | 'scroll_depth'

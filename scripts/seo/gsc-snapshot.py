@@ -7,7 +7,9 @@ Answers one question a week: is Google discovering and showing the library?
   - share of clicks from brand queries ("source library")
   - sitemap status (submitted, downloaded, pending)
   - URL Inspection on a FIXED sample (scripts/seo/gsc-sample-urls.txt, 48 URLs,
-    8 per page type, drawn 2026-10-20 when 46/48 were "unknown to Google")
+    8 per page type, drawn 2026-10-20 when 46/48 were "unknown to Google"; the
+    reader-page and gallery slots, which can never be indexed, were redrawn
+    2026-12-08 as highlight pages and priority books, #1092)
 
 Runs on Derek's laptop (launchd, weekly). Auth is gcloud application-default
 credentials with the webmasters scope, which exist only there:
@@ -101,7 +103,7 @@ def inspection_summary(states, sample_size):
     inspected = sum(states.values()) - failed
     known = sum(n for (_, s), n in states.items() if s != UNKNOWN and not s.startswith(FAILED))
     line = (f'URL Inspection, fixed {sample_size}-URL sample: **{inspected} inspected, {known} known to Google, '
-            f'{failed} failed** (2026-10-20 baseline: 2/48 known).')
+            f'{failed} failed** (2026-10-20 baseline: 2/48 known; 16 slots redrawn 2026-12-08, see the sample file).')
     if failed:
         line += f' The {failed} failed are not measured: read "known" against {inspected}, not {sample_size}.'
     return line
@@ -146,10 +148,12 @@ def main():
                    f"pending {s.get('isPending')}, errors {s.get('errors')}")
 
     states = collections.Counter()
-    sample = [l.strip() for l in open(SAMPLE) if l.strip()]
-    for path in sample:
+    # "path [label]" per line; # comments. The label names the row (highlight,
+    # priority-book); without one, the row is the path's first segment.
+    sample = [l.split() for l in open(SAMPLE) if l.strip() and not l.lstrip().startswith('#')]
+    for path, *label in sample:
         st = inspect(path)
-        states[('book/page' if '/page/' in path else path.split('/')[0], st)] += 1
+        states[(label[0] if label else path.split('/')[0], st)] += 1
     out += ['', inspection_summary(states, len(sample)), '']
     out += [f'- {k}: {n} × {s}' for (k, s), n in sorted(states.items())]
 

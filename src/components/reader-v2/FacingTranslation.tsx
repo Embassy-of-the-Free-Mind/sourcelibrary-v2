@@ -2,7 +2,7 @@
 
 // The translation pane of a facing-page edition (a Loeb, #8321). On the
 // original leaf it shows the published English printed opposite — labelled
-// with the translator and year — and keeps our AI translation one click away,
+// with the translator and year — and keeps our translation one click away,
 // labelled as ours. On the English leaf it says what the page is and links to
 // the original it translates. Not PairedEdition.tsx, which overlays one
 // manuscript's own two columns (the Marcianus).

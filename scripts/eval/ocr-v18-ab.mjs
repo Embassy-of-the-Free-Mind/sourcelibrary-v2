@@ -232,7 +232,7 @@ export async function loadPrompts(candidates = { B: CANDIDATE }) {
 /** pipeline-orchestrator.mjs fetchImageBase64: resize to fit 1500 px (JPEG q80) only when over 100 KB. */
 export async function fetchImageBase64(url) {
   const sharp = (await import('sharp')).default;
-  const res = await fetch(url, { signal: AbortSignal.timeout(60000), headers: { 'User-Agent': 'SourceLibrary-eval/0.1 (OCR prompt A/B #4195; library@sourcelibrary.org)' } });
+  const res = await fetch(url, { signal: AbortSignal.timeout(60000), headers: { 'User-Agent': 'SourceLibrary-eval/0.1 (OCR prompt A/B #4195)' } });
   if (!res.ok) throw new Error(`http ${res.status}`);
   let buf = Buffer.from(await res.arrayBuffer());
   let mimeType = (res.headers.get('content-type') || 'image/jpeg').split(';')[0].trim();

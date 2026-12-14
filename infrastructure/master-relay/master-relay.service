@@ -1,0 +1,50 @@
+# The Storage Box leg of the archived-fallback Worker (#1613 step 3, #1977): scripts/workers/master-relay.mjs on
+# cloudlayer, behind Caddy (infrastructure/caddy/Caddyfile.cloudlayer, relay-masters.sourcelibrary.org).
+# Installed at /etc/systemd/system/master-relay.service; install, undo and checks: infrastructure/master-relay/README.md.
+#
+# Secrets, each mode 600, never in this repo:
+#   /root/.master-relay.env       MASTER_RELAY_KEY (openssl rand -hex 32; the Worker's COLD_KEY)
+#   /root/.master-relay-r2.env    the R2_* lines only, copied from .env.production.local: the relay reads the
+#                                 moved-masters markers from R2 and needs nothing else, so the process that faces
+#                                 the internet holds no Mongo, Postgres or API keys
+#   /root/.storage-box-masters-ro.env   the read-only Storage Box sub-account (#1637); master-read loads it itself
+[Unit]
+Description=Source Library master relay (Storage Box masters for the archived-fallback Worker, #1613)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# The jobs' slice: capped at 14G so the live Cloud Layer tick is never starved. The relay holds at most
+# MAX_WAITING masters in memory (each up to tens of MB), so MemoryMax 1G bounds it well inside the slice.
+Slice=sourcelibrary.slice
+WorkingDirectory=/data/scratch/sl/sourcelibrary
+EnvironmentFile=/root/.master-relay-r2.env
+EnvironmentFile=/root/.master-relay.env
+Environment=MASTER_RELAY_BIND=127.0.0.1
+Environment=MASTER_RELAY_PORT=8787
+Environment=MASTER_RELAY_MAX_WAITING=8
+ExecStart=/usr/bin/node scripts/workers/master-relay.mjs
+Restart=always
+RestartSec=10
+MemoryHigh=768M
+MemoryMax=1G
+CPUWeight=20
+NoNewPrivileges=yes
+# It runs as root (ssh reads /root/.ssh, master-read reads /root env files), so the filesystem is read-only to it
+# except its counter and its log: a fault in the request path cannot write files. It can still READ root's files,
+# and its R2 key can write R2; a read-only R2 token and a non-root user are the next hardening (#1977).
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/lib/sourcelibrary /var/log/sourcelibrary
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+StandardOutput=append:/var/log/sourcelibrary/master-relay.log
+StandardError=append:/var/log/sourcelibrary/master-relay.log
+
+[Install]
+WantedBy=multi-user.target

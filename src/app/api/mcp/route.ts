@@ -1,4 +1,5 @@
 import type { NextRequest } from 'next/server';
+import { fenceSafeImageUrl, absoluteSiteUrl } from '@/lib/fenced-image-url';
 import { pageEnvelope, parseOffset } from '@/lib/mcp-pagination';
 import { wordsAbsent } from '@/lib/book-search-empty';
 import { withApiAuth, type ApiIdentity } from '@/lib/api-auth';
@@ -7,8 +8,8 @@ import { getClientIp, peekRateLimit } from '@/lib/rate-limit';
 import { editionsForBook } from '@/lib/page-translations';
 import { getShortUrl } from '@/lib/shortlinks';
 import { BOOK_CORPUS_STATS, IMAGE_CORPUS_STATS } from '@/lib/public-stats';
-import { pickLimit } from '@/lib/api-budget';
-import { PAGE_BUDGET_TOOLS, pagesServedByTool } from '@/lib/mcp-page-budget';
+import { pickLimit, reservePageBudget, textDoorReserves, type PageReservation } from '@/lib/api-budget';
+import { PAGE_BUDGET_TOOLS, bookRefOfTool, pagesServedByTool, pagesWantedByTool } from '@/lib/mcp-page-budget';
 import { getPagesServedLast24h, logApiUsage } from '@/lib/api-usage';
 import { pageContinuity, continuityHint } from '@/lib/page-continuity';
 import { EMBEDDED_EXTRACT_TIP, EXTRACT_SPAN_WARNING } from '@/lib/announced-extract';
@@ -31,7 +32,7 @@ import { getReadDb } from '@/lib/mongodb';
 import { findBookByIdOrSlug, isBookIdShaped, resolveBookRef } from '@/lib/book-lookup';
 import { publicFirstTranslationStatus, PUBLIC_FT_PROJECTION } from '@/lib/first-translation/public-status';
 import { GALLERY_VIEWER_HTML, GALLERY_VIEWER_RESOURCE_URI, MCP_APP_MIME_TYPE } from '@/lib/mcp-gallery-app';
-import { MCP_HEADERS, mcpApiGet, mcpApiGetText, type McpCaller } from '@/lib/mcp-inprocess';
+import { MCP_HEADERS, inProcessEnabled, mcpApiGet, mcpApiGetText, type McpCaller } from '@/lib/mcp-inprocess';
 import { mcpAccountSigninEnabled } from '@/lib/oauth/mcp-account-token';
 import { SAMPLE_TOOL_NOTE, applySampleToJson, applySampleToPlain } from '@/lib/mcp-book-sample';
 // The v2 SDK (#8443): it serves protocol 2026-07-28 (server/discover, the
@@ -62,7 +63,7 @@ import {
  * TypeScript, so it stays a literal. That is now the ONLY other copy, and the
  * audit's job is exactly to hold it against this one. Bump both together.
  */
-const SERVER_VERSION = '4.15.0';
+const SERVER_VERSION = '4.16.0';
 
 // ── API helpers (same as mcp-server/src/api.ts, self-calling) ──────
 //
@@ -587,8 +588,14 @@ async function getBook(args: Record<string, unknown>) {
   // Cover art, preferring the canonical R2 fields (see src/lib/cover-fields.ts).
   // cover_thumb_url is the small variant used for the inline image block; the
   // full display URL rides alongside for callers that want to link it.
-  const coverThumb = (result.image_thumb || result.thumbnail_blob || result.image_display || result.thumbnail) as string | undefined;
-  const coverFull = (result.image_display || result.thumbnail || result.image_thumb || result.thumbnail_blob) as string | undefined;
+  // A master key (archived/, books/, uploads/) is refused to browsers and clients (#1464): hand out the
+  // /api/image proxy URL for it, absolute because an MCP client has no site origin.
+  const absCover = (u?: string, w: 400 | 1200 = 400) => {
+    if (!u) return u;
+    return absoluteSiteUrl(fenceSafeImageUrl(u, w));
+  };
+  const coverThumb = absCover((result.image_thumb || result.thumbnail_blob || result.image_display || result.thumbnail) as string | undefined, 400);
+  const coverFull = absCover((result.image_display || result.thumbnail || result.image_thumb || result.thumbnail_blob) as string | undefined, 1200);
   // #4288: an artwork id resolves here too (/book/<id> 308s to /artwork/<slug>),
   // and on ~12.2K such records `display_title` is an AI caption of the image
   // rather than a title anyone published. Say so in prose next to the title.
@@ -735,8 +742,12 @@ async function getBookText(args: Record<string, unknown>, caller?: McpCaller) {
   params.set('format', format);
   // #1699 (dark unless MCP_ACCOUNT_SIGNIN=1): a caller with no account reads the
   // book's free sample, as on the site; a signed-in connector reads it all.
-  const sampleOnly = mcpAccountSigninEnabled() && caller?.identity.kind === 'anon';
-  if (sampleOnly) params.set('sample', '1');
+  // The wall itself does not wait for the switch: an anonymous caller is held to the
+  // sample either way, because the in-process /text call is a trusted self-call that
+  // would otherwise serve the whole book. Only the sign-in wording follows the switch.
+  const anonCaller = caller?.identity.kind === 'anon';
+  if (anonCaller) params.set('sample', '1');
+  const sampleOnly = mcpAccountSigninEnabled() && anonCaller;
 
   if (format === 'plain') {
     const text = await mcpApiGetText(`/books/${args.book_id}/text`, params, caller);
@@ -962,6 +973,9 @@ async function getQuote(args: Record<string, unknown>, caller?: McpCaller) {
   if (args.include_image === true) params.set('include_image', 'true');
   const quoteLang = langArg(args);
   if (quoteLang !== 'en') params.set('lang', quoteLang);
+  // A caller with no key and no account reads past the free sample as an excerpt only,
+  // as on the site; the in-process self-call would otherwise pass as a trusted bot.
+  if (caller?.identity.kind === 'anon') params.set('sample', '1');
 
   const result = await mcpApiGet(`/books/${args.book_id}/quote`, params, caller) as Record<string, unknown>;
 
@@ -1077,6 +1091,7 @@ async function getQuotes(args: Record<string, unknown>, opts?: { keepQuoteMarks?
         const quoteParams = new URLSearchParams({ page: String(page) });
         if (args.include_image === true) quoteParams.set('include_image', 'true');
         if (batchLang !== 'en') quoteParams.set('lang', batchLang);
+        if (opts?.caller?.identity.kind === 'anon') quoteParams.set('sample', '1');
         const result = await mcpApiGet(`/books/${bookId}/quote`, quoteParams, opts?.caller) as Record<string, unknown>;
         // Same continuity signal get_quote returns. This is the tool where it
         // matters MOST — a batch is how a caller assembles a multi-page dossier,
@@ -1188,7 +1203,10 @@ async function searchImages(args: Record<string, unknown>) {
     source_type: item.source === 'artwork' ? 'artwork' : 'book_illustration',
     description: item.description, type: item.type, quality: item.galleryQuality,
     book: { title: item.bookTitle, author: item.author, year: item.year },
-    page: item.pageNumber, image_url: item.imageUrl,
+    page: item.pageNumber,
+    // The plate's own crop or thumbnail first; a master (`archived/…`) is fenced from browsers (#1464), and
+    // MCP clients render this URL directly, so a page-only row goes through /api/image.
+    image_url: absoluteSiteUrl((item.extractedUrl as string | undefined) || (item.thumbnailUrl as string | undefined) || fenceSafeImageUrl(item.imageUrl as string | undefined, 800)),
     // Standalone artworks (source:'artwork') have no page in the gallery viewer —
     // their pageId is the synthetic `artwork-<bookId>`, and /gallery/image/artwork-…-0
     // 404s. Link them to their own detail page (item.link) instead.
@@ -1365,6 +1383,21 @@ async function checkDuplicate(args: Record<string, unknown>) {
     return { error: 'Provide a title (2+ characters, ideally with author), or a url / ia_id / manifest.' };
   }
   return apiGet('/books/check-duplicate', params);
+}
+
+// #2382: a known work, by author and title. A sibling of check_duplicate, not a mode of
+// search_library: a ranker returns the best-scoring books that mention the words, and
+// writers read its top hit as "the work" or its miss as "not held".
+async function findWork(args: Record<string, unknown>) {
+  const work = String(args.work ?? args.title ?? '').trim();
+  if (work.length < 2) return { error: 'Provide work: the title of the work (2+ characters), ideally with author.' };
+  const params = new URLSearchParams({ work });
+  for (const k of ['author', 'locator', 'quote', 'prefer']) {
+    if (args[k] !== undefined && args[k] !== null && args[k] !== '') params.set(k, String(args[k]));
+  }
+  const aka = Array.isArray(args.also_known_as) ? args.also_known_as : args.also_known_as ? [args.also_known_as] : [];
+  for (const t of aka.slice(0, 5)) if (String(t).trim()) params.append('aka', String(t).trim());
+  return apiGet('/works/find', params);
 }
 
 async function submitFeedback(args: Record<string, unknown>) {
@@ -1599,7 +1632,7 @@ const TOOLS: Tool[] = [
   {
     name: 'search_library',
     title: 'Search Library',
-    description: 'RETURNS A LIST OF BOOKS (works on a topic) — NOT passages. PICK THIS to discover which works exist on a subject. → For quotable text use search_translations (exact words) or search_concept (by meaning); if the user already named an author/work, call get_book directly (or list_books to find the ID) — the AI summary + chapter outline is usually the right first answer. Searches titles, authors, subjects, and (as a secondary signal) translated text. Query tips: single distinctive words or short phrases work best ("memory palace", "ouroboros"); quoted phrases match exactly. Each result includes total_matches (full count) + returned (this page) + offset for pagination. FIRST ENGLISH TRANSLATIONS: pass first_translation=true to filter to books the catalogue flags as first English translations; each row carries is_first_translation. That flag is a researched claim and can be wrong (multi-work volumes especially); call get_book for the evidence and say "flagged as" rather than "is". To answer "do you hold X?" call check_duplicate, not this: a ranked list is not a holdings check.',
+    description: 'RETURNS A LIST OF BOOKS (works on a topic) — NOT passages. PICK THIS to discover which works exist on a subject. → For quotable text use search_translations (exact words) or search_concept (by meaning); if the user already named an author/work, call find_work (it returns the books that ARE that work, best edition first), then get_book for the AI summary + chapter outline. Searches titles, authors, subjects, and (as a secondary signal) translated text. Query tips: single distinctive words or short phrases work best ("memory palace", "ouroboros"); quoted phrases match exactly. Each result includes total_matches (full count) + returned (this page) + offset for pagination. FIRST ENGLISH TRANSLATIONS: pass first_translation=true to filter to books the catalogue flags as first English translations; each row carries is_first_translation. That flag is a researched claim and can be wrong (multi-work volumes especially); call get_book for the evidence and say "flagged as" rather than "is". To answer "do you hold X?" call find_work (a work, to read or quote) or check_duplicate (an edition or scan, before an import), not this: a ranked list is not a holdings check.',
     annotations: { title: 'Search Library', ...READ_ONLY },
     inputSchema: {
       type: 'object' as const,
@@ -1784,6 +1817,24 @@ const TOOLS: Tool[] = [
         ia_id: { type: 'string', description: 'Internet Archive identifier, for an exact same-scan match.' },
         language: { type: 'string', description: 'Language hint for the cross-lingual title match (optional).' },
       },
+    },
+  },
+  {
+    name: 'find_work',
+    title: 'Find a Known Work',
+    description: 'YOU KNOW THE AUTHOR AND THE WORK: WHICH BOOK DO I OPEN? Call this FIRST when the user (or your own outline) names a specific work, e.g. Seneca, De ira; Plato, Laws; 顏之推, 顏氏家訓, and before quoting that work from any outside site. It returns only books that ARE the work (its editions and translations, and collected volumes that contain it), never books that merely quote or discuss it, with the best edition to read first: an English translation with text, then the original with text, then page images only. Give work (the title in any language) and author; add also_known_as with the title in the other language when you know it (original AND English: many books are catalogued under an English title only); add locator ("Book VI", "II.21") to get the page where that part starts when the book has a chapter list; add quote (one line of the work) to get the page that prints it. Read verdict first: held_with_text (open editions[0]; starts_at gives the page), held_without_text (we hold it as page images or partly transcribed: say so, do not say the library lacks it), held_not_public (a copy exists but is not published yet: counted, not described), related_only (only commentaries or collections naming it: listed under related, NOT the work), not_held (do not substitute a similar title; if by_same_author lists books, the work may be one of them under another title: ask again with also_known_as). part_of_volume means the work is one item inside a larger book; with_commentary means the text is printed with a commentary; catalogued_under means our record names an editor or translator as author. passage gives the page of the quoted line with a match score, and no text: fetch the verbatim words with get_quote before quoting. Then read with get_book_text or search inside with search_within_book. For a Bekker or Stephanus number use get_locus (canonical_reference says when). This answers "which book is it"; for "do you hold this edition or scan" before an import use check_duplicate, and for books ON a subject use search_library.',
+    annotations: { title: 'Find a Known Work', ...READ_ONLY },
+    inputSchema: {
+      type: 'object' as const,
+      properties: {
+        work: { type: 'string', description: 'Title of the work, in any language, e.g. "De ira", "Laws", "顏氏家訓". Not a topic.' },
+        author: { type: 'string', description: 'Author in any form ("Seneca", "Montaigne, Michel de", "顏之推"). Leave out for an anonymous work (Quran, Mishnah, 禮記).' },
+        also_known_as: { type: 'array', items: { type: 'string' }, description: 'Other titles of the SAME work, up to 5: the English title if you gave the original, the original if you gave the English ("On Anger"; "Nomoi"; "Family Instructions for the Yan Clan").' },
+        locator: { type: 'string', description: 'Where in the work, as scholars cite it: "Book VI", "II.21", "ch. 4", "1259a". Used to find the page where that book or part starts.' },
+        quote: { type: 'string', description: 'One line of the work, original language or English (a sentence is enough). Its page is looked for in the matched books only.' },
+        prefer: { type: 'string', enum: ['english', 'original'], description: 'Which edition ranks first when both have text. Default english; original for the source language.' },
+      },
+      required: ['work'],
     },
   },
   {
@@ -2076,11 +2127,18 @@ const QUOTE_CLEAN_PAGES_PER_DAY = Number(process.env.MCP_QUOTE_CLEAN_PAGES_PER_D
 
 function pageBudgetExceededResult(used: number, limit: number, identity: ApiIdentity) {
   const next = identity.kind === 'anon'
-    ? 'Sign in free at https://sourcelibrary.org/auth/signin for a higher limit, or get an API key at https://sourcelibrary.org/developers.'
-    : 'Get or upgrade an API key at https://sourcelibrary.org/developers — bulk export belongs on https://sourcelibrary.org/dataset.';
+    ? 'Sign in free at https://sourcelibrary.org/auth/signin for a higher limit, or get a free API key at https://sourcelibrary.org/developers.'
+    : 'Get or upgrade an API key at https://sourcelibrary.org/developers.';
+  // Some callers reach this budget by working through the corpus a quote at a
+  // time (#855: one client, ~1,300 books a day). They are welcome; this tool is
+  // the wrong door. The refusal says which door is right, and asks who they are.
+  const bulk = 'Collecting text from many books? The dataset API (https://sourcelibrary.org/dataset) is built for that, and we would like to hear what you are building: team@sourcelibrary.org.';
   return {
-    error: `Daily page budget reached (${used}/${limit} pages of text in the last 24h across ${[...PAGE_BUDGET_TOOLS].join('/')}). ${next}`,
+    error: `Daily page budget reached (${used}/${limit} pages of text in the last 24h across ${[...PAGE_BUDGET_TOOLS].join('/')}). ${next} ${bulk}`,
     budget: { used, limit },
+    get_api_key: 'https://sourcelibrary.org/developers',
+    bulk_export: 'https://sourcelibrary.org/api/dataset/v1/pages',
+    contact: 'team@sourcelibrary.org',
     licensing_url: 'https://sourcelibrary.org/licensing',
     note: 'Search and single-snippet tools remain available. Corpus-scale text access is a licensed product — see /licensing.',
   };
@@ -2128,6 +2186,7 @@ async function handleToolCall(name: string, rawArgs: ToolArgs, opts?: { keepQuot
     case 'get_book': return getBook(args);
     case 'list_editions': return listEditions(args);
     case 'check_duplicate': return checkDuplicate(args);
+    case 'find_work': return findWork(args);
     case 'get_locus': return getLocus(args);
     case 'get_book_text': return getBookText(args, caller);
     case 'get_quote': return getQuote(args, caller);
@@ -2479,6 +2538,7 @@ function createServer(reqContext: { ip: string; userAgent: string | null; identi
       // Same tiering as /text (pickLimit): paid keys uncapped, anon 500/day.
       let usedPages24h: number | null = null;
       let toolOpts: { keepQuoteMarks?: boolean } | undefined;
+      let reservation: PageReservation | null = null;
       if (PAGE_BUDGET_TOOLS.has(name)) {
         const { limit } = pickLimit(reqContext.identity);
         if (Number.isFinite(limit)) {
@@ -2505,6 +2565,29 @@ function createServer(reqContext: { ip: string; userAgent: string | null; identi
         if (name === 'get_quotes' && usedPages24h !== null && usedPages24h > QUOTE_CLEAN_PAGES_PER_DAY) {
           toolOpts = { keepQuoteMarks: true };
         }
+        // Reserve before serving (#855), so calls sent together cannot each spend
+        // the remainder read above. get_book_text reserves inside /text, which
+        // knows the span; the others know theirs from their arguments.
+        // A call that asks for no pages (bad arguments) runs unreserved and answers its own error.
+        const want = name === 'get_book_text' ? 0 : pagesWantedByTool(name, argsObj);
+        if (Number.isFinite(limit) && want > 0) {
+          reservation = await reservePageBudget({
+            identity: reqContext.identity, request: reqContext.request,
+            route: `mcp:${name}`, want, bookRef: bookRefOfTool(name, argsObj),
+          });
+          if (reservation.granted === 0) {
+            await reservation.settle(0);
+            const refusal = reservation.check.busy
+              ? { error: `Your other calls are being served right now and hold the rest of today's pages (${reservation.check.used}/${limit} used). Retry this one in a few seconds, or call one tool at a time.`, busy: true, retry_after_seconds: 5, budget: { used: reservation.check.used, limit } }
+              : pageBudgetExceededResult(reservation.check.used, limit, reqContext.identity);
+            logMcpToolCall({
+              tool: name, args: argsObj, ms: Date.now() - started,
+              error: `page_budget ${reservation.check.used}/${limit}`,
+              ip: reqContext.ip, userAgent: reqContext.userAgent, sessionId: reqContext.sessionId,
+            });
+            return { content: [{ type: 'text' as const, text: JSON.stringify(refusal, null, 2) }] };
+          }
+        }
       }
 
       // Shift writes record which client sent them (claude.ai, Desktop, Claude Code), next to
@@ -2512,19 +2595,33 @@ function createServer(reqContext: { ip: string; userAgent: string | null; identi
       const callArgs = name === 'submit_page_review' || name === 'propose_correction'
         ? { ...argsObj, _client_user_agent: reqContext.userAgent }
         : argsObj;
-      const result = await handleToolCall(name, callArgs, {
-        ...toolOpts,
-        caller: { identity: reqContext.identity, ip: reqContext.ip },
-      });
+      let result: Awaited<ReturnType<typeof handleToolCall>>;
+      try {
+        result = await handleToolCall(name, callArgs, {
+          ...toolOpts,
+          caller: { identity: reqContext.identity, ip: reqContext.ip },
+        });
+      } catch (err) {
+        await reservation?.settle(0);
+        throw err;
+      }
       // Record pages served under the REAL caller identity so the budget
-      // above has something to sum. Fire-and-forget, like all usage logging.
-      if (PAGE_BUDGET_TOOLS.has(name)) {
+      // above has something to sum. A reserved call settles its own row; an
+      // in-process get_book_text was recorded by /text (#855). The rest is
+      // fire-and-forget, like all usage logging.
+      if (reservation) {
+        await reservation.settle(pagesServedByTool(name, result)).catch(() => {});
+      } else if (PAGE_BUDGET_TOOLS.has(name)
+        // /text reserves (and so records) only for a capped caller; an uncapped
+        // caller's pages are still logged here.
+        && !(name === 'get_book_text' && textDoorReserves() && Number.isFinite(pickLimit(reqContext.identity).limit)
+          && inProcessEnabled(`/books/${argsObj.book_id}/text`))) {
         const pagesServed = pagesServedByTool(name, result);
         if (pagesServed > 0) {
           logApiUsage({
             request: reqContext.request, identity: reqContext.identity,
             route: `mcp:${name}`, status: 200, ms: Date.now() - started,
-            wouldBlock: false, blocked: false, pagesServed,
+            wouldBlock: false, blocked: false, pagesServed, bookRef: bookRefOfTool(name, argsObj),
           });
         }
       }

@@ -79,6 +79,24 @@ routes = [
   # images.sourcelibrary.org (the one outside host the box's guard lets it fetch). Ends in `*`: every call
   # carries `?url=…` (#1551). Any longer path it catches goes to Vercel untouched.
   { pattern = "sourcelibrary.org/api/image*", zone_name = "sourcelibrary.org" },
+  # The app box (#1987): sign-in, admin, the signed-in reader's own pages, keyed and write API calls, MCP, and
+  # /_app (the app box's own files and health check). Dark until APP_PERCENT (below) is raised: at 0 the Worker
+  # passes every request on these routes to Vercel untouched (the very Response it sent), except /_app/*, which
+  # exists only on the app box and goes there once APP_BINDINGS names one (until then: passed on, Vercel's 404).
+  # Cost: `/api/*` puts every API call on the Worker, not only the slices above (Workers Paid bills requests over
+  # the plan's 10 million a month). A signed-in reader on a path with no route here stays on Vercel.
+  { pattern = "sourcelibrary.org/api/*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/_app/*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/admin*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/platform*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/account*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/login*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/auth/*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/oauth/*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/welcome*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/favorites*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/reading-history*", zone_name = "sourcelibrary.org" },
+  { pattern = "sourcelibrary.org/upload*", zone_name = "sourcelibrary.org" },
   # The page families outside /book (#1538). The Worker runs on these paths, but sends a page to a box only
   # when its family's share in FAMILY_PERCENT is above 0 (pageFamily(); default 0 for every family: Vercel
   # answers untouched, the very Response it sent). A wildcard here may catch a path no family holds
@@ -176,6 +194,13 @@ binding = "BOX_WEB3"
 service_id = "01a20f53-02dc-7553-8b9e-93c71a6505c0"
 remote = true
 
+# The app box sl-web-4 (#1987): tunnel sl-app-1, VPC service app1 (created 2026-12-11). Used only through
+# APP_BINDINGS below; APP_PERCENT stays "0" until the dark run.
+[[vpc_services]]
+binding = "APP_APP1"
+service_id = "01a2662d-d218-7ba2-91f2-3977cf93b5f2"
+remote = true
+
 # One data point per request: outcome (box / vercel / fallback), reason, page|asset, the box
 # that answered (or `cache`), edge cache hit|miss|bypass, box errors; duration and status.
 # Read with the Analytics Engine SQL API; scripts/audit/web-origin-fallbacks.mjs reads it
@@ -183,6 +208,14 @@ remote = true
 [[analytics_engine_datasets]]
 binding = "METRICS"
 dataset = "sl_web_origin"
+
+# Reader-pass sightings (#1935, #2020, #2028): one point per page request (prefetches excluded) carrying an
+# sl_reader cookie: pass id ("-" if malformed), ASN, country, colo, ok|copied|malformed, book slug, issue time.
+# No IP, user agent or page number. The Worker does not check the signature (the edge does), so ids can be
+# forged on pages a visitor was already let into; the audit caps its pages per run. scripts/audit/reader-pass-use.mjs.
+[[analytics_engine_datasets]]
+binding = "PASS_METRICS"
+dataset = "sl_reader_pass"
 
 [vars]
 PERCENT = "100"
@@ -199,9 +232,18 @@ BOX_BINDINGS = "BOX_WEB2=https://box1.sourcelibrary.org,BOX_WEB3=https://box1.so
 # item 7); the next box gets BOX_TIMEOUT_MS.
 FIRST_BOX_TIMEOUT_MS = "1500"
 # Far colos (#834): HKG measured 15% first-box timeouts at 1.5 s on 2026-11-30, the boxes fast.
-FAR_COLOS = "HKG"
+# BKK, KIX and NRT since #2293: on 2026-12-11 (02:52-17:40Z) their first tries timed out 9.3%, 9.8% and 3.5% of the
+# time at 1.5 s, HKG's 0.75% at 3 s on the same slow path. With the hedge (HEDGE_MS) the second box is asked at
+# 0.8 s either way; the longer wait only keeps the first box in the race.
+FAR_COLOS = "HKG,BKK,KIX,NRT"
 FAR_FIRST_BOX_TIMEOUT_MS = "3000"
 BOX_TIMEOUT_MS = "3000"
+# The hedged first try (#1554): a GET/HEAD page or API call whose first box has sent no headers after HEDGE_MS
+# is sent to the other box too; the first good answer wins, the other is aborted (one hedge per request).
+# Why: LAX -> sl-web-2 timed out 3.6% of first tries at 1.5 s (10 Dec, cause not found), the boxes healthy.
+# Successful LAX answers: p50 ~500 ms, about 5% of them over 800 ms whole. "0" turns it off:
+# `npx wrangler deploy --var HEDGE_MS:0`.
+HEDGE_MS = "800"
 # Time for EVERY box try of one request together, headers and body: the longest a reader
 # waits before Vercel is asked (#904 review 914-1). A box page is buffered and checked before
 # the reader gets it, so a render that stalls or fails after the shell still falls back
@@ -229,7 +271,8 @@ INCLUDE_BOTS = "0"
 # of #1554: the box-behind-release alarm (PR #1553) on main's cron, and a clean 24 h of the stop at 10.
 # "25" since 2026-12-03 08:43 UTC (version d8c1617a), on Derek's yes: both gates met (the alarm on main's cron
 # since 2 Dec; every run of the stop ok from 1 Dec). Next: 50 after a clean 24 h, and the 2 December Vercel bill read first.
-API_PERCENT = "25"
+# 50 since 2026-12-08 (taken after an independent read, #1554): the stop ok on 1,233 of 1,235 runs from 4 Dec 00:00 to 8 Dec 07:00 UTC (the other two: canary 429 on 7 Dec 06:17 and 06:22, 1 failed page of 5,440 in an unexplained burst); Vercel's sourcelibrary-v2 bill $12.85-15.87 a day 2-6 Dec, against $50-65 on 19-21 Nov. Back to 25: `npx wrangler deploy --var API_PERCENT:25`.
+API_PERCENT = "50"
 # The image slice (#1561): share of anonymous `/api/image` calls (no key, no sign-in, no bot, no signed `itk`,
 # source on images.sourcelibrary.org) sent to a box, by address bucket. "0": nobody, staff included; "staff":
 # staff only. Raise only after both boxes run the guard that allows the image host and Caddy's @image block, in
@@ -238,7 +281,8 @@ API_PERCENT = "25"
 # passed, the box's image byte-identical to Vercel's. No step past 10 before the gate of #1554 (a clean 24 h).
 # 25 since 2026-12-03 21:28 UTC (version 4371c545; taken after an independent read, #1554): at 10 the stop
 # counted 0 failed of 250 box image answers. Back to 10: `npx wrangler deploy --var IMAGE_PERCENT:10`.
-IMAGE_PERCENT = "25"
+# 50 since 2026-12-08 (taken after an independent read, #1554): the stop ok on 1,233 of 1,235 runs from 4 Dec 00:00 to 8 Dec 07:00 UTC (the other two: canary 429 on 7 Dec 06:17 and 06:22, 1 failed page of 5,440 in an unexplained burst); Vercel's sourcelibrary-v2 bill $12.85-15.87 a day 2-6 Dec, against $50-65 on 19-21 Nov. Back to 25: `npx wrangler deploy --var IMAGE_PERCENT:25`.
+IMAGE_PERCENT = "50"
 # "0" turns the Worker's edge cache for box pages off (every box reader then renders).
 BOX_EDGE_CACHE = "1"
 # The crawlers' copy of a book's front page (#1717): "1" = a named search crawler (src/index.ts COPY_CRAWLERS)
@@ -277,7 +321,8 @@ BOX_LOCALE_TWINS = "1"
 # family goes past 10, before both gates of #1554 (the alarm of PR #1553 on main's cron; a clean 24 h at 10). Back to dark: `npx wrangler deploy --var FAMILY_PERCENT: --var FAMILY_BOT_PERCENT:`.
 # "all=25" since 2026-12-03 08:43 UTC (version d8c1617a), on Derek's yes, both gates met. Crawlers still on Vercel.
 # Next: 50 after a clean 24 h, and the 2 December Vercel bill read first.
-FAMILY_PERCENT = "all=25"
+# 50 since 2026-12-08 (taken after an independent read, #1554): the stop ok on 1,233 of 1,235 runs from 4 Dec 00:00 to 8 Dec 07:00 UTC (the other two: canary 429 on 7 Dec 06:17 and 06:22, 1 failed page of 5,440 in an unexplained burst); Vercel's sourcelibrary-v2 bill $12.85-15.87 a day 2-6 Dec, against $50-65 on 19-21 Nov. Back to 25: `npx wrangler deploy --var FAMILY_PERCENT:all=25`.
+FAMILY_PERCENT = "all=50"
 # Known bots on family pages, the same form (no `staff`). Empty = every bot stays on Vercel.
 # "all=10,home=0,search=0,library=0" since 2026-12-03 22:55 UTC (version d47372d9; taken after an independent read, #1554). Parity as Googlebot,
 # box against Vercel, on 57 real addresses: 49 the same on every field an indexer reads, 2 a 404 on both. Left out:
@@ -286,7 +331,8 @@ FAMILY_PERCENT = "all=25"
 # (`/browse/titles/other?page=N` is a soft error on a box for N > 1, so a crawler walking it would page the stop).
 # Deployed by a plain `npx wrangler deploy` of this file, not `--var`: the value has commas. Back to none:
 # `npx wrangler deploy --var FAMILY_BOT_PERCENT:` (readers keep their share).
-FAMILY_BOT_PERCENT = "all=10,home=0,search=0,library=0"
+# "all=25,home=0,search=0,library=0" since 2026-12-08 (taken after an independent read, #1554): the stop as for FAMILY_PERCENT above; same three families left out. Back to 10: revert this line and redeploy the file (the value has commas).
+FAMILY_BOT_PERCENT = "all=25,home=0,search=0,library=0"
 # The stored copy (#1602, option A of #902): when every box AND Vercel fail (a Hetzner outage takes the boxes and
 # the database Vercel reads), a reader gets the last copy of the page this data centre kept, marked
 # `X-SL-Origin: stored` with its age, instead of an error. "0" = off: nothing kept, read or served, every answer as
@@ -304,3 +350,16 @@ STORED_COPY_VERCEL_TIMEOUT_MS = "8000"
 # One Vercel-path request in this many is recorded (weighted), to keep the dataset small
 # while the Worker runs on every /book request (#904 item 5).
 VERCEL_SAMPLE = "100"
+# The app box (#1987, infrastructure/app-box): sign-in, signed-in readers, admin, keyed and write API calls, MCP
+# (src/index.ts isAppRequest()). "0": the Worker does nothing new, every such request is answered by Vercel exactly
+# as before; "staff": staff-cookie requests only (the dark run, infrastructure/app-box/README.md); "1"-"100": that
+# share of callers by address bucket. Vercel stays the fallback either way; returning every app path to Vercel is
+# `npx wrangler deploy --var APP_PERCENT:0` (#1986 piece 7). check-config.mjs refuses any other value, and anything
+# but "0" while APP_BINDINGS names no app box.
+APP_PERCENT = "0"
+# The app box as BINDING=origin, as BOX_BINDINGS: empty until the box and its tunnel exist. Then a [[vpc_services]]
+# entry `APP_APP1` (the box's VPC service, README step 4) and `APP_APP1=https://<SL_APP_SITE host>`; the secret is
+# `npx wrangler secret put APP_SECRET` (the box's SL_APP_SECRET, never BOX_SECRET).
+APP_BINDINGS = "APP_APP1=https://app1.sourcelibrary.org"
+# Time to the app box's response headers (sign-in sends mail; admin pages are slow). Default 10000.
+APP_TIMEOUT_MS = "10000"

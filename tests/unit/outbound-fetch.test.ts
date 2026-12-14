@@ -12,11 +12,12 @@ describe('outboundFetch', () => {
   }
   const sentHeaders = (spy: ReturnType<typeof stubFetch>) => new Headers((spy.mock.calls[0] as unknown as [string, RequestInit])[1].headers);
 
-  it('sends the Source Library identity with a contact address', async () => {
+  it('sends the Source Library identity with the site as its contact, and no personal address', async () => {
     const spy = stubFetch();
     await outboundFetch('https://example.org/manifest');
     expect(sentHeaders(spy).get('User-Agent')).toBe(SOURCE_LIBRARY_USER_AGENT);
-    expect(SOURCE_LIBRARY_USER_AGENT).toMatch(/SourceLibrary\/.*sourcelibrary\.org.*derek@sourcelibrary\.org/);
+    expect(SOURCE_LIBRARY_USER_AGENT).toMatch(/^SourceLibrary\/1\.0 \(\+https:\/\/sourcelibrary\.org\)/);
+    expect(SOURCE_LIBRARY_USER_AGENT).not.toMatch(/@/);
   });
 
   it('replaces a caller-set User-Agent and keeps the other headers and options', async () => {

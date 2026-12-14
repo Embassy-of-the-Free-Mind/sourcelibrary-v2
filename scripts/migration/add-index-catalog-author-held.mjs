@@ -1,53 +1,21 @@
 #!/usr/bin/env node
 /**
- * Run the author-held migration via the Supabase IPv4 session-pooler.
- * (The direct host db.<ref>.supabase.co is IPv6-only; many devs have no
- * global IPv6 route, so we use the pooler instead.)
+ * Run the author-held migration (session port 5432, which allows DDL).
  *
- *   secret-lover run -- node scripts/migration/add-index-catalog-author-held.mjs
+ *   node --env-file=.env.production.local scripts/migration/add-index-catalog-author-held.mjs
  *
- * Idempotent. Discovers the project's pooler region by trying common ones.
+ * Idempotent. Until 2026-12 this discovered a Supabase pooler region by trial; the project was
+ * left on 2026-11-28 (#943), so it now uses the one connection helper.
  */
 import { readFileSync } from 'node:fs';
-import pg from 'pg';
+import { newPgClient, hasSupabaseDbUrl } from '../lib/pg-client.mjs';
 
-const RAW = process.env.SUPABASE_DB_URL;
-if (!RAW) { console.error('Missing SUPABASE_DB_URL'); process.exit(1); }
-
-const m = RAW.match(/^postgresql:\/\/([^:]+):(.+)@db\.([^.]+)\.supabase\.co:(\d+)\/(\w+)/);
-if (!m) { console.error('SUPABASE_DB_URL has unexpected shape'); process.exit(1); }
-const [, , password, ref, , db] = m;
-
-// Session-mode pooler (port 5432) — supports DDL. Transaction pooler (6543)
-// disallows session-level statements like ALTER TABLE.
-const REGIONS = ['eu-central-1', 'eu-west-1', 'eu-west-2', 'us-east-1', 'us-east-2', 'us-west-1', 'ap-southeast-1', 'ap-northeast-1'];
+if (!hasSupabaseDbUrl()) { console.error('Missing SUPABASE_DB_URL'); process.exit(1); }
 
 const sql = readFileSync(new URL('./add-index-catalog-author-held.sql', import.meta.url), 'utf8');
 
-async function tryRegion(region) {
-  const host = `aws-0-${region}.pooler.supabase.com`;
-  const client = new pg.Client({
-    host, port: 5432, database: db,
-    user: `postgres.${ref}`, password,
-    ssl: { rejectUnauthorized: false },
-    connectionTimeoutMillis: 4000,
-  });
-  await client.connect();
-  return client;
-}
-
-let client = null;
-for (const region of REGIONS) {
-  try {
-    client = await tryRegion(region);
-    console.log(`Connected via ${region} pooler`);
-    break;
-  } catch (e) {
-    const msg = String(e).slice(0, 80);
-    process.stdout.write(`  ${region}: ${msg}\n`);
-  }
-}
-if (!client) { console.error('Could not connect via any pooler region'); process.exit(1); }
+const client = newPgClient({ direct: true, connectionTimeoutMillis: 4000 });
+await client.connect();
 
 try {
   await client.query(sql);

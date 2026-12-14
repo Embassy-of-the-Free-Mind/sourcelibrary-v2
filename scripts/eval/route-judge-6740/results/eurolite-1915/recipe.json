@@ -1,0 +1,13 @@
+{
+ "question": "route",
+ "issue": 1915,
+ "stage": "ocr",
+ "languages": ["es", "fr", "la"],
+ "baseline": "gpu>agy-flash-low",
+ "arms": ["gpu-draft", "gpu>agy-flash-low", "gpu>flash-lite-api"],
+ "batch": { "pages_per_call": 1, "tested": null },
+ "noise_floor": { "repeat_kind": "repeat", "from": null },
+ "feeds": "route",
+ "router_evidence": "none — the European GPU-draft lanes are ocr-filler / armc lanes outside router_cells; the router table is not edited (brief)",
+ "waive": {}
+}

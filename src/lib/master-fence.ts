@@ -62,3 +62,34 @@ export function withMasterFence(
   for (const [k, v] of Object.entries(extra)) headers.set(k, v);
   return { ...init, headers, redirect: masterFenceRedirect(url, init.redirect ?? 'follow', env) };
 }
+
+/**
+ * Key prefixes on the image host that hold page-image MASTERS a browser must not load directly: the
+ * Worker's MASTER_PREFIXES (workers/archived-fallback/src/index.ts) minus `deepzoom/`.
+ *
+ * `deepzoom/` is deliberately NOT here: the reader's deep zoom loads those tiles straight from the browser
+ * and they are not routable through /api/image, so classing them as masters would break zoom the day the
+ * Worker fences them. `pages/` (incl. `pages/...-full.jpg`) is also left out: it is unrouted by the Worker
+ * and is what readers load. Rule of thumb: wrongly classed master costs one proxy hop; wrongly classed
+ * not-master breaks a reader once fenced, so `archive/` (jp2 masters) is included.
+ */
+const MASTER_PREFIXES = ['archived/', 'archive/', 'books/', 'uploads/'];
+
+/**
+ * True for a URL a browser (or Vercel's /_next/image optimiser) can no longer load directly once the fence is on:
+ * `https://images.sourcelibrary.org/{archived,archive,books,uploads}/...`, any query string, any `archived/` key
+ * (numeric or not). http:// is accepted too (a stale stored URL is still a master). A site-relative
+ * `/api/image?...` URL, other hosts, lookalike hosts and null are false. Pure string logic, safe in client
+ * bundles (no env read, no server-only import).
+ */
+export function isFencedMasterUrl(url: string | null | undefined): boolean {
+  if (!url) return false;
+  try {
+    const u = new URL(url.trim());
+    if ((u.protocol !== 'https:' && u.protocol !== 'http:') || u.hostname !== FENCED_IMAGE_HOST) return false;
+    const key = u.pathname.replace(/^\/+/, '');
+    return MASTER_PREFIXES.some((p) => key.startsWith(p));
+  } catch {
+    return false;
+  }
+}

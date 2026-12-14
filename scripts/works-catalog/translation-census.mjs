@@ -40,7 +40,7 @@ if (!['islamicate', 'tibetan'].includes(TRADITION)) {
   process.exit(1);
 }
 
-const UA = 'SourceLibrary-TranslationCensus/2.0 (derek@sourcelibrary.org)';
+const UA = 'SourceLibrary-TranslationCensus/2.0 (+https://sourcelibrary.org)';
 const GBOOKS_KEY = process.env.GOOGLE_BOOKS_API_KEY;
 const GEMINI_KEY = process.env.GEMINI_API_KEY;
 const GEMINI_MODEL = 'gemini-3.1-flash-lite';

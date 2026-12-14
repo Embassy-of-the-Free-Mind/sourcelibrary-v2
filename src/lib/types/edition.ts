@@ -50,7 +50,7 @@ export interface TranslationEdition {
 
   // Metadata for citation
   citation: {
-    title: string;             // "English Translation of [Original Title]"
+    title: string;             // The English title, as the site cites it. Rows before v3#2181: "English Translation of …"
     original_title: string;
     original_author: string;
     /**
@@ -87,7 +87,9 @@ export interface TranslationEdition {
     methodology?: string;      // Translation approach, AI-assisted process, editorial conventions
     acknowledgments?: string;  // Contributors, institutions, sources
     generated_at?: Date;
-    generated_by?: string;     // Model used to generate
+    generated_by?: string;     // Who wrote it: the model, or the writer named by the save path
+    methodology_source?: 'supplied' | 'template'; // 'template': built from the book's records (src/lib/edition-front-matter.ts)
+    saved_by?: string | null;  // The signed-in user whose request saved it (v3#2264); null when the session names none
   };
 
   // Archived exports (S3 URLs)

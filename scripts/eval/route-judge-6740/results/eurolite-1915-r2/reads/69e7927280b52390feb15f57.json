@@ -1,0 +1,30 @@
+{
+ "page_id": "69e7927280b52390feb15f57",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 15926,
+ "image_bytes": 377906,
+ "calls": [
+  {
+   "error": "Gemini 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+   "usd": 0,
+   "secs": 1.472
+  },
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>322</page-num>\n<header>MADAME BOVARY</header>\n\nsonores et les personnages plus reculés; elle se rappelait les parties de cartes chez le pharmacien, et la promenade chez la nourrice, les lectures sous la tonnelle, les tête-à-tête au coin du feu, tout ce pauvre amour si calme et si long, si discret, si tendre, et qu'elle avait oublié cependant. Pourquoi donc revenait-il? quelle combinaison d'aventures le replaçait dans sa vie? Il se tenait derrière elle, s'appuyant de l'épaule contre la cloison; et de temps à autre, elle se sentait frissonner sous le souffle tiède de ses narines qui lui descendait dans la chevelure.\n\n— Est-ce que cela vous amuse? dit-il en se penchant sur elle de si près, que la pointe de sa moustache lui effleura la joue.\n\nElle répondit nonchalamment :\n\n— Oh! mon Dieu, non! pas beaucoup.\n\nAlors il fit la proposition de sortir du théâtre, pour aller prendre des glaces, quelque part.\n\n— Ah! pas encore! restons! dit Bovary, elle a les cheveux dénoués; cela promet d'être tragique!\n\nMais la scène de la folie n'intéressait point Emma, et le jeu de la chanteuse lui parut exagéré.\n\n— Elle crie trop fort, dit-elle en se tournant vers Charles qui écoutait.\n\n— Oui... peut-être... un peu, répliqua-t-il, indécis entre la franchise de son plaisir et le respect qu'il portait aux opinions de sa femme.\n\nPuis Léon dit en soupirant :\n\n<vocab>Madame Bovary, Gustave Flaubert, théâtre, opéra, scène de la folie</vocab>\n<<<END>>>",
+   "input_tokens": 5092,
+   "output_tokens": 459,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.0019615,
+   "secs": 2.988,
+   "unwrap_problem": null
+  }
+ ]
+}

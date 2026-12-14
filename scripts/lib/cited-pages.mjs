@@ -9,6 +9,10 @@
  * article quoting page 62 of a 69-page book showed signed-out readers a scan
  * with no English (265 of 456 cited pages, measured 2026-11-11).
  *
+ * Concept maps (public/data/maps/*.json) also cite pages: a work whose cited part
+ * is readable carries `cp: { b: <book id>, p: <page number> }`, and the map links
+ * straight to that page (#2064). Those pages are read here too.
+ *
  * Returns raw references; resolving them to page documents is the caller's job.
  */
 import { execFileSync } from 'node:child_process';
@@ -43,5 +47,24 @@ export function citedPageRefs(cwd = process.cwd()) {
       seen.set(key, asNumber != null ? { bookKey, pageNumber: Number(asNumber), source: file } : { bookKey, pageKey, source: file });
     }
   }
+  for (const file of execFileSync('git', ['ls-files', '--', MAPS_PATH], { cwd, encoding: 'utf8' }).split('\n')) {
+    if (!file.endsWith('.json')) continue;
+    for (const { b, p } of mapCitedPages(JSON.parse(readFileSync(`${cwd}/${file}`, 'utf8')))) {
+      const key = `${b}|#${p}`;
+      if (!seen.has(key)) seen.set(key, { bookKey: b, pageNumber: p, source: file });
+    }
+  }
   return [...seen.values()];
+}
+
+export const MAPS_PATH = 'public/data/maps';
+
+/** Every `cp: { b, p }` (cited page) anywhere in a map's JSON. */
+export function mapCitedPages(node, out = []) {
+  if (Array.isArray(node)) { for (const x of node) mapCitedPages(x, out); return out; }
+  if (!node || typeof node !== 'object') return out;
+  const cp = node.cp;
+  if (cp && typeof cp.b === 'string' && Number.isInteger(cp.p)) out.push({ b: cp.b, p: cp.p });
+  for (const v of Object.values(node)) mapCitedPages(v, out);
+  return out;
 }

@@ -1,4 +1,5 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
+import { verifyCronAuth } from '@/lib/cron-auth';
 import { getDb } from '@/lib/mongodb';
 import { purgeCloudflareUrls } from '@/lib/cloudflare-cache';
 import { selfCallHeaders } from '@/lib/self-call';
@@ -10,7 +11,9 @@ export const preferredRegion = 'fra1';
 /**
  * Warm up critical Vercel serverless functions and ISR page caches.
  * Fetches collection slugs from DB so new collections are auto-warmed.
- * Runs daily via Vercel cron (ISR is 24h).
+ * Nothing schedules it since the crons left Vercel (#1447); it is kept for a
+ * manual warm. It needs the cron secret like every other /api/cron route: one
+ * call makes the server send 100+ requests to itself for up to 300 s.
  *
  * Also warms top 50 books and browse A-Z pages to minimize cold starts.
  */
@@ -77,7 +80,10 @@ async function warmBatch(
   return results;
 }
 
-export async function GET() {
+export async function GET(request: NextRequest) {
+  const authError = verifyCronAuth(request);
+  if (authError) return authError;
+
   const baseUrl = process.env.VERCEL_URL
     ? `https://${process.env.VERCEL_URL}`
     : 'https://sourcelibrary.org';

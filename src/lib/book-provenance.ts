@@ -14,7 +14,8 @@
  *     never what it hasn't done yet;
  *   - British spelling ("digitised").
  */
-import { getPartnerByProvider, resolveHoldingLibrary, type LibraryPartner } from './library-partners';
+import { getPartnerByProvider, holdingLibraryUrl, resolveHoldingLibrary, type LibraryPartner } from './library-partners';
+import { sourceRecordUrl } from './source-record-url';
 import type { TranslationRung } from './page-counts';
 
 /** Display names for values the importers stored. */
@@ -96,6 +97,7 @@ export interface ProvenanceSource {
   contributing_library?: string | null;
   sponsor?: string | null;
   source_url?: string | null;
+  iiif_manifest?: string | null;
 }
 
 export interface BookProvenance {
@@ -110,7 +112,10 @@ export interface BookProvenance {
   /** The platform the scans came from (Internet Archive, e-rara…), if not the holder. */
   host?: string;
   hostPartner?: LibraryPartner;
+  /** The page a reader can open for these scans. Never a IIIF manifest: see source-record-url.ts. */
   sourceUrl?: string;
+  /** The holding library's own website, when known. */
+  holderUrl?: string;
   description?: string;
 }
 
@@ -131,7 +136,8 @@ export function resolveBookProvenance(src: ProvenanceSource | null | undefined):
     digitiserIsFunder: !!digitiser && FUNDERS.has(digitiser),
     host,
     hostPartner: host ? partner : undefined,
-    sourceUrl: src?.source_url?.trim() || undefined,
+    sourceUrl: sourceRecordUrl(src),
+    holderUrl: holdingLibraryUrl(src),
     description: DESCRIPTIONS[holder || ''] || (!holder && host ? DESCRIPTIONS[host] : undefined),
   };
 }

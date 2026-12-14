@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
+import MapFeedbackButton from '@/components/feedback/MapFeedbackButton';
 
 // The Picture Map: every picture in the library as one point, placed by visual likeness (CLIP
 // vectors laid out with UMAP), zooming in until the points become the pictures. Fully static: the
@@ -25,6 +26,7 @@ export default function PictureMapPage() {
       <link rel="preload" as="fetch" href="https://images.sourcelibrary.org/picture-map/v1/map.bin" crossOrigin="anonymous" />
       <div id="pm" dangerouslySetInnerHTML={{ __html: MARKUP }} />
       <Script src="/picture-map/engine.js" strategy="afterInteractive" />
+      <MapFeedbackButton />
       <Script src="/maps/poster.js" strategy="afterInteractive" />
     </>
   );

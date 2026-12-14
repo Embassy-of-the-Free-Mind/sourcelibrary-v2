@@ -5,8 +5,7 @@
  * Reuses, rather than re-implements, what the quote route and the reader do:
  * `findBookByIdOrSlug` (slug/id/_id/alias), `getPageImageUrl`,
  * `generateCitations` (the quote route's citation apparatus),
- * `transcriptProvenance` + `isUnreviewedMachineTranslation` (the reader's own
- * "how was this read / has a person reviewed this English" rules) and the stored Trace
+ * `transcriptProvenance` (the reader's own "how was this read" rule) and the stored Trace
  * alignment. It never generates an alignment: Trace is shown only when the
  * page already has a current one, which costs nothing to read.
  *
@@ -21,10 +20,10 @@
 import type { Db, Document } from 'mongodb';
 import { findBookByIdOrSlug } from '@/lib/book-lookup';
 import { isHiddenBook } from '@/lib/book-access';
-import { generateCitations } from '@/lib/citation';
+import { generateCitations, translationWrittenAt } from '@/lib/citation';
 import { getPageImageUrl, type PageImageFields } from '@/lib/page-image-url';
 import { readerPageUrl } from '@/lib/slugify';
-import { transcriptProvenance, isUnreviewedMachineTranslation, translationCorpus } from '@/lib/text-provenance';
+import { transcriptProvenance, translationCorpus } from '@/lib/text-provenance';
 import { stripEditorialWrappers } from '@/lib/strip-editorial-wrappers';
 import { hashAlignmentText, WORD_ALIGNMENT_VERSION, type WordAlignmentData } from '@/lib/word-alignment';
 import { getBookThumbnailUrl } from '@/lib/utils';
@@ -38,6 +37,7 @@ import {
 } from './journey-text';
 import type { JourneyConnect, JourneyData, JourneyImage, JourneyInstanceConfig, JourneyRevisions } from './types';
 import { USTC_CITATION_PROJECTION } from '@/lib/ustc-citation';
+import { bookRecordUrl } from '@/lib/source-record-url';
 
 const SITE = 'https://sourcelibrary.org';
 /** Only our own R2 host sends the CORS header WebGL textures need. */
@@ -46,9 +46,9 @@ const R2 = /^https:\/\/images\.sourcelibrary\.org\//;
 const BOOK_PROJECTION = {
   _id: 1, id: 1, slug: 1, title: 1, display_title: 1, author: 1, published: 1,
   language: 1, original_language: 1, visible: 1, hidden: 1, pages_count: 1, pages_archived: 1, work_id: 1,
-  categories: 1, 'image_source.provider_name': 1, 'image_source.source_url': 1, thumbnail: 1, thumbnail_blob: 1, image_thumb: 1, image_display: 1,
+  categories: 1, 'image_source.provider_name': 1, 'image_source.source_url': 1, 'image_source.iiif_manifest': 1, 'image_source.provider': 1, 'dublin_core.dc_source': 1, thumbnail: 1, thumbnail_blob: 1, image_thumb: 1, image_display: 1,
   // generateCitations (see QUOTE_BOOK_PROJECTION in the quote route)
-  text_role: 1, is_translation: 1, doi: 1, format: 1, publisher: 1, ustc_id: 1, ...USTC_CITATION_PROJECTION,
+  text_role: 1, is_translation: 1, doi: 1, format: 1, publisher: 1, ustc_id: 1, last_translation_at: 1, ...USTC_CITATION_PROJECTION,
   content_type: 1, resource_type: 1, field_provenance: 1,
   ...IMPRINT_PLACE_PROJECTION,
   contributing_library: 1, shelfmark: 1,
@@ -380,7 +380,7 @@ export async function loadJourney(
   const year = typeof book.published === 'string' ? book.published : book.published ? String(book.published) : undefined;
 
   const edition = (book.editions as TranslationEdition[] | undefined)?.find(e => e.status === 'published');
-  const cit = generateCitations(book, pageNumber, book.id, page.id, SITE, edition, undefined, page.printed_page);
+  const cit = generateCitations(book, pageNumber, book.id, page.id, SITE, edition, undefined, page.printed_page, { translatedAt: translationWrittenAt(page), accessed: null }); // a cached page has no access date
 
   const { readBy, readByModel } = readByLabel(page);
   const archived = !!page.archived_photo && R2.test(page.archived_photo);
@@ -402,11 +402,10 @@ export async function loadJourney(
     language,
     pagesCount: n,
     providerName: (book.image_source as { provider_name?: string } | undefined)?.provider_name,
-    sourceUrl: (book.image_source as { source_url?: string } | undefined)?.source_url,
+    sourceUrl: bookRecordUrl(book as Parameters<typeof bookRecordUrl>[0]),
     pagesArchived,
     readBy,
     readByModel,
-    machineDraft: isUnreviewedMachineTranslation(page),
     cover,
     scan,
     vault,

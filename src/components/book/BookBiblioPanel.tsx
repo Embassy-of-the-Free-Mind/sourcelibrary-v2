@@ -5,7 +5,8 @@ import { printerUrl, type PrinterLink } from '@/lib/printers';
 import { cleanOriginalTitle, isNonLatinScript } from '@/lib/original-title';
 import { resolveImprintPlace } from '@/lib/imprint';
 import { displayPublished } from '@/lib/publication-date';
-import { resolveHoldingLibrary } from '@/lib/library-partners';
+import { holdingLibraryUrl, resolveHoldingLibrary } from '@/lib/library-partners';
+import { bookRecordUrl } from '@/lib/source-record-url';
 import type { Locale } from '@/lib/locale-path';
 import { displayedImageRights } from '@/lib/types/image-source';
 import { citableUstcId } from '@/lib/ustc-citation';
@@ -82,6 +83,8 @@ export default function BookBiblioPanel({
   // statement where we have read one, as the rest of the book page shows it (#7771).
   const rights = displayedImageRights(src);
   const holder = resolveHoldingLibrary(src);
+  const holderUrl = holdingLibraryUrl(src);
+  const recordUrl = bookRecordUrl(book);
   const layers = (book.source_work_dates ?? []) as SourceWorkDateLayer[];
   const place = resolveImprintPlace(book)?.display; // family resolver, #4043
   const publisher = book.publisher?.trim();
@@ -193,19 +196,23 @@ export default function BookBiblioPanel({
         </>
       )}
 
-      {src && (src.provider_name || src.source_url || holder) && (
+      {src && (src.provider_name || recordUrl || holder) && (
         <>
           <SectionLabel>{t.provenance}</SectionLabel>
           <div className="divide-y" style={{ borderColor: '#ece6da' }}>
             {holder && (
               <Row label={t.heldBy}>
-                <span className="font-semibold" style={{ color: '#2b2620' }}>{holder}</span>
+                {showExternalLinks && holderUrl ? (
+                  <Link href={holderUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold hover:underline" style={{ color: '#a5503d' }}>
+                    {holder}<ExternalLink className="w-3 h-3" />
+                  </Link>
+                ) : <span className="font-semibold" style={{ color: '#2b2620' }}>{holder}</span>}
               </Row>
             )}
-            {(src.provider_name || src.source_url) && (
+            {(src.provider_name || recordUrl) && (
               <Row label={t.scansFrom}>
-                {showExternalLinks && src.source_url ? (
-                  <Link href={src.source_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:underline" style={{ color: '#a5503d' }}>
+                {showExternalLinks && recordUrl ? (
+                  <Link href={recordUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:underline" style={{ color: '#a5503d' }}>
                     {src.provider_name || t.originalRecord}<ExternalLink className="w-3 h-3" />
                   </Link>
                 ) : (src.provider_name || '–')}

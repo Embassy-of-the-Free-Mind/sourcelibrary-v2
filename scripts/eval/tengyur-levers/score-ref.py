@@ -24,6 +24,7 @@ writes results/.../refjudge/scores.json (no quotes).
   --round claude6182xl the same arms on the 365 other-language pages: score-xl.run_claude
   --round cli6182xl #6331 test 1: C38 beside G38 and production on the 365 other-language pages (score-xl.run_cli;
                  experiments/2026-10-08-cli-arm-xl-365-6331.md), with and without #6304's drops
+  --round q4g4xl1951 #1951: Q35, G31, G26, QMX (OpenRouter) beside the stored G38 and L31 on the 365 other-language pages (experiments/2026-12-08-qwen4-gemma4-translation-panels-1951.md)
   --round g4xl6750 #6750: C4L (Gemini 4 Argon low, CLI) beside C38 (stored) and production on the same pages, the
                  same run_cli with new=C4L, base=C38 and the better / same / worse rule against C38 and PROD
                  (experiments/2026-10-15-gemini-4-argon-xl-365-translation-6750.md); packets in $JOB_SCRATCH/xljudge
@@ -64,6 +65,11 @@ if ROUND == "claude6182xl":  # both judges on every item (companion packet, PRER
     spec = importlib.util.spec_from_file_location("p6182xl", "scripts/eval/pareto-6182/score-xl.py")
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
     m.run_claude(key=key, J=J, OUT=OUT, drops=drops)
+    sys.exit(0)
+if ROUND == "q4g4xl1951":  # #1951: Qwen 4 / Gemma 4 (OpenRouter) beside the stored G38 and L31 anchors on the 365 xl pages; one judge on every item, a seeded quarter by a second
+    import runpy
+    sys.argv = [a for a in sys.argv if a != "--round" and a != ROUND]
+    runpy.run_path("scripts/eval/pareto-6182/score-new-arms-1951.py", run_name="__main__")
     sys.exit(0)
 if ROUND in ("cli6182xl", "g4xl6750"):  # #6331 test 1; #6750 the same with C4L in C38's place and C38 in G38's: C38 beside G38 and production on the 365 xl pages, both judges on every item
     import importlib.util, re

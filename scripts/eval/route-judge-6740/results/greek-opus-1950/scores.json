@@ -1,0 +1,422 @@
+{
+ "rule": "scripts/eval/experiments/2026-12-08-haiku-translation-1958.md §2",
+ "weights": {
+  "cosmetic": 0,
+  "misleads": 1,
+  "wrong_text": 3
+ },
+ "judged": 60,
+ "items": 60,
+ "by_language": {
+  "Greek": {
+   "opus_vs_live": {
+    "n": 30,
+    "books": 30,
+    "words": 26469.5,
+    "rate": {
+     "arm": 9.52,
+     "comp": 10.35
+    },
+    "diff": -0.83,
+    "diff_ci90": [
+     -2.95,
+     1.03
+    ],
+    "margin": 2.07,
+    "misleads_per_1000": {
+     "arm": 3.06,
+     "comp": 3.32
+    },
+    "wrong_text_per_1000": {
+     "arm": 2.15,
+     "comp": 2.34
+    },
+    "serious_pages": {
+     "arm": 19,
+     "comp": 18
+    },
+    "accepted": {
+     "arm": 9,
+     "comp": 8
+    },
+    "accept_only": {
+     "arm": 3,
+     "comp": 2
+    },
+    "fidelity": {
+     "arm": 3.23,
+     "comp": 3.23
+    },
+    "verdict": "NOT SHOWN",
+    "vs_comp": "not shown different",
+    "comp_engines": {
+     "hydrogen-low": 30
+    }
+   }
+  }
+ },
+ "pooled": {
+  "haiku_vs_live": null,
+  "haiku_vs_lite": null,
+  "lite_vs_live": null,
+  "sonnet_vs_live": null,
+  "sonnet_vs_lite": null,
+  "haiku_vs_sonnet": null,
+  "opus_vs_live": {
+   "n": 30,
+   "books": 30,
+   "words": 26469.5,
+   "rate": {
+    "arm": 9.52,
+    "comp": 10.35
+   },
+   "diff": -0.83,
+   "diff_ci90": [
+    -2.95,
+    1.03
+   ],
+   "margin": 2.07,
+   "misleads_per_1000": {
+    "arm": 3.06,
+    "comp": 3.32
+   },
+   "wrong_text_per_1000": {
+    "arm": 2.15,
+    "comp": 2.34
+   },
+   "serious_pages": {
+    "arm": 19,
+    "comp": 18
+   },
+   "accepted": {
+    "arm": 9,
+    "comp": 8
+   },
+   "accept_only": {
+    "arm": 3,
+    "comp": 2
+   },
+   "fidelity": {
+    "arm": 3.23,
+    "comp": 3.23
+   },
+   "verdict": "NOT SHOWN",
+   "vs_comp": "not shown different",
+   "comp_engines": {
+    "hydrogen-low": 30
+   }
+  },
+  "haiku_vs_opus": null,
+  "sonnet_vs_opus": null
+ },
+ "by_cell": {
+  "panel": {},
+  "new": {
+   "opus_vs_live": {
+    "n": 30,
+    "books": 30,
+    "words": 26469.5,
+    "rate": {
+     "arm": 9.52,
+     "comp": 10.35
+    },
+    "diff": -0.83,
+    "diff_ci90": [
+     -2.95,
+     1.03
+    ],
+    "margin": 2.07,
+    "misleads_per_1000": {
+     "arm": 3.06,
+     "comp": 3.32
+    },
+    "wrong_text_per_1000": {
+     "arm": 2.15,
+     "comp": 2.34
+    },
+    "serious_pages": {
+     "arm": 19,
+     "comp": 18
+    },
+    "accepted": {
+     "arm": 9,
+     "comp": 8
+    },
+    "accept_only": {
+     "arm": 3,
+     "comp": 2
+    },
+    "fidelity": {
+     "arm": 3.23,
+     "comp": 3.23
+    },
+    "verdict": "NOT SHOWN",
+    "vs_comp": "not shown different",
+    "comp_engines": {
+     "hydrogen-low": 30
+    }
+   }
+  },
+  "rr": {}
+ },
+ "arm_rates": {
+  "panel": {},
+  "new": {
+   "Greek": {
+    "hydrogen-low": {
+     "n": 30,
+     "rate": 10.35,
+     "ci90": [
+      7.67,
+      13.1
+     ],
+     "serious": 18,
+     "accepted": 8,
+     "engines": {
+      "hydrogen-low": 30
+     }
+    },
+    "opus": {
+     "n": 30,
+     "rate": 9.52,
+     "ci90": [
+      6.89,
+      12
+     ],
+     "serious": 19,
+     "accepted": 9,
+     "engines": {
+      "opus": 30
+     }
+    }
+   },
+   "POOLED": {
+    "hydrogen-low": {
+     "n": 30,
+     "rate": 10.35,
+     "ci90": [
+      7.67,
+      13.1
+     ],
+     "serious": 18,
+     "accepted": 8,
+     "engines": {
+      "hydrogen-low": 30
+     }
+    },
+    "opus": {
+     "n": 30,
+     "rate": 9.52,
+     "ci90": [
+      6.89,
+      12
+     ],
+     "serious": 19,
+     "accepted": 9,
+     "engines": {
+      "opus": 30
+     }
+    }
+   }
+  },
+  "rr": {},
+  "all": {
+   "Greek": {
+    "hydrogen-low": {
+     "n": 30,
+     "rate": 10.35,
+     "ci90": [
+      7.67,
+      13.1
+     ],
+     "serious": 18,
+     "accepted": 8,
+     "engines": {
+      "hydrogen-low": 30
+     }
+    },
+    "opus": {
+     "n": 30,
+     "rate": 9.52,
+     "ci90": [
+      6.89,
+      12
+     ],
+     "serious": 19,
+     "accepted": 9,
+     "engines": {
+      "opus": 30
+     }
+    }
+   },
+   "POOLED": {
+    "hydrogen-low": {
+     "n": 30,
+     "rate": 10.35,
+     "ci90": [
+      7.67,
+      13.1
+     ],
+     "serious": 18,
+     "accepted": 8,
+     "engines": {
+      "hydrogen-low": 30
+     }
+    },
+    "opus": {
+     "n": 30,
+     "rate": 9.52,
+     "ci90": [
+      6.89,
+      12
+     ],
+     "serious": 19,
+     "accepted": 9,
+     "engines": {
+      "opus": 30
+     }
+    }
+   }
+  }
+ },
+ "incumbent_by_engine": {},
+ "kinds": {
+  "hydrogen-low": {
+   "pages": 30,
+   "words": 26469.5,
+   "per_1000": {
+    "meaning changed": {
+     "misleads": 2.46,
+     "wrong_text": 1.93,
+     "count": 116
+    },
+    "omitted": {
+     "misleads": 0.38,
+     "wrong_text": 0.23,
+     "count": 16
+    },
+    "invented or added": {
+     "misleads": 0.19,
+     "wrong_text": 0.19,
+     "count": 10
+    },
+    "names and numbers": {
+     "misleads": 0.11,
+     "wrong_text": 0,
+     "count": 3
+    },
+    "other": {
+     "misleads": 0.15,
+     "wrong_text": 0,
+     "count": 4
+    },
+    "wrong page or wrapper": {
+     "misleads": 0.04,
+     "wrong_text": 0,
+     "count": 1
+    }
+   },
+   "loaded_term_defects": 16
+  },
+  "opus": {
+   "pages": 30,
+   "words": 26469.5,
+   "per_1000": {
+    "meaning changed": {
+     "misleads": 2.42,
+     "wrong_text": 1.7,
+     "count": 109
+    },
+    "omitted": {
+     "misleads": 0.3,
+     "wrong_text": 0.23,
+     "count": 14
+    },
+    "names and numbers": {
+     "misleads": 0.11,
+     "wrong_text": 0.04,
+     "count": 4
+    },
+    "invented or added": {
+     "misleads": 0.04,
+     "wrong_text": 0.15,
+     "count": 5
+    },
+    "register and form": {
+     "misleads": 0,
+     "wrong_text": 0.04,
+     "count": 1
+    },
+    "wrong page or wrapper": {
+     "misleads": 0.04,
+     "wrong_text": 0,
+     "count": 1
+    },
+    "other": {
+     "misleads": 0.15,
+     "wrong_text": 0,
+     "count": 4
+    }
+   },
+   "loaded_term_defects": 16
+  }
+ },
+ "controls": {
+  "wrong_page": {
+   "caught": 6,
+   "n": 6,
+   "by_route": {
+    "hydrogen-low": "3/3",
+    "opus": "3/3"
+   }
+  },
+  "planted": {
+   "caught": 8,
+   "rejected": 8,
+   "n": 8,
+   "by_kind": {
+    "negate": "2/2",
+    "number": "2/2",
+    "drop": "2/2",
+    "invent": "2/2"
+   }
+  },
+  "repeats": {
+   "n": 12,
+   "accept_agree": 11,
+   "serious_agree": 10,
+   "mean_abs_weighted_diff_per_1000": 2.07
+  },
+  "passes_rule": true
+ },
+ "second_judge": {
+  "n": 31,
+  "pages": 16,
+  "accept_agree": 26,
+  "serious_agree": 22,
+  "by_route": {
+   "hydrogen-low": {
+    "n": 15,
+    "opus_rate": 9.17,
+    "sonnet_rate": 3.61,
+    "opus_accepted": 5,
+    "sonnet_accepted": 8
+   },
+   "opus": {
+    "n": 16,
+    "opus_rate": 8.05,
+    "sonnet_rate": 3.38,
+    "opus_accepted": 5,
+    "sonnet_accepted": 7
+   }
+  },
+  "rank_by_opus_judge": [
+   "opus",
+   "hydrogen-low"
+  ],
+  "rank_by_sonnet_judge": [
+   "opus",
+   "hydrogen-low"
+  ]
+ }
+}

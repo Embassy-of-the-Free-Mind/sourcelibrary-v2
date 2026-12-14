@@ -19,6 +19,7 @@ function inWindow(q: { user_id: string }) {
 
 vi.mock('@/lib/mongodb', () => {
   const coll = {
+    findOne: async () => null, // users.download_hold lookup (#2041): no hold
     distinct: async (_f: string, q: { user_id: string }) => {
       await tick();
       return [...new Set(inWindow(q).map((r) => r.book_id))];

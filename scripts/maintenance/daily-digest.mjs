@@ -11,7 +11,9 @@
  *   scoped to speed test A; read here as an input, not reused. src/lib/email-digest-generator.ts —
  *   reader-facing email digest, unrelated. None composes spend + jobs + decisions + holds.
  *
- * What it says (≤ 25 lines, plain text):
+ * What it says (≤ 30 lines, plain text):
+ *   (0) which of the last 24 h's high alarms are still true, live and ownerless first (v3 #2150): the verdicts of
+ *       scripts/maintenance/alarm-triage.mjs, which starts a minute after this; this waits up to ten minutes for it
  *   (a) yesterday's computed Gemini spend from BOTH meter stores vs the dial, per lane, month to date
  *   (b) what is running on the box: claude-job tmux sessions, chained-lane tick health, speed test,
  *       GPU leases (read from the watchdog's own log — it has no --list)
@@ -39,8 +41,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { digestLines } from '../lib/alarm-triage.mjs';
 
-export const MAX_LINES = 25;
+export const MAX_LINES = 30; // 25 until the alarm lines (v3 #2150)
 const LOG_DIR = '/var/log/sourcelibrary';
 const OUT_DIR = path.join(LOG_DIR, 'daily-digest');
 const CHAINED_LOG = path.join(LOG_DIR, 'translate-batch-chained.log');
@@ -162,6 +165,9 @@ export function formatDigest(d, { publicSafe = false } = {}) {
   const L = [];
   L.push(`Source Library — daily digest ${d.date} (yesterday = ${d.yesterday} UTC)`);
 
+  // (0) alarms, first so a crowded day never cuts them
+  if (d.alarms) L.push(...digestLines(d.alarms, { publicSafe }));
+
   // (a) spend
   const s = d.spend;
   if (s?.error) {
@@ -227,7 +233,7 @@ export function formatDigest(d, { publicSafe = false } = {}) {
 
 // ───────────────────────────────────────────── collectors (I/O)
 
-const SUPABASE_URL = process.env.SUPABASE_URL || 'https://ykhxaecbbxaaqlujuzde.supabase.co';
+const SUPABASE_URL = process.env.SUPABASE_URL || 'https://pg-api.sourcelibrary.org';
 const dayIso = d => d.toISOString().slice(0, 10);
 const addDays = (d, n) => new Date(d.getTime() + n * 864e5);
 
@@ -357,6 +363,22 @@ function collectHolds(now) {
   return prs.filter(p => now - new Date(p.createdAt) > 864e5).sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
 }
 
+const ALARM_TRIAGE = path.join(LOG_DIR, 'alarm-triage', 'latest.json');
+/**
+ * Today's alarm triage. It starts at 06:31, a minute after this digest, so wait for it rather than print yesterday's
+ * verdicts: a day-old "live" is the stale alarm this exists to end. No report in time is said, never left out.
+ */
+export async function collectAlarms(date, { waitMs = 0, file = ALARM_TRIAGE, stepMs = 5000 } = {}) {
+  const until = Date.now() + waitMs;
+  for (;;) {
+    let t = null;
+    try { t = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { /* not there, or not yet */ }
+    if (t?.date === date) return t;
+    if (Date.now() >= until) return { error: `no report for ${date}${t?.date ? ` (the last is from ${t.date})` : ''}` };
+    await new Promise((r) => setTimeout(r, stepMs));
+  }
+}
+
 const settle = async (fn) => { try { return await fn(); } catch (e) { return { error: e.message }; } };
 
 // ───────────────────────────────────────────── delivery
@@ -429,6 +451,7 @@ async function main() {
       gpu: fs.existsSync(GPU_LOG) ? (parseGpuLog(fs.readFileSync(GPU_LOG, 'utf8')) ?? { error: 'no block in watchdog log' }) : { error: `no ${GPU_LOG}` },
       decisions: collectDecisions(),
       holds: await settle(() => collectHolds(now)),
+      alarms: await settle(() => collectAlarms(dayIso(todayStart), { waitMs: dry ? 0 : 10 * 60_000 })),
     };
   } finally {
     await client.close();

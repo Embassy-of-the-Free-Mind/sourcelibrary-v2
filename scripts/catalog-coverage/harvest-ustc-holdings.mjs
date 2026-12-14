@@ -24,7 +24,11 @@
  * non-answers in a row of any kind (a page shape the parser no longer reads), 20 not_found
  * in a row or 100 no_link in a row (answers that are probably wrong: every listed number is
  * in our catalogue copy, and about a third of editions have a link) stop it with exit 4.
- * Neither is retried: a systemd unit must list both in RestartPreventExitStatus. With
+ * Neither is retried: a systemd unit must list both in RestartPreventExitStatus.
+ * Exception, --standing only (Derek 2026-12-08, "keep the harvester going indefinitely"):
+ * network errors with no HTTP status (timeouts, resets) do not count as refusals. Three in
+ * a row make the run wait 30 min and go on; six such waits with no answer between them
+ * stop it with exit 3. A 403, 429 or 5xx still counts at once. With
  * --notify-issue=N a stop, a finished list, and a --standing start refused by the lock each
  * send one ntfy page (scripts/lib/ntfy.sh) and one comment on issue N with the last answers.
  *
@@ -75,6 +79,13 @@ const MAX_CONSECUTIVE_NOT_FOUND = 20;            // not_found in a row → exit 
 const MAX_CONSECUTIVE_NO_LINK = 100;             // no_link in a row → exit 4 (P ≈ 0.65^100 if nothing is wrong)
 const REFUSAL_WINDOW = 50, MAX_REFUSALS_IN_WINDOW = 10;   // intermittent refusals → exit 3
 const STANDING = process.argv.includes('--standing');
+// --standing only: a streak of network errors (timeouts, resets: no HTTP status at all) is
+// not a refusal from USTC. Wait and try again instead of stopping; stop (exit 3) only after
+// this many waits in a row with no answer between them. A 403/429/5xx still stops at once.
+// Why: on 2026-12-05 three timeouts stopped the standing unit for three days, and a probe
+// afterwards got a 200 in 0.4 s (#1779).
+const NETWORK_BACKOFF_MS = 30 * 60_000;
+const MAX_NETWORK_BACKOFFS = 6;
 const TEST_NOTIFY = process.argv.includes('--test-notify');
 const NOTIFY_ISSUE = argVal('notify-issue') || null;
 const REPO = 'Embassy-of-the-Free-Mind/sourcelibrary-v3';
@@ -260,6 +271,7 @@ async function main() {
 
   const counts = {};
   let consecutiveRefusals = 0, consecutiveNonAnswers = 0, consecutiveNotFound = 0, consecutiveNoLink = 0;
+  let consecutiveNetworkErrors = 0, networkBackoffs = 0;
   let stopCode = 0, stopReason = '';
   const refusalWindow = [];                             // 1 = refusal, over the last REFUSAL_WINDOW answers
   const recent = [];                               // the last answers, for the stop notice
@@ -271,11 +283,17 @@ async function main() {
     counts[r.status] = (counts[r.status] || 0) + 1;
     const now = new Date();
 
-    consecutiveRefusals = (r.status === 'refused' || r.status === 'error') ? consecutiveRefusals + 1 : 0;
-    consecutiveNonAnswers = NON_ANSWERS.includes(r.status) ? consecutiveNonAnswers + 1 : 0;
+    // A network error carries no HTTP status; in --standing it feeds the backoff below,
+    // not the refusal counters.
+    const networkError = r.status === 'error' && r.http_status == null;
+    const countsAsRefusal = r.status === 'refused' || (r.status === 'error' && !(STANDING && networkError));
+    consecutiveNetworkErrors = networkError ? consecutiveNetworkErrors + 1 : 0;
+    if (ANSWERED.includes(r.status)) networkBackoffs = 0;
+    consecutiveRefusals = countsAsRefusal ? consecutiveRefusals + 1 : 0;
+    consecutiveNonAnswers = NON_ANSWERS.includes(r.status) && !(STANDING && networkError) ? consecutiveNonAnswers + 1 : 0;
     consecutiveNotFound = r.status === 'not_found' ? consecutiveNotFound + 1 : 0;
     consecutiveNoLink = r.status === 'no_link' ? consecutiveNoLink + 1 : 0;
-    refusalWindow.push(r.status === 'refused' || r.status === 'error' ? 1 : 0);
+    refusalWindow.push(countsAsRefusal ? 1 : 0);
     if (refusalWindow.length > REFUSAL_WINDOW) refusalWindow.shift();
     const refusalsInWindow = refusalWindow.reduce((a, b) => a + b, 0);
     recent.push(`${now.toISOString()} sn ${sn}: ${r.status}, HTTP ${r.http_status ?? '-'}${r.error ? `, ${r.error}` : ''}`);
@@ -334,7 +352,18 @@ async function main() {
       console.log(`${now.toISOString()} ${line}${NON_ANSWERS.includes(r.status) ? ` (last: ${r.status}, HTTP ${r.http_status ?? '-'})` : ''}`);
     }
 
-    if (consecutiveRefusals >= MAX_CONSECUTIVE_REFUSALS) {
+    if (STANDING && consecutiveNetworkErrors >= MAX_CONSECUTIVE_REFUSALS) {
+      if (networkBackoffs >= MAX_NETWORK_BACKOFFS) {
+        stopCode = 3;
+        stopReason = `${MAX_NETWORK_BACKOFFS} waits of ${NETWORK_BACKOFF_MS / 60_000} min in a row with only network errors between them (no HTTP status). Probe one page by hand before restarting.`;
+      } else {
+        networkBackoffs++;
+        consecutiveNetworkErrors = 0;
+        console.log(`${now.toISOString()} network errors in a row: waiting ${NETWORK_BACKOFF_MS / 60_000} min (wait ${networkBackoffs} of ${MAX_NETWORK_BACKOFFS}); the numbers missed are asked on a later start`);
+        await new Promise(res => setTimeout(res, NETWORK_BACKOFF_MS));
+        continue;
+      }
+    } else if (consecutiveRefusals >= MAX_CONSECUTIVE_REFUSALS) {
       stopCode = 3;
       stopReason = `${MAX_CONSECUTIVE_REFUSALS} refusals in a row (403/429/5xx or network error). Do not retry with another agent string or address.`;
     } else if (refusalsInWindow >= MAX_REFUSALS_IN_WINDOW) {

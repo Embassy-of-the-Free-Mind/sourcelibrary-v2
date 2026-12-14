@@ -89,6 +89,21 @@ export function isPageFree(
   return n <= freeMaxPage(pagesCount || 0);
 }
 
+/**
+ * Keep only the search hits an anonymous caller may see: pages inside the
+ * free sample, plus the book's seo_indexable pages (`seoPages`, by page
+ * number). Hits without a real page number count as free, as in isPageFree.
+ */
+export function filterToFreeSample<T extends { pageNumber?: number | null }>(
+  hits: T[],
+  pagesCount: number | undefined,
+  seoPages: ReadonlySet<number>,
+): T[] {
+  return hits.filter((h) =>
+    isPageFree({ page_number: h.pageNumber, seo_indexable: h.pageNumber != null && seoPages.has(h.pageNumber) }, pagesCount),
+  );
+}
+
 /** Length of the excerpt an anonymous caller gets of a page past the free sample (quote API). */
 export const QUOTE_EXCERPT_CHARS = 300;
 

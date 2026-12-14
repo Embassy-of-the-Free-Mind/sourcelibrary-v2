@@ -295,7 +295,7 @@ async function main() {
 
   const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
   const supabase = SUPABASE_KEY
-    ? createClient(process.env.SUPABASE_URL || 'https://ykhxaecbbxaaqlujuzde.supabase.co', SUPABASE_KEY, { auth: { persistSession: false } })
+    ? createClient(process.env.SUPABASE_URL || 'https://pg-api.sourcelibrary.org', SUPABASE_KEY, { auth: { persistSession: false } })
     : null;
   if (!supabase) console.warn('[backfill-display] No SUPABASE_SERVICE_ROLE_KEY — skipping mirror updates (Mongo is the read-side source of truth).');
 

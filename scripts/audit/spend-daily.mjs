@@ -436,7 +436,7 @@ export function shouldMail({ status, fingerprint, state, now = new Date() }) {
 
 /** Usage rows from the Supabase primary store. Throws on a failed page: an unreadable meter is not $0. */
 async function supabaseRows(qs, select) {
-  const url = clean(process.env.SUPABASE_URL) || 'https://ykhxaecbbxaaqlujuzde.supabase.co';
+  const url = clean(process.env.SUPABASE_URL) || 'https://pg-api.sourcelibrary.org';
   const key = clean(process.env.SUPABASE_SERVICE_ROLE_KEY);
   if (!key) throw new Error('SUPABASE_SERVICE_ROLE_KEY not set — the primary usage store is unreadable');
   const out = [];

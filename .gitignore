@@ -36,9 +36,8 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
-.secrets.json
-# Explicitly un-ignore .env.example
 !.env.example
+.secrets.json
 
 # vercel
 .vercel
@@ -104,12 +103,8 @@ scripts/_tmp_*
 scripts/output/
 /check-*.mjs
 
-# Generated publication artifacts (EPUBs, covers, extracted plate images, manifests).
-# These are large binaries built on demand from the library — never committed.
-esoteric-geometries-out/
-kdp-out/
+# EPUBs built locally from the library are never committed.
 **/*.epub
-.geo-*.jpg
 
 # Session coordination scratch (its own README says: never commit)
 .claude/agent-comms/

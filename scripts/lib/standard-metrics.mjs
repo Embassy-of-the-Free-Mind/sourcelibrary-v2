@@ -25,7 +25,7 @@
 // hour of the day.
 
 import { readFileSync } from 'node:fs';
-import { DEEP_PAGES, EXTERNAL_REF, PHONE_UA } from './likely-human.mjs';
+import { DEEP_PAGES, PHONE_UA, isReferredRow } from './likely-human.mjs';
 
 export const STANDARD_METRICS_METHOD = 'standard-v1';
 
@@ -59,7 +59,6 @@ export const STAFF_SUBPATHS = new Set(['preview', 'capture', 'pipeline', 'qa', '
 
 /** Hosts that are not the public site: local runs and Vercel previews. */
 export const NON_PUBLIC_HOST = /^(localhost|127\.|.*\.vercel\.app$)/;
-const EXTERNAL_REF_RE = new RegExp(EXTERNAL_REF);
 const PHONE_UA_RE = new RegExp(PHONE_UA);
 
 const robots = JSON.parse(readFileSync(new URL('./counter-robots-list.json', import.meta.url), 'utf8'));
@@ -144,7 +143,7 @@ export function createStandardTally({ from, to, isCrawler = () => false, perBook
     const act = bookAction(row.path);
     if (act) rawKeys.add(act.key);
     v.pv.push({ ts, act });
-    if (!v.referred && EXTERNAL_REF_RE.test(row.referrer || 'direct')) v.referred = true;
+    if (!v.referred && isReferredRow(row.referrer, ua)) v.referred = true;
     if (!v.phone && PHONE_UA_RE.test(ua)) v.phone = true;
   }
 

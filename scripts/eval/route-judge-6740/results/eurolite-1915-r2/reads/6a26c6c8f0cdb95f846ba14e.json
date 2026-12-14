@@ -1,0 +1,25 @@
+{
+ "page_id": "6a26c6c8f0cdb95f846ba14e",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 15529,
+ "image_bytes": 226886,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>handwritten</script>\n<page-type>text</page-type>\n<warning>Handwritten 18th-century French cursive</warning>\n\nLe fr. ainsi touché regarde son épaule droite.\nIl lui donne ensuite le signe.\nLe N. Le fait en regardant son épaule droite le 2e.\non la réponse en regardant la gauche, l'un dit Abaddon,\n(en terminant) à quoi l'autre répond Jabulon, qui sont\nles mots sacrés.\nLe G. M. après avoir donné le baiser de paix\nau nouveau Chev. lui dit; aller mon Ch. fr. vous\nfaire reconnaître. Le Chev. M. des cérémonies le\nconduit.\nAprès qu'il est reconnu, que le sac des propositions\na passé et que toutes les formalités ont été remplies\nle C. fr. fait circuler le Zedaka ou boîte des\npauvres, puis il forme le G. Cons.\n\n->Cloture du G. Cons. des<-\n->Chev. D'occident<-\n\nD. Chev. 1er. Surv. Quelle heure est-il ?\nR. Le lever du soleil.\nD. Chev. 2e. Surv. à quelle heure le G. Cons. des\nch. D'occident\nR. au lever du soleil.\nLe G. M. frappe un coup de Maillet;\nLes Chev. posent leurs épées et leurs couronnes\nà terre et se prosternent; le G. M. frappe 7 fois\n\n<vocab>Franc-maçonnerie, Abaddon, Jabulon, Zedaka, Grand Conseil, Chevalier d'Occident</vocab>\n<<<END>>>",
+   "input_tokens": 4989,
+   "output_tokens": 405,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00185475,
+   "secs": 3.788,
+   "unwrap_problem": null
+  }
+ ]
+}

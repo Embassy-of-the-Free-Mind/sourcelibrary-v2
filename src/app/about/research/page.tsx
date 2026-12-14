@@ -6,7 +6,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'How Our Translations Work | Source Library',
-  description: 'How Source Library produces AI translations of historical texts: the pipeline, models, quality signals, and benchmark studies.',
+  description: 'How Source Library translates historical texts: the pipeline, models, quality signals, and benchmark studies.',
   alternates: {
     canonical: '/about/research',
   },
@@ -19,7 +19,7 @@ export default function ResearchPage() {
         <ContentHeader
           title="How Our Translations Work"
           subtitle="Every translation in Source Library is produced by AI and preserved alongside the original text. Here's how the process works, what quality signals we measure, and what the limitations are."
-          image="https://images.sourcelibrary.org/archived/695591547bd6d2cd1d618a62/154.jpg"
+          image="https://images.sourcelibrary.org/pages/695591547bd6d2cd1d618a62/0154.jpg"
           imageAlt="Historical manuscript page showing original text"
         />
       }
@@ -35,7 +35,7 @@ export default function ResearchPage() {
           transcription, or the English translation.
         </p>
         <p className="text-xl text-secondary leading-relaxed mb-12">
-          These are AI translations, not human translations. They are designed to make texts
+          These translations are made by language models reading the page scans. They are designed to make texts
           <em> accessible</em> to readers who cannot read the source language. We encourage researchers
           to verify passages against the original text, which is always one click away.
         </p>
@@ -80,7 +80,7 @@ export default function ResearchPage() {
             </div>
             <h3 className="font-semibold text-primary mb-1">English Translation</h3>
             <p className="text-sm text-secondary">
-              AI translation with scholarly annotations: glosses, marginal notes, and page summaries.
+              Translation with scholarly annotations: glosses, marginal notes, and page summaries.
             </p>
           </div>
         </div>
@@ -276,7 +276,7 @@ export default function ResearchPage() {
         </h2>
 
         <p className="text-secondary mb-6">
-          To validate translation quality, we compare AI translations against established
+          To validate translation quality, we compare our translations against established
           scholarly editions. Below: the <em>Corpus Hermeticum I</em> (Poimandres)
           against Walter Scott&apos;s 1924 <em>Hermetica</em> (Clarendon Press, Oxford).
         </p>
@@ -326,7 +326,7 @@ export default function ResearchPage() {
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-6 mb-16">
           <div className="space-y-4 text-stone-800 text-[15px] leading-relaxed">
             <p>
-              <strong>These are AI translations.</strong> They have not been reviewed by human translators
+              <strong>How they are made.</strong> A language model translates each page; they have not been reviewed by human translators
               on a per-book basis. Technical terminology in specialized domains (medical, legal, alchemical)
               may reflect the AI&apos;s general training rather than period-specific usage.
             </p>
@@ -421,7 +421,7 @@ function ComparisonBlock({ section, ai, scholarly, scholarLabel }: { section: st
       </div>
       <div className="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-border-light">
         <div className="p-4">
-          <div className="text-xs text-blue-600 font-medium mb-2">AI Translation</div>
+          <div className="text-xs text-blue-600 font-medium mb-2">Source Library</div>
           <p className="text-sm text-stone-700 leading-relaxed">{ai}</p>
         </div>
         <div className="p-4 bg-accent-gold/5">

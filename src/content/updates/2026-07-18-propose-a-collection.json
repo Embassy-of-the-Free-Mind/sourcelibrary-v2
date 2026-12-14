@@ -1,0 +1,10 @@
+{
+  "date": "2026-07-18",
+  "kind": "new",
+  "topic": "assistants",
+  "highlight": true,
+  "title": "Propose a collection from Claude or ChatGPT",
+  "text": "Connected to the library, your assistant can propose a collection: a title, the thread that joins the books, and the books themselves. The team reviews each proposal before anything is published.",
+  "href": "/connect",
+  "linkLabel": "Connect your assistant"
+}

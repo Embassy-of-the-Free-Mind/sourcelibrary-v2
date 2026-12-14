@@ -67,9 +67,16 @@ case "${1:-}" in
     left=""; case "$vram" in ''|*[!0-9]*) ;; *) [ "$vram" -gt 500 ] && left=" GPU still holds ${vram} MiB after the task: stop its model." ;; esac
     # A task that stopped on purpose to let a waiting task have the card (exit 75 + a YIELDED line, e.g. the SigLIP
     # chunks, scripts/gpu/siglip2-6871) still lands in failed/, where its re-queuer looks, but is not paged as a
-    # failure: on 2026-10-29 one yield paged HIGH "FAILED rc=75" with nothing wrong.
-    yielded=""; [ $rc -eq 75 ] && grep -q '^YIELDED' "$OUT/$name/task.log" 2>/dev/null && yielded=1
+    # failure: on 2026-10-29 one yield paged HIGH "FAILED rc=75" with nothing wrong. The OCR filler's recorded skip
+    # (exit 75 + an OCR-FILLER-SKIP line: nothing staged, disk low, card busy; scripts/gpu/ocr-filler.sh) is the
+    # same kind of stop and is treated the same way: on 2026-12-08 an empty queue paged HIGH "FAILED rc=75" three times.
+    yielded=""; skipped=""
+    if [ $rc -eq 75 ]; then
+      grep -q '^YIELDED' "$OUT/$name/task.log" 2>/dev/null && yielded=1
+      grep -q '^OCR-FILLER-SKIP' "$OUT/$name/task.log" 2>/dev/null && { yielded=1; skipped=1; }
+    fi
     if [ $rc -eq 0 ]; then dest=done; verdict=done
+    elif [ -n "$skipped" ]; then dest=failed; verdict="skipped (rc=75, nothing to do)"
     elif [ -n "$yielded" ]; then dest=failed; verdict="yielded (rc=75, resumable)"
     else dest=failed; verdict="FAILED rc=$rc$([ $rc -eq 124 ] && echo ' (timeout)')"; fi
     # touch: mv keeps the mtime cp gave the file at queue time, and gex45-idle-alert.sh / box-rpc gpu-probe read the

@@ -184,17 +184,10 @@ describe('the book line says how many pages were clean (#7082)', () => {
     }
   });
 
-  it('the line for a review that is not a fix names the review and gives no share or verdict (#1259)', () => {
-    const base = { ai: true, image: true, date: '10 Nov 2026' };
-    expect(READER_UI_STRINGS.en.info.qualityReviewed({ ...base, read: 9 })).toBe('An AI reviewer read 9 pages of this book against the scans on 10 Nov 2026.');
-    expect(READER_UI_STRINGS.en.info.qualityReviewed({ ...base, read: 1, ai: false, image: false })).toBe('A reviewer read 1 page of this book on 10 Nov 2026.');
-    for (const lang of langs) {
-      const l = READER_UI_STRINGS[lang].info.qualityReviewed({ ...base, read: 9 });
-      expect(l, lang).toContain('9');
-      expect(l, lang).toContain('10 Nov 2026');
-      // The words each language's fix line uses for "serious": none of them belongs in this one.
-      expect(l, lang).not.toMatch(/serious|graves|gravia|ernstige|严重/);
-    }
+  it('a review that is not a fix, or a clean one, has no book line (#2095: no blanket grade)', () => {
+    const info = READER_UI_STRINGS.en.info as unknown as Record<string, unknown>;
+    expect(info.qualityReviewed).toBeUndefined();
+    expect(info.qualityChecked).toBeUndefined();
   });
 });
 

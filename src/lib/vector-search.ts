@@ -20,7 +20,7 @@
  * Global scope, plus named books (#2049): `semanticPageSearchScoped` asks it
  * `match_pages_in_books`' question with `bookIds` (≤ VECTOR_SEARCH_MAX_BOOK_IDS),
  * which the service answers with an exact scan of those books' rows. Tenant
- * scope and the language-keyed `page_texts` store stay on Supabase: the service
+ * scope and the language-keyed `page_texts` store stay on our Postgres (PostgREST): the service
  * holds neither a tenant's book set nor those vectors.
  *
  * Transport: HTTPS to https://vectors.sourcelibrary.org (Caddy on l7a in front

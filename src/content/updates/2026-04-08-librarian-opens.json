@@ -1,0 +1,12 @@
+{
+  "date": "2026-04-08",
+  "kind": "new",
+  "topic": "assistants",
+  "highlight": true,
+  "title": "Ask a question, get answers from the books",
+  "text": "A research assistant that answers from the library's own pages and links to the pages it quotes. It opened as the Reading Room and was renamed the Librarian two weeks later.",
+  "href": "/librarian",
+  "linkLabel": "Ask the Librarian",
+  "image": "/updates/2026-04-08-librarian-opens.jpg",
+  "imageAlt": "Two views inside the ducal library at Wolfenbüttel, an engraving by Matthäus Merian (1654)"
+}

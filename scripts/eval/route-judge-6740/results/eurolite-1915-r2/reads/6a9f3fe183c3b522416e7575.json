@@ -1,0 +1,25 @@
+{
+ "page_id": "6a9f3fe183c3b522416e7575",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16215,
+ "image_bytes": 2423430,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Spanish</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>79</page-num>\n<header>DE MEJICO.</header>\n\nban con estas figuras, porque así el cuchillo como la flecha los labraban de pedernal que es lo que significa la voz Tecpatl (1).\n\nA Cipactli la traducen *Espadarte*, que es una especie de pescado ancho y largo, parecido al sollo, y en efecto se halla tambien en algunas ruedas pintado con esta figura. Boturini le interpreta el *primer padre*.\n\nA Malinalli le traducen algunos *escoba*, porque para figurarle pintaban dos cordeles retorcidos, que en algunos mapas parecen una escoba; pero el significado de la voz es retorcedura, y sale del verbo malina que significa retorcer (2).\n\nA Ollin le interpretan temple ó clima y Boturini en su citada obra seccion 7, fojas 45 le escribe Ollin Tonatiuh, y le interpreta movimiento del sol, que es en la realidad lo que significa, pero yo en ninguna de las muchas ruedas que he visto y tengo entre manos he hallado añadida la voz Tonatiuh, sino solamente Ollin que significa movimiento, y así lo he traducido (3). En los demas no he hallado variacion en los significados.\n\nEn lo que la hay notable es en el principio de las listas de estos nombres que no están en círculo ó rueda, porque unas comienzan por Cipactli, otras por Cuetzpallin, otras por Ocelotl &c. Esto ha nacido de que los que copiaron estos nombres de las ruedas no llegaron á comprender el artificio de ellas en la ordenacion de sus cómputos y uso de sus semanas, como ve-\n\n(1) Véase á Clavigero tomo 1 pag. 419 de la traduccion castellana.—*E.*\n(2) Clavigero en el lugar citado dice que Malinalli es nombre de una planta, pero no dice que planta es.—*E.*\n(3) Clavigero tambien escribe Ollin Tonatiuh.—*E.*\n\n<vocab>Tecpatl, Cipactli, Espadarte, Malinalli, Ollin, Tonatiuh, Clavigero, Boturini, Cuetzpallin, Ocelotl</vocab>\n<<<END>>>",
+   "input_tokens": 5173,
+   "output_tokens": 550,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00211825,
+   "secs": 11.537,
+   "unwrap_problem": null
+  }
+ ]
+}

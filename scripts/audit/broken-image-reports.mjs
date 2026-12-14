@@ -62,6 +62,7 @@ export async function labelMovedFailures(failing, { movedUnits, label = movedMis
     const v = key && await label(key, { movedUnits });
     if (!v) continue;
     f.status = `${f.status} ${v.label}${v.store ? ` (${v.store})` : ''}`;
+    if (v.neverHeld) continue; // the folder is whole on its box and never held this name: no loss (#2371)
     (v.store ? movedHeld : movedLost).push({ url: f.url, key, store: v.store, tried: v.tried, unsure: !v.sure });
   }
   return { movedHeld, movedLost };
@@ -186,7 +187,7 @@ async function main() {
       const res = await ntfyPost(NTFY_TOPIC, {
         method: 'POST',
         headers: { Title: `Moved masters in no store: ${movedLostSure.length}`, Priority: 'high', Tags: 'rotating_light' },
-        body: `Readers reported these masters broken. Each is recorded as moved off R2, and the Storage Box and e2 each answered that they do not hold it:\n${movedLostSure.slice(0, 5).map((m) => `${m.key} (${m.tried.map((t) => `${t.store}: ${t.outcome}`).join('; ')})`).join('\n')}\nStop any R2 delete; run scripts/audit/moved-masters-agree.mjs (#1637).`,
+        body: `Readers reported these masters broken. Each is recorded as moved off R2, and every Storage Box its marker names answered that it does not hold it:\n${movedLostSure.slice(0, 5).map((m) => `${m.key} (${m.tried.map((t) => `${t.store}: ${t.outcome}`).join('; ')})`).join('\n')}\nStop any R2 delete; run scripts/audit/moved-masters-agree.mjs (#1637).`,
       });
       console.log(`ntfy (moved masters): ${res.status}`);
     }

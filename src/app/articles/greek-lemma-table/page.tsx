@@ -11,7 +11,7 @@ export const metadata: Metadata = withArticleMeta('greek-lemma-table', {
   openGraph: {
     images: [
       {
-        url: 'https://images.sourcelibrary.org/archived/adefe2d5-88a7-4595-9885-903a93abee51/391.jpg',
+        url: 'https://images.sourcelibrary.org/pages/adefe2d5-88a7-4595-9885-903a93abee51/0391.jpg',
         alt: 'A Greek page of the Divini Platonis Opera omnia, 1590',
       },
     ],
@@ -23,7 +23,7 @@ export const metadata: Metadata = withArticleMeta('greek-lemma-table', {
     card: 'summary_large_image',
     images: [
       {
-        url: 'https://images.sourcelibrary.org/archived/adefe2d5-88a7-4595-9885-903a93abee51/391.jpg',
+        url: 'https://images.sourcelibrary.org/pages/adefe2d5-88a7-4595-9885-903a93abee51/0391.jpg',
         alt: 'A Greek page of the Divini Platonis Opera omnia, 1590',
       },
     ],
@@ -40,7 +40,7 @@ export default function GreekLemmaTablePage() {
         <ContentHeader feature headerVariant="dark"
           title="Every Shape of Every Word"
           subtitle="We mapped 570,000 Greek word forms to their dictionary entries: the invisible table that turns a 400-year-old page into something you can read"
-          image="https://images.sourcelibrary.org/archived/adefe2d5-88a7-4595-9885-903a93abee51/391.jpg"
+          image="https://images.sourcelibrary.org/pages/adefe2d5-88a7-4595-9885-903a93abee51/0391.jpg"
           imageAlt="A Greek page of the Divini Platonis Opera omnia, 1590"
         >
           <p className="text-stone-400 text-sm mt-4">10 August 2026 &middot; 6 min read</p>

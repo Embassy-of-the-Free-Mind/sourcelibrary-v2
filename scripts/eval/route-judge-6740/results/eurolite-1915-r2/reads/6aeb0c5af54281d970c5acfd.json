@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb0c5af54281d970c5acfd",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16307,
+ "image_bytes": 1145729,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>47</page-num>\n<header>DES HOMMES ILLVSTRES.</header>\n<sig>m iij</sig>\n\nils n'ont iamais veuz, & se font accroire, qu'ils vont de\nnuict à l'entour & dedans leurs maisons : & que ces es-\nprits, estans maistres de la vie & de la fortune, distribuët\naux hommes le bien & le mal. Ils font grossierement\ndes statues de boys de ces idoles, auec vne pierre pirite,\nqui taille: & les adorent religieusement, les appellans Ze-\nmini, donateurs de la bonne & mauuaise fortune des\nhommes. Ayant doncques Colomb espouënté ses peu-\nples, & faict esmerueiller par la nouueauté de l'artillerie,\n& aussi par le regard des nauires, qui alloient à voiles, les\ninduisit facilement à adorer la croix de Iesus Christ : &\nayant faict amytié auec aucuns grans seigneurs de l'isle,\ns'apperceut, que les fleuues, qui descendoient de la som-\nmité des montagnes en la mer, menoient auec eux du\nsable d'or. Content de ce bien heureux commencemët\nde voyage, delibera de laisser à ces seigneurs aucuns siés\nhommes Espagnols, & prendre d'eux autant de ceux du\npays, cóme ostages de la foy entre l'vne & l'autre partie,\n& de s'en retourner deuers le Roy en Espagne : duquel\nfinablement, estant receu auec grande ioye de telle fe-\nlicité, obtint vne armée quatre fois plus grande, affin\nqu'ils cherchassent encore du pays: se mettans auec luy\nà ce voyage les Espagnols à l'enuy l'vn de l'autre, pour le\ndesir qu'ils auoient d'aller butiner ces montagnes d'or.\nEn ce second voyage Colõb, ayant acquis le nom d'Ad-\nmiral, & Capitaine general du Roy, trouua que de ce\ngrand nombre d'isles, dont nous auons parlé, vne partie\nestoient desertes, & l'autre partie habitée de cruels & de-\nspiteux peuples Canibales, qui trauailloiet tous ces pays,\npar leurs courses & pilleries. Ces peuples cruels & san-\n\n<vocab>Christophe Colomb, Zemini, Espagne, Admiral, Canibales</vocab>\n<<<END>>>",
+   "input_tokens": 5256,
+   "output_tokens": 642,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.002277,
+   "secs": 4.837,
+   "unwrap_problem": null
+  }
+ ]
+}

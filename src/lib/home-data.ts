@@ -13,6 +13,7 @@ import { localizedEditionFilterIndexed, localizedCollection, hasLocalizedEdition
 import { readsOriginal, type Locale } from '@/lib/locale-path';
 import { SITE_STATS_FALLBACK } from '@/lib/site-stats';
 import { dedupeHomeSections } from '@/lib/home-dedupe';
+import { OWNERSHIP_IMAGE_TYPES } from '@/lib/gallery-image-types';
 
 // Shared data layer for the homepage. Both the English `/` route and the
 // Spanish `/es` route fetch through getHomeData() so the two pages can never
@@ -270,10 +271,9 @@ export interface CuratedShowcase {
 
 /**
  * The homepage's editorial showcase: four published curated exhibitions, drawn
- * at random from those with a one-line hook, a cover, and enough books to be
- * worth a visit. The subject index below the showcase is the stable part of
- * the section; this part rotates with each revalidation, the same way the
- * featured-collection spread further down the page does.
+ * from those with a one-line hook, a cover, and enough books to be worth a
+ * visit. The subject index below the showcase is the stable part of the
+ * section; this part rotates once a day (SHOWCASE_ROTATION_MS).
  * `homepage_exclude` opts an exhibition out without unpublishing it.
  * On an original-text site (`/la`, `/nl`, `/zh`) the draw is limited to
  * exhibitions that have a hand-written name in that language, so a card there
@@ -307,12 +307,17 @@ async function getCuratedShowcase(lang: HomeLang): Promise<CuratedShowcase> {
         },
       },
       // A pinned set is a decision, so it keeps its order (the first is the large
-      // lead card); the open pool is drawn at random.
-      ...(pinned ? [] : [{ $sample: { size: 4 } }]),
+      // lead card). The open pool (under a hundred exhibitions) is read in slug
+      // order and drawn below with a seed that changes once a day.
+      { $sort: { slug: 1 } },
       { $project: { _id: 0, slug: 1, name: 1, subtitle: 1, localized: 1, book_count: 1, artwork_count: 1, hero_image: 1, card_framing: 1, featured_images: { $slice: ['$featured_images', 4] } } },
     ], { maxTimeMS: 5000 }).toArray(),
   ]);
   if (pinned) docs.sort((a, b) => pinned.indexOf(a.slug as string) - pinned.indexOf(b.slug as string));
+  // The open pool used `$sample` on every 60-second revalidation, so two visits
+  // minutes apart showed different exhibitions for no reason a reader could
+  // see (#1898). One draw per day: the same four for everyone all day.
+  else docs.splice(0, docs.length, ...seededPick(docs, 4, Math.floor(Date.now() / SHOWCASE_ROTATION_MS)));
 
   const items: CuratedShowcaseItem[] = docs.map((doc) => {
     const imageCandidates = cardImageCandidates(doc.featured_images, coverOverride(doc.slug), doc.hero_image);
@@ -779,6 +784,20 @@ function mulberry32(seed: number): () => number {
   };
 }
 
+// The homepage showcase's exhibitions change once a day, not on every revalidation.
+const SHOWCASE_ROTATION_MS = 24 * 3600 * 1000;
+
+/** `n` items of `items`, shuffled with a fixed seed: same seed and input → same pick. */
+function seededPick<T>(items: T[], n: number, seed: number): T[] {
+  const rand = mulberry32(seed);
+  const out = [...items];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out.slice(0, n);
+}
+
 // Gallery masonry — high-quality illustrations from across the library,
 // mirroring the Mycology gallery. A deterministic, indexed sort (on the
 // `{gallery_quality:-1, book_year, book_id, page_number}` index — far cheaper
@@ -794,6 +813,14 @@ function mulberry32(seed: number): () => number {
 // volumes) are capped per WORK as well as per book, or one encyclopedia fills
 // the wall.
 const PLATES_PER_WORK = 3;
+// Marks of ownership and heraldry: a library's bookplate, a binding's stamped
+// arms. Many are typed engraving or emblem at 0.85+, so the type filter misses
+// them; 24 of the 416 plates in the pool were described this way on 2026-12-07,
+// and the live wall opened on the Bavarian Electoral Library's bookplate (#1898).
+// "heraldic" alone is not enough: alchemical emblems use heraldic imagery
+// (Pandora's two-headed bird) and belong on the wall. They stay in /gallery;
+// the homepage wall shows the books' own pictures.
+const NOT_FOR_THE_HOME_WALL = /\b(book[- ]?plates?|ex[- ]?libris|supralibros|coats? of arms|armorial|heraldic (?:shield|achievement|emblem|crest)|book cover|gold-tooled)\b/i;
 const plateWorkKey = (title: unknown) => {
   let t = String(title ?? '');
   for (let i = 0; i < 3; i++) t = t.replace(/\s*[(（][^()（）]*[)）]\s*$/, '').replace(/,?\s*Vol\.?\s*\d+\s*$/i, '');
@@ -805,6 +832,10 @@ async function getHomeGalleryPlates(language?: string): Promise<Plate[]> {
   const raw = await db.collection('gallery_images').find(
     {
       book_hidden: { $ne: true },
+      // Same two conditions every other gallery surface applies (galleryFilter,
+      // gallery-scope.ts): a live book, and no owner's bookplate (#5200).
+      book_visible: true,
+      type: { $nin: [...OWNERSHIP_IMAGE_TYPES] },
       gallery_quality: { $gte: 0.85 },
       ...(language
         ? { book_language: language }
@@ -815,7 +846,7 @@ async function getHomeGalleryPlates(language?: string): Promise<Plate[]> {
       ],
     },
     {
-      projection: { _id: 0, book_id: 1, page_id: 1, detection_index: 1, thumbnail_url: 1, extracted_url: 1, image_url: 1, extracted_width: 1, extracted_height: 1, museum_description: 1, book_title: 1 },
+      projection: { _id: 0, book_id: 1, page_id: 1, detection_index: 1, thumbnail_url: 1, extracted_url: 1, image_url: 1, extracted_width: 1, extracted_height: 1, museum_description: 1, description: 1, book_title: 1 },
       maxTimeMS: 8000,
     },
   ).sort({ gallery_quality: -1, book_year: 1, book_id: 1, page_number: 1 }).limit(500).toArray();
@@ -826,6 +857,7 @@ async function getHomeGalleryPlates(language?: string): Promise<Plate[]> {
   const perWork = new Map<string, number>();
   const pool: Plate[] = [];
   for (const g of raw as Array<Record<string, unknown>>) {
+    if (NOT_FOR_THE_HOME_WALL.test(`${g.description ?? ''} ${g.museum_description ?? ''}`)) continue;
     const bookId = String(g.book_id ?? '');
     const n = perBook.get(bookId) ?? 0;
     if (n >= 2) continue;
@@ -915,7 +947,7 @@ async function getBookCounts(): Promise<HomeCounts> {
 // Last updated: 2026-05-01 from production DB.
 
 const FALLBACK_COLLECTIONS: CollectionForGrid[] = [
-  { slug: 'natural-philosophy', name: 'Natural Philosophy & Science', subtitle: 'From Aristotle to Newton', description: '', book_count: 1720, hero_image: 'https://images.sourcelibrary.org/archived/6952d0fa77f38f6761bc5aef/24.jpg', languages: ['Latin', 'Chinese', 'English'] },
+  { slug: 'natural-philosophy', name: 'Natural Philosophy & Science', subtitle: 'From Aristotle to Newton', description: '', book_count: 1720, hero_image: 'https://images.sourcelibrary.org/pages/6952d0fa77f38f6761bc5aef/0024.jpg', languages: ['Latin', 'Chinese', 'English'] },
   { slug: 'theology', name: 'Theology & Religious Thought', subtitle: 'Scholasticism, Reformation & Apologetics', description: '', book_count: 1633, hero_image: 'https://images.sourcelibrary.org/gallery/e48a21de-4db2-4c94-a71a-e952b9fa5393/69500507f426a210d109c2be-0.jpg', languages: ['Latin', 'English', 'German'] },
   { slug: 'classical-philosophy', name: 'Classical Philosophy', subtitle: 'Ancient Greek & Roman Thought', description: '', book_count: 1485, hero_image: 'https://images.sourcelibrary.org/gallery/69568900be7c607c5f03c2d7/69569e3b1479a63c11092796-0.jpg', languages: ['Greek', 'Latin', 'English'] },
   { slug: 'alchemy', name: 'Alchemy', subtitle: 'The Art of Transmutation', description: '', book_count: 1209, hero_image: 'https://images.sourcelibrary.org/gallery/69520c46ab34727b1f044141/69520c46ab34727b1f044158-0.jpg', languages: ['Latin', 'German', 'English'] },
@@ -925,7 +957,7 @@ const FALLBACK_COLLECTIONS: CollectionForGrid[] = [
   { slug: 'medicine', name: 'Medicine & Natural History', subtitle: 'From Hippocrates to Paracelsus', description: '', book_count: 1191, hero_image: 'https://images.sourcelibrary.org/gallery/6ff1a28b-f7cd-4fcd-8d08-77d2f7818be1/695004d8f426a210d1099e4b-0.jpg', languages: ['Latin', 'Chinese', 'English'] },
   { slug: 'art-illustrated', name: 'Art & Illustrated Books', subtitle: 'Illustrated Books, Emblems & Visual Knowledge', description: '', book_count: 1404, hero_image: 'https://images.sourcelibrary.org/gallery/e532b010-6d2e-40ca-9f95-c67e74c5ee61/695004b4f426a210d10975f4-0.jpg', languages: ['Chinese', 'Latin', 'Italian'] },
   { slug: 'secret-societies', name: 'Secret Societies', subtitle: 'Freemasonry, Rosicrucians & Fraternal Orders', description: '', book_count: 670, hero_image: 'https://images.sourcelibrary.org/gallery/6952587bab34727b1f045546/6959068695a91542b28bd761-0.jpg', languages: ['German', 'Latin', 'French'] },
-  { slug: 'leonardo-da-vinci', name: 'Leonardo da Vinci', subtitle: 'Manuscripts, codices, treatises, and anatomical drawings', description: '', book_count: 48, hero_image: 'https://images.sourcelibrary.org/archived/6991e93135ed50020acc1458/8.jpg', languages: ['Italian', 'French', 'English'] },
+  { slug: 'leonardo-da-vinci', name: 'Leonardo da Vinci', subtitle: 'Manuscripts, codices, treatises, and anatomical drawings', description: '', book_count: 48, hero_image: 'https://images.sourcelibrary.org/pages/6991e93135ed50020acc1458/0008.jpg', languages: ['Italian', 'French', 'English'] },
   { slug: 'hermetica', name: 'Hermetica', subtitle: 'Hermetic Philosophy & Prisca Theologia', description: '', book_count: 1191, hero_image: 'https://images.sourcelibrary.org/gallery/69520176ab34727b1f04136b/69520177ab34727b1f041503-0.jpg', languages: ['Latin', 'German', 'English'] },
   { slug: 'kabbalah', name: 'Kabbalah', subtitle: 'Jewish Mysticism & Christian Cabala', description: '', book_count: 471, hero_image: 'https://images.sourcelibrary.org/gallery/4d4089b9-9227-4cc5-b0a2-9b06ee731061/6950050cf426a210d109ca95-0.jpg', languages: ['Latin', 'Hebrew', 'German'] },
   { slug: 'astrology', name: 'Astrology & Divination', subtitle: 'Celestial Science & the Mantic Arts', description: '', book_count: 1484, hero_image: 'https://images.sourcelibrary.org/gallery/6990688d249ce014347d6e76/6990688d249ce014347d6eb2-0.jpg', languages: ['Sanskrit', 'Latin', 'Chinese'] },
@@ -934,24 +966,24 @@ const FALLBACK_COLLECTIONS: CollectionForGrid[] = [
   { slug: 'renaissance-philosophy', name: 'Renaissance Philosophy', subtitle: 'Humanism, Neoplatonism & the Dignity of Man', description: '', book_count: 1099, hero_image: 'https://images.sourcelibrary.org/gallery/f20894c1-495f-4afe-815b-e8bf3c8938a5/695004b9f426a210d1097a97-0.jpg', languages: ['Latin', 'English', 'Italian'] },
   { slug: 'demonology', name: 'Demonology & Witchcraft', subtitle: 'Witch Trials, Possession & the Demonic', description: '', book_count: 298, hero_image: 'https://images.sourcelibrary.org/gallery/6952db2477f38f6761bc70c4/6952db2477f38f6761bc70cc-0.jpg', languages: ['English', 'Latin', 'German'] },
   { slug: 'literature', name: 'Literature & Poetry', subtitle: 'From Gilgamesh to the Divine Comedy', description: '', book_count: 1588, hero_image: 'https://images.sourcelibrary.org/gallery/a0461b95-c56a-463a-beed-a6a2fb11cec2/695004c2f426a210d1097f09-0.jpg', languages: ['Greek', 'English', 'Latin'] },
-  { slug: 'herbalism', name: 'Herbalism & Botany', subtitle: 'Herbals, Materia Medica & the Science of Plants', description: '', book_count: 388, hero_image: 'https://images.sourcelibrary.org/archived/6958dec2cf7070242ed42151/100.jpg', languages: ['Italian', 'Chinese', 'Latin'] },
-  { slug: 'music-sound', name: 'Music & Sound', subtitle: 'Pythagorean Harmonics to Baroque Music Theory', description: '', book_count: 320, hero_image: 'https://images.sourcelibrary.org/archived/e48a21de-4db2-4c94-a71a-e952b9fa5393/7.jpg', languages: ['Latin', 'Chinese', 'Greek'] },
+  { slug: 'herbalism', name: 'Herbalism & Botany', subtitle: 'Herbals, Materia Medica & the Science of Plants', description: '', book_count: 388, hero_image: 'https://images.sourcelibrary.org/pages/6958dec2cf7070242ed42151/0100.jpg', languages: ['Italian', 'Chinese', 'Latin'] },
+  { slug: 'music-sound', name: 'Music & Sound', subtitle: 'Pythagorean Harmonics to Baroque Music Theory', description: '', book_count: 320, hero_image: 'https://images.sourcelibrary.org/pages/e48a21de-4db2-4c94-a71a-e952b9fa5393/0007.jpg', languages: ['Latin', 'Chinese', 'Greek'] },
 ];
 
 // Hardcoded discover books — shown when getDiscoverBooks() times out during DB stress.
 // Curated selection of translated books across diverse subjects/languages.
 // Last updated: 2026-03-10 from production DB.
 const FALLBACK_DISCOVER_BOOKS = [
-  { id: '6991e7a99d63c80e615599b5', slug: 'codex-atlanticus-partial-vinci', title: 'Codex Atlanticus (partial)', display_title: 'The Atlantic Codex', author: 'Leonardo da Vinci', language: 'Italian', published: 'Unknown', thumbnail: 'https://images.sourcelibrary.org/archived/6991e7a99d63c80e615599b5/5.jpg', thumbnail_blob: 'https://images.sourcelibrary.org/thumbnails/6991e7a99d63c80e615599b5/5.jpg', is_first_translation: true, pages_count: 10, pages_translated: 10, pages_ocr: 10, translation_percent: 100 },
+  { id: '6991e7a99d63c80e615599b5', slug: 'codex-atlanticus-partial-vinci', title: 'Codex Atlanticus (partial)', display_title: 'The Atlantic Codex', author: 'Leonardo da Vinci', language: 'Italian', published: 'Unknown', thumbnail: 'https://images.sourcelibrary.org/pages/6991e7a99d63c80e615599b5/0005.jpg', thumbnail_blob: 'https://images.sourcelibrary.org/thumbnails/6991e7a99d63c80e615599b5/5.jpg', is_first_translation: true, pages_count: 10, pages_translated: 10, pages_ocr: 10, translation_percent: 100 },
   { id: '695937303b43cb6630c91e62', slug: 'the-sword-of-moses-trans', title: 'The Sword of Moses (Harba de-Mosheh)', display_title: 'The Sword of Moses', author: 'Moses (attr.) / Moses Gaster (trans.)', language: 'Syriac', published: 'Unknown', thumbnail: 'https://images.sourcelibrary.org/gallery/695937303b43cb6630c91e62/695937303b43cb6630c91e63-0.jpg', thumbnail_blob: 'https://images.sourcelibrary.org/thumbnails/695937303b43cb6630c91e62/1.jpg', is_first_translation: false, pages_count: 10, pages_translated: 10, pages_ocr: 10, translation_percent: 100 },
-  { id: '6953aeb177f38f6761bd85d1', slug: 'hekate-selene-artemis-in-greek-magical-papyri-hopfner', title: 'Hekate-Selene-Artemis in Greek Magical Papyri', display_title: 'Hekate-Selene-Artemis and Related Deities in the Greek Magical Papyri', author: 'Theodor Hopfner', language: 'German', published: 'Unknown', thumbnail: 'https://images.sourcelibrary.org/archived/6953aeb177f38f6761bd85d1/4.jpg', thumbnail_blob: 'https://images.sourcelibrary.org/thumbnails/6953aeb177f38f6761bd85d1/1.jpg', is_first_translation: true, pages_count: 11, pages_translated: 11, pages_ocr: 11, translation_percent: 100 },
-  { id: '695931d4b91a6184ea9433a8', slug: 'amulet-composed-by-al-buni-al-buni', title: 'Amulette composée par Al-Buni', display_title: 'The Amulet of Al-Buni', author: 'Ahmad al-Buni', language: 'Arabic', published: 'Unknown', thumbnail: 'https://images.sourcelibrary.org/archived/695931d4b91a6184ea9433a8/4.jpg', thumbnail_blob: 'https://images.sourcelibrary.org/thumbnails/695931d4b91a6184ea9433a8/1.jpg', is_first_translation: true, pages_count: 10, pages_translated: 10, pages_ocr: 10, translation_percent: 100 },
-  { id: '6991d89d8c1030b12444c140', slug: 'chakra-and-nadi-in-the-shaiva-tradition', title: 'Chakra and Nadi in the Shaiva Tradition', display_title: 'Energy Centers and Channels in the Shiva Tradition', author: 'Unknown', language: 'Hindi', published: 'undated', thumbnail: 'https://images.sourcelibrary.org/archived/6991d89d8c1030b12444c140/6.jpg', thumbnail_blob: 'https://images.sourcelibrary.org/thumbnails/6991d89d8c1030b12444c140/6.jpg', is_first_translation: true, pages_count: 10, pages_translated: 10, pages_ocr: 10, translation_percent: 100 },
-  { id: '6953c83377f38f6761bdbf5a', slug: 'gheranda-samhita-the-collection-of-gheranda-gheranda', title: 'Gheranda Samhita', display_title: 'The Collection of Gheranda', author: 'Gheranda', language: 'Sanskrit', published: 'Unknown', thumbnail: 'https://images.sourcelibrary.org/archived/6953c83377f38f6761bdbf5a/1.jpg', thumbnail_blob: 'https://images.sourcelibrary.org/thumbnails/6953c83377f38f6761bdbf5a/1.jpg', is_first_translation: false, pages_count: 11, pages_translated: 11, pages_ocr: 11, translation_percent: 100 },
-  { id: '6991d8a38c1030b12444c221', slug: 'vajramrtatantra-ms-or-158-1', title: 'Vajramratatantra', display_title: 'Treatise on the Nectar of the Thunderbolt', author: 'Unknown', language: 'Sanskrit', published: 'undated', thumbnail: 'https://images.sourcelibrary.org/archived/6991d8a38c1030b12444c221/4.jpg', thumbnail_blob: 'https://images.sourcelibrary.org/thumbnails/6991d8a38c1030b12444c221/1.jpg', is_first_translation: true, pages_count: 12, pages_translated: 12, pages_ocr: 12, translation_percent: 100 },
-  { id: '69907cf65f855ec553e784e3', slug: 'shani-chakram', title: 'Shani Chakram (Saturn)', display_title: 'The Wheel of Saturn', author: 'Unknown', language: 'Sanskrit', published: '1800', thumbnail: 'https://images.sourcelibrary.org/archived/69907cf65f855ec553e784e3/3.jpg', thumbnail_blob: 'https://images.sourcelibrary.org/thumbnails/69907cf65f855ec553e784e3/3.jpg', is_first_translation: true, pages_count: 10, pages_translated: 10, pages_ocr: 10, translation_percent: 100 },
+  { id: '6953aeb177f38f6761bd85d1', slug: 'hekate-selene-artemis-in-greek-magical-papyri-hopfner', title: 'Hekate-Selene-Artemis in Greek Magical Papyri', display_title: 'Hekate-Selene-Artemis and Related Deities in the Greek Magical Papyri', author: 'Theodor Hopfner', language: 'German', published: 'Unknown', thumbnail: 'https://images.sourcelibrary.org/pages/6953aeb177f38f6761bd85d1/0004.jpg', thumbnail_blob: 'https://images.sourcelibrary.org/thumbnails/6953aeb177f38f6761bd85d1/1.jpg', is_first_translation: true, pages_count: 11, pages_translated: 11, pages_ocr: 11, translation_percent: 100 },
+  { id: '695931d4b91a6184ea9433a8', slug: 'amulet-composed-by-al-buni-al-buni', title: 'Amulette composée par Al-Buni', display_title: 'The Amulet of Al-Buni', author: 'Ahmad al-Buni', language: 'Arabic', published: 'Unknown', thumbnail: 'https://images.sourcelibrary.org/pages/695931d4b91a6184ea9433a8/0004.jpg', thumbnail_blob: 'https://images.sourcelibrary.org/thumbnails/695931d4b91a6184ea9433a8/1.jpg', is_first_translation: true, pages_count: 10, pages_translated: 10, pages_ocr: 10, translation_percent: 100 },
+  { id: '6991d89d8c1030b12444c140', slug: 'chakra-and-nadi-in-the-shaiva-tradition', title: 'Chakra and Nadi in the Shaiva Tradition', display_title: 'Energy Centers and Channels in the Shiva Tradition', author: 'Unknown', language: 'Hindi', published: 'undated', thumbnail: 'https://images.sourcelibrary.org/pages/6991d89d8c1030b12444c140/0006.jpg', thumbnail_blob: 'https://images.sourcelibrary.org/thumbnails/6991d89d8c1030b12444c140/6.jpg', is_first_translation: true, pages_count: 10, pages_translated: 10, pages_ocr: 10, translation_percent: 100 },
+  { id: '6953c83377f38f6761bdbf5a', slug: 'gheranda-samhita-the-collection-of-gheranda-gheranda', title: 'Gheranda Samhita', display_title: 'The Collection of Gheranda', author: 'Gheranda', language: 'Sanskrit', published: 'Unknown', thumbnail: 'https://images.sourcelibrary.org/pages/6953c83377f38f6761bdbf5a/0001.jpg', thumbnail_blob: 'https://images.sourcelibrary.org/thumbnails/6953c83377f38f6761bdbf5a/1.jpg', is_first_translation: false, pages_count: 11, pages_translated: 11, pages_ocr: 11, translation_percent: 100 },
+  { id: '6991d8a38c1030b12444c221', slug: 'vajramrtatantra-ms-or-158-1', title: 'Vajramratatantra', display_title: 'Treatise on the Nectar of the Thunderbolt', author: 'Unknown', language: 'Sanskrit', published: 'undated', thumbnail: 'https://images.sourcelibrary.org/pages/6991d8a38c1030b12444c221/0004.jpg', thumbnail_blob: 'https://images.sourcelibrary.org/thumbnails/6991d8a38c1030b12444c221/1.jpg', is_first_translation: true, pages_count: 12, pages_translated: 12, pages_ocr: 12, translation_percent: 100 },
+  { id: '69907cf65f855ec553e784e3', slug: 'shani-chakram', title: 'Shani Chakram (Saturn)', display_title: 'The Wheel of Saturn', author: 'Unknown', language: 'Sanskrit', published: '1800', thumbnail: 'https://images.sourcelibrary.org/pages/69907cf65f855ec553e784e3/0003.jpg', thumbnail_blob: 'https://images.sourcelibrary.org/thumbnails/69907cf65f855ec553e784e3/3.jpg', is_first_translation: true, pages_count: 10, pages_translated: 10, pages_ocr: 10, translation_percent: 100 },
   { id: '6992ca1cd4d545ae73fed82b', slug: 'dunhuang-illustrated-scroll', title: 'Pelliot chinois 4518 (Dunhuang Illustrated Scroll)', display_title: 'Dunhuang Monastic Ledger and Rhyme Dictionary Prefaces', author: 'Unknown', language: 'Chinese', published: 'Unknown', thumbnail: 'https://images.sourcelibrary.org/thumbnails/6992ca1cd4d545ae73fed82b/1.jpg', thumbnail_blob: 'https://images.sourcelibrary.org/thumbnails/6992ca1cd4d545ae73fed82b/1.jpg', is_first_translation: true, pages_count: 10, pages_translated: 10, pages_ocr: 10, translation_percent: 100 },
-  { id: '69906828249ce014347d5b4d', slug: 'the-great-journey-of-yoga-brhadyogayatra-varahamihira', title: 'Brhadyogayatra of Varahamihira', display_title: 'The Great Journey of Yoga (Brhadyogayatra)', author: 'Varahamihira', language: 'Sanskrit', published: 'Unknown', thumbnail: 'https://images.sourcelibrary.org/archived/69906828249ce014347d5b4d/4.jpg', thumbnail_blob: 'https://images.sourcelibrary.org/thumbnails/69906828249ce014347d5b4d/1.jpg', is_first_translation: false, pages_count: 11, pages_translated: 11, pages_ocr: 11, translation_percent: 100 },
+  { id: '69906828249ce014347d5b4d', slug: 'the-great-journey-of-yoga-brhadyogayatra-varahamihira', title: 'Brhadyogayatra of Varahamihira', display_title: 'The Great Journey of Yoga (Brhadyogayatra)', author: 'Varahamihira', language: 'Sanskrit', published: 'Unknown', thumbnail: 'https://images.sourcelibrary.org/pages/69906828249ce014347d5b4d/0004.jpg', thumbnail_blob: 'https://images.sourcelibrary.org/thumbnails/69906828249ce014347d5b4d/1.jpg', is_first_translation: false, pages_count: 11, pages_translated: 11, pages_ocr: 11, translation_percent: 100 },
 ] as unknown as Book[];
 
 const SORTED_FALLBACK_COLLECTIONS = sortCollections([...FALLBACK_COLLECTIONS]);
@@ -982,7 +1014,7 @@ const BLOG_POSTS: HomeBlogPost[] = [
     readTime: '13 min read',
     tagKey: 'deepDive',
     tagColor: 'bg-accent-rust/10 text-accent-rust',
-    image: 'https://images.sourcelibrary.org/archived/6992c88d4f3a879124230200/346.jpg',
+    image: 'https://images.sourcelibrary.org/pages/6992c88d4f3a879124230200/0346.jpg',
   },
   {
     slug: 'hidden-engineers',
@@ -992,7 +1024,7 @@ const BLOG_POSTS: HomeBlogPost[] = [
     readTime: '22 min read',
     tagKey: 'deepDive',
     tagColor: 'bg-accent-rust/10 text-accent-rust',
-    image: 'https://images.sourcelibrary.org/archived/695230c6ab34727b1f044784/93.jpg',
+    image: 'https://images.sourcelibrary.org/pages/695230c6ab34727b1f044784/0093.jpg',
   },
   {
     slug: 'philosophers-stone',
@@ -1002,7 +1034,7 @@ const BLOG_POSTS: HomeBlogPost[] = [
     readTime: '20 min read',
     tagKey: 'deepDive',
     tagColor: 'bg-accent-rust/10 text-accent-rust',
-    image: 'https://images.sourcelibrary.org/uploads/69804b952c52aad359879321/69804ceaefc8a337f6e2717b.jpg',
+    image: 'https://sourcelibrary.org/api/image?url=https%3A%2F%2Fimages.sourcelibrary.org%2Fuploads%2F69804b952c52aad359879321%2F69804ceaefc8a337f6e2717b.jpg&w=1200&q=85',
   },
   {
     slug: 'rithmomachia',
@@ -1012,7 +1044,7 @@ const BLOG_POSTS: HomeBlogPost[] = [
     readTime: '18 min read',
     tagKey: 'collection',
     tagColor: 'bg-accent-violet/10 text-accent-violet',
-    image: 'https://images.sourcelibrary.org/archived/699fcd499ff0f1d2c4518062/498.jpg',
+    image: 'https://images.sourcelibrary.org/pages/699fcd499ff0f1d2c4518062/0498.jpg',
   },
   {
     slug: 'first-translations',
@@ -1022,7 +1054,7 @@ const BLOG_POSTS: HomeBlogPost[] = [
     readTime: '14 min read',
     tagKey: 'collection',
     tagColor: 'bg-accent-violet/10 text-accent-violet',
-    image: 'https://images.sourcelibrary.org/archived/4d4089b9-9227-4cc5-b0a2-9b06ee731061/2.jpg',
+    image: 'https://images.sourcelibrary.org/pages/4d4089b9-9227-4cc5-b0a2-9b06ee731061/0002.jpg',
   },
 ];
 

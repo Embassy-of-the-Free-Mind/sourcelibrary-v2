@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb0c82f54281d970c5b33e",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 15663,
+ "image_bytes": 1253850,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>printed</script>\n<page-type>text</page-type>\n<header>LETTRES</header>\n<page-num>32</page-num>\n\nque le P. Aloysius Lopés, & le P. Barzona\ny furent, ils s'employerent specialement\nà cela, non sans fruict & la bien-vueillan-\nce de tous ces peuples. Vn de ces Peres,\noultre les predications ordinairement\nfaictes aux Espaignols, presche quasi\ntoujours aux Indiens: ausquels tous les\nDimanches apres disner vn autre ensei-\ngne le Catechisme. Et combien qu'ils soient\npresque infiniz si est-ce que depuis la grâ\nde Eglise iusques à l'hostel Dieu, ils mar-\nchent par trouppes bien ordonnées reci-\ntant la doctrine Chrestienne. Dont plu-\nsieurs touchent au doigt les choses gran-\ndes, que Dieu s'est daigné d'operer en ces\nnations, par cette sienne petite Compai-\ngnie.\n\nDelà le Pere Barzona est allé aux pays\nde Chucuyty, & Omaziny pour prescher\naux Indiens, lesquels comme il nous à es-\ncript, semblent fort bié disposez à rece-\nuoir la loy saincte de IESVS CHRIST.\nLe fruict des missions tesmoignera la\nmoisson estre beaucoup plus grande que\niamais nous n'eussions pensé, moyennant\nque l'on y enuoye des gens discrets, &\nzelateurs du seruice Diuin, & qui ayent\nla con-\n\n<vocab>Jésuites, missions, Indiens, catéchisme, Chucuyty, Omaziny, Jésus-Christ</vocab>\n<<<END>>>",
+   "input_tokens": 5036,
+   "output_tokens": 437,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.0019145,
+   "secs": 5.689,
+   "unwrap_problem": null
+  }
+ ]
+}

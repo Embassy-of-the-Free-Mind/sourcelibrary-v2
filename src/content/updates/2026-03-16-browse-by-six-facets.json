@@ -1,0 +1,10 @@
+{
+  "date": "2026-03-16",
+  "kind": "new",
+  "topic": "explore",
+  "highlight": true,
+  "title": "Browse the Library by Tradition and Topic",
+  "text": "Books tagged along six lines: tradition, subject domain, form, cultural sphere, era and mode of knowledge. Pick a tag to see the books under it.",
+  "href": "/topics",
+  "linkLabel": "Browse by tag"
+}

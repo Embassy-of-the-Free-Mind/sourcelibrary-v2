@@ -1,15 +1,17 @@
-# archived-fallback Worker (v2#5989, #1637, #1464 PR 4, #1664)
+# archived-fallback Worker (v2#5989, #1637, #1613, #1464 PR 4, #1664)
 
 Sits in front of the master prefixes of `images.sourcelibrary.org` (`archived/`, `archive/`,
 `books/`, `uploads/`; `deepzoom/` later, see `wrangler.toml`). It is two things:
 
 - **A fallback.** It passes every request to R2's own custom domain unchanged (`fetch(request)`).
-  Only when R2 answers `404` for a GET or HEAD of a master does it ask the IDrive e2 bucket for the
-  same key. A master that has left R2 keeps its URL.
+  Only when R2 answers `404` for a GET or HEAD of a master does it ask the **master relay**
+  (`scripts/workers/master-relay.mjs`), which reads the same key off the Hetzner Storage Boxes. A master
+  that has left R2 keeps its URL. (Until #1613 step 3 this leg asked IDrive e2. e2 was cancelled on
+  2026-12-04, #1832, and is not a store or a read path.)
 - **The fence** for those prefixes, off by default (below).
 
-**Not deployed.** Rules: the header of `src/index.ts`. The copy that fills e2:
-`scripts/maintenance/copy-r2-to-e2.mjs`.
+**Not deployed.** Rules: the header of `src/index.ts`. The copy that fills the boxes:
+`scripts/maintenance/copy-r2-to-storage-box.mjs` (#1614, #1818).
 
 Who meets this code: every reader who zooms or downloads a page, and every OCR lane. With the
 fence off, a master that is in R2 must come back exactly as R2's domain answers it today: same
@@ -25,22 +27,22 @@ to every row.
   Worker holds no R2 binding.
 - Every answer to a GET or HEAD of a master carries `X-SL-Store`:
   - `r2`: R2's domain answered, and the Worker passed the answer on unchanged.
-  - `e2`: R2 had no copy and e2 did.
-  - `e2-cache`: an earlier e2 copy, answered from Cloudflare's cache.
-  - `none`: R2's own 404, passed on unchanged; e2 has no copy either.
-  - `e2-error`: a 502; e2 was unreachable, sent no headers within `E2_TIMEOUT_MS`, or refused. That is
-    not the same as "no image". (`scripts/lib/master-read.mjs` falls back to the Storage Box only on a
-    404 today; teaching it the 502 is #1665's.)
+  - `box`: R2 had no copy and a Storage Box did (the relay's `x-sl-box` names which).
+  - `box-cache`: an earlier Storage Box copy, answered from Cloudflare's cache.
+  - `none`: R2's own 404, passed on unchanged; no box has a copy either.
+  - `box-error`: a 502; the relay was unreachable, sent no headers within `COLD_TIMEOUT_MS`, refused
+    the key, or could not ask a box. That is not the same as "no image": `scripts/lib/master-read.mjs`
+    treats it like a 404 and reads the boxes itself.
   - `r2-error`: a 502; R2's domain could not be reached at all.
-- A `none` answer may carry `X-SL-E2`: `unconfigured` (E2_FALLBACK is "1" but an e2 setting or secret
-  is missing, so the Worker is R2-only), or `miss-cached` (e2 said "no such key" within the last
-  `E2_MISS_TTL` seconds, 300 by default, and was not asked again).
+- A `none` answer may carry `X-SL-Cold`: `unconfigured` (COLD_FALLBACK is "1" but `COLD_URL` is empty or
+  not https, or the `COLD_KEY` secret is missing, so the Worker is R2-only), or `miss-cached` (the relay
+  said "no such key" within the last `COLD_MISS_TTL` seconds, 300 by default, and was not asked again).
 - It also carries `X-SL-Fence`: `off`, `off-no-key`, `open-prefix`, `key`, `ip` or `denied`.
 - Kill switches:
-  - `npx wrangler deploy --var E2_FALLBACK:0` makes it R2 only: R2's domain then answers every
+  - `npx wrangler deploy --var COLD_FALLBACK:0` makes it R2 only: R2's domain then answers every
     request exactly as it would with no Worker.
   - Deleting the route removes the Worker.
-- Tests: `npx vitest run tests/unit/archived-fallback-worker.test.ts`.
+- Tests: `npx vitest run tests/unit/archived-fallback-worker.test.ts tests/unit/master-relay.test.ts`.
 
 ## The fence (`FENCE`, default `"0"`)
 
@@ -72,8 +74,15 @@ stays open and answers `x-sl-fence: off-no-key`.
   cannot catch `%61rchived`, nor a letter encoded further in (`a%72chived`, `archiv%65d`, `book%73`,
   `upload%73`): none of them matches `archive*`, `books*` or `uploads*` as written, and R2 decodes
   them all. Only the zone's URL normalization can: Rules > Settings > "Normalize incoming URLs",
-  which is on by default and decodes unreserved characters such as `%61` to `a` before routes are
-  matched (either normalization type does). Fence control 8 proves it. If that setting cannot be
+  which is on by default and decodes unreserved characters such as `%61` to `a` before Workers see
+  the URL. Either normalization type does: the default type is RFC-3986, which percent-decodes
+  unreserved characters (`%61`-`%7A` among them), and the "Cloudflare" type runs the same RFC 3986
+  step after folding backslashes and merging slashes (checked against
+  https://developers.cloudflare.com/rules/normalization/settings/ and
+  https://developers.cloudflare.com/rules/normalization/how-it-works/ on 2026-12-08, #1693 L10; the
+  docs say "Workers", not "Workers routes", so control 8 is the proof). The Worker also refuses,
+  with the fence on, any path under a master prefix it cannot read as a key, including a `%` sequence
+  that does not decode (#1693 L1). If that setting cannot be
   on, add a WAF custom rule that blocks a request when the host is `images.sourcelibrary.org` and
   the raw first path segment contains `%`, before turning the fence on (#1664 second read, M4).
 
@@ -88,18 +97,11 @@ stays open and answers `x-sl-fence: off-no-key`.
 
 ## Before deploying
 
-1. An IDrive e2 account and bucket exist, and `copy-r2-to-e2.mjs --apply` has copied at
-   least one book folder (its ledger line says `done`).
-2. Two e2 access keys exist: read-write for the copy job (`/root/.config/idrive-e2.env`
-   on the box) and **read-only** for this Worker. The read-only key needs `s3:ListBucket` on the
-   bucket as well as `s3:GetObject`: S3 answers **403** instead of 404 for an absent key when the
-   caller cannot list, and the Worker answers e2's 403 with a 502, which would turn every master
-   missing from both stores into an error. Check it with the read-only pair before stage 1:
-
-       aws s3api head-object --bucket "$E2_BUCKET" --key "archived/_e2-control/absent-$(date +%s).jpg" \
-         --endpoint-url "$E2_ENDPOINT"
-
-   It must fail with `Not Found` (404). `Forbidden` (403) means the key cannot list: fix its policy first.
+1. The relay runs and answers its controls (see "The relay" below): `/healthz` is `200`; a request
+   without the key is `403`; the control `archived/_e2-control/ctl-1637.jpg` is `200` with md5
+   `9a30150c910e4d149296e157535fc236`; an absent `archived/_e2-control/absent-<n>.jpg` is `404`.
+2. `COLD_URL` in `wrangler.toml` is the relay's https URL, and the Worker's `COLD_KEY` secret equals the
+   relay's `MASTER_RELAY_KEY`. A wrong key answers `502 box-error` with "cold store answered 403".
 3. Nothing has been deleted from R2. With every object still in R2 the Worker answers
    `X-SL-Store: r2` for all real traffic, so deploying it changes nothing readers see.
 4. Save today's answers: `bash workers/archived-fallback/probe.sh > before.txt`, and diff it
@@ -113,12 +115,11 @@ routes and no others, and each stage widens the list **by PR**, after the checks
 before it pass.
 
 Once, before stage 1:
-1. Put the e2 endpoint and bucket name in `wrangler.toml` (`E2_ENDPOINT`, `E2_BUCKET`), and set
-   `E2_FALLBACK = "1"` in the same PR (it is `"0"` until then, #1664 finding 3).
+1. Put the relay's URL in `wrangler.toml` (`COLD_URL`), and set `COLD_FALLBACK = "1"` in the same PR
+   (it is `"0"` until then, #1664 finding 3).
 2. `cd workers/archived-fallback`
-3. `npx wrangler secret put E2_ACCESS_KEY_ID` and paste the read-only key id.
-4. `npx wrangler secret put E2_SECRET_ACCESS_KEY` and paste its secret.
-5. `npx wrangler secret put FENCE_KEY` and `npx wrangler secret put FENCE_ALLOW_IPS`. These are
+3. `npx wrangler secret put COLD_KEY` and paste the relay key.
+4. `npx wrangler secret put FENCE_KEY` and `npx wrangler secret put FENCE_ALLOW_IPS`. These are
    needed only before the fence is turned on, and harmless before.
 
 **Stage 1, the canary: `archived/_e2-control/*` only.** Nothing a reader loads lives there.
@@ -136,13 +137,25 @@ Worker or the zone login owns it. Then:
 
   In either case pass-through does not work on this zone, and the binding design would have to be rebuilt (#1664).
 - **The fallback works.** Run controls 1 and 2 below on the standing canary
-  `archived/_e2-control/ctl-1637.jpg` (in e2, not in R2).
+  `archived/_e2-control/ctl-1637.jpg` (on `sl-masters-1` under `r2/_control/`, not in R2; the
+  `_e2-control` name is historical).
 
 **Stage 2: add the probe book, `archived/69dc272039623978967d8df4/*`.** Then
 `bash workers/archived-fallback/probe.sh > after.txt` and diff it against the record (Probes).
 Every probe on that book now goes through the Worker. The diff must be empty, apart from the
 `pages` row's `cache-control`, which follows its cache state (that key is not routed).
 Run control 3.
+
+Stage 2 result (2026-12-09, version 45975713): every GET, HEAD and range row equal to the record, each
+`x-sl-store: r2`, repeats `cf-cache-status: HIT`. Two known differences, both harmless:
+- The `e2-only control` row answers `200` from the relay, because stage 1 serves it.
+- The `OPTIONS` (both), `POST` and `DELETE` rows carry `vary: Origin, accept-encoding` where R2 alone
+  sends `vary: Origin`. The Worker's subrequest always carries `Accept-Encoding`, and R2 then adds it to
+  `vary`. R2 already sends that `vary` on every GET, and none of these four methods is cached or used by
+  a reader.
+
+Expect these two in later diffs. Any other difference is new. A `HEAD` for an absent key answers
+`text/plain` both with and without the Worker: that is R2's own behaviour.
 
 **Stage 3: the real routes.** Uncomment them in `wrangler.toml`, remove the two stage routes, PR,
 deploy. Run `probe.sh` and the diff again, then control 4. Watch a week before the fence.
@@ -167,7 +180,7 @@ headers within each answer. The probes:
 - a query string, which the zone does not cache-key the same way (`200`, `MISS`);
 - CORS from `https://sourcelibrary.org` (ACAO and expose-headers present), from another origin
   (absent), and the `OPTIONS` preflight (`204`; `400` without an Origin);
-- an absent key and the e2-only control (`404`; R2's own 404 is cached a week);
+- an absent key and the box-only control (`404`; R2's own 404 is cached a week);
 - `PUT`, `POST` and `DELETE` (`401`: R2's domain has no write path);
 - the encoded forms `archived%2F…` and `%61rchived` (both `200`, because R2 decodes them; see the fence;
   with the fence on, control 8 expects `403` for both),
@@ -180,30 +193,26 @@ list and the tests one list.
 
 ## Controls
 
-`KEY` below is a control object that exists **only in e2**. The standing one is
-`archived/_e2-control/ctl-1637.jpg` (md5 `9a30150c910e4d149296e157535fc236`, 304 bytes, in e2 and
-the Storage Box, not in R2; #1637). To make another, use the read-write key from any machine with
-the AWS CLI (`$E2_ENDPOINT`, `$E2_BUCKET` and the `AWS_*` pair as in `idrive-e2.env`):
-
-    printf 'e2 positive control %s\n' "$(date -u +%FT%TZ)" > /tmp/e2-control.txt
-    shasum -a 256 /tmp/e2-control.txt
-    aws s3 cp /tmp/e2-control.txt "s3://$E2_BUCKET/archived/_e2-control/positive.txt" \
-      --endpoint-url "$E2_ENDPOINT" --content-type text/plain --cache-control "public, max-age=60"
+`KEY` below is a control object that exists **only on the Storage Boxes**. The standing one is
+`archived/_e2-control/ctl-1637.jpg` (md5 `9a30150c910e4d149296e157535fc236`, 304 bytes, at
+`r2/_control/archived/_e2-control/ctl-1637.jpg` on `sl-masters-1`, not in R2; #1637; read 2026-12-08).
+The relay reads `archived/_e2-control/` keys from the boxes' `r2/_control/` folder without a
+moved-masters marker; every other key is read from `r2/` and needs its folder's marker.
 
 Confirm it is absent from R2 before the deploy: `curl -s -o /dev/null -w '%{http_code}\n' <url>` must
 print `404`. If it prints `200`, the control proves nothing; pick another key.
 
-1. **Positive control: a key only in e2 serves 200 with the right bytes.**
+1. **Positive control: a key only on a Storage Box serves 200 with the right bytes.**
    `curl -s -D - https://images.sourcelibrary.org/archived/_e2-control/ctl-1637.jpg -o /tmp/got && md5sum /tmp/got`
-   Expect `HTTP/2 200`, `x-sl-store: e2`, and the md5 above. How to read the other answers:
-   - a `502` with `x-sl-store: e2-error`: the endpoint, bucket, key or secret is wrong (the body says which status e2 returned);
-   - a `404` with `x-sl-store: none`: the Worker reached e2, and e2 does not have the key;
+   Expect `HTTP/2 200`, `x-sl-store: box`, `x-sl-box: sl-masters-…`, and the md5 above. How to read the other answers:
+   - a `502` with `x-sl-store: box-error`: the URL or key is wrong, or the relay could not reach a box (the body says which status the relay returned; its log says why);
+   - a `404` with `x-sl-store: none`: the Worker reached the relay, and no box has the key;
    - a `404` with no `x-sl-store` header: the Worker is not on the route.
-2. **It is cached.** Run the same curl again and expect `x-sl-store: e2-cache`. Cloudflare's cache
-   is per data centre, so a second request from another region may read `e2` once more. The same
-   curl with `?n=1` appended must also read `e2-cache` (the query is not part of the cache key).
+2. **It is cached.** Run the same curl again and expect `x-sl-store: box-cache`. Cloudflare's cache
+   is per data centre, so a second request from another region may read `box` once more. The same
+   curl with `?n=1` appended must also read `box-cache` (the query is not part of the cache key).
    Then the miss: request `archived/_e2-control/absent-<n>.jpg` twice. The first answers
-   `x-sl-store: none` with no `x-sl-e2`; the second also carries `x-sl-e2: miss-cached` (e2 was not asked).
+   `x-sl-store: none` with no `x-sl-cold`; the second also carries `x-sl-cold: miss-cached` (the relay was not asked).
 3. **R2 is unchanged.** This is the stage 2 `probe.sh` diff. Its first rows are the GET (md5 equal to
    the ETag) and the ranges the S3-style readers use (`206`, `content-range: bytes 0-99/148455`).
 4. **Negative control.** A random absent key under `archived/` answers R2's own `404` with
@@ -216,6 +225,12 @@ Fence controls, after `FENCE = "1"`:
    must answer `403` with `x-sl-fence: denied`. `x-sl-fence: off-no-key` means the secret is missing.
 6. **The proxy still reads.** `https://sourcelibrary.org/api/image?url=<that master>&w=1200` answers
    `200` with an image, because it sends the key. A 502 there means Vercel lacks `MASTER_FENCE_KEY`.
+   6b. **Each web box's proxy still reads** (#1693 L7). `/api/image` on sourcelibrary.org is sent to the
+   web boxes for the web-origin Worker's `IMAGE_PERCENT` share, so control 6 can pass on Vercel while a
+   box fails. Ask each origin by name: on every box running `sl-web@<port>` (infrastructure/web-box),
+   `curl -s -o /dev/null -w '%{http_code}\n' 'http://127.0.0.1:<port>/api/image?url=<that master>&w=1200'`
+   for each port. Every one prints `200`. A 502 means that box has neither `MASTER_FENCE_KEY` in its env
+   nor its address in `FENCE_ALLOW_IPS`.
 7. **A box still reads.** On each box, run `curl -4` and `curl -6` with
    `-s -o /dev/null -w '%{http_code}\n' <that master>`. Both print `200` (`x-sl-fence: ip`); a box
    with no IPv6 route skips `-6`. Add the attack canary's master probe expecting `403` (#1464 PR 4).
@@ -242,11 +257,34 @@ Fence controls, after `FENCE = "1"`:
 - **R2 reads: unchanged.** The Worker's `fetch()` reads through the zone's cache, so a HIT is still a
   HIT, and a MISS is the same one Class B read R2's domain makes today. The Worker adds no R2
   operation of its own.
-- **e2:** one signed request, only on R2's `404` for a master, and only with `E2_FALLBACK = "1"`.
+- **The relay:** one request, only on R2's `404` for a master, and only with `COLD_FALLBACK = "1"`.
   A full copy is then cached by path (a query string does not make a new entry), and a "no such key"
-  is remembered for `E2_MISS_TTL` seconds, so a script cycling through absent keys or query strings
-  costs at most one e2 request per key per data centre per five minutes. A zone rate-limit rule on
-  the master paths would bound the rest; that is a zone setting, the deploying session's to add.
+  is remembered for `COLD_MISS_TTL` seconds, so a script cycling through absent keys or query strings
+  costs at most one relay request per key per data centre per five minutes. The relay itself reads a
+  box only for folders recorded as moved, holds one box connection, and answers `503` past
+  `MASTER_RELAY_MAX_WAITING` requests in flight. The boxes are paid flat; there is no per-read cost.
+  A zone rate-limit rule on the master paths would bound the rest; that is a zone setting. **Still
+  open:** such a rule must not count the Worker's own same-zone subrequests, or readers trip it at half
+  the intended rate (#1693 L9; Cloudflare's rate-limiting troubleshooting page). Add
+  `and (cf.worker.upstream_zone == "" or cf.worker.upstream_zone ne "sourcelibrary.org")` to its expression.
+
+## The relay (`scripts/workers/master-relay.mjs`)
+
+A small Node HTTP server on one of our boxes. It answers `GET|HEAD /master/<key>` only with the header
+`x-sl-cold-key: <MASTER_RELAY_KEY>`, reads through `scripts/lib/master-read.mjs` (R2 is not asked again;
+the moved-masters marker, then `sl-masters-1`, then `sl-masters-2`), and never writes. It binds to
+`127.0.0.1:8787`; the box's Caddy puts TLS in front of it. Run:
+
+    node --env-file=<R2 env> --env-file=/root/.master-relay.env scripts/workers/master-relay.mjs
+
+`/root/.master-relay.env` (mode 600) holds `MASTER_RELAY_KEY` (at least 32 characters; the Worker's
+`COLD_KEY`). The box also needs the read-only Storage Box sub-account (`/root/.storage-box-masters-ro.env`,
+#1637) and R2 read access for the markers.
+
+**Where it runs: cloudlayer, `https://relay-masters.sourcelibrary.org`** (Derek's yes 2026-12-08, #1977;
+installed the same day). Unit, Caddy block, secrets, checks, alarm and undo: `infrastructure/master-relay/README.md`.
+Until the Worker's `COLD_URL` points there (`https://relay-masters.sourcelibrary.org/master`, with `COLD_KEY` =
+the relay key), the Worker is R2-only for masters; boxes read moved masters themselves through master-read.
 
 ## What this does not cover
 
@@ -259,17 +297,18 @@ Fence controls, after `FENCE = "1"`:
     through a Worker too (which bills a request for every page image a reader loads).
   - That choice belongs with the delete decision.
 - **Readers that use the S3 API instead of the public URL.** Our boxes read moved masters through
-  `scripts/lib/master-read.mjs` (R2, then the Storage Box, then e2; #1637), not through this Worker.
+  `scripts/lib/master-read.mjs` (R2, then the two Storage Boxes; #1637), not through this Worker.
   S3 readers are not fenced (they hold R2 keys).
 - **A master put back into R2 after its 404 was cached.** R2's domain sends its 404 with
   `cache-control: max-age=604800`, and the zone keeps it. Until that entry expires or is purged, the
-  Worker sees the cached 404 and answers from e2 (or 404s if e2 has no copy). Purge the URL after
+  Worker sees the cached 404 and answers from a Storage Box (or 404s if no box has a copy). Purge the URL after
   restoring a master.
 - **A wider image Worker.** `workers/image-resize` declares `images.sourcelibrary.org/*` but is not
   routed today. If it is ever deployed, this narrower route takes precedence for `archived/*`, so
   resize parameters would stop applying there.
 
-Not verified against Cloudflare or IDrive in this repo, and proved instead by stage 1:
+Not verified against Cloudflare in this repo, and proved instead by stage 1:
 - that a route Worker's `fetch(request)` reaches R2's custom domain and does not re-enter the Worker
   (the docs do not settle it);
-- that e2 accepts path-style SigV4 requests with region `us-east-1`.
+- that a Worker subrequest reaches the relay's host (a Worker cannot fetch a bare IP or a non-standard
+  port on some plans: use a hostname on 443).

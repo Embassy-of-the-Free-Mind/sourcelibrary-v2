@@ -79,6 +79,19 @@ export const READING_MAX_PX = 1600;
 export const HIRES_MAX_PX = 4000;
 
 /**
+ * A stored gallery `hires_url` may be sent to a client only if it is a marked
+ * file. An old backfill wrote `…-hires.jpg` (unmarked, up to ~5000 px); the
+ * current writer produces `…-hires-marked.jpg`. Emitting the old key would
+ * advertise an unmarked large file to anyone (#1470 finding 5, policy #1464).
+ * Returns the url when marked, else null. Absent stays absent.
+ */
+export function publicHiresUrl(url: unknown): string | null {
+  if (typeof url !== 'string') return null;
+  const path = url.split(/[?#]/)[0];
+  return path.endsWith('-hires-marked.jpg') ? url : null;
+}
+
+/**
  * Hosts whose every GET is behind Cloudflare's managed challenge (rule
  * 204695c8, the BPH clause). The clause exempts only requests that say they
  * are same-origin and NOT a navigation, so a request that says it IS a

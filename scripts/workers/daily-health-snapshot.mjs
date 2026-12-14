@@ -24,7 +24,7 @@
  *   5. Four more questions (v3#1683), at most one line each, every figure beside its 7-day average (the seven days
  *      before the one shown), each checked against a second count on 2026-12-03 (the table is on the PR for #1683):
  *      - Did people read it? Likely people and their page views yesterday (system_config.metrics_snapshot
- *        series.likelyDaily: the likely-human-v1 rule of scripts/lib/likely-human.mjs, written 05:45 by
+ *        series.likelyDaily: the likely-human rule (LIKELY_HUMAN_METHOD) of scripts/lib/likely-human.mjs, written 05:45 by
  *        snapshot-metrics.mjs; read only when written after yesterday ended). A fingerprint is a browser on a network
  *        on one day, not a person. Then the three books with the most likely people yesterday, by a direct query over
  *        yesterday's analytics_pageviews with the same rule (~18K rows, indexed on timestamp).
@@ -592,7 +592,7 @@ async function pushNtfy(title, message) {
         Tags: 'chart_with_upwards_trend',
       },
       body: message,
-    });
+    }, { wake: 'summary' }); // on the alarm topic, silent (#1431)
     console.log('[snapshot] ntfy push sent');
   } catch (err) {
     console.error(`[snapshot] ntfy push failed: ${err.message}`);

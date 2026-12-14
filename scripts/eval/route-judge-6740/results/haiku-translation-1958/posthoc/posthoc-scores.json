@@ -1,0 +1,162 @@
+{
+ "judge_check": {
+  "as_run_vs_repeat": null,
+  "as_run_vs_nothink": null,
+  "calls": {
+   "as_run": null,
+   "repeat10": null,
+   "nothink": null
+  }
+ },
+ "haiku_nothink": {
+  "vs_as_run": null,
+  "by_language": {}
+ },
+ "haiku_wobble": {
+  "vs_as_run": {
+   "n": 40,
+   "mean_a": 14.91,
+   "mean_b": 14.13,
+   "mean_abs_diff": 8.34,
+   "mean_diff": -0.78,
+   "ci90": [
+    -3.94,
+    2.51
+   ],
+   "serious_flips": 13,
+   "serious_a": 15,
+   "serious_b": 18,
+   "accept_flips": 13
+  },
+  "by_language": {
+   "Italian": {
+    "n": 5,
+    "mean_a": 8.24,
+    "mean_b": 10.55,
+    "mean_abs_diff": 6.71,
+    "mean_diff": 2.31,
+    "ci90": [
+     -1.39,
+     7.86
+    ],
+    "serious_flips": 2,
+    "serious_a": 0,
+    "serious_b": 2,
+    "accept_flips": 2
+   },
+   "German": {
+    "n": 5,
+    "mean_a": 8.62,
+    "mean_b": 8.83,
+    "mean_abs_diff": 4.92,
+    "mean_diff": 0.21,
+    "ci90": [
+     -3.89,
+     4.1
+    ],
+    "serious_flips": 1,
+    "serious_a": 2,
+    "serious_b": 1,
+    "accept_flips": 2
+   },
+   "Pali": {
+    "n": 5,
+    "mean_a": 13.85,
+    "mean_b": 18.25,
+    "mean_abs_diff": 12.67,
+    "mean_diff": 4.41,
+    "ci90": [
+     -6.35,
+     14.98
+    ],
+    "serious_flips": 3,
+    "serious_a": 2,
+    "serious_b": 3,
+    "accept_flips": 3
+   },
+   "Latin": {
+    "n": 5,
+    "mean_a": 7.85,
+    "mean_b": 15.42,
+    "mean_abs_diff": 12.32,
+    "mean_diff": 7.57,
+    "ci90": [
+     -2.03,
+     17.18
+    ],
+    "serious_flips": 4,
+    "serious_a": 2,
+    "serious_b": 4,
+    "accept_flips": 3
+   },
+   "Greek": {
+    "n": 5,
+    "mean_a": 22.8,
+    "mean_b": 18.6,
+    "mean_abs_diff": 6.75,
+    "mean_diff": -4.2,
+    "ci90": [
+     -15.16,
+     2.55
+    ],
+    "serious_flips": 1,
+    "serious_a": 3,
+    "serious_b": 2,
+    "accept_flips": 1
+   },
+   "French": {
+    "n": 5,
+    "mean_a": 3.65,
+    "mean_b": 4.47,
+    "mean_abs_diff": 0.82,
+    "mean_diff": 0.82,
+    "ci90": [
+     0,
+     2.45
+    ],
+    "serious_flips": 0,
+    "serious_a": 0,
+    "serious_b": 0,
+    "accept_flips": 0
+   },
+   "Chinese": {
+    "n": 5,
+    "mean_a": 37.47,
+    "mean_b": 25.43,
+    "mean_abs_diff": 12.04,
+    "mean_diff": -12.04,
+    "ci90": [
+     -19.45,
+     -5.1
+    ],
+    "serious_flips": 1,
+    "serious_a": 5,
+    "serious_b": 4,
+    "accept_flips": 1
+   },
+   "Spanish": {
+    "n": 5,
+    "mean_a": 16.83,
+    "mean_b": 11.5,
+    "mean_abs_diff": 10.5,
+    "mean_diff": -5.34,
+    "ci90": [
+     -15.91,
+     4.29
+    ],
+    "serious_flips": 1,
+    "serious_a": 1,
+    "serious_b": 2,
+    "accept_flips": 1
+   }
+  },
+  "writer_calls": {
+   "n": 40,
+   "output_tokens": 3768.3,
+   "thinking_tokens": 2765.3,
+   "thinking_reported": 40,
+   "secs": 35.8,
+   "list_usd": 0.118
+  }
+ }
+}

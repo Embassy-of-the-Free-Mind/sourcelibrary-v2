@@ -28,7 +28,7 @@ import preprocess as pp  # noqa: E402
 from leafsplit import detect  # noqa: E402
 
 Image.MAX_IMAGE_PIXELS = None
-UA = "SourceLibrary-reocr/0.1 (Tibetan OCR preprocessing experiment #5250; contact: library@sourcelibrary.org)"
+UA = "SourceLibrary-reocr/0.1 (Tibetan OCR preprocessing experiment #5250)"
 W = "/root/pp5250/tibetan"
 OCR_TARGET_W = 2400
 WHITE_LEVEL, BAND_PURITY, MIN_BAND_PX = 250, 0.98, 200

@@ -3,6 +3,7 @@ import { revalidatePath } from 'next/cache';
 import { getDb } from '@/lib/mongodb';
 import { purgeCloudflareUrls } from '@/lib/cloudflare-cache';
 import { warmPingHeaders } from '@/lib/warm-ping';
+import { verifyCronAuth } from '@/lib/cron-auth';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 300;
@@ -11,9 +12,8 @@ export const preferredRegion = 'fra1';
 /**
  * Post-deploy cache warmer. Warms static pages + top books after each deployment.
  *
- * Trigger options:
- *   1. Vercel Deploy Hook (webhook) → POST to this endpoint
- *   2. Manual: curl -X POST https://sourcelibrary.org/api/deploy-warm -H "Authorization: Bearer $CRON_SECRET"
+ * Callers: .github/workflows/post-deploy-warm.yml after a release, and
+ * scripts/purge-warm.sh by hand. Both send `Authorization: Bearer $CRON_SECRET`.
  *
  * Warms in order of priority:
  *   - Static navigation pages (/, /collections, /browse, etc.)
@@ -92,15 +92,13 @@ async function warmBatch(
 }
 
 export async function POST(request: NextRequest) {
-  // Auth: accept CRON_SECRET or Vercel's deploy hook (which sends a deployment payload)
-  const secret = process.env.CRON_SECRET;
-  if (secret) {
-    const auth = request.headers.get('authorization');
-    const isVercelHook = request.headers.get('x-vercel-signature');
-    if (!isVercelHook && auth !== `Bearer ${secret}`) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
-  }
+  // The cron secret is the only way in. A header that merely names a Vercel
+  // webhook signature proves nothing unless the signature is verified, and no
+  // webhook calls this route: the release workflow and scripts/purge-warm.sh
+  // both send the secret. verifyCronAuth refuses when the secret is unset in
+  // production.
+  const authError = verifyCronAuth(request);
+  if (authError) return authError;
 
   const baseUrl = 'https://sourcelibrary.org';
   const started = Date.now();

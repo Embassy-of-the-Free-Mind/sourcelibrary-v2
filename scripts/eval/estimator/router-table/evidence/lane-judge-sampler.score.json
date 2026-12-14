@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T04:20:13.015Z",
+ "generated_at": "2026-12-07T04:20:11.340Z",
  "source": "lane-judge-sampler (#7611)",
  "file": "scripts/eval/estimator/router-table/evidence/lane-judge-sampler.score.json",
  "judge": "claude-opus-5-5 (claude -p), route-judge-6740 judgePrompt, against the page image",
@@ -10,11 +10,11 @@
  ],
  "frame": "pages a live lane WROTE, by its own stamps; one page per book per run, at most two per book; books weighted by 1 + ln(1 + human_read_count); every book until a route has 60 books judged in its cell, then 5%. The lane writes only pages its corrector CHANGED (an UNCHANGED answer leaves no stamp), so a route's rate is over changed pages: the router tests' unchanged share was 0/30 German, 3/29 French.",
  "calls": {
-  "records": 2393,
+  "records": 2433,
   "malformed_not_counted": 0,
-  "judged": 2389,
+  "judged": 2429,
   "unparsed": 4,
-  "list_usd_equiv": 175.9
+  "list_usd_equiv": 179.21
  },
  "cells": {
   "french-blank": {
@@ -889,6 +889,181 @@
    },
    "drafts_conditioned": {},
    "made_worse": {}
+  },
+  "latin-flash3": {
+   "task": "ocr",
+   "lang": "Latin",
+   "controls": {
+    "agy-h4-low@4-read": {
+     "n": 2,
+     "passed": true,
+     "wrong_page_passed": true,
+     "verdicts": [
+      {
+       "accept": false,
+       "fidelity": 1,
+       "week": "2026-W49"
+      },
+      {
+       "accept": false,
+       "fidelity": 1,
+       "week": "2026-W49"
+      }
+     ]
+    }
+   },
+   "routes": {
+    "agy-h4-low@4-read": {
+     "n": 19,
+     "books": 19,
+     "accept": "16/19",
+     "accept_rate": 0.842,
+     "accept_ci": {
+      "ci95": [
+       0.684,
+       1
+      ],
+      "unit": "book",
+      "units": 19
+     },
+     "wrong_text_pages": "3/19",
+     "wrong_text_ci": {
+      "ci95": [
+       0,
+       0.316
+      ],
+      "unit": "book",
+      "units": 19
+     },
+     "wrong_text_classes": {
+      "O5": "2/19",
+      "O8": "1/19",
+      "O4": "1/19"
+     },
+     "classes_k_of_n": {
+      "O6": "6/19",
+      "O8": "6/19",
+      "E2": "5/19",
+      "O12": "4/19",
+      "O5": "3/19",
+      "O10": "1/19",
+      "O4": "1/19",
+      "T6": "1/19",
+      "O11": "1/19"
+     },
+     "fidelity_mean": 4.26,
+     "lane": [
+      "agy-reread-flash3-1827"
+     ],
+     "counts": true,
+     "served": "the live lane's applied output (served)",
+     "judge_planted": null,
+     "evidence_rule": "print cell: print pages only",
+     "by_script": {
+      "print": {
+       "accept": "16/19",
+       "wrong_text_pages": "3/19",
+       "books": 19
+      }
+     }
+    }
+   },
+   "routes_not_counted": {},
+   "drafts_conditioned": {
+    "3flash": {
+     "n": 19,
+     "books": 19,
+     "accept": "12/19",
+     "accept_rate": 0.632,
+     "accept_ci": {
+      "ci95": [
+       0.421,
+       0.842
+      ],
+      "unit": "book",
+      "units": 19
+     },
+     "wrong_text_pages": "4/19",
+     "wrong_text_ci": {
+      "ci95": [
+       0.053,
+       0.421
+      ],
+      "unit": "book",
+      "units": 19
+     },
+     "wrong_text_classes": {
+      "O5": "3/19",
+      "I4": "1/19",
+      "O6": "1/19"
+     },
+     "classes_k_of_n": {
+      "O6": "11/19",
+      "E2": "6/19",
+      "O12": "5/19",
+      "O8": "5/19",
+      "O11": "4/19",
+      "O16": "3/19",
+      "O5": "3/19",
+      "O1": "1/19",
+      "I4": "1/19",
+      "O7": "1/19",
+      "T6": "1/19"
+     },
+     "fidelity_mean": 4,
+     "by_script": {
+      "print": {
+       "accept": "12/19",
+       "wrong_text_pages": "4/19",
+       "books": 19
+      }
+     }
+    }
+   },
+   "made_worse": {
+    "3flash -> agy-h4-low@4-read": {
+     "pairs": 19,
+     "fidelity_diff": 0.26,
+     "fidelity_diff_ci": [
+      -0.105,
+      0.632
+     ],
+     "worse": "3/19",
+     "better": "7/19",
+     "accept_lost": "1/19",
+     "accept_gained": "5/19",
+     "wrong_text_added": "2/19",
+     "worse_pages": [
+      {
+       "page_id": "6992469fbc722ec0ee80f64d",
+       "book_id": "6992469fbc722ec0ee80f357",
+       "page_number": 758,
+       "draft": 5,
+       "after": 4,
+       "accept": "true->true",
+       "note": "All of the page is here, in order: the end of §23, all of §24 and the footnote. The only slip is one misspelled word, συνεχέθη, which the page prints as συνεχύθη."
+      },
+      {
+       "page_id": "69aea730971abe996d21bde0",
+       "book_id": "69aea730971abe996d21bdb6",
+       "page_number": 42,
+       "draft": 4,
+       "after": 3,
+       "accept": "false->false",
+       "note": "This is a list of corrections, and three of its notes quote abbreviated manuscript forms (quō, fcm, aln̄). The candidate writes them out in full, so those notes read as nonsense like 'quomodo h. e. quomodo'. The rest of the page is transcribed accurately."
+      },
+      {
+       "page_id": "69af13c519a5b72f3da4d4fc",
+       "book_id": "69af13c519a5b72f3da4d4a9",
+       "page_number": 83,
+       "draft": 4,
+       "after": 3,
+       "accept": "true->false",
+       "note": "Most of the page reads well, but several lines in the right column are missing (the list of medicines for that hour, including centaury and black hellebore). The gap leaves a false sentence and an empty bracket."
+      }
+     ]
+    }
+   }
   },
   "latin-gpu-7263": {
    "task": "ocr",
@@ -7288,6 +7463,30 @@
     }
    }
   },
+  "latin-flash3|print": {
+   "routes": {
+    "agy-h4-low@4-read": {
+     "n": 19,
+     "books": 19,
+     "accept": "16/19",
+     "wrong_text_pages": "3/19",
+     "classes_k_of_n": {
+      "O6": "6/19",
+      "O8": "6/19",
+      "E2": "5/19",
+      "O12": "4/19",
+      "O5": "3/19",
+      "O10": "1/19",
+      "O4": "1/19",
+      "T6": "1/19",
+      "O11": "1/19"
+     },
+     "script_basis": {
+      "page": 19
+     }
+    }
+   }
+  },
   "latin-gpu-7263|print": {
    "routes": {
     "pero>agy-flash-low": {
@@ -7678,10 +7877,10 @@
   }
  },
  "meter": {
-  "runs": 7,
-  "calls": 1144,
-  "weekly_points_delta": 13,
-  "points_per_call": 0.0114,
+  "runs": 8,
+  "calls": 1184,
+  "weekly_points_delta": 14,
+  "points_per_call": 0.0118,
   "note": "upper bound: integer meter, and the account is shared with the box's other sessions"
  }
 }

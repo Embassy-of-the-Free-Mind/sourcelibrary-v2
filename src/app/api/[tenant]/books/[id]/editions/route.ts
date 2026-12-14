@@ -6,6 +6,8 @@ import { logAuditEvent } from '@/lib/audit-logger';
 import { withAuth } from '@/lib/auth-helpers';
 import { resolveTenantId } from '@/lib/tenant-context';
 import { citationLanguageFields } from '@/lib/edition-language';
+import { isReaderListedPage } from '@/lib/reader-pages';
+import { DEFAULT_EDITION_LICENCE, depositTitle, isEditionLicence } from '@/lib/zenodo-metadata';
 
 // SPDX license options
 export const LICENSES = [
@@ -55,13 +57,13 @@ export const POST = withAuth(async (request, session, context) => {
     const body = await request.json();
     const {
       version_label,
-      license,
+      license = DEFAULT_EDITION_LICENCE,
       contributors = [],
       changelog,
       front_matter,
     } = body as {
       version_label?: string;
-      license: string;
+      license?: string;
       contributors?: Contributor[];
       changelog?: string;
       front_matter?: {
@@ -73,8 +75,8 @@ export const POST = withAuth(async (request, session, context) => {
       };
     };
 
-    if (!license) {
-      return NextResponse.json({ error: 'License is required' }, { status: 400 });
+    if (!isEditionLicence(license)) {
+      return NextResponse.json({ error: `Unknown licence: ${JSON.stringify(license)}` }, { status: 400 });
     }
 
     const db = await getDb();
@@ -96,7 +98,9 @@ export const POST = withAuth(async (request, session, context) => {
       .sort({ page_number: 1 })
       .toArray() as unknown as Page[];
 
-    const translatedPages = pages.filter(p => p.translation?.data);
+    // Only the pages a reader pages through: an archived split parent or a repeat capture is a
+    // row, not a page, and the front matter counts the same set (depositPagesFilter, v3#2264).
+    const translatedPages = pages.filter(p => isReaderListedPage(p) && p.translation?.data);
     if (translatedPages.length === 0) {
       return NextResponse.json(
         { error: 'No translated pages found. Complete some translations first.' },
@@ -173,7 +177,7 @@ export const POST = withAuth(async (request, session, context) => {
       content_hash: contentHash,
       contributors: allContributors,
       citation: {
-        title: `English Translation of ${book.display_title || book.title}`,
+        title: depositTitle(book),
         original_title: book.title,
         original_author: book.author,
         // original_language is the language we translated FROM; work_language
@@ -239,6 +243,9 @@ export const PATCH = withAuth(async (request, session, context) => {
 
     if (!edition_id) {
       return NextResponse.json({ error: 'edition_id is required' }, { status: 400 });
+    }
+    if (license && !isEditionLicence(license)) {
+      return NextResponse.json({ error: `Unknown licence: ${JSON.stringify(license)}` }, { status: 400 });
     }
 
     const db = await getDb();

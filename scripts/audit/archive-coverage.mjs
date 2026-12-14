@@ -183,6 +183,7 @@ async function main() {
       const key = masterKeyOfUrl(url);
       const v = key && await movedVerdict(key, { movedUnits });
       if (!v) return null;
+      if (v.neverHeld) return null; // the folder is whole on its box and never held this name: an ordinary miss (#2371)
       if (!v.store) return { absent: true, key };
       try { return { dims: jpegDims((await readMaster(key, { skipR2: 'absent (404)' })).bytes), store: v.store }; } catch (e) { if (isMasterUnreadable(e)) return { absent: true, key }; throw e; }
     } : undefined;

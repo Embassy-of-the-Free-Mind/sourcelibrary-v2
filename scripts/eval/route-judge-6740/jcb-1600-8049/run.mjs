@@ -178,7 +178,7 @@ async function drawEuro() {
  * are drawn from the other libraries. --dry: everything but materializePages().
  */
 const MANIFEST_HOLD = 'manifest-only-lazy-pages';
-const UA = 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org)';
+const UA = 'SourceLibrary/1.0 (+https://sourcelibrary.org)';
 async function getBytes(url, relay) {
   let direct;
   try {

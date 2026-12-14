@@ -121,7 +121,7 @@ export const UNNEEDED_PLANTS = 10;
 // A need control: a "definition" of a plain English word the page's English uses. A judge that reads need marks it
 // not_needed. Fixed list; the first word found in the page's English, in this order.
 const PLAIN_WORDS = [['king', 'a male monarch'], ['water', 'the clear liquid'], ['house', 'a building where people live'], ['day', 'a period of twenty-four hours'], ['city', 'a large town'], ['book', 'a written work'], ['father', 'a male parent'], ['son', 'a male child'], ['man', 'an adult male person'], ['fire', 'flames and heat']];
-function unneededPlant(english) {
+export function unneededPlant(english) {
   for (const [w, body] of PLAIN_WORDS) { const m = String(english).match(new RegExp(`\\b${w}\\b`, 'i')); if (m) return { anchor: m[0], body, plant: 'unneeded' }; }
   return null;
 }
@@ -138,7 +138,7 @@ function armNotes(arm, raw, plainText) {
 
 // Plants (prereg §controls): an EXTRA note in one list, never a real note changed. Half shift a number in a copy of a
 // real note of that list (a year or count moved), half carry a real note of another book's page (wrong for this page).
-function plantFor(list, other, rnd) {
+export function plantFor(list, other, rnd) {
   const withNum = list.filter((n) => /\b\d{2,4}\b/.test(n.body));
   if (withNum.length && rnd() < 0.5) {
     const n = withNum[Math.floor(rnd() * withNum.length)];

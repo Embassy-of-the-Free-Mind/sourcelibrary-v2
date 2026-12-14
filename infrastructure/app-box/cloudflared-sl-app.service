@@ -1,0 +1,21 @@
+# The app box's Cloudflare Tunnel (#1987): the Worker reaches the box through it; no port is opened.
+# PRIOR ART: infrastructure/web-box/cloudflared-sl-web.service, the same unit with this box's token file.
+# The token lives in /etc/cloudflared/sl-app.token (root, 0600), never in this repository.
+[Unit]
+Description=Source Library app box: Cloudflare Tunnel (dials out, opens no port)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+DynamicUser=yes
+LoadCredential=token:/etc/cloudflared/sl-app.token
+ExecStart=/usr/bin/cloudflared tunnel --no-autoupdate run --token-file %d/token
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

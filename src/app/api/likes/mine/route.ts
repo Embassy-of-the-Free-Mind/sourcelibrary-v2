@@ -11,6 +11,8 @@ import { getReadDb } from '@/lib/mongodb';
 import { LikeTargetType, isLikeTargetType } from '@/lib/types';
 import { posts, postHref } from '@/app/articles/posts';
 import { buildCropUrl } from '@/lib/social-image-selector';
+import { fenceSafeImageUrl } from '@/lib/fenced-image-url';
+import { getPageImageUrl, type PageImageFields } from '@/lib/page-image-url';
 import { getTenantContextFromRequest } from '@/lib/tenant-context';
 
 /**
@@ -185,11 +187,11 @@ export async function GET(request: NextRequest) {
             bookTitle: book ? (book.display_title || book.title) : 'Unknown',
             bookAuthor: book?.author,
             bookYear: book?.year,
-            thumbnail: page.thumbnail_blob || page.archived_photo || page.cropped_photo || page.photo,
+            thumbnail: getPageImageUrl(page as PageImageFields, 'thumb') ?? fenceSafeImageUrl(page.thumbnail_blob || page.archived_photo || page.cropped_photo || page.photo || '', 400),
             // Full-resolution source (no 150px thumbnail first) — used as the
             // crop source by the profile-photo picker, where a thumbnail
             // upscaled to 512px turns to mush.
-            image_full: page.archived_photo || page.cropped_photo || page.photo || page.thumbnail_blob,
+            image_full: getPageImageUrl(page as PageImageFields, 'display') ?? fenceSafeImageUrl(page.archived_photo || page.cropped_photo || page.photo || page.thumbnail_blob || '', 1200),
             excerpt: text.slice(0, 200) + (text.length > 200 ? '...' : ''),
             likeCount: countMap.get(id) || 1,
           };

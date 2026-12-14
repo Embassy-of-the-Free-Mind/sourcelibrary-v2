@@ -16,7 +16,7 @@ import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
 import sharp from 'sharp';
 
 const DRY_RUN = process.argv.includes('--dry-run');
-const UA = 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org)';
+const UA = 'SourceLibrary/1.0 (+https://sourcelibrary.org)';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const client = new MongoClient(process.env.MONGODB_URI);

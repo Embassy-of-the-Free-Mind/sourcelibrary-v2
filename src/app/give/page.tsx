@@ -4,7 +4,7 @@ import { clientCountry } from '@/lib/client-ip';
 import Link from 'next/link';
 import SiteHeader from '@/components/layout/SiteHeader';
 import GiveForm from '@/components/donate/GiveForm';
-import { defaultRouteForCountry } from '@/lib/give-routes';
+import { defaultRouteForCountry, giveAmountFromParam } from '@/lib/give-routes';
 import { GIVE_CORPUS_STATS } from '@/lib/public-stats';
 
 /**
@@ -112,7 +112,7 @@ const link = 'text-accent-rust hover:text-accent-gold-dark underline underline-o
 export default async function GivePage({
   searchParams,
 }: {
-  searchParams: Promise<{ frequency?: string | string[] }>;
+  searchParams: Promise<{ frequency?: string | string[]; amount?: string | string[] }>;
 }) {
   // The reader's country picks the default tax route. clientCountry() reads it on
   // Vercel (x-vercel-ip-country, or cf-ipcountry behind the CDN) and on a web box
@@ -122,7 +122,11 @@ export default async function GivePage({
   // that asks for a monthly gift (nothing on the site links to it yet: the
   // year-end banner's monthly link went when its button moved to /pledge).
   // Anything else is the one-time default.
-  const defaultFrequency = (await searchParams).frequency === 'monthly' ? 'monthly' : 'once';
+  const params = await searchParams;
+  const defaultFrequency = params.frequency === 'monthly' ? 'monthly' : 'once';
+  // `?amount=50` opens the form on that rung of the ladder, for a letter to people
+  // who already use the library. Off the ladder, it is ignored (giveAmountFromParam).
+  const defaultAmount = giveAmountFromParam(params.amount, defaultFrequency);
 
   return (
     <div className="min-h-screen bg-[#f6f3ee] flex flex-col">
@@ -157,6 +161,7 @@ export default async function GivePage({
             <GiveForm
               defaultRoute={defaultRouteForCountry(country)}
               defaultFrequency={defaultFrequency}
+              defaultAmount={defaultAmount}
               surface="give"
             />
             <p className="mt-4 text-xs text-stone-500 leading-relaxed">
@@ -225,9 +230,11 @@ export default async function GivePage({
                   costs/infrastructure-costs.md): hosting, database, CDN and storage
                   ran $3,600–5,200 a month June–September 2026, before any OCR or
                   translation; R2 held 22.3 TB at the end of August. Words are from
-                  scripts/analytics/corpus-size.mjs (2026-10-29 log row: 7.65B, median
-                  floor 5.23B, against ~5B for English Wikipedia), so the comparison
-                  holds even on the floor; re-run it before changing them.
+                  scripts/analytics/corpus-size.mjs (2026-12-09 log row, page-uniform draw:
+                  5.66B, median floor 4.58B, against ~5B for English Wikipedia). The
+                  headline clears Wikipedia by 13%; the median floor does not, so
+                  "more text than" rests on the mean. Earlier rows (7.65B) used a
+                  biased $sample. Re-run it before changing them.
                 - Scholars and scanning: the vision letter's budget
                   (src/app/articles/vision/content.ts, `plan` and `ways`): $150K over
                   five years for scholars, €70 / €400 per scan, adoption from $275.
@@ -242,7 +249,7 @@ export default async function GivePage({
                 Put the experts on the page
               </h2>
               <p className="text-stone-700 leading-relaxed mb-3">
-                A machine translation is a draft until someone who reads the original has
+                A translation is a draft until someone who reads the original has
                 checked it. The people who can do that are few: historians of esotericism who
                 read Ficino’s Latin, specialists in alchemical German, epigraphers who read
                 Maya glyphs. So far every check has been done by volunteers.
@@ -307,7 +314,7 @@ export default async function GivePage({
                   <p className="text-stone-600 leading-relaxed">
                     About $50,000 a year, before a single page is translated: the servers, the
                     database, and storage for 32 terabytes of scans, nearly 30 million pages.
-                    The library already holds more text than English Wikipedia: 7.7 billion
+                    The library already holds more text than English Wikipedia: 5.7 billion
                     words, half in the original languages and half in English. Wikipedia and the
                     Internet Archive stay free because their readers pay for them. This library
                     can too.

@@ -1,0 +1,25 @@
+{
+ "page_id": "6a9f3f9583c3b522416e3fc5",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 15997,
+ "image_bytes": 269037,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Spanish</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>278</page-num>\n<header>DOCUMENTOS INÉDITOS.</header>\n\nestas conjecturo y tengo por cierto sois Españoles.\nyo y estos hidalgos que conmigo vienen á poblar y\ndescubrir estas tierras os rogamos mucho que den-\ntro de seis dias que recibiéredes esta os vengais para\nnosotros sin poner otra dilacion ni escusa. Si vinié-\nredes todos conoceremos y gratificaremos la buena\nobra que de vosotros recibirá esta armada. Un ver-\ngantin embio para en que os vengais y dos naos para\nseguridad.\n\nQue los indios lleuaron esta carta envuelta en el\ncabello, y la dieron á Aguilar, y que los nauios,\nporque tardauan los indios mas del tiempo del plazo\ncreieron que los avian muerto, y que se boluie-\nron al puerto de cuzmil, y que Cortés viendo que\nlos indios no tornauan ni los barbados se hizo\notro dia á la vela. Mas aquel dia se les abrió un\nnauio y les fué necesario tornar al puerto, y que\nestándole aderezando, Aguilar recibida la carta\natraueçó en una canoa la canal entre Yucatan y\nCuzmil, y que viéndole los del armada fueron á\nver quien era y que Aguilar les preguntó si eran\nchristianos, y que respondiéndole que sí y Espa-\nñoles lloró de plazer y puestas las rodillas en tierra\ndió gracias á Dios, y preguntó á los Españoles si\nera miércoles.\n\nQue los Españoles le lleuaron á Cortés assi des-\nnudo como venia, el qual le vistió y mostró mucho\namor, y que Aguilar contó alli su pérdida y traua-\njos, y la muerte de sus compañeros, y como fué im-\n\n<vocab>Españoles, hidalgos, armada, vergantin, naos, indios, Aguilar, Cortés, Yucatan, Cuzmil, christianos</vocab>\n<<<END>>>",
+   "input_tokens": 5049,
+   "output_tokens": 496,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00200625,
+   "secs": 2.965,
+   "unwrap_problem": null
+  }
+ ]
+}

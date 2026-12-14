@@ -11,6 +11,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 // @ts-expect-error — .mjs without types
 import * as S from '../../scripts/workers/daily-health-snapshot.mjs';
+import { LIKELY_HUMAN_METHOD } from '../../scripts/lib/likely-human.mjs';
 
 const SCRIPT = path.resolve(__dirname, '../../scripts/workers/daily-health-snapshot.mjs');
 
@@ -259,7 +260,7 @@ describe('v3#1683 helpers', () => {
 
   it('readersFromSnapshot refuses a snapshot not written after yesterday, or under another method', () => {
     const daily = S.daysBefore('2026-12-02', 7).concat('2026-12-02').map((d: string) => ({ date: d, likely: 1000, likelyPageviews: 15000 }));
-    const doc = { generatedAt: new Date('2026-12-03T05:45:01Z'), likely: { method: 'likely-human-v1' }, series: { likelyDaily: daily } };
+    const doc = { generatedAt: new Date('2026-12-03T05:45:01Z'), likely: { method: LIKELY_HUMAN_METHOD }, series: { likelyDaily: daily } };
     expect(S.readersFromSnapshot(doc, '2026-12-02')).toEqual({ day: '2026-12-02', people: 1000, pages: 15000, avg7: { people: 1000, pages: 15000 } });
     expect(() => S.readersFromSnapshot({ ...doc, generatedAt: new Date('2026-12-02T05:45:00Z') }, '2026-12-02')).toThrow(/last written 2026-12-02/);
     expect(() => S.readersFromSnapshot({ ...doc, likely: { method: 'other' } }, '2026-12-02')).toThrow(/method other/);

@@ -18,6 +18,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { unwrapSentinels, TRANSLATION_SENTINEL_INSTRUCTION } from './cli-chatter.mjs';
 import { agyBlocked, agyLimitLane, agyResetFromText, noteLimitHit } from './model-limits.mjs';
 import { AGY_BULK_MODEL, AGY_BULK_HISTORY } from './agy-bulk-model.mjs';
+import { engineSkipLine, enginesOrNull } from './engines.mjs';
 export { AGY_BULK_MODEL, AGY_FLASH_LOW, AGY_ROUTE, agyRouteStage, routeForModel } from './agy-bulk-model.mjs';
 
 export const CLI = 'agy';
@@ -307,10 +308,21 @@ export const AGY_QUOTA_TTL_MS = 10 * 60_000;
 /**
  * Is this account suspended by Google for 'violation of Terms of Service' (v3 #182)? agy-guard.sh keeps the flag in
  * $AGY_TOS_DIR (default: beside the quota cache)/<account>.suspended, where <account> is 'main' for the default login,
- * and removes it once a probe comes back clean. A /quota read answers normally on a suspended account, so a gate that
+ * and refuses every call to a flagged account, /quota included, until the flag is removed by hand (2026-12-07). A /quota
+ * read answers normally on a suspended account, so a gate that
  * reads only the quota opens an account whose every model call is refused (v3 #1409, 2026-12-06: the spare lane
  * started an agy-opus route test on .agy-james, flagged since 12-04). Returns the flag's timestamp, or null.
  */
+/** The engines-file line when infrastructure/engines.json marks agy unavailable (#2182), else null; an unreadable file stops nothing. */
+// Inside a vitest worker (VITEST set) it is off unless a test names a fixture file: the agyCall unit tests drive a fake CLI
+// and are about the call, not the engines file; tests/unit/engines-skip.test.ts runs the backstop in a child process.
+// The reason is worded unlike a lane's skip line (no "since …", no "Exit 0."), so engineOffLine never reads a caller that
+// stopped on this answer as a lane that ended where it should.
+export const agyEngineOff = () => {
+  if (process.env.VITEST && !process.env.SL_ENGINES_FILE) return null;
+  const t = enginesOrNull().table;
+  return t && engineSkipLine(t, 'agy', 'agy-cli') ? 'agy-cli: the agy engine is marked unavailable in infrastructure/engines.json (#2182); agy not started, answered as a quota stop' : null;
+};
 export const AGY_TOS_DIR = () => process.env.AGY_TOS_DIR || path.join(path.dirname(AGY_QUOTA_CACHE), 'tos');
 export function agyTosSuspended(agyHome = process.env.AGY_HOME || '', dir = AGY_TOS_DIR()) {
   const acct = agyHome ? path.basename(agyHome) : 'main';
@@ -335,6 +347,8 @@ export function parseAgyQuota(raw) {
 }
 const quotaMem = new Map();
 export function agyQuota(agyHome = process.env.AGY_HOME || '', { now = Date.now(), dir = AGY_QUOTA_CACHE, ttlMs = AGY_QUOTA_TTL_MS } = {}) {
+  // #2182: an engine infrastructure/engines.json marks unavailable gets no /quota read: unreadable, so every gate fails closed
+  if (agyEngineOff()) return null;
   const acct = agyHome ? path.basename(agyHome) : 'main';
   const file = path.join(dir, `${acct}.json`);
   const mem = quotaMem.get(acct);
@@ -486,6 +500,14 @@ export function agyCall(args, cwd, { killAfterMs = 360_000, exitGraceMs = EXIT_G
   if (capped) return Promise.resolve({ text: '', conversation: null, denied: [], code: null, cls: 'quota', err: capped, secs: 0, usage: null, capped: true });
   // A locked model is never called, not even to see whether it has reset (model-limits.mjs): the reply is a quota
   // result made here, with `locked_until`, and agy is not started.
+  // #2182 step 2, the backstop for every caller a lane gate does not cover: with agy unavailable in
+  // infrastructure/engines.json the CLI is not started; the reply is a quota result, as for a locked model, so a caller
+  // stops as it does at a quota (no call, no probe; agy-guard and the per-login flags are unchanged beneath this).
+  const off = agyEngineOff();
+  if (off) {
+    logCallUsage({ model, turns, secs: 0, cls: 'quota', not_called: true, usage: null }, { account: agyAccount(agyHome ?? process.env.AGY_HOME) });
+    return Promise.resolve({ text: '', conversation: null, denied: [], code: null, cls: 'quota', err: off, secs: 0, usage: null, not_called: true, engine_unavailable: true });
+  }
   const blocked = agyBlocked(model);
   if (blocked) {
     logCallUsage({ model, turns, secs: 0, cls: 'quota', not_called: true, usage: null }, { account: agyAccount(agyHome ?? process.env.AGY_HOME) });

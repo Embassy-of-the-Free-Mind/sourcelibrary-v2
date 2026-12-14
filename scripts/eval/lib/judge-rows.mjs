@@ -94,7 +94,9 @@ export function testRow(f) {
     script_type: f.script_type ?? null, script_source: f.script_type ? (f.script_source ?? 'test record') : null,
     test: { id: f.test.id, issue: f.test.issue ?? null, record: f.test.record ?? null, arm: f.test.arm ?? null, evidence: f.test.evidence ?? null, stratum: f.test.stratum ?? null, rep: f.rep ?? 0, judged_at: f.judged_at ?? null, verdict_id: f.test.verdict_id ?? null },
     settings,
-    judge: { instrument: f.judge.instrument, model: f.judge.model ?? null, model_reported: f.judge.model ?? null, prompt_sha: f.judge.prompt_sha ?? null },
+    // model_source (#1965): absent = the call's answer named it; any other value says the name was typed, and then
+    // nothing claims the model reported it.
+    judge: { instrument: f.judge.instrument, model: f.judge.model ?? null, model_reported: f.judge.model_source ? null : f.judge.model ?? null, ...(f.judge.model_source ? { model_source: f.judge.model_source } : {}), prompt_sha: f.judge.prompt_sha ?? null },
     verdict: f.verdict, outcome, outcome_null_reason,
     text_hash: f.text_hash ?? null,
     router: f.router ? { cell: f.router.cell, route: f.router.route, script: f.router.script ?? null, basis: f.router.basis ?? null } : null,

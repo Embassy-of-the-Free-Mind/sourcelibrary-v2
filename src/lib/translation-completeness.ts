@@ -54,7 +54,7 @@ export interface TranslationCompleteness {
  * Compute the completeness of one book.
  *
  * Falls back to `pages_count - pages_blank` when `pages_translatable` is absent, which
- * is the best of the old denominators and is what `admin/kdp` already used. The
+ * is the best of the old denominators and is what the old KDP admin page used. The
  * fallback overstates the denominator (it does not exclude ex-libris, bookplates,
  * digitizer notices or pages with no OCR), so it UNDERSTATES completeness — the safe
  * direction, and it never reports a book as more finished than it is.

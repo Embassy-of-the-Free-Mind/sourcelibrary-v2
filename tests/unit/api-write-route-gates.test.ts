@@ -45,44 +45,38 @@ const ALLOWLIST: Record<string, string> = {
   'src/app/api/analytics/event/route.ts': 'public by design: analytics beacon',
   'src/app/api/analytics/not-found/route.ts': 'public by design: analytics beacon (field caps tracked in ops #17)',
   'src/app/api/analytics/track/route.ts': 'public by design: analytics beacon (field caps tracked in ops #17)',
-  'src/app/api/annotations/[id]/upvote/route.ts': 'open, tracked in ops #17',
+  'src/app/api/annotations/[id]/upvote/route.ts': 'public by design: anonymous vote toggle, one vote per trusted network address',
   'src/app/api/auth/[...nextauth]/route.ts': 'public by design: the sign-in handlers themselves',
   'src/app/api/auth/code/route.ts': 'public by design: runs before sign-in (#1757); 404 with SIGNIN_CODE_MODE off, same-origin only, shared per-network and per-address limits before any lookup',
   'src/app/api/auth/code/status/route.ts': 'public by design: runs before sign-in (#1757); 404 with SIGNIN_CODE_MODE off, same-origin only, shared per-network limit',
   'src/app/api/auth/oidc/token/route.ts': 'public by design: OAuth token exchange; checks the client secret and code',
   'src/app/api/beta/subscribe/route.ts': 'public by design: signup form, per-IP limit (confirmation tracked in ops #17)',
-  'src/app/api/books/[id]/ensure-cover/route.ts': 'open, tracked in ops #17',
-  'src/app/api/books/[id]/processing-priority/route.ts': 'open, tracked in ops #17',
-  'src/app/api/books/[id]/quality-score/route.ts': 'open, tracked in ops #17',
-  'src/app/api/books/[id]/semantic-alignment/route.ts': 'open, tracked in ops #17',
+  'src/app/api/books/[id]/ensure-cover/route.ts': 'public by design: first-view cover from the book\'s own pages; refuses a hidden book, one paid vision pass per book, five an hour per address',
   'src/app/api/catalog/bph/export/route.ts': 'public by design: read-only catalogue export (field review tracked in ops #17)',
   'src/app/api/check/[token]/route.ts': 'public by design: the token in the URL is the credential',
   'src/app/api/contribute/validate-key/route.ts': "public by design: tests the caller's own model key",
-  'src/app/api/contribute/wikipedia/event/route.ts': 'open, tracked in ops #17',
   'src/app/api/email/unsubscribe/route.ts': 'public by design: the signed token in the link is the credential, and it can only turn one account\'s newsletter off (#77)',
   'src/app/api/dataset/v1/request-key/route.ts': 'public by design: key request form, per-IP limit',
-  'src/app/api/decode/route.ts': 'public by design: read-only, shared per-IP limit',
   'src/app/api/donate/route.ts': 'public by design: donation form, per-IP limit',
   'src/app/api/embassy/threads/[id]/podcast/ask/route.ts': 'public by design: retired, answers 410',
   'src/app/api/hunt/answer/route.ts': 'public by design: puzzle hunt answers, shared per-IP limit',
   'src/app/api/hunt/solvers/route.ts': 'public by design: puzzle hunt solver names, shared per-IP limit',
   'src/app/api/identify/route.ts': 'public by design: picture lookup for readers, per-IP limit (shared limit tracked in ops #17)',
-  'src/app/api/import/ia/check/route.ts': 'open, tracked in ops #17',
   'src/app/api/input/route.ts': 'local dev tool: answers 404 in production',
   'src/app/api/pages/[id]/ask/route.ts': 'public by design: reader question on a page, per-IP anonymous limit',
   'src/app/api/pages/[id]/modernize/route.ts': 'public by design: reader tool, per-IP anonymous limit',
   'src/app/api/pages/[id]/transliterate/route.ts': 'public by design: reader tool, per-IP anonymous limit',
   'src/app/api/pages/batch/route.ts': 'public by design: POST is a read of up to 20 pages, metered',
+  'src/app/api/passkeys/authenticate/options/route.ts': 'public by design: starts a passkey sign-in (#1763); 404 with PASSKEY_MODE off, shared per-network limit before any write',
+  'src/app/api/passkeys/authenticate/verify/route.ts': 'public by design: finishes a passkey sign-in (#1763); 404 with PASSKEY_MODE off, shared per-network limit, single-use challenge bound to the browser, one answer for every refusal',
   'src/app/api/platform/auth/check/route.ts': 'public by design: runs before sign-in, shared per-IP limit',
   'src/app/api/podcast/events/route.ts': 'public by design: analytics beacon',
   'src/app/api/presence/route.ts': 'public by design: reader presence ping with a short TTL',
   'src/app/api/research-access/route.ts': 'public by design: access request form, per-IP limit',
-  'src/app/api/review/submit/route.ts': 'open, tracked in ops #17',
-  'src/app/api/search/ai-expand/route.ts': 'open, tracked in ops #17',
+  'src/app/api/search/ai-expand/route.ts': 'public by design: search suggestions for readers, bounded query, shared per-IP anonymous limit',
   'src/app/api/search/click/route.ts': 'public by design: analytics beacon',
   'src/app/api/terms/accept/route.ts': "public by design: sets the caller's own cookie",
   'src/app/api/track/route.ts': 'public by design: analytics beacon',
-  'src/app/api/views/route.ts': 'public by design: view counter beacon',
 };
 
 const WRITE_EXPORT =
@@ -90,9 +84,11 @@ const WRITE_EXPORT =
 
 // Gates recognised as naming a caller: session/role wrappers, the cron secret,
 // API-key and editor-key checks, signed tokens and webhook signatures, and the
-// shared public-submission guard.
+// shared public-submission guard, and passkeySession (src/lib/passkey-route.ts:
+// the signed Auth.js session cookie, read with getToken so the routes also see
+// when the sign-in happened, #1763).
 const GATE =
-  /\b(?:with(?:Admin|Superadmin|Editor|Contributor|Curator|InnerCircle)?Auth|verifyCronAuth|requireAuth|requireRole|requireEditor|requireAdmin|requireSuperAdmin|requireInnerCircle|getSession|withApiAuth|requireApiAccess|authenticateEditor|isRevalidateAuthorized|guardPublicSubmission|verifyInviteToken|constructEvent|timingSafeEqual)\s*\(|\bauth\(\s*\)|\bCRON_SECRET\b/;
+  /\b(?:with(?:Admin|Superadmin|Editor|Contributor|Curator|InnerCircle)?Auth|verifyCronAuth|requireAuth|requireRole|requireEditor|requireAdmin|requireSuperAdmin|requireInnerCircle|getSession|withApiAuth|requireApiAccess|authenticateEditor|isRevalidateAuthorized|guardPublicSubmission|verifyInviteToken|constructEvent|timingSafeEqual|passkeySession)\s*\(|\bauth\(\s*\)|\bCRON_SECRET\b/;
 
 /** Strip block and line comments so a gate named in a comment does not count. */
 function stripComments(src: string): string {
@@ -271,8 +267,16 @@ const ROLE_CASES: RoleCase[] = [
   { name: 'POST /api/gallery/curate', method: 'POST', minRole: 'editor', load: () => import('@/app/api/gallery/curate/route'), body: { upvoteIds: ['p1-0'] } },
   { name: 'PATCH /api/gallery/curate', method: 'PATCH', minRole: 'editor', load: () => import('@/app/api/gallery/curate/route'), body: { bookId: 'b1', galleryExclude: true } },
   { name: 'POST /api/gallery/collections', method: 'POST', minRole: 'editor', load: () => import('@/app/api/gallery/collections/route'), body: { title: 't', description: 'd' } },
+  { name: 'GET /api/books/status', method: 'GET', minRole: 'editor', load: () => import('@/app/api/books/status/route') },
   { name: 'POST /api/books/[id]/build-index', method: 'POST', minRole: 'editor', load: () => import('@/app/api/books/[id]/build-index/route'), params: { id: 'book-1' } },
+  { name: 'POST /api/books/[id]/semantic-alignment', method: 'POST', minRole: 'admin', load: () => import('@/app/api/books/[id]/semantic-alignment/route'), params: { id: 'book-1' } },
+  { name: 'POST /api/books/[id]/quality-score', method: 'POST', minRole: 'admin', load: () => import('@/app/api/books/[id]/quality-score/route'), params: { id: 'book-1' } },
+  { name: 'POST /api/books/[id]/processing-priority', method: 'POST', minRole: 'admin', load: () => import('@/app/api/books/[id]/processing-priority/route'), params: { id: 'book-1' } },
   { name: 'POST /api/social/posts/refresh-metrics', method: 'POST', minRole: 'admin', load: () => import('@/app/api/social/posts/refresh-metrics/route') },
+  { name: 'POST /api/import/ia/check', method: 'POST', minRole: 'editor', load: () => import('@/app/api/import/ia/check/route'), body: { identifiers: ['not an identifier'] } },
+  { name: 'GET /api/import/ia/check', method: 'GET', minRole: 'editor', load: () => import('@/app/api/import/ia/check/route') },
+  { name: 'GET /api/ustc/search', method: 'GET', minRole: 'editor', load: () => import('@/app/api/ustc/search/route') },
+  { name: 'GET /api/catalog/search', method: 'GET', minRole: 'editor', load: () => import('@/app/api/catalog/search/route') },
   { name: 'PATCH /api/gallery/image/[id]', method: 'PATCH', minRole: 'editor', load: () => import('@/app/api/gallery/image/[id]/route'), params: { id: 'page1-0' }, body: { featured: true } },
 ];
 
@@ -339,6 +343,7 @@ describe('cron routes refuse a caller without the cron secret', () => {
     ['/api/cron/collection-health', () => import('@/app/api/cron/collection-health/route')],
     ['/api/cron/daily-pipeline-report', () => import('@/app/api/cron/daily-pipeline-report/route')],
     ['/api/cron/enrich-entities', () => import('@/app/api/cron/enrich-entities/route')],
+    ['/api/cron/warm', () => import('@/app/api/cron/warm/route')],
   ];
 
   for (const [name, load] of CRON_ROUTES) {
@@ -354,6 +359,31 @@ describe('cron routes refuse a caller without the cron secret', () => {
       expect((res as Response).status).toBe(401);
     });
   }
+});
+
+// Every route under /api/cron names a caller check. The warm route went without one from the day the
+// others were fixed until a weekly audit read it: a list of routes to test cannot notice the one left off it.
+describe('every /api/cron route checks its caller', () => {
+  const root = path.join(process.cwd(), 'src/app/api/cron');
+  const routes: string[] = [];
+  const walk = (dir: string) => {
+    for (const name of readdirSync(dir)) {
+      const f = path.join(dir, name);
+      if (name === '_archived') continue; // not served
+      if (statSync(f).isDirectory()) walk(f);
+      else if (name === 'route.ts') routes.push(f);
+    }
+  };
+  walk(root);
+
+  it('finds the cron routes', () => {
+    expect(routes.length).toBeGreaterThan(10);
+  });
+
+  it.each(routes.map((f) => [path.relative(process.cwd(), f), f]))('%s', (_rel, f) => {
+    const src = stripComments(readFileSync(f as string, 'utf8')); // a comment naming the check does not count
+    expect(/\b(verifyCronAuth|hasCronAuth|withAuth|withAdminAuth|withSuperadminAuth)\s*\(/.test(src)).toBe(true);
+  });
 });
 
 describe('pre-sign-in checks are limited per IP', () => {

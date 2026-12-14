@@ -1,0 +1,17 @@
+{
+ "note": "v3#1950: per arm@language, Opus judge, n=30 pages, one a book. Copied from paired-score.json (paired-arm.mjs score); the denominator is each arm's own words.",
+ "study_cells": {
+  "hydrogen-low@Greek": {
+   "n": 30,
+   "misleads_per_1k": 3.11,
+   "wrong_text_per_1k": 2.19,
+   "fidelity_mean": 3.23
+  },
+  "opus@Greek": {
+   "n": 30,
+   "misleads_per_1k": 3.19,
+   "wrong_text_per_1k": 2.24,
+   "fidelity_mean": 3.23
+  }
+ }
+}

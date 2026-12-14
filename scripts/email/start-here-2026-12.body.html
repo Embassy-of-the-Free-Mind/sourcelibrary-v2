@@ -1,0 +1,65 @@
+<!--
+  Newsletter body: "start here" letter for members who signed up and have no recorded reading.
+  CLAUDE'S DRAFT, 2026-12-13, awaiting Derek's edits. Not authored copy until he has rewritten or
+  approved it; after that, do not reword it.
+
+  Audience: ops repo email-campaign/segments/never-read-2026-12-13.txt (4,928 accounts with no
+  reading_history row while signed in, not opted out). Built by email-campaign/segments/build-segments.mjs.
+  "No recorded reading" is not "never read": a reader may have read while signed out, so the copy never
+  says "you haven't opened a book".
+
+  One ask: open one page. Picture and quote checked against the scan 2026-12-13 (Atalanta fugiens, 1618,
+  Emblem I, p. 13 [scan 19], BnF copy, hand-coloured). The epigram lines are our translation verbatim
+  (get_quote). The image is a crop of the display copy, public/images/letters/boreas-atalanta-fugiens-emblem-1.jpg.
+
+  Send with scripts/email/send-member-letter.ts:
+    npx tsx --env-file=.env.production.local scripts/email/send-member-letter.ts \
+      --body scripts/email/start-here-2026-12.body.html --subject "One page to start with" \
+      --only ~/sourcelibrary-ops/email-campaign/segments/never-read-2026-12-13.txt --batch 1 [--test you@… | --send --new-campaign]
+  Wait until the year-end giving letter's batches are done or stopped: two letters in a week is too many.
+-->
+
+<p style="margin: 0 0 20px;">Hey friend,</p>
+
+<p style="margin: 0 0 20px;">
+  Thank you for joining Source Library. A library this size can be hard to walk into, so here is one page to start with.
+</p>
+
+<a href="https://sourcelibrary.org/book/69520c46ab34727b1f044141?page=19" style="text-decoration: none;">
+<img src="https://sourcelibrary.org/images/letters/boreas-atalanta-fugiens-emblem-1.jpg" width="520" alt="A hand-coloured engraving: the north wind as a giant man in a red cloak, his head in clouds, a child curled inside his belly, above a river landscape with a sailing boat" style="display: block; width: 100%; max-width: 520px; height: auto; border: 0; border-radius: 4px;">
+</a>
+<p style="margin: 6px 0 24px; font-size: 13px; color: #6b6259;">
+  Michael Maier, <em>Atalanta fugiens</em> (Oppenheim, 1618), Emblem I. Copy: Bibliothèque nationale de France.
+</p>
+
+<p style="margin: 0 0 20px;">
+  It is the first picture in <em>Atalanta Fleeing</em>, an alchemy book printed in 1618. The Latin above it reads
+  <em>Portavit eum ventus in ventre suo</em>: "The wind carried him in its womb." Boreas, the north wind, carries
+  a child inside him, and the poem under the picture promises that if this child is ever born alive, he
+  could surpass all the labours of the heroes, "by art, by hand, by strong body, and by mind."
+</p>
+
+<p style="margin: 0 0 20px;">
+  Maier gave each of his fifty emblems a poem, a short essay and a piece of music for three voices, so the book
+  is meant to be looked at, read and sung. You can read our English beside his Latin, page by page.
+</p>
+
+<p style="margin: 0 0 28px; text-align: center;">
+  <a href="https://sourcelibrary.org/book/69520c46ab34727b1f044141?page=19" style="display: inline-block; padding: 12px 32px; background: #1a1612; color: #ffffff; text-decoration: none; border-radius: 8px; font-size: 15px; font-family: -apple-system, sans-serif;">Open the page</a>
+</p>
+
+<p style="margin: 0 0 12px;">If alchemy isn't what brought you here, start on another shelf:</p>
+<p style="margin: 0 0 24px; line-height: 1.9;">
+  <a href="https://sourcelibrary.org/collections/hermetica" style="color: #9e4a3a;">Hermetica</a> ·
+  <a href="https://sourcelibrary.org/collections/renaissance-philosophy" style="color: #9e4a3a;">Renaissance philosophy</a> ·
+  <a href="https://sourcelibrary.org/collections/natural-philosophy" style="color: #9e4a3a;">Natural philosophy and science</a> ·
+  <a href="https://sourcelibrary.org/collections/theology" style="color: #9e4a3a;">Theology</a> ·
+  <a href="https://sourcelibrary.org/collections/magic" style="color: #9e4a3a;">Magic</a>
+</p>
+
+<p style="margin: 0 0 20px;">Happy reading,</p>
+<p style="margin: 0 0 20px;">Derek &amp; Team Source Library</p>
+
+<p style="margin: 0 0 20px; font-size: 14px; color: #6b6259;">
+  P.S. Looking for something in particular? Reply and tell me. I read every reply.
+</p>

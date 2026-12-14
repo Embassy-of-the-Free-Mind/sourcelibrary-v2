@@ -124,7 +124,7 @@ const STRATA = { S1: 'pre-1880 prose', S2: 'pre-1880 date-dense', S3: '1880–19
 const numCount = (text) => words(normalise(text)).filter(isNum).length;
 
 // ---------- Wikisource API ----------
-const UA = 'SourceLibrary-OCR-Reference/1.0 (https://sourcelibrary.org; team@sourcelibrary.org) node-fetch';
+const UA = 'SourceLibrary-OCR-Reference/1.0 (+https://sourcelibrary.org) node-fetch';
 const WS = 'https://en.wikisource.org/w/api.php';
 async function wsApi(params, base = WS) {
   const qs = new URLSearchParams({ ...params, format: 'json', formatversion: '2' });

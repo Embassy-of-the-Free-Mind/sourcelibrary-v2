@@ -27,7 +27,7 @@ type Opts = Record<string, unknown>;
 const asked: Opts[] = [];
 let failing: (o: Opts) => boolean = () => false;
 let coversDown = false;
-const kindOf = (o: Opts) => o.authorPrefix ? 'author' : o.yearMin != null ? 'era' : o.category ? 'category' : o.collection ? 'collection' : 'language';
+const kindOf = (o: Opts) => (o.authorPrefix || o.authorAnyPrefix) ? 'author' : o.yearMin != null ? 'era' : o.category ? 'category' : o.collection ? 'collection' : 'language';
 vi.mock('@/lib/books-catalog', () => ({
   browseBooks: async (o: Opts) => {
     asked.push(o);
@@ -37,7 +37,7 @@ vi.mock('@/lib/books-catalog', () => ({
       total: 2,
       books: [1, 2].map((n) => ({
         id: `${kind}-${n}`, slug: `${kind}-${n}`, title: `${kind} ${n}`, thumbnail: 'https://images.sourcelibrary.org/x.jpg',
-        author: 'Someone Else', language: 'Latin', year: 1600, categories: ['alchemy'], collections: ['c1'],
+        author: `Someone Else ${kind} ${n}`, language: 'Latin', year: 1600, categories: ['alchemy'], collections: ['c1'],
         ...(coversDown ? {} : { image_card: null }),
       })),
     };
@@ -74,11 +74,11 @@ describe('getRelatedBooks', () => {
     expect(count('category')).toBe(1);
   });
 
-  it('keeps the same query options the pools had before they were stored', async () => {
+  it('keeps the query options the pools had before they were stored, plus work_id for one copy per work (#1911)', async () => {
     await getRelatedBooks(seed('b1'), () => true);
-    expect(asked.find((o) => kindOf(o) === 'category')).toEqual({ category: 'alchemy', sort: 'popular', limit: 40 });
-    expect(asked.find((o) => kindOf(o) === 'collection')).toEqual({ collection: 'c1', sort: 'popular', limit: 20 });
-    expect(asked.find((o) => kindOf(o) === 'language')).toEqual({ language: 'Latin', sort: 'popular', limit: 20 });
+    expect(asked.find((o) => kindOf(o) === 'category')).toEqual({ category: 'alchemy', sort: 'popular', limit: 40, withWorkId: true });
+    expect(asked.find((o) => kindOf(o) === 'collection')).toEqual({ collection: 'c1', sort: 'popular', limit: 20, withWorkId: true });
+    expect(asked.find((o) => kindOf(o) === 'language')).toEqual({ language: 'Latin', sort: 'popular', limit: 20, withWorkId: true });
   });
 
   it('does not store a failed pool: that render goes without it, the next one asks again', async () => {

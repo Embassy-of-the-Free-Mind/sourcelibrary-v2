@@ -41,13 +41,11 @@ export const RECORDS = {
 } as const;
 
 /**
- * Records not yet on the public mirror (sourcelibrary-v2 last published 18 November 2026), shown as unlinked text so
- * readers do not meet a 404. Remove a key once its file is on v2 (checked 3 December 2026).
+ * Records not yet on the public mirror (sourcelibrary-v2 last published 7 December 2026), shown as unlinked text so
+ * readers do not meet a 404. Add a key for a record newer than that publication; remove it once its file is on v2
+ * (checked 7 December 2026: every record above is on v2).
  */
-export const NOT_MIRRORED: ReadonlySet<keyof typeof RECORDS> = new Set([
-  'dates1761', 'typed1028', 'latinLite1409', 'collate734', 'persian851', 'persianMakhzan851', 'japanese845', 'korean1409', 'greek1026',
-  'train1734',
-]);
+export const NOT_MIRRORED: ReadonlySet<keyof typeof RECORDS> = new Set<keyof typeof RECORDS>([]);
 
 /** Issues in the public tracker (sourcelibrary-v2) are linked; later ones live in a private tracker and are cited as text. */
 export const PUBLIC_ISSUES = new Set([

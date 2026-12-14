@@ -40,10 +40,14 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { cronMaxGapMin, CRON_ROWS, logQuietOk } from '../lib/lanes.mjs';
-import { ntfyFetch, ntfyUrl } from '../lib/ntfy-send.mjs';
+import { ntfyFetch, ntfyPollText, ntfyUrl } from '../lib/ntfy-send.mjs';
+import { STANDING_HOURS, alarmKey, parseRepeatMarker } from '../lib/alarm-streak.mjs';
 import { dialText } from '../lib/spend-guard.mjs';
 import { NOT_LANDED_TITLE } from './ntfy-morning-digest.mjs';
 import { formatStreams, REPORT_ID as QA_STREAMS_ID } from '../lib/qa-streams.mjs';
+import { formatWhatRan } from '../lib/what-ran-format.mjs';
+import { loadEngines, engineDisagreements, formatEngines } from '../lib/engines.mjs';
+import { engineCensus } from '../lib/engines-census.mjs';
 import { loadRegistry, canonicalName, machineRows, formatMachines, costByProject, HEARTBEAT_PREFIX, TRUTH_DOC_ID } from '../lib/machines.mjs';
 
 const NTFY = ntfyUrl();
@@ -57,8 +61,9 @@ export const BOXES = ['hetzner', 'gex45', 'l7a', 'cloudlayer'];
 const STALE_MIN = { 'work-board': 30, 'pipeline-now': 150 };
 /** A running job is QUIET when its log AND its heartbeat are both older than this (#368 item 2). */
 export const QUIET_MIN = 45;
-/** An alarm that fired this far back (and within the window too) is STANDING (#368 item 5). */
-export const STANDING_HOURS = 48;
+// STANDING_HOURS and alarmKey live in alarm-streak.mjs since #1431, so the senders' page-once rule and this brief
+// agree on what "standing" means. Re-exported for the callers and tests that import them here.
+export { STANDING_HOURS, alarmKey };
 
 const ageMin = (t, now) => (t ? (now - new Date(t).getTime()) / 60000 : Infinity);
 const fmtMin = (m) => (m < 90 ? `${Math.round(m)}m` : m < 48 * 60 ? `${Math.round(m / 60)}h` : `${Math.round(m / 1440)}d`);
@@ -146,8 +151,6 @@ export function jobClock(j, now) {
   return { age_min: newer, by: hb < act ? 'heartbeat' : 'log', log_min: act, hb_min: hb, quiet: act > QUIET_MIN && hb > QUIET_MIN };
 }
 
-/** One alarm across its firings: the title before ": " (what follows names the job or the count), digits folded. */
-export const alarmKey = (title) => String(title || '').split(': ')[0].replace(/\d+/g, '#').trim() || '(untitled)';
 
 /**
  * Group alarm rows (ntfy messages: id, time in s, priority, title, message) that fired in the last `hours`.
@@ -165,12 +168,16 @@ export function groupAlarms(rows, now, hours) {
       g.count++;
       if (m.time > g.last) { g.last = m.time; g.title = m.title || key; g.message = m.message || ''; }
     } else g.earlier++;
-    g.first = Math.min(g.first, m.time);
-    g.priority = Math.max(g.priority, m.priority || 3);
+    // A repeat the senders sent at min (#1654 page-once) is still the high alarm it repeats: count it at high, and
+    // its marker's "standing since" reaches back past the 48 h log.
+    const mark = parseRepeatMarker(m.message);
+    g.first = Math.min(g.first, m.time, mark ? mark.since : Infinity);
+    if (mark) g.repeated = true;
+    g.priority = Math.max(g.priority, mark ? 4 : (m.priority || 3));
     by.set(key, g);
   }
   return [...by.values()].filter((g) => g.count > 0)
-    .map((g) => ({ ...g, standing: g.earlier > 0 }))
+    .map((g) => ({ ...g, standing: g.earlier > 0 || Boolean(g.repeated) }))
     .sort((a, b) => Number(b.standing) - Number(a.standing) || b.last - a.last);
 }
 
@@ -233,8 +240,10 @@ export function lineSourceItems(docs, now) {
   return out;
 }
 
-export function summarize({ reports, live = {}, ops = { dir: null }, snapshot = null, sources = null, registry = REGISTRY }, { now = Date.now(), hours = 12, only = null } = {}) {
-  const out = { generated_at: new Date(now).toISOString(), hours, machines: null, boxes: [], pools: [], accounts: [], stalls: [], alarms: [], alarms_error: live.error || null, alarm_log: null, ops, infra_flags: [], decisions: [], decided: [], stages: null, line_sources: [] };
+export function summarize({ reports, live = {}, ops = { dir: null }, snapshot = null, sources = null, registry = REGISTRY, engines = null }, { now = Date.now(), hours = 12, only = null } = {}) {
+  const out = { generated_at: new Date(now).toISOString(), hours, machines: null, boxes: [], pools: [], accounts: [], stalls: [], alarms: [], alarms_error: live.error || null, alarm_log: null, ops, infra_flags: [], decisions: [], decided: [], stages: null, line_sources: [], engines: null };
+  // Every box's pool rows, not only the freshest per pool: a ToS flag is one box's statement about one login (#2182 E).
+  const boxPools = [];
 
   for (const b of BOXES) {
     const wb = reports[`work-board:${b}`];
@@ -258,11 +267,14 @@ export function summarize({ reports, live = {}, ops = { dir: null }, snapshot = 
       done_recent: jobs.filter((j) => j.state === 'done' && ageMin(j.done_at, now) <= hours * 60).length,
       lanes: laneSummary(pn),
       red_lines: (pn?.lines || []).filter((l) => l.red?.length && !l.disabled).map((l) => ({ script: l.script, mode: l.mode ?? null, schedule: l.schedule, red: l.red, registry: l.registry ?? null, log_at: l.log_at, log_last: l.log_last })),
+      // #2182: lines whose last run ended on the infrastructure/engines.json skip line: off, not red
+      off_lines: (pn?.lines || []).filter((l) => l.off && !l.disabled).map((l) => ({ script: l.script, mode: l.mode ?? null, schedule: l.schedule, engine: l.off.engine, line: l.off.line })),
       stops: [...(pn?.stops || []), ...(wb?.stops || [])].filter((s, i, a) => a.findIndex((x) => (x.id || x.lane) === (s.id || s.lane)) === i),
       gpu_queue: pn?.gpu_queue || null,
     });
     // Pools are per Google account and shared across boxes: keep the freshest reading of each.
     for (const p of pn?.agy_pools || []) {
+      boxPools.push({ ...p, read_on: boxName(b) });
       const prev = out.pools.find((x) => x.pool === p.pool);
       if (!prev || new Date(pn.generated_at) > new Date(prev.read_at)) {
         if (prev) out.pools.splice(out.pools.indexOf(prev), 1);
@@ -287,6 +299,10 @@ export function summarize({ reports, live = {}, ops = { dir: null }, snapshot = 
     out.accounts.push({ email: a.email, ok: a.ok, error: a.error, week: week?.percent ?? null, week_resets: week?.resets_at ?? null, fable: fable?.percent ?? null, burn_pct_per_h: week?.burn_pct_per_h ?? null, budget_pct_per_h: week?.budget_pct_per_h ?? null });
   }
 
+  // Looking forward (v3 #1488): what each week will leave past Derek's reserve, written hourly on main.
+  const fw = reports[FORWARD_ID];
+  out.forward = fw ? { at: fw.generated_at, block: fw.block, lines: (fw.lines || []).map(({ label, status, alert_stage, forecast_lost_pct, lost_20x_pts, hours_left, cause, text }) => ({ label, status, alert_stage, forecast_lost_pct, lost_20x_pts, hours_left, cause, text })) } : null;
+
   // Opus QA by stream, last 7 days (v3#604): written daily on l7a by quality-sample-snapshot.mjs.
   out.qa_streams = reports[QA_STREAMS_ID] ?? null;
   const corpus = reports['pipeline-now:corpus'];
@@ -297,6 +313,12 @@ export function summarize({ reports, live = {}, ops = { dir: null }, snapshot = 
   // v3#1153: defaults taken on an issue, action left to someone, not carried out since (null: report predates the field).
   out.taken_defaults = corpus?.taken_defaults ?? null;
   if (snapshot && !snapshot.failed) out.stages = { at: snapshot.timestamp, stalled: snapshot.stalled ?? [], stages: snapshot.stages ?? [] };
+  // What ran yesterday, by engine, and the quality stages declared / fired (#2182): stored by the same nightly snapshot.
+  out.what_ran = snapshot && !snapshot.failed ? (snapshot.what_ran ?? null) : null;
+  // Which engines can run today (#2182 step 2): the checkout's infrastructure/engines.json, the routes and lanes naming
+  // each, and where the file and the boxes disagree. `engines`: { table, census } from the caller (main loads them).
+  if (engines?.table) out.engines = { table: engines.table, census: engines.census ?? null, check: engineDisagreements(engines.table, { pools: boxPools, whatRan: out.what_ran }) };
+  else if (engines?.error) out.engines = { error: engines.error };
   // Only when the caller read them (readReports does); a fixture without `sources` judges nothing.
   if (sources) out.line_sources = lineSourceItems({ snapshot, corpus: corpus ?? null, nextDaily: sources.nextDaily ?? null, imageProv: sources.imageProv ?? null }, now);
   for (const id of ['work-board:infra-scaleway', 'work-board:infra-hetzner']) out.infra_flags.push(...(reports[id]?.flags || []));
@@ -331,6 +353,13 @@ export function format(s) {
     }
   }
 
+  // ── what ran yesterday, and which quality stages fired (#2182)
+  L.push('');
+  if (s.what_ran?.error) L.push(`== Page work yesterday: the snapshot could not count it (${cut(s.what_ran.error, 100)})`);
+  else L.push(...formatWhatRan(s.what_ran));
+  if (s.engines?.error) L.push(`== Engines that cannot run today: infrastructure/engines.json could not be read (${cut(s.engines.error, 100)})`);
+  else if (s.engines) L.push(...formatEngines(s.engines.table, s.engines.census, s.engines.check));
+
   // ── boxes
   for (const b of s.boxes) {
     L.push('');
@@ -353,6 +382,7 @@ export function format(s) {
       if (ln.silent.length > 6) L.push(`   SILENT … ${ln.silent.length - 6} more (--json)`);
       for (const x of (ln.not_run || []).slice(0, 4)) L.push(`   no run yet ${cut(`${path.basename(x.script || '?')}${x.mode ? ' ' + x.mode : ''}`, 36).padEnd(36)} '${x.schedule}': its log has never been written${x.since ? ` (installed ${x.since}; SILENT once overdue)` : ' (no install date in its CRON_ROWS row, so it is never judged)'}`);
     }
+    for (const l of b.off_lines ?? []) L.push(`   OFF   ${cut(`${path.basename(l.script || '?')}${l.mode ? ' ' + l.mode : ''}`, 50)}: engine ${l.engine} is unavailable in infrastructure/engines.json; it ran and ended before any call`);
     for (const l of b.red_lines) L.push(`   RED   ${cut(l.script, 50)}: ${l.red.map((r) => `${r.flag} (${cut(r.why, r.flag === 'FAILING' ? 200 : 70)})`).join('; ')}`);
     if (b.stops.length) {
       const due = b.stops.filter((x) => x.review_by && new Date(x.review_by) <= new Date(now + 3 * 864e5));
@@ -371,6 +401,7 @@ export function format(s) {
     const pace = a.burn_pct_per_h != null && a.budget_pct_per_h != null && a.burn_pct_per_h > a.budget_pct_per_h * 1.5 ? '  over pace' : '';
     L.push(`   ${a.email.padEnd(28)} week ${String(a.week).padStart(3)}% · Fable ${String(a.fable ?? '?').padStart(3)}% · resets in ${until(a.week_resets, now)}${pace}`);
   }
+  L.push(...formatForward(s.forward, now));
   // Opus QA by stream (v3#604). A report older than two days is said to be stale: the numbers are a week's, not today's.
   {
     const q = s.qa_streams, age = q ? ageMin(q.generated_at, now) : Infinity;
@@ -487,6 +518,19 @@ export const who = (email) => {
   return d === 'sourcelibrary.org' ? u : `${u.replace(/\d+$/, '').slice(0, 5)}@${d.split('.')[0]}`;
 };
 
+/** ops_reports doc the expiry forecast writes hourly on main (subscription-waste-report.mjs --forward --push, v3 #1488). */
+export const FORWARD_ID = 'subscription-forward:latest';
+/** Older than this, the forecast is said to be stale (it is written hourly). */
+const FORWARD_STALE_MIN = 3 * 60;
+
+/** The forward block under the Claude accounts: missing or stale is said, never left out. */
+export function formatForward(fw, now) {
+  if (!fw) return ['== Claude weeks ahead: NO forecast (ops_reports subscription-forward:latest missing; hourly cron on main, v3 #1488)'];
+  const stale = ageMin(fw.at, now) > FORWARD_STALE_MIN ? ` !! STALE (written ${ago(fw.at, now)}; hourly on main)` : ` (written ${ago(fw.at, now)})`;
+  const [head, ...rest] = String(fw.block || '').split('\n');
+  return [`== ${head}${stale}`, ...rest.map((l) => `   ${l.trim()}`)];
+}
+
 /**
  * Assemble the brief from summarize()'s object plus `extra` (readBriefExtra): pure, so the tests feed it fixtures.
  * Returns { needs: [{ title, default, ref }], needs_more, queue, job_questions, broke: [{ what, owner }], policy_flags, watch, fine }.
@@ -556,6 +600,16 @@ export function briefOf(s, extra = {}) {
     broke.push({ what: `taken, not done: ${tnd.length} default${tnd.length > 1 ? 's' : ''} left to someone and not carried out; oldest ${o.days}d, ${ref}: ${shortDefault(o.default, 60)}`, owner: null });
   } else if (s.taken_defaults?.error) broke.push({ what: `taken defaults: GitHub could not be read (${cut(s.taken_defaults.error, 60)})`, owner: null });
   for (const a of s.accounts) if (!a.ok) broke.push({ what: `Claude account ${who(a.email)} unreadable`, owner: null });
+  // v3 #1488: a week forecast to go unused past the reserve inside 72 h, and an account nobody measures.
+  if (!s.forward) broke.push({ what: 'Claude weeks ahead: no forecast (subscription-forward:latest missing)', owner: 'v3#1488' });
+  else if (ageMin(s.forward.at, Date.parse(s.generated_at)) > FORWARD_STALE_MIN) broke.push({ what: `Claude weeks ahead: forecast stale (${ago(s.forward.at, Date.parse(s.generated_at))})`, owner: 'v3#1488' });
+  // ONE item for all of them, so a bad week never crowds machines and alarms out of the brief's owned slots.
+  {
+    const lines = s.forward?.lines || [];
+    const risk = lines.filter((l) => l.alert_stage).map((l) => `${l.label} ~${Math.round(l.forecast_lost_pct)} pts in ${Math.round(l.hours_left)}h (${l.cause})`);
+    const nm = lines.filter((l) => l.status === 'not-measured').map((l) => l.label);
+    if (risk.length || nm.length) broke.push({ what: `Claude weeks: ${[risk.length ? `unused past the reserve: ${risk.join('; ')}` : '', nm.length ? `NOT MEASURED: ${nm.join(', ')}` : ''].filter(Boolean).join('; ')}`, owner: 'v3#1488' });
+  }
   // The whole line's sources (v3#452): stale, missing or unreadable, and last night's broken probes.
   broke.push(...(s.line_sources || []));
   // Machines (v3 #630): a registry the providers contradict, and a machine down, gone, past its lease or nearly full.
@@ -566,7 +620,7 @@ export function briefOf(s, extra = {}) {
   const edgeItem = fromDigest.some((x) => x.what.startsWith('edge cache'));
   const hi = s.alarms.filter((a) => a.priority >= 4 && !ALARM_COVERED.test(a.title || a.key) && !(edgeItem && /^Edge cache/.test(a.title || a.key)));
   for (const a of hi.filter((x) => !ALARM_WATCH.test(x.title || x.key))) {
-    broke.push({ what: `${a.standing ? 'standing ' : ''}alarm: ${a.title}`, owner: ownerOf({ issue: issueIn(`${a.title} ${a.message}`) }, running) });
+    broke.push({ what: `${a.standing ? `standing alarm (${standingAge(a.first, Date.parse(s.generated_at))})` : 'alarm'}: ${a.title}`, owner: ownerOf({ issue: issueIn(`${a.title} ${a.message}`) }, running) });
   }
   broke.push(...fromDigest);
   // Unowned first: nobody is on those.
@@ -585,6 +639,8 @@ export function briefOf(s, extra = {}) {
     done_books: extra.done?.books ?? null, done_delta: extra.done?.delta ?? null,
     pools: s.pools.map((p) => ({ pool: p.pool.replace(/^\.agy-/, ''), left: p.weekly })),
     accounts: s.accounts.filter((a) => a.ok).map((a) => ({ who: who(a.email), week: a.week })),
+    // v3 #1488: labels and the forecast loss past the reserve, where the forecast has one.
+    forward: (s.forward?.lines || []).filter((l) => l.status === 'ok' && l.forecast_lost_pct != null).map((l) => ({ label: l.label, lost: Math.round(l.forecast_lost_pct), hours_left: l.hours_left })),
     spend: extra.spend ?? null,
     // The dial from processing_control itself when readBriefExtra read it, else the corpus report's hourly copy.
     dial: extra.dial ?? s.dial,
@@ -593,6 +649,12 @@ export function briefOf(s, extra = {}) {
   };
   return { at: s.generated_at, needs, needs_more: needsMore, queue, job_questions: jobQuestions, decided, broke, policy_flags: policyFlags, watch: hi.filter((x) => ALARM_WATCH.test(x.title || x.key)).map((a) => String(a.title || a.key).split(':')[0]), fine };
 }
+
+/** How long a standing alarm has stood, from its first firing (seconds) to now (ms): "5d" or "30h". */
+export const standingAge = (firstSec, nowMs) => {
+  const h = Math.max(0, (nowMs / 1000 - firstSec) / 3600);
+  return h >= 48 ? `${Math.floor(h / 24)}d` : `${Math.round(h)}h`;
+};
 
 /** Owners of the lines the digest used to carry (#1431): spend-daily (v2#5743), edge cache (v3#1051), feedback (v3#1286), stops (v2#8283). */
 export const DIGEST_OWNERS = { spend: 'v2#5743', edge: 'v3#1051', feedback: 'v3#1286', stops: 'v2#8283' };
@@ -715,6 +777,8 @@ export function formatBrief(b, { maxBroke = 4 } = {}) {
   const claude = f.accounts.length ? `Claude week used: ${f.accounts.map((a) => `${a.who} ${a.week}%`).join(', ')}` : 'Claude accounts unread';
   const spend = f.spend ? `paid ${f.spend.day.slice(5)}: $${Number(f.spend.paid_usd).toFixed(2)}` : 'paid spend unread';
   L.push(`FINE ${f.day ? f.day.slice(5) : '?'}: ${stages}. ${pools}. ${claude}. ${spend}, ${dialText(f.dial)}.`);
+  // v3 #1488: one line ahead, soonest reset first: what each week will leave past the reserve at today's pace.
+  if (f.forward?.length) L.push(`Claude weeks ahead (unused past reserve at reset): ${f.forward.map((x) => `${x.label} ${x.lost ? `-${x.lost}` : 'ok'} in ${x.hours_left >= 48 ? `${Math.round(x.hours_left / 24)}d` : `${Math.round(x.hours_left)}h`}`).join(', ')}.`);
   if (f.machines) L.push(`Machines a month: ${machineCostText(f.machines)}.`);
   const tail = [];
   if (b.policy_flags) tail.push(`${b.policy_flags} cron line(s) out of policy`);
@@ -749,10 +813,10 @@ async function readReports() {
     const failed = (what) => (e) => ({ failed: `${what}: ${cut(e.message, 80)}` });
     const [docs, snapshot, nextDaily, imageProv] = await Promise.all([
       db.collection('ops_reports')
-        .find({ $or: [{ _id: { $in: [...BOXES.flatMap((b) => [`work-board:${b}`, `pipeline-now:${b}`]), 'pipeline-now:corpus', 'claude-limits:latest', 'work-board:infra-scaleway', 'work-board:infra-hetzner', QA_STREAMS_ID, TRUTH_DOC_ID] } }, { type: 'machine-heartbeat' }] })
+        .find({ $or: [{ _id: { $in: [...BOXES.flatMap((b) => [`work-board:${b}`, `pipeline-now:${b}`]), 'pipeline-now:corpus', 'claude-limits:latest', FORWARD_ID, 'work-board:infra-scaleway', 'work-board:infra-hetzner', QA_STREAMS_ID, TRUTH_DOC_ID] } }, { type: 'machine-heartbeat' }] })
         .toArray(),
       // The nightly stage-coverage snapshot (#368 item 6): the newest row only.
-      db.collection('stage_coverage_snapshots').find({}, { projection: { timestamp: 1, stages: 1, stalled: 1 } }).sort({ timestamp: -1 }).limit(1).maxTimeMS(15_000).next().catch(failed('stage_coverage_snapshots')),
+      db.collection('stage_coverage_snapshots').find({}, { projection: { timestamp: 1, stages: 1, stalled: 1, what_ran: 1 } }).sort({ timestamp: -1 }).limit(1).maxTimeMS(15_000).next().catch(failed('stage_coverage_snapshots')),
       // The sources the whole line (/admin/pipeline) is joined from, for their age only (v3#452).
       db.collection('ops_reports').find({ type: 'pipeline_next_daily' }, { projection: { generated_at: 1, day: 1 } }).sort({ day: -1 }).limit(1).maxTimeMS(15_000).next().catch(failed('pipeline_next_daily')),
       db.collection('ops_reports').findOne({ _id: 'image-provenance-coverage' }, { projection: { at: 1 }, maxTimeMS: 15_000 }).catch(failed('image-provenance-coverage')),
@@ -766,9 +830,9 @@ async function readReports() {
 /** The live poll: what ntfy still holds (~12 h). Main's work-board alarm_log carries the 48 h. */
 async function readAlarms() {
   try {
-    const res = await ntfyFetch(`${NTFY}/json?poll=1&since=${STANDING_HOURS}h`, { signal: AbortSignal.timeout(15_000) });
-    if (!res.ok) return { error: `ntfy ${res.status}` };
-    const rows = (await res.text()).split('\n').filter(Boolean).map((l) => JSON.parse(l)).filter((m) => m.event === 'message');
+    // both topics: since #1431 most alarms are on the quiet one, and they still stand in the brief
+    const text = await ntfyPollText(`/json?poll=1&since=${STANDING_HOURS}h`, { signal: AbortSignal.timeout(15_000) });
+    const rows = text.split('\n').filter(Boolean).map((l) => JSON.parse(l)).filter((m) => m.event === 'message');
     return { rows };
   } catch (e) {
     return { error: `ntfy unreachable: ${e.message}` };
@@ -879,7 +943,8 @@ async function pushBrief(b) {
 }
 
 async function sendBrief(text, title) {
-  const res = await ntfyFetch(NTFY, { method: 'POST', body: text, headers: { Title: title, Tags: 'sunrise' }, signal: AbortSignal.timeout(15_000) });
+  // class summary (#1431): on the alarm topic, at low at most, so it makes no sound
+  const res = await ntfyFetch(NTFY, { method: 'POST', body: text, headers: { Title: title, Tags: 'sunrise' }, signal: AbortSignal.timeout(15_000) }, { wake: 'summary' });
   if (!res.ok) throw new Error(`ntfy HTTP ${res.status}`);
 }
 
@@ -905,7 +970,9 @@ async function main() {
     throw e;
   }
   // The brief reads the night: 24 h of alarms unless --hours says otherwise.
-  const s = summarize({ reports, live, ops: readOps(), snapshot, sources }, { now, hours: Number(arg('hours', brief ? 24 : 12)), only: arg('box', null) });
+  let engines = null;
+  try { const table = loadEngines(); engines = { table, census: engineCensus(table) }; } catch (e) { engines = { error: e.message }; }
+  const s = summarize({ reports, live, ops: readOps(), snapshot, sources, engines }, { now, hours: Number(arg('hours', brief ? 24 : 12)), only: arg('box', null) });
   if (!brief) {
     if (process.argv.includes('--json')) console.log(JSON.stringify(s, null, 2));
     else console.log(format(s));

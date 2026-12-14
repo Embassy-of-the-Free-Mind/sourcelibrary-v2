@@ -1,0 +1,18 @@
+{
+  "question": "model",
+  "issue": 1923,
+  "stage": "translation",
+  "languages": ["es"],
+  "baseline": null,
+  "arms": ["flash-lite-es"],
+  "batch": { "pages_per_call": 1, "tested": null },
+  "noise_floor": { "repeat_kind": "repeat", "from": null },
+  "feeds": "route",
+  "router_evidence": "none — one arm (the served Spanish), no comparison: Hydrogen is not run for Spanish (its Google plans are suspended; the paid API needs Derek's word, #1923)",
+  "notes": {
+    "flash-lite-es": "translations.es as served: source ai-pivot-en, model gemini-3.1-flash-lite, written 2026-06 and 2026-08 by scripts/workers/es-translate-worker.mjs from pages.translation.data",
+    "draw": "one page per live book, round-robin over books.language; only pages whose English was not updated after the Spanish (5 of 45 books tried had none)",
+    "judge_prompt": "judgePromptEs in scripts/eval/lite-vs-hydrogen-1923/judge.mjs: the #1380 rubric, taxonomy and JSON answer, with the English as the source and the brief's Spanish defects named"
+  },
+  "waive": {}
+}

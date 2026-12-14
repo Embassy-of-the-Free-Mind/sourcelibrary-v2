@@ -20,6 +20,10 @@ export interface RelatedSeed {
   language?: string | null;
   year?: number | null;
   place?: string | null;
+  /** The seed's work: other copies of it are not "related books" (the book page has its own other-scans rail). */
+  work_id?: string | null;
+  /** The seed's original title, to leave out its other copies when their work_id differs. */
+  title?: string | null;
 }
 
 const GENERIC_AUTHOR = /^(unknown|anonymous|anon\.?|unidentified|various|no author|n\/a)\b/i;
@@ -36,6 +40,47 @@ function placeKey(p?: string | null): string | null {
 }
 
 const norm = (s: string) => s.trim().toLowerCase();
+
+/** The first named author: "Kepler, Johannes; Hansch, Michael Gottlieb (ed.)" → "Kepler, Johannes". */
+const firstAuthor = (a: string) => a.split(';')[0].replace(/\([^)]*\)/g, '').trim();
+
+/** "Fludd, Robert" and "Robert Fludd" are one author: the same words, in either order. First author only. */
+const authorKey = (a: string) => firstAuthor(a).toLowerCase().normalize('NFKD').replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(Boolean).sort().join(' ');
+
+/** The two ways the catalogue writes one name: "Kepler, Johannes" and "Johannes Kepler" (#1911). The author
+ *  pool asks for both, as prefixes, so "Kepler, Johannes; Tycho Brahe" is found too. */
+export function authorForms(author: string): string[] {
+  const a = firstAuthor(author);
+  if (!a) return [];
+  const comma = a.indexOf(',');
+  if (comma > 0) {
+    const surname = a.slice(0, comma).trim(), given = a.slice(comma + 1).trim();
+    return given ? [a, `${given} ${surname}`] : [surname];
+  }
+  const words = a.split(/\s+/);
+  return words.length >= 2 ? [a, `${words[words.length - 1]}, ${words.slice(0, -1).join(' ')}`] : [a];
+}
+
+const TITLE_STOPWORDS = new Set(['a', 'an', 'the', 'of', 'on', 'in', 'and', 'or', 'de', 'et', 'seu', 'sev', 'sive', 'vel', 'la', 'le', 'il', 'der', 'die', 'das', 'von', 'tomus', 'tomi', 'vol', 'volume', 'liber', 'libri']);
+
+/** A guess at the work when work_ids disagree (Fludd's Utriusque Cosmi Historia: 11 live copies under 5
+ *  work_ids, #740): the author, and the first two words of the ORIGINAL title that are neither function words
+ *  nor the author's own name ("Ioannis Kepleri ... Strena" → "ioannis strena"). Volumes of one work share it,
+ *  which a rail wants. Fewer than two such words: the one there is; none: no key (null). */
+function workGuessKey(b: { author?: string | null; title?: string | null }): string | null {
+  const ak = b.author ? authorKey(b.author) : '';
+  const nameStems = ak.split(' ').filter((w) => w.length >= 4).map((w) => w.slice(0, 5));
+  const words = String(b.title || '').toLowerCase().normalize('NFKD').replace(/[^a-z\s]/g, ' ').split(/\s+/)
+    .filter((w) => w.length > 1 && !TITLE_STOPWORDS.has(w) && !nameStems.some((n) => w.startsWith(n)));
+  return words.length ? `${ak}|${words.slice(0, 2).join(' ')}` : null;
+}
+
+/** Most places one author may take in a rail of someone else's book. */
+const MAX_PER_AUTHOR = 2;
+
+/** Most places the seed's own author may take: half the rail, so a prolific author (Kepler, 45 live books)
+ *  leaves room for the rest of the subject (#1911). */
+const MAX_SEED_AUTHOR = 6;
 
 /** A signal many books share: one subject, one collection or one language. */
 export type SharedSignal = { category: string } | { collection: string } | { language: string };
@@ -62,11 +107,11 @@ export async function sharedPool(signal: SharedSignal, limit: number): Promise<{
   try {
     return await unstable_cache(
       async () => {
-        const { books } = await browseBooks({ ...signal, sort: 'popular', limit });
+        const { books } = await browseBooks({ ...signal, sort: 'popular', limit, withWorkId: true });
         if (books.length > 0 && books.every((b) => b.image_card === undefined)) throw new PoolNotStored(books);
         return { books };
       },
-      ['related-pool-v1', kind, value, String(limit)],
+      ['related-pool-v2', kind, value, String(limit)],
       { revalidate: 86400, tags: ['related-pools'] },
     )();
   } catch (err) {
@@ -75,7 +120,7 @@ export async function sharedPool(signal: SharedSignal, limit: number): Promise<{
     // scripts/maintenance/pick-up-where-you-left-off.ts builds its emails from this function:
     // it asks the catalogue directly, as it always has.
     if (err instanceof Error && /incrementalCache missing/.test(err.message)) {
-      return { books: (await browseBooks({ ...signal, sort: 'popular', limit })).books };
+      return { books: (await browseBooks({ ...signal, sort: 'popular', limit, withWorkId: true })).books };
     }
     throw err;
   }
@@ -145,9 +190,9 @@ export async function startRelatedPools(inputs: RelatedPoolInputs): Promise<Rela
   // Subject, collection and language are shared by many books and come from the
   // day's stored copy (sharedPool); author and era are this book's own and are asked.
   const [byAuthor, byCategory, byEra, byCollection, byLanguage] = await Promise.all([
-    author ? pool(browseBooks({ authorPrefix: author, limit: 24 })) : Promise.resolve([]),
+    author ? pool(browseBooks({ authorAnyPrefix: authorForms(author), withWorkId: true, limit: 24 })) : Promise.resolve([]),
     category ? pool(sharedPool({ category }, 40)) : Promise.resolve([]),
-    year != null ? pool(browseBooks({ yearMin: year - 60, yearMax: year + 60, language: lang, sort: 'popular', limit: 40 })) : Promise.resolve([]),
+    year != null ? pool(browseBooks({ yearMin: year - 60, yearMax: year + 60, language: lang, sort: 'popular', limit: 40, withWorkId: true })) : Promise.resolve([]),
     collection ? pool(sharedPool({ collection }, 20)) : Promise.resolve([]),
     lang ? pool(sharedPool({ language: lang }, 20)) : Promise.resolve([]),
   ]);
@@ -200,7 +245,7 @@ export function scoreRelated(
     const reasons: string[] = [];
 
     // Author — the strongest signal.
-    if (knownAuthor && b.author && norm(b.author) === norm(author!)) { s += 6; reasons.push('author'); }
+    if (knownAuthor && b.author && authorKey(b.author) === authorKey(author!)) { s += 6; reasons.push('author'); }
 
     // Subject / category overlap — the topical signal.
     const catOverlap = (b.categories || []).map(norm).filter((c) => catSet.has(c)).length;
@@ -239,7 +284,32 @@ export function scoreRelated(
   // subject, or same era/place), score >= 3 — over weak filler that merely
   // shares a language (1) or a loose century (1). Only relax if too few clear
   // matches exist, so the rail is never empty.
-  const strong = scored.filter((x) => x.s >= 3);
-  const chosen = strong.length >= 6 ? strong : scored.filter((x) => x.s >= 1);
+  // Another author fills at most MAX_PER_AUTHOR places: a shared subject pool is sorted by readership, so a
+  // single prolific author (Fludd, seven of twelve places on Kepler's snowflake book, 2026-12) can fill the rail
+  // with one voice. The seed's own author is wanted, but takes at most MAX_SEED_AUTHOR, half the rail (#1911).
+  // One place per work: other copies of the seed's own work are left out, and of several copies of one work the
+  // best-scored stays (a shared work_id, or failing that the same author and title).
+  const seenWork = new Set<string>(seed.work_id ? [seed.work_id] : []);
+  const seedGuess = workGuessKey({ author: seed.author, title: seed.title });
+  const seenTitle = new Set<string>(seedGuess ? [seedGuess] : []);
+  const oneCopy = scored.filter((x) => {
+    const w = (x.b as { work_id?: string | null }).work_id;
+    const t = workGuessKey(x.b);
+    if ((w && seenWork.has(w)) || (t && seenTitle.has(t))) return false;
+    if (w) seenWork.add(w);
+    if (t) seenTitle.add(t);
+    return true;
+  });
+  const perAuthor = new Map<string, number>();
+  const diverse = oneCopy.filter((x) => {
+    const a = x.b.author ? authorKey(x.b.author) : '';
+    if (!a) return true;
+    const own = knownAuthor && a === authorKey(author!);
+    const n = (perAuthor.get(a) || 0) + 1;
+    perAuthor.set(a, n);
+    return n <= (own ? MAX_SEED_AUTHOR : MAX_PER_AUTHOR);
+  });
+  const strong = diverse.filter((x) => x.s >= 3);
+  const chosen = strong.length >= 6 ? strong : diverse.filter((x) => x.s >= 1);
   return chosen.slice(0, limit).map((x) => x.b);
 }

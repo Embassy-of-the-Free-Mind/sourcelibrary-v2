@@ -289,14 +289,17 @@ export async function detectWatermark(buffer, { editionId, key, grid = GRID }) {
   const eid = String(editionId).slice(0, 12);
   const { data, info } = await sharp(buffer, { failOn: 'none' }).raw().toBuffer({ resolveWithObject: true });
   const { width: W, height: H, channels } = info;
-  if (Math.floor(W / grid) < 2 || Math.floor(H / grid) < 2) return { present: false, z: 0 };
+  // `inconclusive`: the image holds too little to read, so z=0 means "cannot tell", not "unmarked".
+  // A near-black or near-blank output lands here (e.g. sharp's one-pass gamma(1.8).sharpen() takes a
+  // page to mean 9/255: two passes of the same edits keep z≈14, #1464 red-team, 2026-12-11).
+  if (Math.floor(W / grid) < 2 || Math.floor(H / grid) < 2) return { present: false, z: 0, inconclusive: true };
 
   const { means, stds } = blockStats(data, W, H, channels, grid);
   // Count only textured pairs — the same ones the embedder marked. Flat pairs
   // carry no signal; including them only dilutes z.
   const plan = pairPlan(key, eid, grid).filter(([a, b]) => maskFactor(stds[a]) > 0 && maskFactor(stds[b]) > 0);
   const n = plan.length;
-  if (n < 16) return { present: false, z: 0, pairs: n }; // too few textured pairs (near-blank page)
+  if (n < 16) return { present: false, z: 0, pairs: n, inconclusive: true }; // too few textured pairs (near-blank page)
   // Two reads of the same pairs. Raw block means carry the page's own content (a dark text block
   // against a pale margin), which is noise to this test. The residual subtracts each block's
   // neighbours first, which removes most of that. n=459 on 2026-11-04 (#4406): tagged sl-v5 objects
@@ -330,4 +333,220 @@ function highPass(means, grid) {
     out[i] = means[i] - sum / cnt;
   }
   return out;
+}
+
+// ---- detector-side recovery from rotation / scale / crop (#1464) ------------------------------
+// The mark lives on an axis-aligned 128x128 block grid, so a 0.5 degree deskew (z 15.9 -> 2.9) or a crop
+// misaligns it. Given our own served image of the same page as REFERENCE, estimate the similarity
+// transform of the suspect copy (rotation +-6 deg, scale 0.4-1.2, offset, crop), warp the copy back into
+// the reference frame on a flat grey canvas (flat blocks carry no pairs, the detector skips them), and
+// run detectWatermark. Nothing is re-marked. A wrong edition id or an unmarked master stays at noise
+// level because the mark is keyed: registration only needs the PAGE to match, never the mark.
+const REC_LEVELS = [
+  { w: 128, dphi: 0.2, ds: 0.02, dt: 4 },
+  { w: 384, dphi: 0.05, ds: 0.004, dt: 1.5 },
+  { w: 800, dphi: 0.02, ds: 0.0015, dt: 1.0 },
+];
+
+async function recGray(buf, w, h) {
+  const { data } = await sharp(buf, { failOn: 'none' }).flatten({ background: { r: 128, g: 128, b: 128 } })
+    .greyscale().resize({ width: w, height: h, fit: 'fill' }).raw().toBuffer({ resolveWithObject: true });
+  return Float32Array.from(data);
+}
+
+function bil(d, w, h, x, y) {
+  const x0 = Math.floor(x), y0 = Math.floor(y), fx = x - x0, fy = y - y0;
+  const i = y0 * w + x0;
+  return (d[i] * (1 - fx) + d[i + 1] * fx) * (1 - fy) + (d[i + w] * (1 - fx) + d[i + w + 1] * fx) * fy;
+}
+
+/** Text-line direction (degrees, y down) from the variance of row sums, by angle; centre half of the page. */
+function lineAngle(d, w, h) {
+  const rw = Math.floor(w * 0.5), rh = Math.floor(h * 0.5), cx = w / 2, cy = h / 2;
+  const scores = [];
+  for (let a = -6; a <= 6.0001; a += 0.1) {
+    const r = a * Math.PI / 180, c = Math.cos(r), s = Math.sin(r);
+    let sum = 0, sumSq = 0;
+    for (let y = 0; y < rh; y++) {
+      const yy = y - rh / 2; let row = 0;
+      for (let x = 0; x < rw; x++) {
+        const xx = x - rw / 2;
+        const sx = cx + xx * c - yy * s, sy = cy + xx * s + yy * c;
+        if (sx < 0 || sy < 0 || sx > w - 1.001 || sy > h - 1.001) { row += 127; continue; }
+        row += 255 - bil(d, w, h, sx, sy);
+      }
+      sum += row; sumSq += row * row;
+    }
+    scores.push([a, sumSq / rh - (sum / rh) ** 2]);
+  }
+  let bi = 0; for (let i = 1; i < scores.length; i++) if (scores[i][1] > scores[bi][1]) bi = i;
+  return scores[bi][0];
+}
+
+/** Mean-removed NCC of ref low-res vs the copy sampled through (phi deg, s, tx, ty); full-res units. */
+function recNcc(L, p, stride = 1) {
+  const { R, rw, rh, C, cw, ch, frx, fry, fcx, fcy, Wr, Hr, Wc, Hc } = L;
+  const r = p.phi * Math.PI / 180, co = p.s * Math.cos(r), si = p.s * Math.sin(r);
+  let n = 0, sa = 0, sb = 0, saa = 0, sbb = 0, sab = 0;
+  for (let y = 0; y < rh; y += stride) {
+    const ry = (y + 0.5) / fry - Hr / 2;
+    for (let x = 0; x < rw; x += stride) {
+      const rx = (x + 0.5) / frx - Wr / 2;
+      const px = (co * rx - si * ry + Wc / 2 + p.tx) * fcx - 0.5;
+      const py = (si * rx + co * ry + Hc / 2 + p.ty) * fcy - 0.5;
+      if (px < 0 || py < 0 || px > cw - 1.001 || py > ch - 1.001) continue;
+      const a = R[y * rw + x], b = bil(C, cw, ch, px, py);
+      n++; sa += a; sb += b; saa += a * a; sbb += b * b; sab += a * b;
+    }
+  }
+  if (n < 0.2 * Math.ceil(rw / stride) * Math.ceil(rh / stride) && n < 0.2 * (cw * ch) / (stride * stride)) return -1;
+  const va = saa - sa * sa / n, vb = sbb - sb * sb / n;
+  if (va < 1e-6 || vb < 1e-6) return -1;
+  return (sab - sa * sb / n) / Math.sqrt(va * vb);
+}
+
+async function recLevel(refBuf, copyBuf, Wr, Hr, Wc, Hc, w) {
+  const rw = w, rh = Math.round(Hr * w / Wr), cw = Math.max(8, Math.round(Wc * w / Wr)), ch = Math.max(8, Math.round(Hc * w / Wr));
+  return {
+    R: await recGray(refBuf, rw, rh), rw, rh, C: await recGray(copyBuf, cw, ch), cw, ch,
+    frx: rw / Wr, fry: rh / Hr, fcx: cw / Wc, fcy: ch / Hc, Wr, Hr, Wc, Hc,
+  };
+}
+
+/** Brute-force masked NCC over scale x offset at one rotation. Returns the best {phi,s,tx,ty,ncc} per scale. */
+function recCoarse(L, phi, scales) {
+  const { R, rw, rh, C, cw, ch, fcx, fcy, Wr, Wc, Hc } = L, f = L.frx;
+  const r = phi * Math.PI / 180, co = Math.cos(r), si = Math.sin(r);
+  const out = [];
+  for (const s of scales) {
+    // template: the copy mapped into the reference frame (low-res ref units), valid mask where it has content
+    const bw = Math.ceil((Math.abs(co) * Wc + Math.abs(si) * Hc) / s * f), bh = Math.ceil((Math.abs(si) * Wc + Math.abs(co) * Hc) / s * f);
+    const T = new Float32Array(bw * bh), M = new Uint8Array(bw * bh);
+    for (let y = 0; y < bh; y++) for (let x = 0; x < bw; x++) {
+      const qx = (x + 0.5 - bw / 2) / f, qy = (y + 0.5 - bh / 2) / f;
+      const px = (s * (co * qx - si * qy) + Wc / 2) * fcx - 0.5, py = (s * (si * qx + co * qy) + Hc / 2) * fcy - 0.5;
+      if (px < 0 || py < 0 || px > cw - 1.001 || py > ch - 1.001) continue;
+      T[y * bw + x] = bil(C, cw, ch, px, py); M[y * bw + x] = 1;
+    }
+    let tcount = 0; for (let i = 0; i < M.length; i++) tcount += M[i];
+    const minN = 0.25 * Math.min(tcount, rw * rh);
+    let best = { ncc: -2, ox: 0, oy: 0 };
+    for (let oy = -bh + 4; oy < rh - 3; oy++) for (let ox = -bw + 4; ox < rw - 3; ox++) {
+      const x0 = Math.max(0, -ox), x1 = Math.min(bw, rw - ox), y0 = Math.max(0, -oy), y1 = Math.min(bh, rh - oy);
+      if ((x1 - x0) * (y1 - y0) < minN) continue;
+      let n = 0, sa = 0, sb = 0, saa = 0, sbb = 0, sab = 0;
+      for (let y = y0; y < y1; y++) {
+        let ti = y * bw + x0, ri = (y + oy) * rw + x0 + ox;
+        for (let x = x0; x < x1; x++, ti++, ri++) {
+          if (!M[ti]) continue;
+          const a = R[ri], b = T[ti]; n++; sa += a; sb += b; saa += a * a; sbb += b * b; sab += a * b;
+        }
+      }
+      if (n < minN) continue;
+      const va = saa - sa * sa / n, vb = sbb - sb * sb / n;
+      if (va < 1e-6 || vb < 1e-6) continue;
+      const ncc = (sab - sa * sb / n) / Math.sqrt(va * vb);
+      if (ncc > best.ncc) best = { ncc, ox, oy };
+    }
+    if (best.ncc < -1) continue;
+    // offset -> t:  t = -s R(phi) ((u_ct + o) / f - c_r), c_r = reference centre
+    const ux = (bw / 2 + best.ox) / f - Wr / 2, uy = (bh / 2 + best.oy) / f - L.Hr / 2;
+    out.push({ phi, s, tx: -s * (co * ux - si * uy), ty: -s * (si * ux + co * uy), ncc: best.ncc });
+  }
+  return out;
+}
+
+function recRefine(L, start, lv) {
+  const stride = lv.w > 500 ? 2 : 1;
+  let p = { ...start }, best = recNcc(L, p, stride);
+  const step = { phi: lv.dphi, s: lv.ds, t: lv.dt / L.frx };
+  for (let halvings = 0; halvings < 4;) {
+    let improved = false;
+    for (const [k, d] of [['phi', step.phi], ['s', step.s * p.s], ['tx', step.t], ['ty', step.t]]) {
+      for (const sg of [1, -1]) {
+        const q = { ...p, [k]: p[k] + sg * d }, v = recNcc(L, q, stride);
+        if (v > best + 1e-6) { best = v; p = q; improved = true; break; }
+      }
+    }
+    if (!improved) { step.phi /= 2; step.s /= 2; step.t /= 2; halvings++; }
+  }
+  return { p, ncc: best };
+}
+
+/**
+ * Estimate the similarity transform of copyBuf relative to refBuf (same page).
+ * @returns {{phi:number,s:number,tx:number,ty:number,ncc:number}|null} phi in degrees; maps a reference
+ *   pixel p to the copy pixel  s*R(phi)*(p - refCentre) + copyCentre + (tx,ty).
+ */
+export async function estimateTransform(copyBuf, refBuf) {
+  const [rm, cm] = await Promise.all([sharp(refBuf, { failOn: 'none' }).metadata(), sharp(copyBuf, { failOn: 'none' }).metadata()]);
+  const Wr = rm.width, Hr = rm.height, Wc = cm.width, Hc = cm.height;
+  // 1. rotation from text-line orientation, both images (scale-free), phi = copy - reference
+  const lw = (W, H) => [Math.round(W * 900 / Math.max(W, H)), Math.round(H * 900 / Math.max(W, H))];
+  const [rlw, rlh] = lw(Wr, Hr), [clw, clh] = lw(Wc, Hc);
+  const phi0 = lineAngle(await recGray(copyBuf, clw, clh), clw, clh) - lineAngle(await recGray(refBuf, rlw, rlh), rlw, rlh);
+  // 2. scale x offset by masked NCC at 64 px. Likely scales first (no resize, or the size ratio of the
+  //    copy to the rotated reference); the full 7% grid only if none of them matches the page.
+  const L0 = await recLevel(refBuf, copyBuf, Wr, Hr, Wc, Hc, 64);
+  const rr = Math.abs(phi0) * Math.PI / 180, ex = Math.cos(rr) * Wr + Math.sin(rr) * Hr, ey = Math.sin(rr) * Wr + Math.cos(rr) * Hr;
+  const likely = [];
+  for (const s of [1, Wc / ex, Hc / ey, Wc / Wr, Hc / Hr]) if (s >= 0.4 && s <= 1.25 && !likely.some((q) => Math.abs(q / s - 1) < 0.02)) likely.push(s);
+  const phis = Math.abs(phi0) > 0.05 ? [phi0, 0] : [phi0];
+  const sweep = (scales) => phis.flatMap((ph) => recCoarse(L0, ph, scales)).sort((x, y) => y.ncc - x.ncc);
+  const levels = [];
+  for (const lv of REC_LEVELS) levels.push([lv, await recLevel(refBuf, copyBuf, Wr, Hr, Wc, Hc, lv.w)]);
+  // Refine every candidate through all levels; keep the best final NCC.
+  const refineAll = (list) => {
+    let best = null;
+    for (const c of list) {
+      let p = c, ncc = c.ncc;
+      for (const [lv, L] of levels) ({ p, ncc } = recRefine(L, p, lv));
+      if (!best || ncc > best.ncc) best = { ...p, ncc };
+    }
+    return best;
+  };
+  let best = refineAll(sweep(likely).slice(0, 2));
+  if (!best || best.ncc < 0.7) {   // no likely scale matched: full scale grid, more starting points
+    const scales = []; for (let s = 0.4; s <= 1.2 * 1.07; s *= 1.07) scales.push(s);
+    const alt = refineAll(sweep(scales).slice(0, 4));
+    if (alt && (!best || alt.ncc > best.ncc)) best = alt;
+  }
+  return best;
+}
+
+/** Warp the copy into the reference frame (reference size, flat grey outside the copy). Returns a PNG. */
+export async function warpToReference(copyBuf, t, Wr, Hr) {
+  const { data, info } = await sharp(copyBuf, { failOn: 'none' }).flatten({ background: { r: 128, g: 128, b: 128 } })
+    .removeAlpha().toColourspace('srgb').raw().toBuffer({ resolveWithObject: true });
+  const { width: Wc, height: Hc, channels: ch } = info;
+  const out = Buffer.alloc(Wr * Hr * 3, 128);
+  const r = t.phi * Math.PI / 180, co = t.s * Math.cos(r), si = t.s * Math.sin(r);
+  for (let y = 0; y < Hr; y++) {
+    const ry = y + 0.5 - Hr / 2;
+    for (let x = 0; x < Wr; x++) {
+      const rx = x + 0.5 - Wr / 2;
+      const px = co * rx - si * ry + Wc / 2 + t.tx - 0.5, py = si * rx + co * ry + Hc / 2 + t.ty - 0.5;
+      if (px < 0 || py < 0 || px > Wc - 1.001 || py > Hc - 1.001) continue;
+      const x0 = Math.floor(px), y0 = Math.floor(py), fx = px - x0, fy = py - y0;
+      const i00 = (y0 * Wc + x0) * ch, i01 = i00 + ch, i10 = i00 + Wc * ch, i11 = i10 + ch;
+      const o = (y * Wr + x) * 3;
+      for (let k = 0; k < 3; k++) {
+        out[o + k] = (data[i00 + k] * (1 - fx) + data[i01 + k] * fx) * (1 - fy) + (data[i10 + k] * (1 - fx) + data[i11 + k] * fx) * fy;
+      }
+    }
+  }
+  return sharp(out, { raw: { width: Wr, height: Hr, channels: 3 } }).png({ compressionLevel: 1 }).toBuffer();
+}
+
+/**
+ * Detect our mark in a rotated / rescaled / cropped copy, using our served image of the same page.
+ * @returns {{present:boolean, z:number, transform:object|null}}
+ */
+export async function recoverWatermark(copyBuf, refBuf, { editionId, key, grid = GRID }) {
+  const t = await estimateTransform(copyBuf, refBuf);
+  if (!t) return { present: false, z: 0, transform: null };
+  const { width: Wr, height: Hr } = await sharp(refBuf, { failOn: 'none' }).metadata();
+  const warped = await warpToReference(copyBuf, t, Wr, Hr);
+  const d = await detectWatermark(warped, { editionId, key, grid });
+  return { present: d.present, z: d.z, transform: t };
 }

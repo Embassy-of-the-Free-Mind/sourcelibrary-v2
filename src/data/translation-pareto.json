@@ -129,7 +129,12 @@
         "n_works": 56
        },
        "verdict": "better",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.7-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.8-flash",
@@ -166,7 +171,12 @@
         "n_works": 56
        },
        "verdict": "better",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.8-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.1-pro-preview+thinking128",
@@ -203,7 +213,12 @@
         "n_works": 56
        },
        "verdict": "better",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.1-pro-preview",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.6-flash",
@@ -240,7 +255,12 @@
         "n_works": 56
        },
        "verdict": "better",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.6-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.5-flash",
@@ -277,7 +297,12 @@
         "n_works": 56
        },
        "verdict": "better",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.5-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -314,7 +339,12 @@
         "n_works": 56
        },
        "verdict": "same",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.1-flash-lite",
@@ -341,7 +371,12 @@
         "detail": "billed tokens of this run at the Batch rate, thinking included",
         "source": "scripts/eval/experiments/2026-10-07-other-languages-pareto-6182.md"
        },
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.1-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.5-flash-lite",
@@ -378,7 +413,12 @@
         "n_works": 56
        },
        "verdict": "same",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.5-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       }
      ],
      "no_cost": [],
@@ -447,7 +487,12 @@
         "n_works": 51
        },
        "verdict": "better",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3.1-flash-lite",
@@ -474,7 +519,12 @@
         "detail": "billed tokens of the #6182 production-engine run at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-08-claude-subscription-arms-6182.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.1-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       }
      ],
      "no_cost": [
@@ -508,7 +558,12 @@
         "n_pages": 61,
         "n_works": 51
        },
-       "verdict": "better"
+       "verdict": "better",
+       "version": {
+        "id": "claude-sonnet-5-5",
+        "source": "typed",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "claude-haiku-4.5",
@@ -540,7 +595,12 @@
         "n_pages": 61,
         "n_works": 51
        },
-       "verdict": "worse"
+       "verdict": "worse",
+       "version": {
+        "id": "claude-haiku-4-5-20251001",
+        "source": "typed",
+        "written_up": "2026-10-08"
+       }
       }
      ],
      "verdict": "Gemini 3.8 Flash scores better than Gemini 3.1 Flash-Lite, the engine we use, by +0.39 a page on the 1 to 5 scale (95% interval +0.21 to +0.60). Also better: Claude Sonnet 5.5.",
@@ -608,7 +668,12 @@
         "n_works": 56
        },
        "verdict": "better",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash-low",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       },
       {
        "engine": "production-per-book",
@@ -635,7 +700,12 @@
         "detail": "billed tokens of #6182's run of the production engine at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-07-other-languages-pareto-6182.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.1-flash-lite, gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       }
      ],
      "no_cost": [
@@ -669,7 +739,12 @@
         "n_pages": 69,
         "n_works": 56
        },
-       "verdict": "better"
+       "verdict": "better",
+       "version": {
+        "id": "gemini-4-argon-low",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       }
      ],
      "verdict": "Gemini 4 Argon low (CLI) scores better than Production (each book’s engine), the engine we use, by +0.56 a page on the 1 to 5 scale (95% interval +0.38 to +0.77). Also better: Gemini 3.8 Flash (CLI).",
@@ -737,7 +812,12 @@
         "n_works": 56
        },
        "verdict": "better",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.8-flash-low",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3.8-flash",
@@ -774,7 +854,12 @@
         "n_works": 56
        },
        "verdict": "better",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "production-per-book",
@@ -801,7 +886,12 @@
         "detail": "billed tokens of #6182's run of the production engine at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-07-other-languages-pareto-6182.md"
        },
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.1-flash-lite, gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       }
      ],
      "no_cost": [],
@@ -870,7 +960,12 @@
         "n_works": 57
        },
        "verdict": "better",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-03"
+       }
       },
       {
        "engine": "gemini-3.1-flash-lite",
@@ -897,7 +992,12 @@
         "detail": "billed tokens of this run at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-03-xlref-t1-latin-vs-reference-5695.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.1-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-03"
+       }
       }
      ],
      "no_cost": [],
@@ -989,7 +1089,12 @@
         "n_works": 61
        },
        "verdict": "better",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.8-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.7-flash",
@@ -1026,7 +1131,12 @@
         "n_works": 61
        },
        "verdict": "better",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.7-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.1-pro-preview+thinking128",
@@ -1063,7 +1173,12 @@
         "n_works": 61
        },
        "verdict": "better",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.1-pro-preview",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.6-flash",
@@ -1100,7 +1215,12 @@
         "n_works": 61
        },
        "verdict": "same",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.6-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -1127,7 +1247,12 @@
         "detail": "billed tokens of this run at the Batch rate, thinking included",
         "source": "scripts/eval/experiments/2026-10-07-other-languages-pareto-6182.md"
        },
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.5-flash",
@@ -1164,7 +1289,12 @@
         "n_works": 61
        },
        "verdict": "same",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.5-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.1-flash-lite",
@@ -1201,7 +1331,12 @@
         "n_works": 61
        },
        "verdict": "worse",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.1-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.5-flash-lite",
@@ -1238,7 +1373,12 @@
         "n_works": 61
        },
        "verdict": "worse",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.5-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       }
      ],
      "no_cost": [],
@@ -1307,7 +1447,12 @@
         "n_works": 61
        },
        "verdict": "better",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -1334,7 +1479,12 @@
         "detail": "billed tokens of the #6182 production-engine run at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-08-claude-subscription-arms-6182.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       }
      ],
      "no_cost": [
@@ -1368,7 +1518,12 @@
         "n_pages": 62,
         "n_works": 61
        },
-       "verdict": "same"
+       "verdict": "same",
+       "version": {
+        "id": "claude-sonnet-5-5",
+        "source": "typed",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "claude-haiku-4.5",
@@ -1400,7 +1555,12 @@
         "n_pages": 62,
         "n_works": 61
        },
-       "verdict": "worse"
+       "verdict": "worse",
+       "version": {
+        "id": "claude-haiku-4-5-20251001",
+        "source": "typed",
+        "written_up": "2026-10-08"
+       }
       }
      ],
      "verdict": "Gemini 3.8 Flash scores better than Gemini 3 Flash, the engine we use, by +0.27 a page on the 1 to 5 scale (95% interval +0.11 to +0.43).",
@@ -1468,7 +1628,12 @@
         "n_works": 61
        },
        "verdict": "better",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash-low",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -1495,7 +1660,12 @@
         "detail": "billed tokens of #6182's run of the production engine at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-07-other-languages-pareto-6182.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       }
      ],
      "no_cost": [
@@ -1529,7 +1699,12 @@
         "n_pages": 62,
         "n_works": 61
        },
-       "verdict": "better"
+       "verdict": "better",
+       "version": {
+        "id": "gemini-4-argon-low",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       }
      ],
      "verdict": "Gemini 4 Argon low (CLI) scores better than Gemini 3 Flash, the engine we use, by +0.63 a page on the 1 to 5 scale (95% interval +0.43 to +0.83). Also better: Gemini 3.8 Flash (CLI).",
@@ -1597,7 +1772,12 @@
         "n_works": 61
        },
        "verdict": "better",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.8-flash",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3.8-flash+antigravity-cli",
@@ -1634,7 +1814,12 @@
         "n_works": 61
        },
        "verdict": "better",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash-low",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -1661,7 +1846,12 @@
         "detail": "billed tokens of #6182's run of the production engine at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-07-other-languages-pareto-6182.md"
        },
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       }
      ],
      "no_cost": [],
@@ -1716,7 +1906,12 @@
        },
        "cost": null,
        "no_price": "run on the Claude subscription, $0 billed; no API price computed for these pages",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "claude-opus-5-5",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       },
       {
        "engine": "gemini-4-argon-low+antigravity-cli",
@@ -1735,7 +1930,12 @@
        },
        "cost": null,
        "no_price": "run on the Gemini subscription, $0 billed; no API price computed for these pages",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-4-argon-low",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       },
       {
        "engine": "gemini-3.8-flash-low+antigravity-cli",
@@ -1754,7 +1954,12 @@
        },
        "cost": null,
        "no_price": "run on the Gemini subscription, $0 billed; no API price computed for these pages",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash-low",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       }
      ],
      "verdict": "No verdict: the engine we use was not run on these pages.",
@@ -1814,7 +2019,12 @@
         "detail": "billed tokens of this run at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-03-greek-served-english-vs-published-translations-5695-t2.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-03"
+       }
       },
       {
        "engine": "gemini-3.1-flash-lite",
@@ -1851,7 +2061,12 @@
         "n_works": 64
        },
        "verdict": "worse",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.1-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-03"
+       }
       }
      ],
      "no_cost": [],
@@ -1943,7 +2158,12 @@
         "n_works": 22
        },
        "verdict": "better",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.1-pro-preview",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.8-flash",
@@ -1980,7 +2200,12 @@
         "n_works": 22
        },
        "verdict": "better",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.8-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.5-flash",
@@ -2017,7 +2242,12 @@
         "n_works": 22
        },
        "verdict": "better",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.5-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -2054,7 +2284,12 @@
         "n_works": 22
        },
        "verdict": "better",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.6-flash",
@@ -2091,7 +2326,12 @@
         "n_works": 22
        },
        "verdict": "better",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.6-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.7-flash",
@@ -2128,7 +2368,12 @@
         "n_works": 22
        },
        "verdict": "same",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.7-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.1-flash-lite",
@@ -2155,7 +2400,12 @@
         "detail": "billed tokens of this run at the Batch rate, thinking included",
         "source": "scripts/eval/experiments/2026-10-07-other-languages-pareto-6182.md"
        },
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.1-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.5-flash-lite",
@@ -2192,7 +2442,12 @@
         "n_works": 22
        },
        "verdict": "same",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.5-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       }
      ],
      "no_cost": [],
@@ -2261,7 +2516,12 @@
         "n_works": 22
        },
        "verdict": "better",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash-low",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       },
       {
        "engine": "production-per-book",
@@ -2288,7 +2548,12 @@
         "detail": "billed tokens of #6182's run of the production engine at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-07-other-languages-pareto-6182.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.1-flash-lite, gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       }
      ],
      "no_cost": [
@@ -2322,7 +2587,12 @@
         "n_pages": 22,
         "n_works": 22
        },
-       "verdict": "same"
+       "verdict": "same",
+       "version": {
+        "id": "gemini-4-argon-low",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       }
      ],
      "verdict": "Gemini 3.8 Flash (CLI) scores better than Production (each book’s engine), the engine we use, by +0.29 a page on the 1 to 5 scale (95% interval +0.09 to +0.55).",
@@ -2390,7 +2660,12 @@
         "n_works": 22
        },
        "verdict": "better",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.8-flash",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3.8-flash+antigravity-cli",
@@ -2427,7 +2702,12 @@
         "n_works": 22
        },
        "verdict": "better",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.8-flash-low",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "production-per-book",
@@ -2454,7 +2734,12 @@
         "detail": "billed tokens of #6182's run of the production engine at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-07-other-languages-pareto-6182.md"
        },
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.1-flash-lite, gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       }
      ],
      "no_cost": [],
@@ -2523,7 +2808,12 @@
         "n_works": 22
        },
        "verdict": "better",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-03"
+       }
       },
       {
        "engine": "gemini-3-flash-preview+thinking",
@@ -2560,7 +2850,12 @@
         "n_works": 22
        },
        "verdict": "better",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-03"
+       }
       },
       {
        "engine": "gemini-3.1-flash-lite",
@@ -2587,7 +2882,12 @@
         "detail": "billed tokens of this run at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-03-translation-vs-reference-vernaculars-t3-5695.md"
        },
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.1-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-03"
+       }
       }
      ],
      "no_cost": [],
@@ -2680,7 +2980,12 @@
         "n_pages": 14,
         "n_works": 14
        },
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.7-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.5-flash",
@@ -2716,7 +3021,12 @@
         "n_pages": 14,
         "n_works": 14
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.5-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.1-flash-lite",
@@ -2743,7 +3053,12 @@
         "detail": "billed tokens of this run at the Batch rate, thinking included",
         "source": "scripts/eval/experiments/2026-10-07-other-languages-pareto-6182.md"
        },
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.1-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -2779,7 +3094,12 @@
         "n_pages": 14,
         "n_works": 14
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.8-flash",
@@ -2815,7 +3135,12 @@
         "n_pages": 14,
         "n_works": 14
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.1-pro-preview+thinking128",
@@ -2851,7 +3176,12 @@
         "n_pages": 14,
         "n_works": 14
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.1-pro-preview",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.6-flash",
@@ -2887,7 +3217,12 @@
         "n_pages": 14,
         "n_works": 14
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.6-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.5-flash-lite",
@@ -2923,7 +3258,12 @@
         "n_pages": 14,
         "n_works": 14
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.5-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       }
      ],
      "no_cost": [],
@@ -2994,7 +3334,12 @@
         "n_works": 14
        },
        "verdict": "same",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash-low",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       },
       {
        "engine": "production-per-book",
@@ -3021,7 +3366,12 @@
         "detail": "billed tokens of #6182's run of the production engine at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-07-other-languages-pareto-6182.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.1-flash-lite, gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       }
      ],
      "no_cost": [
@@ -3055,7 +3405,12 @@
         "n_pages": 14,
         "n_works": 14
        },
-       "verdict": "same"
+       "verdict": "same",
+       "version": {
+        "id": "gemini-4-argon-low",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       }
      ],
      "verdict": "No engine stands out from Production (each book’s engine), the engine we use.",
@@ -3125,7 +3480,12 @@
         "n_works": 14
        },
        "verdict": "same",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.8-flash-low",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "production-per-book",
@@ -3152,7 +3512,12 @@
         "detail": "billed tokens of #6182's run of the production engine at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-07-other-languages-pareto-6182.md"
        },
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.1-flash-lite, gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3.8-flash",
@@ -3189,7 +3554,12 @@
         "n_works": 14
        },
        "verdict": "same",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       }
      ],
      "no_cost": [],
@@ -3250,7 +3620,12 @@
         "detail": "billed tokens of this run at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-03-translation-vs-reference-vernaculars-t3-5695.md"
        },
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.1-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-03"
+       }
       },
       {
        "engine": "gemini-3-flash-preview+thinking",
@@ -3287,7 +3662,12 @@
         "n_works": 14
        },
        "verdict": "same",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-03"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -3324,7 +3704,12 @@
         "n_works": 14
        },
        "verdict": "worse",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-03"
+       }
       }
      ],
      "no_cost": [],
@@ -3412,7 +3797,12 @@
         "n_works": 10
        },
        "verdict": "better",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.1-pro-preview",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.7-flash",
@@ -3449,7 +3839,12 @@
         "n_works": 10
        },
        "verdict": "better",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.7-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.5-flash",
@@ -3486,7 +3881,12 @@
         "n_works": 10
        },
        "verdict": "better",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.5-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.8-flash",
@@ -3523,7 +3923,12 @@
         "n_works": 10
        },
        "verdict": "better",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -3560,7 +3965,12 @@
         "n_works": 10
        },
        "verdict": "better",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.6-flash",
@@ -3597,7 +4007,12 @@
         "n_works": 10
        },
        "verdict": "same",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.6-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.5-flash-lite",
@@ -3634,7 +4049,12 @@
         "n_works": 10
        },
        "verdict": "same",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.5-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.1-flash-lite",
@@ -3661,7 +4081,12 @@
         "detail": "billed tokens of this run at the Batch rate, thinking included",
         "source": "scripts/eval/experiments/2026-10-07-other-languages-pareto-6182.md"
        },
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.1-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       }
      ],
      "no_cost": [],
@@ -3732,7 +4157,12 @@
         "n_works": 10
        },
        "verdict": "better",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.8-flash",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3.8-flash+antigravity-cli",
@@ -3769,7 +4199,12 @@
         "n_works": 10
        },
        "verdict": "better",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.8-flash-low",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3.1-flash-lite",
@@ -3796,7 +4231,12 @@
         "detail": "billed tokens of #6182's run of the production engine at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-07-other-languages-pareto-6182.md"
        },
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.1-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       }
      ],
      "no_cost": [],
@@ -3867,7 +4307,12 @@
         "n_works": 10
        },
        "verdict": "better",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-03"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -3904,7 +4349,12 @@
         "n_works": 10
        },
        "verdict": "same",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-03"
+       }
       },
       {
        "engine": "gemini-3.1-flash-lite",
@@ -3931,7 +4381,12 @@
         "detail": "billed tokens of this run at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-03-translation-vs-reference-vernaculars-t3-5695.md"
        },
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.1-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-03"
+       }
       }
      ],
      "no_cost": [],
@@ -4024,7 +4479,12 @@
         "n_pages": 27,
         "n_works": 26
        },
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.8-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.7-flash",
@@ -4060,7 +4520,12 @@
         "n_pages": 27,
         "n_works": 26
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.7-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.1-pro-preview+thinking128",
@@ -4096,7 +4561,12 @@
         "n_pages": 27,
         "n_works": 26
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.1-pro-preview",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -4123,7 +4593,12 @@
         "detail": "billed tokens of this run at the Batch rate, thinking included",
         "source": "scripts/eval/experiments/2026-10-07-other-languages-pareto-6182.md"
        },
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.6-flash",
@@ -4159,7 +4634,12 @@
         "n_pages": 27,
         "n_works": 26
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.6-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.5-flash",
@@ -4195,7 +4675,12 @@
         "n_pages": 27,
         "n_works": 26
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.5-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.1-flash-lite",
@@ -4231,7 +4716,12 @@
         "n_pages": 27,
         "n_works": 26
        },
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.1-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.5-flash-lite",
@@ -4267,7 +4757,12 @@
         "n_pages": 27,
         "n_works": 26
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.5-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       }
      ],
      "no_cost": [],
@@ -4338,7 +4833,12 @@
         "n_works": 27
        },
        "verdict": "better",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -4365,7 +4865,12 @@
         "detail": "billed tokens of the #6182 production-engine run at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-08-claude-subscription-arms-6182.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       }
      ],
      "no_cost": [
@@ -4399,7 +4904,12 @@
         "n_pages": 28,
         "n_works": 27
        },
-       "verdict": "same"
+       "verdict": "same",
+       "version": {
+        "id": "claude-sonnet-5-5",
+        "source": "typed",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "claude-haiku-4.5",
@@ -4431,7 +4941,12 @@
         "n_pages": 28,
         "n_works": 27
        },
-       "verdict": "worse"
+       "verdict": "worse",
+       "version": {
+        "id": "claude-haiku-4-5-20251001",
+        "source": "typed",
+        "written_up": "2026-10-08"
+       }
       }
      ],
      "verdict": "The evidence points toward Gemini 3.8 Flash over Gemini 3 Flash, the engine we use (+0.18 a page on the 1 to 5 scale, 95% interval +0.02 to +0.35); directional only.",
@@ -4487,7 +5002,12 @@
        },
        "cost": null,
        "no_price": "run on the Claude subscription, $0 billed; no API price computed for these pages",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "claude-opus-5-5",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       },
       {
        "engine": "gemini-4-argon-low+antigravity-cli",
@@ -4506,7 +5026,12 @@
        },
        "cost": null,
        "no_price": "run on the Gemini subscription, $0 billed; no API price computed for these pages",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-4-argon-low",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       },
       {
        "engine": "gemini-3.8-flash-low+antigravity-cli",
@@ -4525,7 +5050,12 @@
        },
        "cost": null,
        "no_price": "run on the Gemini subscription, $0 billed; no API price computed for these pages",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash-low",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       }
      ],
      "verdict": "No verdict: the engine we use was not run on these pages.",
@@ -4595,7 +5125,12 @@
         "n_works": 27
        },
        "verdict": "better",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash-low",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -4622,7 +5157,12 @@
         "detail": "billed tokens of #6182's run of the production engine at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-07-other-languages-pareto-6182.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       }
      ],
      "no_cost": [
@@ -4656,7 +5196,12 @@
         "n_pages": 28,
         "n_works": 27
        },
-       "verdict": "same"
+       "verdict": "same",
+       "version": {
+        "id": "gemini-4-argon-low",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       }
      ],
      "verdict": "The evidence points toward Gemini 3.8 Flash (CLI) over Gemini 3 Flash, the engine we use (+0.20 a page on the 1 to 5 scale, 95% interval +0.05 to +0.36); directional only.",
@@ -4726,7 +5271,12 @@
         "n_works": 27
        },
        "verdict": "better",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.8-flash",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3.8-flash+antigravity-cli",
@@ -4763,7 +5313,12 @@
         "n_works": 27
        },
        "verdict": "better",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash-low",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -4790,7 +5345,12 @@
         "detail": "billed tokens of #6182's run of the production engine at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-07-other-languages-pareto-6182.md"
        },
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       }
      ],
      "no_cost": [],
@@ -4852,7 +5412,12 @@
         "detail": "billed tokens of this run at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-03-translation-vs-reference-t4-hebrew-arabic-persian-5695.md"
        },
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-03"
+       }
       },
       {
        "engine": "gemini-3-flash-preview+thinking",
@@ -4889,7 +5454,12 @@
         "n_works": 13
        },
        "verdict": "worse",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-03"
+       }
       },
       {
        "engine": "gemini-3.1-flash-lite",
@@ -4926,7 +5496,12 @@
         "n_works": 13
        },
        "verdict": "worse",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.1-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-03"
+       }
       }
      ],
      "no_cost": [],
@@ -5018,7 +5593,12 @@
         "n_works": 21
        },
        "verdict": "same",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.8-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.1-pro-preview+thinking128",
@@ -5055,7 +5635,12 @@
         "n_works": 21
        },
        "verdict": "same",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.1-pro-preview",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.7-flash",
@@ -5092,7 +5677,12 @@
         "n_works": 21
        },
        "verdict": "same",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.7-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -5119,7 +5709,12 @@
         "detail": "billed tokens of this run at the Batch rate, thinking included",
         "source": "scripts/eval/experiments/2026-10-07-other-languages-pareto-6182.md"
        },
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.6-flash",
@@ -5156,7 +5751,12 @@
         "n_works": 21
        },
        "verdict": "same",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.6-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.5-flash",
@@ -5193,7 +5793,12 @@
         "n_works": 21
        },
        "verdict": "same",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.5-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.1-flash-lite",
@@ -5230,7 +5835,12 @@
         "n_works": 21
        },
        "verdict": "same",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.1-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.5-flash-lite",
@@ -5267,7 +5877,12 @@
         "n_works": 21
        },
        "verdict": "worse",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.5-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       }
      ],
      "no_cost": [],
@@ -5336,7 +5951,12 @@
         "n_works": 21
        },
        "verdict": "same",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -5363,7 +5983,12 @@
         "detail": "billed tokens of the #6182 production-engine run at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-08-claude-subscription-arms-6182.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       }
      ],
      "no_cost": [
@@ -5397,7 +6022,12 @@
         "n_pages": 22,
         "n_works": 21
        },
-       "verdict": "same"
+       "verdict": "same",
+       "version": {
+        "id": "claude-sonnet-5-5",
+        "source": "typed",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "claude-haiku-4.5",
@@ -5429,7 +6059,12 @@
         "n_pages": 22,
         "n_works": 21
        },
-       "verdict": "worse"
+       "verdict": "worse",
+       "version": {
+        "id": "claude-haiku-4-5-20251001",
+        "source": "typed",
+        "written_up": "2026-10-08"
+       }
       }
      ],
      "verdict": "No engine is clearly better than Gemini 3 Flash, the engine we use.",
@@ -5497,7 +6132,12 @@
         "n_works": 21
        },
        "verdict": "better",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.8-flash",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3.8-flash+antigravity-cli",
@@ -5534,7 +6174,12 @@
         "n_works": 21
        },
        "verdict": "better",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash-low",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -5561,7 +6206,12 @@
         "detail": "billed tokens of #6182's run of the production engine at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-07-other-languages-pareto-6182.md"
        },
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       }
      ],
      "no_cost": [],
@@ -5630,7 +6280,12 @@
         "n_works": 20
        },
        "verdict": "better",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash-low",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -5657,7 +6312,12 @@
         "detail": "billed tokens of #6182's run of the production engine at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-07-other-languages-pareto-6182.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       }
      ],
      "no_cost": [
@@ -5691,7 +6351,12 @@
         "n_pages": 21,
         "n_works": 20
        },
-       "verdict": "better"
+       "verdict": "better",
+       "version": {
+        "id": "gemini-4-argon-low",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       }
      ],
      "verdict": "Gemini 4 Argon low (CLI) scores better than Gemini 3 Flash, the engine we use, by +0.55 a page on the 1 to 5 scale (95% interval +0.24 to +0.91). Also better: Gemini 3.8 Flash (CLI).",
@@ -5761,7 +6426,12 @@
         "n_works": 16
        },
        "verdict": "same",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-03"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -5788,7 +6458,12 @@
         "detail": "billed tokens of this run at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-03-translation-vs-reference-t4-hebrew-arabic-persian-5695.md"
        },
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-03"
+       }
       },
       {
        "engine": "gemini-3.1-flash-lite",
@@ -5825,7 +6500,12 @@
         "n_works": 16
        },
        "verdict": "same",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.1-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-03"
+       }
       }
      ],
      "no_cost": [],
@@ -5917,7 +6597,12 @@
         "n_works": 21
        },
        "verdict": "same",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.7-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.8-flash",
@@ -5954,7 +6639,12 @@
         "n_works": 21
        },
        "verdict": "same",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -5981,7 +6671,12 @@
         "detail": "billed tokens of this run at the Batch rate, thinking included",
         "source": "scripts/eval/experiments/2026-10-07-other-languages-pareto-6182.md"
        },
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.1-pro-preview+thinking128",
@@ -6018,7 +6713,12 @@
         "n_works": 21
        },
        "verdict": "same",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.1-pro-preview",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.5-flash",
@@ -6055,7 +6755,12 @@
         "n_works": 21
        },
        "verdict": "same",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.5-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.6-flash",
@@ -6092,7 +6797,12 @@
         "n_works": 21
        },
        "verdict": "same",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.6-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.5-flash-lite",
@@ -6129,7 +6839,12 @@
         "n_works": 21
        },
        "verdict": "worse",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.5-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.1-flash-lite",
@@ -6166,7 +6881,12 @@
         "n_works": 21
        },
        "verdict": "worse",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.1-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       }
      ],
      "no_cost": [],
@@ -6235,7 +6955,12 @@
         "n_works": 21
        },
        "verdict": "same",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -6262,7 +6987,12 @@
         "detail": "billed tokens of the #6182 production-engine run at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-08-claude-subscription-arms-6182.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       }
      ],
      "no_cost": [
@@ -6296,7 +7026,12 @@
         "n_pages": 22,
         "n_works": 21
        },
-       "verdict": "same"
+       "verdict": "same",
+       "version": {
+        "id": "claude-sonnet-5-5",
+        "source": "typed",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "claude-haiku-4.5",
@@ -6328,7 +7063,12 @@
         "n_pages": 22,
         "n_works": 21
        },
-       "verdict": "worse"
+       "verdict": "worse",
+       "version": {
+        "id": "claude-haiku-4-5-20251001",
+        "source": "typed",
+        "written_up": "2026-10-08"
+       }
       }
      ],
      "verdict": "No engine is clearly better than Gemini 3 Flash, the engine we use.",
@@ -6382,7 +7122,12 @@
        },
        "cost": null,
        "no_price": "run on the Claude subscription, $0 billed; no API price computed for these pages",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "claude-opus-5-5",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       },
       {
        "engine": "gemini-4-argon-low+antigravity-cli",
@@ -6401,7 +7146,12 @@
        },
        "cost": null,
        "no_price": "run on the Gemini subscription, $0 billed; no API price computed for these pages",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-4-argon-low",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       },
       {
        "engine": "gemini-3.8-flash-low+antigravity-cli",
@@ -6420,7 +7170,12 @@
        },
        "cost": null,
        "no_price": "run on the Gemini subscription, $0 billed; no API price computed for these pages",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash-low",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       }
      ],
      "verdict": "No verdict: the engine we use was not run on these pages.",
@@ -6488,7 +7243,12 @@
         "n_works": 21
        },
        "verdict": "same",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash-low",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -6515,7 +7275,12 @@
         "detail": "billed tokens of #6182's run of the production engine at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-07-other-languages-pareto-6182.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       }
      ],
      "no_cost": [
@@ -6549,7 +7314,12 @@
         "n_pages": 22,
         "n_works": 21
        },
-       "verdict": "better"
+       "verdict": "better",
+       "version": {
+        "id": "gemini-4-argon-low",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       }
      ],
      "verdict": "Gemini 4 Argon low (CLI) scores better than Gemini 3 Flash, the engine we use, by +0.55 a page on the 1 to 5 scale (95% interval +0.33 to +0.79).",
@@ -6617,7 +7387,12 @@
         "n_works": 21
        },
        "verdict": "better",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.8-flash",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3.8-flash+antigravity-cli",
@@ -6654,7 +7429,12 @@
         "n_works": 21
        },
        "verdict": "better",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash-low",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -6681,7 +7461,12 @@
         "detail": "billed tokens of #6182's run of the production engine at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-07-other-languages-pareto-6182.md"
        },
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       }
      ],
      "no_cost": [],
@@ -6742,7 +7527,12 @@
         "detail": "billed tokens of this run at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-03-translation-vs-reference-t4-hebrew-arabic-persian-5695.md"
        },
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-03"
+       }
       },
       {
        "engine": "gemini-3-flash-preview+thinking",
@@ -6779,7 +7569,12 @@
         "n_works": 11
        },
        "verdict": "same",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-03"
+       }
       },
       {
        "engine": "gemini-3.1-flash-lite",
@@ -6816,7 +7611,12 @@
         "n_works": 11
        },
        "verdict": "worse",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.1-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-03"
+       }
       }
      ],
      "no_cost": [],
@@ -6908,7 +7708,12 @@
         "n_works": 25
        },
        "verdict": "better",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.1-pro-preview",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.8-flash",
@@ -6945,7 +7750,12 @@
         "n_works": 25
        },
        "verdict": "better",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.8-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.7-flash",
@@ -6982,7 +7792,12 @@
         "n_works": 25
        },
        "verdict": "same",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.7-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.6-flash",
@@ -7019,7 +7834,12 @@
         "n_works": 25
        },
        "verdict": "same",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.6-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -7046,7 +7866,12 @@
         "detail": "billed tokens of this run at the Batch rate, thinking included",
         "source": "scripts/eval/experiments/2026-10-07-other-languages-pareto-6182.md"
        },
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.5-flash",
@@ -7083,7 +7908,12 @@
         "n_works": 25
        },
        "verdict": "same",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.5-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.1-flash-lite",
@@ -7120,7 +7950,12 @@
         "n_works": 25
        },
        "verdict": "worse",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.1-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.5-flash-lite",
@@ -7157,7 +7992,12 @@
         "n_works": 25
        },
        "verdict": "worse",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.5-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       }
      ],
      "no_cost": [],
@@ -7226,7 +8066,12 @@
         "n_works": 25
        },
        "verdict": "same",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -7253,7 +8098,12 @@
         "detail": "billed tokens of the #6182 production-engine run at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-08-claude-subscription-arms-6182.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       }
      ],
      "no_cost": [
@@ -7287,7 +8137,12 @@
         "n_pages": 27,
         "n_works": 25
        },
-       "verdict": "same"
+       "verdict": "same",
+       "version": {
+        "id": "claude-sonnet-5-5",
+        "source": "typed",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "claude-haiku-4.5",
@@ -7319,7 +8174,12 @@
         "n_pages": 27,
         "n_works": 25
        },
-       "verdict": "worse"
+       "verdict": "worse",
+       "version": {
+        "id": "claude-haiku-4-5-20251001",
+        "source": "typed",
+        "written_up": "2026-10-08"
+       }
       }
      ],
      "verdict": "No engine is clearly better than Gemini 3 Flash, the engine we use.",
@@ -7373,7 +8233,12 @@
        },
        "cost": null,
        "no_price": "run on the Claude subscription, $0 billed; no API price computed for these pages",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "claude-opus-5-5",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       },
       {
        "engine": "gemini-4-argon-low+antigravity-cli",
@@ -7392,7 +8257,12 @@
        },
        "cost": null,
        "no_price": "run on the Gemini subscription, $0 billed; no API price computed for these pages",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-4-argon-low",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       },
       {
        "engine": "gemini-3.8-flash-low+antigravity-cli",
@@ -7411,7 +8281,12 @@
        },
        "cost": null,
        "no_price": "run on the Gemini subscription, $0 billed; no API price computed for these pages",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash-low",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       }
      ],
      "verdict": "No verdict: the engine we use was not run on these pages.",
@@ -7479,7 +8354,12 @@
         "n_works": 25
        },
        "verdict": "same",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash-low",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -7506,7 +8386,12 @@
         "detail": "billed tokens of #6182's run of the production engine at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-07-other-languages-pareto-6182.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       }
      ],
      "no_cost": [
@@ -7540,7 +8425,12 @@
         "n_pages": 27,
         "n_works": 25
        },
-       "verdict": "better"
+       "verdict": "better",
+       "version": {
+        "id": "gemini-4-argon-low",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       }
      ],
      "verdict": "Gemini 4 Argon low (CLI) scores better than Gemini 3 Flash, the engine we use, by +0.87 a page on the 1 to 5 scale (95% interval +0.61 to +1.14).",
@@ -7608,7 +8498,12 @@
         "n_works": 25
        },
        "verdict": "better",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.8-flash",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3.8-flash+antigravity-cli",
@@ -7645,7 +8540,12 @@
         "n_works": 25
        },
        "verdict": "same",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash-low",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -7672,7 +8572,12 @@
         "detail": "billed tokens of #6182's run of the production engine at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-07-other-languages-pareto-6182.md"
        },
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       }
      ],
      "no_cost": [],
@@ -7731,7 +8636,12 @@
         "detail": "billed tokens of this run at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-03-xlref-t5-sanskrit-pali-chinese-vs-reference.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-03"
+       }
       },
       {
        "engine": "gemini-3.1-flash-lite",
@@ -7768,7 +8678,12 @@
         "n_works": 24
        },
        "verdict": "worse",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.1-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-03"
+       }
       }
      ],
      "no_cost": [],
@@ -7862,7 +8777,12 @@
         "n_works": 26
        },
        "verdict": "better",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.1-pro-preview",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.8-flash",
@@ -7899,7 +8819,12 @@
         "n_works": 26
        },
        "verdict": "better",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.8-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.7-flash",
@@ -7936,7 +8861,12 @@
         "n_works": 26
        },
        "verdict": "better",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.7-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.6-flash",
@@ -7973,7 +8903,12 @@
         "n_works": 26
        },
        "verdict": "same",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.6-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.5-flash",
@@ -8010,7 +8945,12 @@
         "n_works": 26
        },
        "verdict": "same",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.5-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -8037,7 +8977,12 @@
         "detail": "billed tokens of this run at the Batch rate, thinking included",
         "source": "scripts/eval/experiments/2026-10-07-other-languages-pareto-6182.md"
        },
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.5-flash-lite",
@@ -8074,7 +9019,12 @@
         "n_works": 26
        },
        "verdict": "worse",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.5-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.1-flash-lite",
@@ -8111,7 +9061,12 @@
         "n_works": 26
        },
        "verdict": "worse",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.1-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       }
      ],
      "no_cost": [],
@@ -8182,7 +9137,12 @@
         "n_works": 26
        },
        "verdict": "better",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -8209,7 +9169,12 @@
         "detail": "billed tokens of the #6182 production-engine run at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-08-claude-subscription-arms-6182.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       }
      ],
      "no_cost": [
@@ -8243,7 +9208,12 @@
         "n_pages": 28,
         "n_works": 26
        },
-       "verdict": "same"
+       "verdict": "same",
+       "version": {
+        "id": "claude-sonnet-5-5",
+        "source": "typed",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "claude-haiku-4.5",
@@ -8275,7 +9245,12 @@
         "n_pages": 28,
         "n_works": 26
        },
-       "verdict": "worse"
+       "verdict": "worse",
+       "version": {
+        "id": "claude-haiku-4-5-20251001",
+        "source": "typed",
+        "written_up": "2026-10-08"
+       }
       }
      ],
      "verdict": "The evidence points toward Gemini 3.8 Flash over Gemini 3 Flash, the engine we use (+0.25 a page on the 1 to 5 scale, 95% interval +0.04 to +0.48); directional only.",
@@ -8345,7 +9320,12 @@
         "n_works": 26
        },
        "verdict": "better",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash-low",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -8372,7 +9352,12 @@
         "detail": "billed tokens of #6182's run of the production engine at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-07-other-languages-pareto-6182.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       }
      ],
      "no_cost": [
@@ -8406,7 +9391,12 @@
         "n_pages": 28,
         "n_works": 26
        },
-       "verdict": "better"
+       "verdict": "better",
+       "version": {
+        "id": "gemini-4-argon-low",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       }
      ],
      "verdict": "The evidence points toward Gemini 4 Argon low (CLI) over Gemini 3 Flash, the engine we use (+0.55 a page on the 1 to 5 scale, 95% interval +0.35 to +0.73); directional only.",
@@ -8476,7 +9466,12 @@
         "n_works": 26
        },
        "verdict": "better",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.8-flash-low",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3.8-flash",
@@ -8513,7 +9508,12 @@
         "n_works": 26
        },
        "verdict": "better",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -8540,7 +9540,12 @@
         "detail": "billed tokens of #6182's run of the production engine at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-07-other-languages-pareto-6182.md"
        },
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       }
      ],
      "no_cost": [],
@@ -8602,7 +9607,12 @@
         "detail": "billed tokens of this run at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-03-xlref-t5-sanskrit-pali-chinese-vs-reference.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-03"
+       }
       },
       {
        "engine": "gemini-3.1-flash-lite",
@@ -8639,7 +9649,12 @@
         "n_works": 14
        },
        "verdict": "worse",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.1-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-03"
+       }
       }
      ],
      "no_cost": [],
@@ -8722,7 +9737,12 @@
         "n_works": 18
        },
        "verdict": "same",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -8749,7 +9769,12 @@
         "detail": "billed tokens of the #6182 production-engine run at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-08-claude-subscription-arms-6182.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       }
      ],
      "no_cost": [
@@ -8783,7 +9808,12 @@
         "n_pages": 21,
         "n_works": 18
        },
-       "verdict": "same"
+       "verdict": "same",
+       "version": {
+        "id": "claude-sonnet-5-5",
+        "source": "typed",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "claude-haiku-4.5",
@@ -8815,7 +9845,12 @@
         "n_pages": 21,
         "n_works": 18
        },
-       "verdict": "worse"
+       "verdict": "worse",
+       "version": {
+        "id": "claude-haiku-4-5-20251001",
+        "source": "typed",
+        "written_up": "2026-10-08"
+       }
       }
      ],
      "verdict": "No engine stands out from Gemini 3 Flash, the engine we use.",
@@ -8871,7 +9906,12 @@
        },
        "cost": null,
        "no_price": "run on the Claude subscription, $0 billed; no API price computed for these pages",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "claude-opus-5-5",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       },
       {
        "engine": "gemini-4-argon-low+antigravity-cli",
@@ -8890,7 +9930,12 @@
        },
        "cost": null,
        "no_price": "run on the Gemini subscription, $0 billed; no API price computed for these pages",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-4-argon-low",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       },
       {
        "engine": "gemini-3.8-flash-low+antigravity-cli",
@@ -8909,7 +9954,12 @@
        },
        "cost": null,
        "no_price": "run on the Gemini subscription, $0 billed; no API price computed for these pages",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash-low",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       }
      ],
      "verdict": "No verdict: the engine we use was not run on these pages.",
@@ -8980,7 +10030,12 @@
         "n_works": 18
        },
        "verdict": "same",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash-low",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -9007,7 +10062,12 @@
         "detail": "billed tokens of #6182's run of the production engine at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-07-other-languages-pareto-6182.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       }
      ],
      "no_cost": [
@@ -9041,7 +10101,12 @@
         "n_pages": 21,
         "n_works": 18
        },
-       "verdict": "same"
+       "verdict": "same",
+       "version": {
+        "id": "gemini-4-argon-low",
+        "source": "requested",
+        "written_up": "2026-10-15"
+       }
       }
      ],
      "verdict": "No engine stands out from Gemini 3 Flash, the engine we use.",
@@ -9112,7 +10177,12 @@
         "n_works": 18
        },
        "verdict": "same",
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3.8-flash-low",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3.8-flash",
@@ -9149,7 +10219,12 @@
         "n_works": 18
        },
        "verdict": "same",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -9176,7 +10251,12 @@
         "detail": "billed tokens of #6182's run of the production engine at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-07-other-languages-pareto-6182.md"
        },
-       "on_frontier": true
+       "on_frontier": true,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       }
      ],
      "no_cost": [],
@@ -9238,7 +10318,12 @@
         "detail": "billed tokens of this run at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-03-xlref-t5-sanskrit-pali-chinese-vs-reference.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-03"
+       }
       },
       {
        "engine": "gemini-3.1-flash-lite",
@@ -9275,7 +10360,12 @@
         "n_works": 18
        },
        "verdict": "worse",
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.1-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-03"
+       }
       }
      ],
      "no_cost": [],
@@ -9359,7 +10449,12 @@
         "n_pages": 21,
         "n_works": 18
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.1-pro-preview",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.8-flash",
@@ -9395,7 +10490,12 @@
         "n_pages": 21,
         "n_works": 18
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.7-flash",
@@ -9431,7 +10531,12 @@
         "n_pages": 21,
         "n_works": 18
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.7-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -9458,7 +10563,12 @@
         "detail": "billed tokens of this run at the Batch rate, thinking included",
         "source": "scripts/eval/experiments/2026-10-07-other-languages-pareto-6182.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.6-flash",
@@ -9494,7 +10604,12 @@
         "n_pages": 21,
         "n_works": 18
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.6-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.5-flash",
@@ -9530,7 +10645,12 @@
         "n_pages": 21,
         "n_works": 18
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.5-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.5-flash-lite",
@@ -9566,7 +10686,12 @@
         "n_pages": 21,
         "n_works": 18
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.5-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.1-flash-lite",
@@ -9602,7 +10727,12 @@
         "n_pages": 21,
         "n_works": 18
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.1-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       }
      ],
      "no_cost": [],
@@ -9683,7 +10813,12 @@
         "n_pages": 113,
         "n_works": 8
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -9710,7 +10845,12 @@
         "detail": "billed tokens of the #6182 production-engine run at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-08-claude-subscription-arms-6182.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       }
      ],
      "no_cost": [
@@ -9743,6 +10883,11 @@
         ],
         "n_pages": 113,
         "n_works": 8
+       },
+       "version": {
+        "id": "claude-sonnet-5-5",
+        "source": "typed",
+        "written_up": "2026-10-08"
        }
       },
       {
@@ -9774,6 +10919,11 @@
         ],
         "n_pages": 113,
         "n_works": 8
+       },
+       "version": {
+        "id": "claude-haiku-4-5-20251001",
+        "source": "typed",
+        "written_up": "2026-10-08"
        }
       }
      ],
@@ -9841,7 +10991,12 @@
         "n_pages": 58,
         "n_works": 2
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -9865,7 +11020,12 @@
         "detail": "billed tokens of this run at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-07-tengyur-newer-models-6121.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3.5-flash",
@@ -9895,7 +11055,12 @@
         "n_pages": 58,
         "n_works": 2
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.5-flash",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       }
      ],
      "no_cost": [
@@ -9922,6 +11087,11 @@
         "ci95": null,
         "n_pages": 58,
         "n_works": 2
+       },
+       "version": {
+        "id": "claude-opus-5-5",
+        "source": "typed",
+        "written_up": "2026-10-07"
        }
       }
      ],
@@ -9991,7 +11161,12 @@
         "n_pages": 113,
         "n_works": 8
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash-low",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3.8-flash",
@@ -10027,7 +11202,12 @@
         "n_pages": 113,
         "n_works": 8
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -10054,7 +11234,12 @@
         "detail": "billed tokens of the #5497 run these outputs come from, at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-03-tengyur-quality-arms-5497.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       }
      ],
      "no_cost": [],
@@ -10115,7 +11300,12 @@
         "detail": "billed tokens of this run at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-03-tengyur-quality-arms-5497.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-03"
+       }
       },
       {
        "engine": "gemini-3-flash-preview+thinking",
@@ -10151,7 +11341,12 @@
         "n_pages": 113,
         "n_works": 8
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-03"
+       }
       }
      ],
      "no_cost": [],
@@ -10219,7 +11414,12 @@
         "n_pages": 58,
         "n_works": 2
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.1-pro-preview",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       },
       {
        "engine": "gemini-3-flash-preview",
@@ -10243,7 +11443,12 @@
         "detail": "billed tokens of this run at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-07-tengyur-weak-section-levers-6121.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3-flash-preview",
+        "source": "requested",
+        "written_up": "2026-10-07"
+       }
       }
      ],
      "no_cost": [],
@@ -10315,7 +11520,12 @@
         "detail": "run through the Antigravity CLI on the subscription, $0 billed; placed at the API Batch price for the same requests",
         "source": "scripts/eval/results/syriac-pareto-6295/cli-cost.json"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.6-flash-low",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3.1-flash-lite|etext",
@@ -10342,7 +11552,12 @@
         "detail": "billed tokens at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-08-syriac-print-pareto-6295.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.1-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3.6-flash+antigravity-cli|kraken",
@@ -10369,7 +11584,12 @@
         "detail": "run through the Antigravity CLI on the subscription, $0 billed; placed at the API Batch price for the same requests",
         "source": "scripts/eval/results/syriac-pareto-6295/cli-cost.json"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.6-flash-low",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3.1-flash-lite|kraken",
@@ -10396,7 +11616,12 @@
         "detail": "billed tokens at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-08-syriac-print-pareto-6295.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.1-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       }
      ],
      "no_cost": [],
@@ -10459,7 +11684,12 @@
         "detail": "run through the Antigravity CLI on the subscription, $0 billed; placed at the API Batch price for the same requests",
         "source": "scripts/eval/results/syriac-pareto-6295/cli-cost.json"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.7-flash-low",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3.1-flash-lite|etext",
@@ -10486,7 +11716,12 @@
         "detail": "billed tokens at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-08-syriac-print-pareto-6295.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.1-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3.7-flash+antigravity-cli|kraken",
@@ -10513,7 +11748,12 @@
         "detail": "run through the Antigravity CLI on the subscription, $0 billed; placed at the API Batch price for the same requests",
         "source": "scripts/eval/results/syriac-pareto-6295/cli-cost.json"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.7-flash-low",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3.1-flash-lite|kraken",
@@ -10540,7 +11780,12 @@
         "detail": "billed tokens at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-08-syriac-print-pareto-6295.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.1-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       }
      ],
      "no_cost": [],
@@ -10603,7 +11848,12 @@
         "detail": "run through the Antigravity CLI on the subscription, $0 billed; placed at the API Batch price for the same requests",
         "source": "scripts/eval/results/syriac-pareto-6295/cli-cost.json"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash-low",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3.1-flash-lite|etext",
@@ -10630,7 +11880,12 @@
         "detail": "billed tokens at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-08-syriac-print-pareto-6295.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.1-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3.8-flash+antigravity-cli|kraken",
@@ -10657,7 +11912,12 @@
         "detail": "run through the Antigravity CLI on the subscription, $0 billed; placed at the API Batch price for the same requests",
         "source": "scripts/eval/results/syriac-pareto-6295/cli-cost.json"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.8-flash-low",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3.1-flash-lite|kraken",
@@ -10684,7 +11944,12 @@
         "detail": "billed tokens at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-08-syriac-print-pareto-6295.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.1-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       }
      ],
      "no_cost": [],
@@ -10747,7 +12012,12 @@
         "detail": "billed tokens at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-08-syriac-print-pareto-6295.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.1-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       },
       {
        "engine": "gemini-3.1-flash-lite|kraken",
@@ -10774,7 +12044,12 @@
         "detail": "billed tokens at the Batch rate",
         "source": "scripts/eval/experiments/2026-10-08-syriac-print-pareto-6295.md"
        },
-       "on_frontier": false
+       "on_frontier": false,
+       "version": {
+        "id": "gemini-3.1-flash-lite",
+        "source": "requested",
+        "written_up": "2026-10-08"
+       }
       }
      ],
      "no_cost": [],

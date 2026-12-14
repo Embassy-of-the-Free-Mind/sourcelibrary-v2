@@ -11,6 +11,7 @@ import { toLanguageCodes, toBcp47 } from '@/lib/language-normalize';
 import type { BookPassage } from '@/lib/book-opening-passage';
 import { isUnreviewedMachineTranslation, textProducedAt, translationCorpus } from '@/lib/text-provenance';
 import { citableUstcId } from '@/lib/ustc-citation';
+import { citedAsOurTranslation } from '@/lib/citation';
 
 /**
  * `inLanguage` as schema.org asks for it: IETF BCP 47 tags ("la", "grc"), not our display label
@@ -78,10 +79,10 @@ export interface SchemaQuotation {
   pageNumber: number;
   /** Absolute URL of the page the passage links to: the citation address. */
   url: string;
-  /** Who made the English: a published corpus (people), or our machine translation. */
+  /** Who made the English: a published corpus (people), or Source Library's own translation. */
   translation:
     | { kind: 'corpus'; name: string }
-    | { kind: 'machine'; reviewed: boolean; producedAt: string | null }
+    | { kind: 'ours'; reviewed: boolean; producedAt: string | null }
     | { kind: 'unknown' };
 }
 
@@ -117,7 +118,7 @@ export function schemaQuotationsFromPassages(
           ? { kind: 'corpus', name: corpus.name }
           : p.page.translation?.model
             ? {
-                kind: 'machine',
+                kind: 'ours',
                 reviewed: !isUnreviewedMachineTranslation(p.page),
                 producedAt: produced ? produced.toISOString().slice(0, 10) : null,
               }
@@ -144,6 +145,10 @@ export default function SchemaOrgMetadata({
 }: SchemaOrgMetadataProps) {
   // Canonical book path segment (slug preferred for SEO)
   const bookPath = book.slug || book.id;
+  // Whether the page declares an English translation of ours: the line the Cite menu, the
+  // Scholar and Dublin Core tags and the OAI feed draw (v3#2273). Before, one translated page
+  // of 400 declared a `workTranslation` while the tags on the same page cited the printing.
+  const ourTranslation = citedAsOurTranslation({ pages_translated: translatedCount, pages_count: pageCount });
 
   // Composition date from source work timeline (if available)
   const compositionLayer = book.source_work_dates?.find(l => l.type === 'composition');
@@ -206,8 +211,9 @@ export default function SchemaOrgMetadata({
     ...(provenanceNode && institutional?.role === 'holder' && { provider: provenanceNode }),
     ...(provenanceNode && institutional?.role !== 'holder' && { publisher: provenanceNode }),
     ...(schemaInLanguage(book.language) !== undefined && { inLanguage: schemaInLanguage(book.language) }),
-    // The English translation we serve of this edition, when any page of it is translated (#103).
-    ...(translatedCount > 0 && { workTranslation: { '@id': bookTranslationNodeId(book.id) } }),
+    // The English translation we serve of this edition (#103), on the Cite menu's line: from a
+    // tenth of its pages, not from one (v3#2273, `citedAsOurTranslation`).
+    ...(ourTranslation && { workTranslation: { '@id': bookTranslationNodeId(book.id) } }),
     ...(book.published && { datePublished: book.published }),
     ...(compositionLayer && { dateCreated: compositionLayer.date_display }),
     ...(book.publisher && {
@@ -263,17 +269,21 @@ export default function SchemaOrgMetadata({
     }),
   };
 
-  // Extract translator info from edition contributors or default to AI
-  const translators = currentEdition?.contributors
-    ?.filter(c => c.role === 'translator')
+  // The translator is Source Library, as the Cite menu and the DOI record say (#2181, #2265).
+  // An edition's model entries ("Google Gemini") are not named as translator or author;
+  // the people and bodies an edition lists (an editor, a partner) stay, as contributors.
+  const SOURCE_LIBRARY = { '@type': 'Organization' as const, name: 'Source Library', url: baseUrl };
+  const editionContributors = (currentEdition?.contributors ?? [])
+    .filter(c => c.type !== 'ai' && c.name?.trim() && c.name.trim() !== 'Source Library')
     .map(c => ({
-      '@type': c.type === 'ai' ? 'SoftwareApplication' as const : 'Person' as const,
+      '@type': c.type === 'org' ? 'Organization' as const : 'Person' as const,
       name: c.name,
       ...(c.orcid && { identifier: `https://orcid.org/${c.orcid}` }),
+      ...(c.affiliation && { affiliation: { '@type': 'Organization' as const, name: c.affiliation } }),
     }));
 
   // Translation metadata (if we have translations)
-  const translationWork = translatedCount > 0 ? {
+  const translationWork = ourTranslation ? {
     '@type': 'CreativeWork',
     '@id': bookTranslationNodeId(book.id),
     name: `English Translation of ${book.display_title || book.title}`,
@@ -281,10 +291,8 @@ export default function SchemaOrgMetadata({
     translationOfWork: { '@id': bookNodeId(book.id) },
     inLanguage: 'en',
     isAccessibleForFree: true,
-    ...(translators?.length
-      ? { translator: translators }
-      : { translator: { '@type': 'SoftwareApplication', name: 'Source Library AI (Gemini)' } }
-    ),
+    translator: SOURCE_LIBRARY,
+    ...(editionContributors.length > 0 && { contributor: editionContributors }),
     ...(currentEdition && {
       version: currentEdition.version,
       datePublished: currentEdition.published_at
@@ -298,17 +306,6 @@ export default function SchemaOrgMetadata({
         },
         sameAs: `https://doi.org/${currentEdition.doi}`,
       }),
-      author: currentEdition.contributors.map(c => ({
-        '@type': c.type === 'ai' ? 'SoftwareApplication' : 'Person',
-        name: c.name,
-        ...(c.orcid && { identifier: `https://orcid.org/${c.orcid}` }),
-        ...(c.affiliation && {
-          affiliation: {
-            '@type': 'Organization',
-            name: c.affiliation,
-          },
-        }),
-      })),
     }),
     // Translations/OCR default to the site-wide CC BY-NC-SA license; a published
     // edition's own license (which may differ, e.g. CC0 on Zenodo) wins.
@@ -424,11 +421,11 @@ function schemaQuotation(q: SchemaQuotation, bookLanguage: string | null | undef
     name: `Page ${q.pageNumber}`,
     url: q.url,
     ...(tr.kind === 'corpus' && { translator: { '@type': 'Organization', name: tr.name } }),
-    ...(tr.kind === 'machine' && {
-      translator: { '@type': 'SoftwareApplication', name: 'Source Library AI' },
-      creativeWorkStatus: tr.reviewed
-        ? 'Machine translation, edited by a person'
-        : 'Machine translation, not reviewed by a person',
+    // Plain "translation", no machine/AI label and no draft status (Derek 2026-12-09, #2070). The
+    // translator stays typed SoftwareApplication: that is provenance data, like the date.
+    ...(tr.kind === 'ours' && {
+      translator: { '@type': 'SoftwareApplication', name: 'Source Library' },
+      ...(tr.reviewed && { creativeWorkStatus: 'Translation, edited by a person' }),
       ...(tr.producedAt && { dateCreated: tr.producedAt }),
     }),
     ...(q.original && {

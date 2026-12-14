@@ -8,6 +8,7 @@ import { isPublishedFirstTranslation } from '@/lib/book';
 import type { LibraryPartner } from '@/lib/library-partners';
 import { normalizeStateShelfMark } from '@/lib/bph-state-shelfmark';
 import { AISection } from '@/components/embed/AISection';
+import { absoluteSiteUrl } from '@/lib/fenced-image-url';
 
 // Generic catalogue detail renderer for tenants whose bibliographic data
 // lives in `library_catalog_records` (set `hasUnifiedCatalogue: true` on
@@ -183,7 +184,7 @@ export default async function GenericCatalogEntry({
 
   const displayTitle = row.title || row.parallel_title || row.uniform_title || `(untitled, ${catalogId})`;
   const slBookHref = slBook ? `/embed/${tenant}/book/${encodeURIComponent(slBook.slug || slBook.id)}` : null;
-  const slCoverUrl = slBook ? getBookThumbnailUrl(slBook, 'display') : null;
+  const slCoverUrl = slBook ? absoluteSiteUrl(getBookThumbnailUrl(slBook, 'display')) ?? null : null;
   const externalBookHref = externalBook
     ? `/embed/${tenant}/book/${encodeURIComponent(externalBook.slug || externalBook.id)}`
     : null;

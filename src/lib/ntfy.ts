@@ -29,11 +29,25 @@ export function headerSafe(value: string): string {
   return `=?UTF-8?B?${Buffer.from(value, 'utf8').toString('base64')}?=`;
 }
 
-/** POST to the alarm topic with the token. The body is sent as given; header values go through headerSafe. Rejects without NTFY_URL. */
-export async function ntfyFetch(init: { headers?: Record<string, string>; body?: string; signal?: AbortSignal }): Promise<Response> {
+/** Classes allowed to wake the phone (#1431, Derek 2026-12-11). Twins: scripts/lib/ntfy-send.mjs, scripts/lib/ntfy.sh. */
+export const WAKE_CLASSES = ['reader-down', 'database-down', 'security-canary'] as const;
+export type WakeClass = (typeof WAKE_CLASSES)[number];
+
+/** The quiet topic: NTFY_QUIET_URL, else NTFY_URL + '-quiet'. Read by the morning digest; the phone is not subscribed. */
+export function ntfyQuietUrl(): string {
+  return process.env.NTFY_QUIET_URL || `${ntfyUrl()}-quiet`;
+}
+
+/**
+ * POST an alarm with the token. The body is sent as given; header values go through headerSafe. Rejects without
+ * NTFY_URL. It goes to the quiet topic unless `wake` names a class in WAKE_CLASSES (#1431): nothing sent from
+ * Vercel today is one of the three, so every caller here is quiet and lands in the morning digest.
+ */
+export async function ntfyFetch(init: { headers?: Record<string, string>; body?: string; signal?: AbortSignal; wake?: WakeClass }): Promise<Response> {
   const token = process.env.NTFY_TOKEN;
   const headers = Object.fromEntries(Object.entries(init.headers || {}).map(([k, v]) => [k, headerSafe(String(v))]));
-  return fetch(ntfyUrl(), { // throws before any fetch when NTFY_URL is not set
+  const url = init.wake && (WAKE_CLASSES as readonly string[]).includes(init.wake) ? ntfyUrl() : ntfyQuietUrl(); // throws before any fetch without NTFY_URL
+  return fetch(url, {
     method: 'POST',
     headers: { ...headers, ...(token ? { Authorization: `Bearer ${token}` } : {}) },
     body: init.body,

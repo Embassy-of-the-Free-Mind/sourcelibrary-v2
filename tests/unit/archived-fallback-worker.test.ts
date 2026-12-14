@@ -1,7 +1,7 @@
 /**
  * The master read path Worker (v2#5989, #1637, #1664): every request it lets through goes to R2's own
- * domain unchanged and comes back as R2 answered it; e2 is asked only on R2's 404; an e2 failure is a 502
- * and never a 404; and the signature matches AWS's own published example.
+ * domain unchanged and comes back as R2 answered it; the Storage Box relay is asked only on R2's 404, with the
+ * relay key; and a relay failure is a 502 and never a 404. (Until #1613 the cold store was IDrive e2, cancelled.)
  *
  * The test table at the end serves R2's domain's RECORDED answers (tests/fixtures/archived-fallback/,
  * measured 2026-12-03) and requires the Worker's answer to equal each one, status and headers.
@@ -17,21 +17,19 @@ import {
   ipAllowed,
   parseIp,
   masterPrefixOf,
-  e2CacheUrl,
-  e2MissUrl,
-  e2Url,
-  encodeSegment,
+  COLD_KEY_HEADER,
+  coldCacheUrl,
+  coldMissUrl,
+  coldUrl,
   handle,
   keyFor,
-  signS3,
   type CacheLike,
   type Deps,
   type Env,
 } from '../../workers/archived-fallback/src/index';
 
 const HOST = 'https://images.sourcelibrary.org';
-const E2 = 'https://e2.example.test';
-const NOW = new Date('2026-11-13T10:00:00.000Z');
+const COLD = 'https://relay.example.test/master';
 const bytes = (s: string) => new TextEncoder().encode(s);
 
 /** What R2's own domain answers for an object it holds (headers as recorded on 2026-12-03). */
@@ -55,7 +53,7 @@ function setup(opts: {
   r2?: Record<string, string>;
   /** Or answer as R2's domain any way the test likes. */
   origin?: (r: Request) => Response | Promise<Response>;
-  e2?: (r: { url: string; method: string; headers: Headers; signal?: AbortSignal | null }) => Response | Promise<Response>;
+  cold?: (r: { url: string; method: string; headers: Headers; signal?: AbortSignal | null }) => Response | Promise<Response>;
   env?: Partial<Env>;
 } = {}) {
   const store = new Map<string, Response>();
@@ -69,7 +67,7 @@ function setup(opts: {
     const url = input instanceof Request ? input.url : String(input);
     const call = { url, method: init?.method ?? (input instanceof Request ? input.method : 'GET'), headers: new Headers(init?.headers ?? (input instanceof Request ? input.headers : undefined)), signal: init?.signal };
     calls.push(call);
-    if (url.startsWith(E2)) return opts.e2 ? opts.e2(call) : new Response('<Error><Code>NoSuchKey</Code></Error>', { status: 404 });
+    if (url.startsWith(COLD)) return opts.cold ? opts.cold(call) : new Response('absent', { status: 404 });
     // Anything else is R2's own domain (the zone's origin): the Worker passes the reader's Request itself.
     expect(input).toBeInstanceOf(Request);
     const req = input as Request;
@@ -79,18 +77,18 @@ function setup(opts: {
     return opts.r2 && key in opts.r2 ? r2Hit(opts.r2[key], req) : r2Miss();
   });
   const env: Env = {
-    E2_FALLBACK: '1', E2_ENDPOINT: E2, E2_BUCKET: 'sl-cold', E2_ACCESS_KEY_ID: 'AKID', E2_SECRET_ACCESS_KEY: 'SECRET',
+    COLD_FALLBACK: '1', COLD_URL: COLD, COLD_KEY: 'RELAYKEY',
     ...opts.env,
   };
   const pending: Promise<unknown>[] = [];
   const ctx = { waitUntil: (p: Promise<unknown>) => void pending.push(p) };
-  const deps: Deps = { fetch: fetchFn, cache, now: () => NOW };
+  const deps: Deps = { fetch: fetchFn, cache };
   const run = async (path: string, init: RequestInit = {}) => {
     const res = await handle(new Request(`${HOST}${path}`, init), env, ctx, deps);
     await Promise.all(pending);
     return res;
   };
-  return { run, calls, store, originRequests, e2Calls: () => calls.filter((c) => c.url.startsWith(E2)) };
+  return { run, calls, store, originRequests, coldCalls: () => calls.filter((c) => c.url.startsWith(COLD)) };
 }
 
 describe('keyFor', () => {
@@ -111,7 +109,7 @@ describe('keyFor', () => {
 });
 
 describe('R2 first: the reader\'s request goes to R2\'s own domain unchanged (#1664)', () => {
-  it('serves an R2 object as R2 answered it and never asks e2', async () => {
+  it('serves an R2 object as R2 answered it and never asks the relay', async () => {
     const t = setup({ r2: { 'archived/b1/4.jpg': 'JPEGBYTES' } });
     const res = await t.run('/archived/b1/4.jpg');
     expect(res.status).toBe(200);
@@ -119,7 +117,7 @@ describe('R2 first: the reader\'s request goes to R2\'s own domain unchanged (#1
     expect(res.headers.get('x-sl-store')).toBe('r2');
     expect(res.headers.get('cache-control')).toBe('public, max-age=604800');
     expect(res.headers.get('cf-cache-status')).toBe('HIT'); // finding 1: the edge cache still answers
-    expect(t.e2Calls()).toHaveLength(0);
+    expect(t.coldCalls()).toHaveLength(0);
   });
 
   it('passes the request on as it came: method, URL with its query, range and conditional headers', async () => {
@@ -144,7 +142,7 @@ describe('R2 first: the reader\'s request goes to R2\'s own domain unchanged (#1
     const res = await t.run('/archived/b1/4.jpg');
     expect(res.status).toBe(503);
     expect(res.headers.get('x-sl-store')).toBe('r2');
-    expect(t.e2Calls()).toHaveLength(0);
+    expect(t.coldCalls()).toHaveLength(0);
     const t2 = setup({ origin: () => { throw new TypeError('network'); } });
     const res2 = await t2.run('/archived/b1/4.jpg');
     expect(res2.status).toBe(502);
@@ -158,52 +156,53 @@ describe('R2 first: the reader\'s request goes to R2\'s own domain unchanged (#1
     expect((await t.run('/archived/b1/4.jpg', { method: 'OPTIONS', headers: { origin: 'https://sourcelibrary.org' } })).status).toBe(204);
     for (const method of ['PUT', 'POST', 'DELETE']) expect((await t.run('/archived/b1/4.jpg', { method, body: method === 'DELETE' ? undefined : 'x' })).status).toBe(401);
     expect(seen).toEqual(['OPTIONS', 'PUT', 'POST', 'DELETE']);
-    expect(t.e2Calls()).toHaveLength(0);
+    expect(t.coldCalls()).toHaveLength(0);
   });
 });
 
-describe('e2 on an R2 miss', () => {
-  const e2Hit = () => new Response(bytes('COLDBYTES'), {
+describe('the Storage Box relay on an R2 miss', () => {
+  const boxHit = () => new Response(bytes('COLDBYTES'), {
     status: 200,
-    headers: { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=86400', etag: '"e2etag"', 'content-length': '9', 'x-amz-request-id': 'abc', server: 'e2' },
+    headers: { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=86400', etag: '"boxetag"', 'content-length': '9', 'x-sl-box': 'sl-masters-2', 'x-relay-debug': 'abc', server: 'relay' },
   });
 
-  it('positive control: a key only in e2 serves 200 with the right bytes and headers', async () => {
-    const t = setup({ e2: e2Hit });
+  it('positive control: a key only on a Storage Box serves 200 with the right bytes and headers', async () => {
+    const t = setup({ cold: boxHit });
     const res = await t.run('/archived/b2/7.jpg');
     expect(res.status).toBe(200);
     expect(await res.text()).toBe('COLDBYTES');
-    expect(res.headers.get('x-sl-store')).toBe('e2');
+    expect(res.headers.get('x-sl-store')).toBe('box');
     expect(res.headers.get('content-type')).toBe('image/jpeg');
     expect(res.headers.get('cache-control')).toBe('public, max-age=86400');
-    expect(res.headers.get('etag')).toBe('"e2etag"');
-    expect(res.headers.get('x-amz-request-id')).toBeNull(); // e2's own headers are not passed on
+    expect(res.headers.get('etag')).toBe('"boxetag"');
+    expect(res.headers.get('x-sl-box')).toBe('sl-masters-2'); // which box answered
+    expect(res.headers.get('x-relay-debug')).toBeNull(); // the relay's other headers are not passed on
     expect(res.headers.get('server')).toBeNull();
   });
 
-  it('asks e2 for the same key, path-style, with a signed GET', async () => {
-    const t = setup({ e2: e2Hit });
-    await t.run('/archived/b2/7.jpg');
-    const [call] = t.e2Calls();
-    expect(call.url).toBe(`${E2}/sl-cold/archived/b2/7.jpg`);
+  it('asks the relay for the same key with the relay key, and sends the reader nothing of it', async () => {
+    const t = setup({ cold: boxHit });
+    const res = await t.run('/archived/b2/7.jpg');
+    const [call] = t.coldCalls();
+    expect(call.url).toBe(`${COLD}/archived/b2/7.jpg`);
     expect(call.method).toBe('GET');
-    expect(call.headers.get('authorization')).toMatch(/^AWS4-HMAC-SHA256 Credential=AKID\/20261113\/us-east-1\/s3\/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=[0-9a-f]{64}$/);
-    expect(call.headers.get('x-amz-date')).toBe('20261113T100000Z');
+    expect(call.headers.get(COLD_KEY_HEADER)).toBe('RELAYKEY');
+    expect([...res.headers.values()].join(' ')).not.toContain('RELAYKEY');
   });
 
-  it('caches a full 200 and serves the next request without reaching e2', async () => {
-    const t = setup({ e2: e2Hit });
+  it('caches a full 200 and serves the next request without reaching the relay', async () => {
+    const t = setup({ cold: boxHit });
     await t.run('/archived/b2/7.jpg');
     const again = await t.run('/archived/b2/7.jpg');
     expect(again.status).toBe(200);
     expect(await again.text()).toBe('COLDBYTES');
-    expect(again.headers.get('x-sl-store')).toBe('e2-cache');
-    expect(t.e2Calls()).toHaveLength(1);
+    expect(again.headers.get('x-sl-store')).toBe('box-cache');
+    expect(t.coldCalls()).toHaveLength(1);
   });
 
-  it('an object that appears in R2 wins over a cached e2 copy', async () => {
+  it('an object that appears in R2 wins over a cached Storage Box copy', async () => {
     const r2: Record<string, string> = {};
-    const t = setup({ r2, e2: e2Hit });
+    const t = setup({ r2, cold: boxHit });
     await t.run('/archived/b2/7.jpg');
     r2['archived/b2/7.jpg'] = 'WARMBYTES';
     const res = await t.run('/archived/b2/7.jpg');
@@ -211,21 +210,20 @@ describe('e2 on an R2 miss', () => {
     expect(res.headers.get('x-sl-store')).toBe('r2');
   });
 
-  it('signs and forwards Range, passes 206 through, and does not cache a partial body', async () => {
+  it('forwards Range, passes 206 through, and does not cache a partial body', async () => {
     const t = setup({
-      e2: () => new Response(bytes('COLD'), { status: 206, headers: { 'content-type': 'image/jpeg', 'content-range': 'bytes 0-3/9', 'content-length': '4' } }),
+      cold: () => new Response(bytes('COLD'), { status: 206, headers: { 'content-type': 'image/jpeg', 'content-range': 'bytes 0-3/9', 'content-length': '4' } }),
     });
     const res = await t.run('/archived/b2/7.jpg', { headers: { range: 'bytes=0-3' } });
     expect(res.status).toBe(206);
     expect(res.headers.get('content-range')).toBe('bytes 0-3/9');
-    const [call] = t.e2Calls();
+    const [call] = t.coldCalls();
     expect(call.headers.get('range')).toBe('bytes=0-3');
-    expect(call.headers.get('authorization')).toContain('SignedHeaders=host;range;x-amz-content-sha256;x-amz-date');
     expect(t.store.size).toBe(0);
   });
 
-  it('gives a default Cache-Control when the e2 object carries none', async () => {
-    const t = setup({ e2: () => new Response(bytes('X'), { status: 200, headers: { 'content-type': 'image/jpeg' } }) });
+  it('gives a default Cache-Control when the relay sends none', async () => {
+    const t = setup({ cold: () => new Response(bytes('X'), { status: 200, headers: { 'content-type': 'image/jpeg' } }) });
     const res = await t.run('/archived/b2/7.jpg');
     expect(res.headers.get('cache-control')).toBe(DEFAULT_CACHE_CONTROL);
   });
@@ -240,57 +238,57 @@ describe('e2 on an R2 miss', () => {
     expect(t.store.has(`${HOST}/archived/nope/1.jpg`)).toBe(false); // no object entry; only the miss mark (finding 8)
   });
 
-  it.each([403, 500, 503])('e2 answering %i is a 502, never a 404, and its body is not passed on', async (status) => {
-    const t = setup({ e2: () => new Response('<Error><Code>SignatureDoesNotMatch</Code></Error>', { status }) });
+  it.each([403, 500, 503])('the relay answering %i is a 502, never a 404, and its body is not passed on', async (status) => {
+    const t = setup({ cold: () => new Response('relay says: wrong key Signature', { status }) });
     const res = await t.run('/archived/b2/7.jpg');
     expect(res.status).toBe(502);
-    expect(res.headers.get('x-sl-store')).toBe('e2-error');
+    expect(res.headers.get('x-sl-store')).toBe('box-error');
     expect(res.headers.get('cache-control')).toBe('no-store');
     expect(await res.text()).not.toContain('Signature');
     expect(t.store.size).toBe(0);
   });
 
-  it('e2 unreachable is a 502', async () => {
-    const t = setup({ e2: () => { throw new TypeError('network'); } });
+  it('the relay unreachable is a 502', async () => {
+    const t = setup({ cold: () => { throw new TypeError('network'); } });
     const res = await t.run('/archived/b2/7.jpg');
     expect(res.status).toBe(502);
-    expect(res.headers.get('x-sl-store')).toBe('e2-error');
+    expect(res.headers.get('x-sl-store')).toBe('box-error');
   });
 
-  // Finding 3: switched on but not filled in (the merged toml had E2_FALLBACK = "1", E2_ENDPOINT = "") must answer
-  // what R2's domain answers today, a 404, not a 502: boxes fall back to the Storage Box only on a 404.
-  it.each(['E2_ENDPOINT', 'E2_BUCKET', 'E2_ACCESS_KEY_ID', 'E2_SECRET_ACCESS_KEY'] as const)(
-    'E2_FALLBACK on with %s missing is R2-only: R2\'s own 404, labelled unconfigured, e2 never asked (finding 3)', async (name) => {
-      const t = setup({ e2: () => new Response('COLD', { status: 200 }), env: { [name]: '' } });
+  // Finding 3: switched on but not filled in must answer what R2's domain answers today, a 404, not a 502:
+  // boxes fall back to the Storage Box themselves only on a 404. A plain-http relay URL counts as not filled in.
+  it.each([{ COLD_URL: '' }, { COLD_KEY: '' }, { COLD_URL: 'http://relay.example.test/master' }, { COLD_URL: 'not a url' }])(
+    'COLD_FALLBACK on with %o is R2-only: R2\'s own 404, labelled unconfigured, the relay never asked (finding 3)', async (env) => {
+      const t = setup({ cold: () => new Response('COLD', { status: 200 }), env });
       const res = await t.run('/archived/b2/7.jpg');
       expect(res.status).toBe(404);
       expect(res.headers.get('content-type')).toBe('text/html');
       expect(res.headers.get('cache-control')).toBe('max-age=604800');
       expect(res.headers.get('x-sl-store')).toBe('none');
-      expect(res.headers.get('x-sl-e2')).toBe('unconfigured');
-      expect(t.e2Calls()).toHaveLength(0);
+      expect(res.headers.get('x-sl-cold')).toBe('unconfigured');
+      expect(t.coldCalls()).toHaveLength(0);
     });
 
-  it('kill switch: E2_FALLBACK other than "1" never asks e2', async () => {
-    for (const E2_FALLBACK of ['0', undefined, 'true']) {
-      const t = setup({ e2: e2Hit, env: { E2_FALLBACK } });
+  it('kill switch: COLD_FALLBACK other than "1" never asks the relay', async () => {
+    for (const COLD_FALLBACK of ['0', undefined, 'true']) {
+      const t = setup({ cold: boxHit, env: { COLD_FALLBACK } });
       const res = await t.run('/archived/b2/7.jpg');
       expect(res.status).toBe(404);
-      expect(t.e2Calls()).toHaveLength(0);
+      expect(t.coldCalls()).toHaveLength(0);
     }
   });
 
-  it('HEAD falls back with a signed HEAD and caches nothing', async () => {
-    const t = setup({ e2: () => new Response(null, { status: 200, headers: { 'content-type': 'image/jpeg', 'content-length': '9' } }) });
+  it('HEAD falls back with a HEAD and caches nothing', async () => {
+    const t = setup({ cold: () => new Response(null, { status: 200, headers: { 'content-type': 'image/jpeg', 'content-length': '9' } }) });
     const res = await t.run('/archived/b2/7.jpg', { method: 'HEAD' });
     expect(res.status).toBe(200);
-    expect(t.e2Calls()[0].method).toBe('HEAD');
+    expect(t.coldCalls()[0].method).toBe('HEAD');
     expect(t.store.size).toBe(0);
   });
 });
 
-describe('e2 timeout covers the headers only (finding 7)', () => {
-  /** An e2 that sends headers at once and the body after `delay` ms; aborting its signal breaks the body, as fetch does. */
+describe('the relay timeout covers the headers only (finding 7)', () => {
+  /** A relay that sends headers at once and the body after `delay` ms; aborting its signal breaks the body, as fetch does. */
   const slowBody = (delay: number) => (r: { signal?: AbortSignal | null }) => {
     const body = new ReadableStream<Uint8Array>({
       start(c) {
@@ -301,134 +299,178 @@ describe('e2 timeout covers the headers only (finding 7)', () => {
     return new Response(body, { status: 200, headers: { 'content-type': 'image/jpeg', 'content-length': '9' } });
   };
 
-  it('a body that takes longer than E2_TIMEOUT_MS arrives whole, and is cached', async () => {
-    const t = setup({ e2: slowBody(120), env: { E2_TIMEOUT_MS: '30' } });
+  it('a body that takes longer than COLD_TIMEOUT_MS arrives whole, and is cached', async () => {
+    const t = setup({ cold: slowBody(120), env: { COLD_TIMEOUT_MS: '30' } });
     const res = await t.run('/archived/b2/7.jpg');
     expect(res.status).toBe(200);
     expect(await res.text()).toBe('COLDBYTES');
-    expect(t.store.has(`${HOST}/archived/b2/7.jpg`)).toBe(true);
+    expect(t.store.has(`${HOST}/.sl-cold-copy/archived/b2/7.jpg`)).toBe(true);
   });
 
-  it('headers that do not arrive within E2_TIMEOUT_MS are a 502', async () => {
+  it('headers that do not arrive within COLD_TIMEOUT_MS are a 502', async () => {
     const t = setup({
-      e2: (r) => new Promise<Response>((_, reject) => r.signal?.addEventListener('abort', () => reject(new DOMException('aborted', 'AbortError')))),
-      env: { E2_TIMEOUT_MS: '20' },
+      cold: (r) => new Promise<Response>((_, reject) => r.signal?.addEventListener('abort', () => reject(new DOMException('aborted', 'AbortError')))),
+      env: { COLD_TIMEOUT_MS: '20' },
     });
     const res = await t.run('/archived/b2/7.jpg');
     expect(res.status).toBe(502);
-    expect(res.headers.get('x-sl-store')).toBe('e2-error');
+    expect(res.headers.get('x-sl-store')).toBe('box-error');
   });
 });
 
-describe('e2 cannot be driven without limit from outside (finding 8)', () => {
-  const e2Hit = () => new Response(bytes('COLDBYTES'), { status: 200, headers: { 'content-type': 'image/jpeg', 'content-length': '9' } });
+describe('the relay cannot be driven without limit from outside (finding 8)', () => {
+  const boxHit = () => new Response(bytes('COLDBYTES'), { status: 200, headers: { 'content-type': 'image/jpeg', 'content-length': '9' } });
 
-  it('the cache key is origin + path: a new query string does not reach e2 again', async () => {
-    const t = setup({ e2: e2Hit });
+  it('the cache key is origin + path: a new query string does not reach the relay again', async () => {
+    const t = setup({ cold: boxHit });
     await t.run('/archived/b2/7.jpg?n=1');
     for (const n of [2, 3, 4]) {
       const res = await t.run(`/archived/b2/7.jpg?n=${n}`);
       expect(res.status).toBe(200);
-      expect(res.headers.get('x-sl-store')).toBe('e2-cache');
+      expect(res.headers.get('x-sl-store')).toBe('box-cache');
     }
-    expect(t.e2Calls()).toHaveLength(1);
-    expect([...t.store.keys()]).toEqual([`${HOST}/archived/b2/7.jpg`]);
-    expect(e2CacheUrl(new Request(`${HOST}/archived/b2/7.jpg?n=9#x`))).toBe(`${HOST}/archived/b2/7.jpg`);
+    expect(t.coldCalls()).toHaveLength(1);
+    expect([...t.store.keys()]).toEqual([`${HOST}/.sl-cold-copy/archived/b2/7.jpg`]);
+    expect(coldCacheUrl(new Request(`${HOST}/archived/b2/7.jpg?n=9#x`))).toBe(`${HOST}/.sl-cold-copy/archived/b2/7.jpg`);
+  });
+
+  it('R2\'s 404, cached by the zone under the reader\'s URL, is never served as a Storage Box copy (stage-1 canary, 2026-12-08)', async () => {
+    // On Cloudflare the Worker's fetch(request) to R2's domain stores R2's 404 in the same cache the Worker reads,
+    // under the reader's URL. The canary served that 404 as `box-cache` and never asked the relay.
+    const t = setup({ cold: boxHit });
+    t.store.set(`${HOST}/archived/_e2-control/ctl-1637.jpg`, r2Miss());
+    t.store.set(`${HOST}/.sl-cold-copy/archived/_e2-control/x.jpg`, r2Miss()); // and nothing unmarked at our own key either
+    const res = await t.run('/archived/_e2-control/ctl-1637.jpg');
+    expect(res.status).toBe(200);
+    expect(res.headers.get('x-sl-store')).toBe('box');
+    expect(t.coldCalls()).toHaveLength(1);
+    const unmarked = await t.run('/archived/_e2-control/x.jpg');
+    expect(unmarked.headers.get('x-sl-store')).toBe('box');
+    const again = await t.run('/archived/_e2-control/ctl-1637.jpg');
+    expect(again.headers.get('x-sl-store')).toBe('box-cache');
+    expect(again.headers.get('x-sl-cold-copy')).toBeNull();
   });
 
   it('the cache lookup carries the reader\'s Range, so Cloudflare can answer it from the stored body', async () => {
     // setup()'s cache ignores headers, so watch the lookup itself.
     const seen: (string | null)[] = [];
-    const match = vi.fn(async (r: Request) => { seen.push(r.headers.get('range')); return new Response('CO', { status: 206 }); });
+    const match = vi.fn(async (r: Request) => { seen.push(r.headers.get('range')); return new Response('CO', { status: 206, headers: { 'x-sl-cold-copy': '1' } }); });
     const h = await handle(new Request(`${HOST}/archived/b2/7.jpg?z=1`, { headers: { range: 'bytes=0-1' } }),
-      { E2_FALLBACK: '1', E2_ENDPOINT: E2, E2_BUCKET: 'b', E2_ACCESS_KEY_ID: 'a', E2_SECRET_ACCESS_KEY: 's' },
+      { COLD_FALLBACK: '1', COLD_URL: COLD, COLD_KEY: 'k' },
       { waitUntil: () => {} },
-      { fetch: async () => new Response('', { status: 404 }), cache: { match, put: async () => {} }, now: () => NOW });
+      { fetch: async () => new Response('', { status: 404 }), cache: { match, put: async () => {} } });
     expect(h.status).toBe(206);
-    expect(h.headers.get('x-sl-store')).toBe('e2-cache');
+    expect(h.headers.get('x-sl-store')).toBe('box-cache');
     expect(seen).toEqual(['bytes=0-1']);
-    expect(match.mock.calls[0][0].url).toBe(`${HOST}/archived/b2/7.jpg`);
+    expect(match.mock.calls[0][0].url).toBe(`${HOST}/.sl-cold-copy/archived/b2/7.jpg`);
   });
 
-  it('an e2 "no such key" is remembered: the next request for that key does not reach e2, and still gets R2\'s own 404', async () => {
+  it('a relay "no such key" is remembered: the next request for that key does not reach the relay, and still gets R2\'s own 404', async () => {
     const t = setup();
     const first = await t.run('/archived/nope/1.jpg');
     const second = await t.run('/archived/nope/1.jpg?n=2');
-    expect(t.e2Calls()).toHaveLength(1);
+    expect(t.coldCalls()).toHaveLength(1);
     for (const res of [first, second]) {
       expect(res.status).toBe(404);
       expect(res.headers.get('content-type')).toBe('text/html');
       expect(res.headers.get('x-sl-store')).toBe('none');
     }
-    expect(first.headers.get('x-sl-e2')).toBeNull();
-    expect(second.headers.get('x-sl-e2')).toBe('miss-cached');
-    const mark = t.store.get(e2MissUrl(new Request(`${HOST}/archived/nope/1.jpg`)))!;
+    expect(first.headers.get('x-sl-cold')).toBeNull();
+    expect(second.headers.get('x-sl-cold')).toBe('miss-cached');
+    const mark = t.store.get(coldMissUrl(new Request(`${HOST}/archived/nope/1.jpg`)))!;
     expect(mark.headers.get('cache-control')).toBe('max-age=300');
-    expect(keyFor(new URL(e2MissUrl(new Request(`${HOST}/archived/nope/1.jpg`))))).toBeNull(); // no reader key can name it
+    expect(keyFor(new URL(coldMissUrl(new Request(`${HOST}/archived/nope/1.jpg`))))).toBeNull(); // no reader key can name it
   });
 
-  it('a miss is remembered for E2_MISS_TTL seconds; "0" remembers nothing', async () => {
-    const t = setup({ env: { E2_MISS_TTL: '60' } });
+  it('a miss is remembered for COLD_MISS_TTL seconds; "0" remembers nothing', async () => {
+    const t = setup({ env: { COLD_MISS_TTL: '60' } });
     await t.run('/archived/nope/1.jpg');
     expect([...t.store.values()][0].headers.get('cache-control')).toBe('max-age=60');
-    const off = setup({ env: { E2_MISS_TTL: '0' } });
+    const off = setup({ env: { COLD_MISS_TTL: '0' } });
     await off.run('/archived/nope/1.jpg');
     await off.run('/archived/nope/1.jpg');
-    expect(off.e2Calls()).toHaveLength(2);
+    expect(off.coldCalls()).toHaveLength(2);
     expect(off.store.size).toBe(0);
   });
 
-  it('an e2 error is not remembered as a miss', async () => {
-    const t = setup({ e2: () => new Response('', { status: 503 }) });
+  it('a relay error is not remembered as a miss', async () => {
+    const t = setup({ cold: () => new Response('', { status: 503 }) });
     await t.run('/archived/b2/7.jpg');
     await t.run('/archived/b2/7.jpg');
-    expect(t.e2Calls()).toHaveLength(2);
+    expect(t.coldCalls()).toHaveLength(2);
     expect(t.store.size).toBe(0);
+  });
+
+  it('a relay redirect is not followed and is a 502', async () => {
+    const t = setup({ cold: () => new Response(null, { status: 302, headers: { location: 'https://elsewhere.example/' } }) });
+    const res = await t.run('/archived/b2/7.jpg');
+    expect(res.status).toBe(502);
+    expect(res.headers.get('x-sl-store')).toBe('box-error');
   });
 });
 
 describe('everything else', () => {
   it('a path that is not a master goes to the origin untouched', async () => {
-    const t = setup({ origin: () => new Response('origin', { status: 200, headers: { 'x-from': 'origin' } }), e2: () => new Response('no') });
+    const t = setup({ origin: () => new Response('origin', { status: 200, headers: { 'x-from': 'origin' } }), cold: () => new Response('no') });
     const res = await t.run('/pages/b1/0004.jpg');
     expect(res.headers.get('x-from')).toBe('origin');
     expect(res.headers.get('x-sl-store')).toBeNull();
     expect(t.originRequests).toHaveLength(1);
-    expect(t.e2Calls()).toHaveLength(0);
+    expect(t.coldCalls()).toHaveLength(0);
   });
 });
 
-describe('SigV4', () => {
-  // AWS, "Signature Calculations for the Authorization Header" — Example: GET Object.
-  it('reproduces the signature in AWS\'s published GET Object example', async () => {
-    const headers = await signS3({
-      method: 'GET',
-      url: new URL('https://examplebucket.s3.amazonaws.com/test.txt'),
-      headers: { range: 'bytes=0-9' },
-      accessKeyId: 'AKIAIOSFODNN7EXAMPLE',
-      secretAccessKey: 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY',
-      region: 'us-east-1',
-      now: new Date('2013-05-24T00:00:00.000Z'),
-    });
-    expect(headers.authorization).toBe(
-      'AWS4-HMAC-SHA256 Credential=AKIAIOSFODNN7EXAMPLE/20130524/us-east-1/s3/aws4_request, ' +
-      'SignedHeaders=host;range;x-amz-content-sha256;x-amz-date, ' +
-      'Signature=f0e8bdb87c964420e857bd35b5d6ed310bd44f0170aba48dd91039c6036bdb41',
-    );
-    expect(headers.host).toBeUndefined();
-    expect(headers['x-amz-date']).toBe('20130524T000000Z');
+describe('coldUrl', () => {
+  it('encodes key segments once, RFC 3986 style, under the relay base', () => {
+    expect(coldUrl({ COLD_URL: `${COLD}/` }, "archived/a b/1+2(x)'.jpg")!.toString()).toBe(`${COLD}/archived/a%20b/1%2B2%28x%29%27.jpg`);
   });
-
-  it('encodes key segments once, RFC 3986 style', () => {
-    expect(encodeSegment("a b(1)'*!.jpg")).toBe('a%20b%281%29%27%2A%21.jpg');
-    const url = e2Url({ BUCKET: null as never, E2_ENDPOINT: `${E2}/`, E2_BUCKET: 'sl-cold' }, 'archived/a b/1+2.jpg');
-    expect(url.toString()).toBe(`${E2}/sl-cold/archived/a%20b/1%2B2.jpg`);
+  it('refuses anything but https', () => {
+    expect(coldUrl({ COLD_URL: 'http://relay.example.test' }, 'archived/a/1.jpg')).toBeNull();
+    expect(coldUrl({ COLD_URL: '' }, 'archived/a/1.jpg')).toBeNull();
   });
 });
 
 describe('fence (#1637, #1464 PR 4)', () => {
   const r2 = () => ({ 'archived/b1/4.jpg': 'MASTER', 'pages/b1/0004-full.jpg': 'FULL', 'pages/b1/0004.jpg': 'DISPLAY' });
   const on = { FENCE: '1', FENCE_KEY: 'k-secret', FENCE_ALLOW_IPS: '192.0.2.10, 192.0.2.11' };
+
+  it('on: a path under a master prefix that is not a readable key is refused without asking R2 (#1693 L1)', async () => {
+    const forms = ['/archived/b1/%E0%A4%A', '/archived/b1/', '/archived/b1/../b2/4.jpg', '/archived', '/ARCHIVED/b1/4.jpg',
+      '/%61rchived/b1/%ZZ', '/deepzoom/b1/', '/books/x/..', '/uploads%2F'];
+    for (const path of forms) {
+      const t = setup({ r2: r2(), env: on });
+      const res = await t.run(path, { headers: { 'cf-connecting-ip': '203.0.113.5' } });
+      expect(res.status, path).toBe(403);
+      expect(res.headers.get('x-sl-fence'), path).toBe('denied');
+      expect(t.originRequests, path).toHaveLength(0);
+    }
+    // A key holder, an allowed box, and fence-off all still reach R2 (which answers 404 for these forms).
+    for (const [env, headers] of [[on, { [MASTER_KEY_HEADER]: 'k-secret' }], [on, { 'cf-connecting-ip': '192.0.2.10' }], [{}, {}]] as const) {
+      const t = setup({ r2: r2(), env });
+      expect((await t.run('/archived/b1/', { headers })).status).toBe(404);
+      expect(t.originRequests).toHaveLength(1);
+    }
+    // A prefix left open by FENCE_PREFIXES stays open for these forms too; a non-master path is untouched.
+    const open = setup({ r2: r2(), env: { ...on, FENCE_PREFIXES: 'archived/' } });
+    expect((await open.run('/uploads/x/')).status).toBe(404);
+    expect((await open.run('/pages/b1/')).status).toBe(404);
+    expect(open.originRequests).toHaveLength(2);
+    // Siblings of a master prefix are not master prefixes: a route like `books*` delivers them, the fence lets them be.
+    const sib = setup({ r2: r2(), env: on });
+    for (const path of ['/bookshelf/x/', '/archives/x/', '/uploads-public/', '/deepzoomed']) expect((await sib.run(path)).status, path).toBe(404);
+    expect(sib.originRequests).toHaveLength(4);
+  });
+
+  it('the fence key is stripped from every forwarded request: other paths, OPTIONS, writes (#1693 L2)', async () => {
+    const t = setup({ origin: () => new Response(null, { status: 204 }) });
+    const headers = { [MASTER_KEY_HEADER]: 'k-secret' };
+    await t.run('/pages/b1/0004.jpg', { headers });
+    await t.run('/archived/b1/', { headers });
+    await t.run('/archived/b1/4.jpg', { method: 'OPTIONS', headers });
+    await t.run('/archived/b1/4.jpg', { method: 'PUT', headers, body: 'x' });
+    expect(t.originRequests).toHaveLength(4);
+    for (const r of t.originRequests) expect(r.headers.get(MASTER_KEY_HEADER)).toBeNull();
+  });
 
   it('is off by default: an outside caller gets the master exactly as before, labelled off', async () => {
     const t = setup({ r2: r2() });
@@ -447,7 +489,7 @@ describe('fence (#1637, #1464 PR 4)', () => {
     expect(res.headers.get('x-sl-fence')).toBe('denied');
     expect(res.headers.get('cache-control')).toBe('no-store');
     expect(t.originRequests).toHaveLength(0);
-    expect(t.e2Calls()).toHaveLength(0);
+    expect(t.coldCalls()).toHaveLength(0);
   });
 
   it('on: a wrong key is denied; the right key and an allowed address pass, privately cached', async () => {
@@ -463,12 +505,12 @@ describe('fence (#1637, #1464 PR 4)', () => {
     expect(byIp.headers.get('x-sl-fence')).toBe('ip');
   });
 
-  it('on: a key holder still gets the e2 fallback for a master that left R2', async () => {
-    const t = setup({ env: on, e2: () => new Response('COLD', { status: 200, headers: { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=86400' } }) });
+  it('on: a key holder still gets the Storage Box fallback for a master that left R2', async () => {
+    const t = setup({ env: on, cold: () => new Response('COLD', { status: 200, headers: { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=86400' } }) });
     const res = await t.run('/archived/b1/9.jpg', { headers: { [MASTER_KEY_HEADER]: 'k-secret' } });
     expect(res.status).toBe(200);
     expect(await res.text()).toBe('COLD');
-    expect(res.headers.get('x-sl-store')).toBe('e2');
+    expect(res.headers.get('x-sl-store')).toBe('box');
     expect(res.headers.get('cache-control')).toBe('private, max-age=86400');
     // ...and the copy Cloudflare kept is not handed to an outsider afterwards
     const outsider = await t.run('/archived/b1/9.jpg');
@@ -673,15 +715,15 @@ describe('test table: open mode answers exactly as R2\'s own domain did on 2026-
 
   for (const p of PROBES) {
     it(p.name, async () => {
-      const t = setup({ origin: answerFor }); // E2_FALLBACK on and configured: still no difference
+      const t = setup({ origin: answerFor }); // COLD_FALLBACK on and configured: still no difference
       const res = await t.run(p.path ?? M, p.init);
       const rec = recorded.get(p.name)!;
       expect(res.status).toBe(rec.status);
       for (const [k, v] of rec.headers) expect(res.headers.get(k), k).toBe(v);
       const added = [...res.headers.keys()].filter((k) => !rec.headers.some(([h]) => h === k) && !k.startsWith('x-sl-'));
       expect(added).toEqual([]);
-      if (rec.status === 404 && p.path?.startsWith('/archived/')) expect(t.e2Calls()).toHaveLength(1); // only a 404 reaches e2
-      else expect(t.e2Calls()).toHaveLength(0);
+      if (rec.status === 404 && p.path?.startsWith('/archived/')) expect(t.coldCalls()).toHaveLength(1); // only a 404 reaches the relay
+      else expect(t.coldCalls()).toHaveLength(0);
     });
   }
 });
@@ -695,10 +737,10 @@ describe('wrangler.toml (#1664)', () => {
     expect(code).not.toMatch(/r2_buckets/);
   });
 
-  it('ships with the e2 fallback off until its settings are filled in (finding 3)', () => {
+  it('ships with the Storage Box fallback off until its settings are filled in (finding 3)', () => {
     const vars = Object.fromEntries([...code.matchAll(/^(\w+)\s*=\s*"([^"]*)"/gm)].map((m) => [m[1], m[2]]));
-    if (!vars.E2_ENDPOINT || !vars.E2_BUCKET) expect(vars.E2_FALLBACK).toBe('0');
-    expect(Number(vars.E2_MISS_TTL)).toBeGreaterThan(0);
+    if (!vars.COLD_URL) expect(vars.COLD_FALLBACK).toBe('0');
+    expect(Number(vars.COLD_MISS_TTL)).toBeGreaterThan(0);
   });
 
   // Finding 4: Cloudflare matches routes against the raw path, and R2's domain decodes %2F. The stage-3 routes (still

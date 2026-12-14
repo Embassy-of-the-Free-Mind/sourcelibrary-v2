@@ -42,6 +42,8 @@ import { checkWorkerDrift } from '../audit/worker-code-drift.mjs';
 import { facetsOf, queueOf, subjectOf, formatText, formatHtml, enrichStepsOf } from '../lib/facet-day.mjs';
 import { readerStatesToday, READER_STATES_DAILY } from '../lib/reader-state.mjs';
 import { RULE_LABEL } from '../lib/stale-routes.mjs';
+import { loadEngines, engineDisagreements, formatEngines } from '../lib/engines.mjs';
+import { engineCensus } from '../lib/engines-census.mjs';
 
 const DRY = process.argv.includes('--dry-run');
 const FORCE = process.argv.includes('--force');
@@ -430,7 +432,18 @@ async function run() {
   const board = inputs.board;
   const stale = Array.isArray(board?.stale) ? board.stale : null;
   const boardAge = board?.generated_at ? Math.round((now - new Date(board.generated_at)) / 60000) : null;
-  const view = { day, facets, states, enrich: enrichStepsOf(inputs.snapshots), queue: queueOf(inputs.nextDaily), stale, staleLabel: RULE_LABEL, boardAge, alerts, retired: RETIRED };
+  // Engines that cannot run today (#2182 step 2), from the checkout's infrastructure/engines.json. No box pool reports
+  // here, so the disagreement check is only "unavailable, yet yesterday shows its reads"; situation runs the flag half.
+  let engines = null;
+  try {
+    const table = loadEngines();
+    const wr = inputs.snapshots?.[0]?.what_ran ?? null;
+    const check = engineDisagreements(table, { whatRan: wr?.day === day ? wr : null });
+    engines = formatEngines(table, engineCensus(table), { rows: check.rows, unknown: ['login flags: situation compares them (box reports); the mail does not'] });
+  } catch (err) {
+    engines = [`Engines that cannot run today: infrastructure/engines.json could not be read (${String(err.message).slice(0, 100)})`];
+  }
+  const view = { day, facets, states, enrich: enrichStepsOf(inputs.snapshots), whatRan: inputs.snapshots?.[0]?.what_ran ?? null, engines, queue: queueOf(inputs.nextDaily), stale, staleLabel: RULE_LABEL, boardAge, alerts, retired: RETIRED };
   const subject = subjectOf({ day, facets, stale, critical: alerts.filter(a => a.level === 'critical') });
   if (DRY) {
     console.log(`\nSubject: ${subject}\n`);
@@ -479,7 +492,7 @@ async function readFacetInputs(db, day) {
   const ops = db.collection('ops_reports');
   const got = await Promise.allSettled([
     CORPUS_JSON ? JSON.parse(readFileSync(CORPUS_JSON, 'utf8')) : ops.findOne({ _id: 'pipeline-now:corpus' }, { projection: { since: 1, generated_at: 1, ocr_per_day: 1, translated_per_day: 1, ocr_work_per_day: 1, translated_work_per_day: 1, handoffs_per_day: 1 } }),
-    db.collection('stage_coverage_snapshots').find({}, { projection: { timestamp: 1, 'stages.stage': 1, 'stages.delta': 1, 'stages.status': 1, 'stages.covered': 1, 'stages.total': 1, 'stages.per_day.n': 1, 'stages.per_day.day': 1, 'stages.stale.n': 1, 'stages.stale.why': 1 } }).sort({ timestamp: -1 }).limit(9).maxTimeMS(20_000).toArray(),
+    db.collection('stage_coverage_snapshots').find({}, { projection: { timestamp: 1, 'stages.stage': 1, 'stages.delta': 1, 'stages.status': 1, 'stages.covered': 1, 'stages.total': 1, 'stages.per_day.n': 1, 'stages.per_day.day': 1, 'stages.stale.n': 1, 'stages.stale.why': 1, what_ran: 1 } }).sort({ timestamp: -1 }).limit(9).maxTimeMS(20_000).toArray(),
     ops.find({ type: 'pipeline_next_daily' }, { projection: { day: 1, steps: 1 } }).sort({ day: -1 }).limit(1).maxTimeMS(20_000).toArray(),
     db.collection('book_checks').aggregate([
       { $project: { book_id: 1, method_id: 1, d: { $substrBytes: [{ $toString: '$checked_at' }, 0, 10] } } },

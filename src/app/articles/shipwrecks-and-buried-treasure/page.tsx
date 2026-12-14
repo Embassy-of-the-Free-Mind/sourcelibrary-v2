@@ -31,7 +31,7 @@ export const metadata: Metadata = withArticleMeta('shipwrecks-and-buried-treasur
 
 // Page images are the library's archived scans, each checked by eye on 2026-10-18.
 // Münster and Pernety are photographed as spreads, so they use the cropped single page.
-const IMG = (bookId: string, page: number) => `https://images.sourcelibrary.org/archived/${bookId}/${page}.jpg`;
+const IMG = (bookId: string, page: number) => `https://images.sourcelibrary.org/pages/${bookId}/${String(page).padStart(4, '0')}.jpg`;
 const CROPPED = (bookId: string, pageId: string) => `https://images.sourcelibrary.org/cropped/${bookId}/${pageId}.jpg`;
 
 function Section({ children }: { children: React.ReactNode }) {

@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-24",
+  "kind": "improved",
+  "topic": "reading",
+  "highlight": false,
+  "title": "Quality page: the kinds of mistake, with examples",
+  "text": "The quality page now lists the kinds of mistake our checks note in transcriptions and translations, how many of each were counted as errors, and examples each checked against the page scan.",
+  "href": "/quality",
+  "linkLabel": "Open the quality page",
+  "pr": 849
+}

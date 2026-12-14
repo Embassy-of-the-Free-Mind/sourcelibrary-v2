@@ -179,8 +179,11 @@ export function truthAlarm(t) {
 
 // ───────────────────────────────────────────── heartbeats (#630 plan item 3)
 
-/** The probe every heartbeat runs, locally or over ssh: one fixed command, no secrets, nothing written. */
-export const PROBE = 'cat /proc/loadavg; nproc; grep -E "^(MemTotal|MemAvailable):" /proc/meminfo; df -Pk / | tail -1; cut -d" " -f1 /proc/uptime; hostname';
+/**
+ * The probe every heartbeat runs, locally or over ssh: one fixed command, no secrets, nothing written.
+ * DBDISK is the disk Postgres lives on, on a box that has it: on sl-pg-2 a volume, so / alone reads 2% there (#2200).
+ */
+export const PROBE = 'cat /proc/loadavg; nproc; grep -E "^(MemTotal|MemAvailable):" /proc/meminfo; df -Pk / | tail -1; df -Pk /var/lib/postgresql/17 2>/dev/null | tail -1 | sed "s/^/DBDISK /"; cut -d" " -f1 /proc/uptime; hostname';
 
 /** The probe's output as numbers (MB, %, s). Throws when it does not look like the probe's output. */
 export function parseProbe(text) {
@@ -189,12 +192,16 @@ export function parseProbe(text) {
   const cores = Number(L[1]);
   const kb = (k) => Number((L.find((l) => l.startsWith(`${k}:`)) || '').replace(/\D+/g, ''));
   const df = (L.find((l) => /^\S+\s+\d+\s+\d+\s+\d+\s+\d+%\s+\/$/.test(l)) || '').split(/\s+/);
+  const db = (L.find((l) => /^DBDISK \S+\s+\d+\s+\d+\s+\d+\s+\d+%\s+\/\S*$/.test(l)) || '').split(/\s+/).slice(1);
   const up = Number(L[L.length - 2]);
   const out = {
     load1: l1, load5: l5, cores,
     mem_total_mb: Math.round(kb('MemTotal') / 1024), mem_avail_mb: Math.round(kb('MemAvailable') / 1024),
     disk_root_pct: df.length >= 5 ? Number(df[4].replace('%', '')) : null,
     disk_root_free_gb: df.length >= 5 ? Math.round(Number(df[3]) / 1048576) : null,
+    // The mount is '/' where the database shares the root disk, and null where there is no Postgres.
+    disk_db_mount: db[5] ?? null,
+    disk_db_pct: db.length >= 6 ? Number(db[4].replace('%', '')) : null,
     uptime_s: Number.isFinite(up) ? Math.round(up) : null,
     hostname: L[L.length - 1].trim(),
   };
@@ -254,7 +261,7 @@ export function machineRows(reg, { heartbeats = {}, truth = null } = {}, now = D
     const live = hb?.ok && ageMin(hb.at, nowMs) <= downAfterMin(m) * 4 ? hb : null;
     const loadPerCore = live ? Math.round((live.load5 / live.cores) * 100) / 100 : null;
     const memPct = live ? Math.round((1 - live.mem_avail_mb / live.mem_total_mb) * 100) : null;
-    const disk = live?.disk_root_pct ?? null;
+    const disk = live?.disk_root_pct == null ? null : Math.max(live.disk_root_pct, live.disk_db_pct ?? 0); // the fuller one
     if (disk != null && disk >= DISK_FLAG_PCT) flags.push(`DISK ${disk}%`);
     const daysIdle = hb?.busy_at ? Math.floor(ageMin(hb.busy_at, nowMs) / 1440) : null;
     if (daysIdle != null && daysIdle >= IDLE_DAYS_FLAG) flags.push(`IDLE ${daysIdle}d`);

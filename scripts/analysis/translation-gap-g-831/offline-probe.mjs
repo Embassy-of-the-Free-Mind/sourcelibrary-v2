@@ -41,7 +41,7 @@ const readj = (f) => fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split('\n').f
 const append = (f, r) => fs.appendFileSync(f, JSON.stringify(r) + '\n');
 const sample = readj(path.join(DIR, 'sample.jsonl'));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const UA = 'SourceLibrary-research/1.0 (translation-gap study; mailto:team@sourcelibrary.org)';
+const UA = 'SourceLibrary-research/1.0 (+https://sourcelibrary.org; translation-gap study)';
 
 function claude(prompt, model, tools) {
   return new Promise((resolve) => {

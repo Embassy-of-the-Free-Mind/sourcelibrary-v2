@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-11",
+  "kind": "improved",
+  "topic": "reading",
+  "highlight": false,
+  "title": "Cite menu: one citation everywhere, with BibTeX and RIS files",
+  "text": "Every Cite button on the site now gives the same citation, naming the original printing and carrying a link. Under the Copy button, Download BibTeX and Download RIS save a file that Zotero, EndNote or Mendeley can import.",
+  "pr": 2259
+}

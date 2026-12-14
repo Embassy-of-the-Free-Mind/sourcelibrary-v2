@@ -51,7 +51,7 @@ const OUTPUT_QS = args['output-qs'] || null;
 const OUTPUT_WIKI = args['output-wiki'] || null;
 const BOOK_ID = args['book-id'] || null;
 
-const USER_AGENT = 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org)';
+const USER_AGENT = 'SourceLibrary/1.0 (+https://sourcelibrary.org)';
 const BASE_URL = 'https://sourcelibrary.org';
 
 const MONGODB_URI = process.env.MONGODB_URI;

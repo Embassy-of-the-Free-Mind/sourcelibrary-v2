@@ -1,9 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { readdirSync, readFileSync, statSync } from 'fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'fs';
 import { join } from 'path';
 import {
-  UPDATES_DIR, UPDATE_TOPICS, checkEntry, formatUpdateDay, formatUpdateShort, groupUpdatesByDay, groupUpdatesByWeek,
-  loadSiteUpdates, sortUpdates, weekStart, type SiteUpdate,
+  UPDATES_DIR, UPDATE_TOPICS, FULL_LOG_SINCE, checkEntry, formatUpdateDay, formatUpdateLong, formatUpdateMonth, formatUpdateShort,
+  groupUpdatesByDay, groupUpdatesByMonth, groupUpdatesByWeek, loadSiteUpdates, sortUpdates, weekStart, type SiteUpdate,
+  formatWeekGrowth, formatWeekStats, loadUpdateStats, weeksBetween,
 } from '@/lib/site-updates';
 import { FOOTER_NAV_COLUMNS, visibleFooterNavColumns } from '@/lib/footer-nav';
 
@@ -79,6 +80,20 @@ describe('update log entries on disk', () => {
     const tomorrow = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
     expect(entries.filter((e) => e.date > tomorrow).map((e) => e.id)).toEqual([]);
   });
+
+  it('before the day the full log began, there are only highlights, as the All updates footer says', () => {
+    // Weeks before FULL_LOG_SINCE were written later, highlights only (#2073). A smaller entry there would make the
+    // footer's two dates untrue in the other direction.
+    expect(entries.filter((e) => e.date < FULL_LOG_SINCE && !e.highlight).map((e) => e.id)).toEqual([]);
+  });
+
+  it('every picture is a file in public/updates/, and every file there is used', () => {
+    // A missing file is a broken share card on every post of that entry, and nothing else would notice.
+    const named = entries.flatMap((e) => (e.image ? [e.image] : []));
+    expect(named.filter((img) => !existsSync(join('public', img)))).toEqual([]);
+    const onDisk = readdirSync(join('public', 'updates')).map((f) => `/updates/${f}`);
+    expect(onDisk.filter((f) => !named.includes(f))).toEqual([]);
+  });
 });
 
 describe('checkEntry', () => {
@@ -114,6 +129,16 @@ describe('checkEntry', () => {
     expect(problems({ linkLabel: undefined }).join()).toMatch(/needs a linkLabel/);
     expect(problems({ href: 'https://example.org/x' }).join()).toMatch(/path on this site/);
     expect(problems({ href: undefined }).join()).toMatch(/linkLabel without a href/);
+  });
+
+  it('a picture is a file in public/updates/ and says what it shows', () => {
+    const img = { image: '/updates/2026-11-19-book-map.jpg', imageAlt: 'The Book Map, coloured by language' };
+    expect(problems(img)).toEqual([]);
+    expect(problems({ ...img, image: 'https://example.org/x.jpg' }).join()).toMatch(/public\/updates/);
+    expect(problems({ ...img, image: '/images/x.jpg' }).join()).toMatch(/public\/updates/);
+    expect(problems({ ...img, imageAlt: undefined }).join()).toMatch(/needs an imageAlt/);
+    expect(problems({ imageAlt: 'A picture of the map' }).join()).toMatch(/imageAlt without an image/);
+    expect(problems({ ...img, imageAlt: 'The map — coloured' }).join()).toMatch(/imageAlt uses an em dash/);
   });
 
   it('bounds the copy and the fields', () => {
@@ -153,6 +178,17 @@ describe('order and grouping', () => {
     expect(groupUpdatesByDay(sorted).map((d) => [d.date, d.entries.length])).toEqual([['2026-11-19', 4], ['2026-11-13', 1]]);
   });
 
+  it('older highlights read by calendar month, across a year boundary', () => {
+    const months = groupUpdatesByMonth(sortUpdates([
+      e('nov', '2026-11-02', 'new'), e('oct-b', '2026-10-31', 'new'), e('oct-a', '2026-10-01', 'new'), e('dec', '2025-12-29', 'new'),
+    ]));
+    expect(months.map((m) => [m.date, m.entries.map((x) => x.id)])).toEqual([
+      ['2026-11', ['nov']], ['2026-10', ['oct-b', 'oct-a']], ['2025-12', ['dec']],
+    ]);
+    expect(formatUpdateMonth('2025-12')).toBe('December 2025');
+    expect(formatUpdateLong('2025-12-22')).toBe('22 December 2025');
+  });
+
   it('a date is a calendar day and does not shift with the server zone', () => {
     expect(formatUpdateDay('2026-11-19')).toBe('Thursday 19 November 2026');
     expect(formatUpdateDay('2026-01-01')).toBe('Thursday 1 January 2026');
@@ -165,5 +201,58 @@ describe('where the log is linked', () => {
   it('the footer links it on the global site and not on a partner host, where the proxy refuses it', () => {
     expect(hrefs(FOOTER_NAV_COLUMNS)).toContain('/updates');
     expect(hrefs(visibleFooterNavColumns(true))).not.toContain('/updates');
+  });
+});
+
+describe('the numbers under each week', () => {
+  it('the stored file has one row per Monday, with whole numbers, and commits for every week', () => {
+    const stats = loadUpdateStats();
+    const weeks = Object.keys(stats);
+    expect(weeks.length).toBeGreaterThan(40);
+    for (const w of weeks) {
+      expect(weekStart(w), w).toBe(w);
+      const s = stats[w];
+      expect(Number.isInteger(s.commits) && s.commits >= 0, w).toBe(true);
+      for (const v of [s.sessions, s.prompts, s.hours]) if (v !== undefined) expect(Number.isInteger(v) && v >= 0, w).toBe(true);
+    }
+  });
+
+  it('lists every Monday between two dates, newest first', () => {
+    expect(weeksBetween('2025-12-12', '2025-12-30')).toEqual(['2025-12-29', '2025-12-22', '2025-12-15', '2025-12-08']);
+  });
+
+  it('says only what was measured', () => {
+    expect(formatWeekStats({ commits: 1 })).toBe('1 commit');
+    expect(formatWeekStats({ commits: 1384, sessions: 82, prompts: 613, hours: 36 })).toBe('1,384 commits · 82 sessions · 613 prompts · 36 hours');
+    expect(formatWeekStats(undefined)).toBe('');
+  });
+
+  it('says what the library gained, and nothing when it gained nothing', () => {
+    expect(formatWeekGrowth({ commits: 3, books_added: 152, books_total: 71684, collections_added: 1 }, 2))
+      .toBe('152 books added (71,684 in all) · 1 new collection · 2 new articles');
+    expect(formatWeekGrowth({ commits: 3 })).toBe('');
+  });
+
+  it('says how many more books became readable in English, including a week that gained none', () => {
+    expect(formatWeekGrowth({ commits: 1, readable_total: 29725, readable_added: 1030, books_added: 59, books_total: 71743 }))
+      .toBe('1,030 more books readable in English (29,725 in all) · 59 books added (71,743 in all)');
+    expect(formatWeekGrowth({ commits: 1, readable_total: 29725, readable_added: 0 })).toBe('29,725 books readable in English (no change)');
+    expect(formatWeekGrowth({ commits: 1, readable_total: 29722, readable_added: -3 })).toBe('29,722 books readable in English (3 fewer)');
+    expect(formatWeekGrowth({ commits: 1, readable_total: 22537 })).toBe('22,537 books readable in English');
+  });
+
+  it('readable totals in the stats file follow from their weekly changes', () => {
+    const weeks = Object.entries(loadUpdateStats()).filter(([, s]) => s.readable_total !== undefined).sort();
+    const broken = weeks.slice(1).filter(([, s], i) => s.readable_added !== undefined && weeks[i][1].readable_total! + s.readable_added !== s.readable_total);
+    expect(broken.map(([k]) => k)).toEqual([]);
+  });
+
+  it('every running book total grows week on week', () => {
+    let last = 0;
+    for (const [w, s] of Object.entries(loadUpdateStats()).sort()) {
+      if (s.books_total === undefined) continue;
+      expect(s.books_total, w).toBe(last + (s.books_added ?? 0));
+      last = s.books_total;
+    }
   });
 });

@@ -7,7 +7,7 @@ import BoethiusLadderDemo from '@/components/blog/lab/BoethiusLadderDemo';
 import { FolioFigure, FolioPair } from '@/components/blog/lab/FolioFigure';
 import { withArticleMeta } from '@/lib/article-metadata';
 
-const HERO = 'https://images.sourcelibrary.org/archived/6955739df63a7571091720cf/80.jpg';
+const HERO = 'https://images.sourcelibrary.org/pages/6955739df63a7571091720cf/0080.jpg';
 const HERO_ALT =
   'A page of the Boethius manuscript: two large hand-drawn diagrams of nested red arcs mapping the chromatic and enharmonic tetrachords, with string names and monochord numbers.';
 

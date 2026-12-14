@@ -1,0 +1,47 @@
+{
+ "@id": "https://digi.ub.uni-heidelberg.de/diglit/iiif/cpg128/manifest",
+ "metadata": [
+  {
+   "label": "Author",
+   "value": [
+    "Helm, Franz"
+   ]
+  },
+  {
+   "label": "Location",
+   "value": [
+    "Südwestdeutschland"
+   ]
+  },
+  {
+   "label": "Date",
+   "value": [
+    "1535"
+   ]
+  },
+  {
+   "label": "Published",
+   "value": [
+    "Südwestdeutschland, 1535"
+   ]
+  },
+  {
+   "label": "Identifier (URN)",
+   "value": [
+    "http://nbn-resolving.de/urn:nbn:de:bsz:16-diglit-543"
+   ]
+  },
+  {
+   "label": "Identifier (DOI)",
+   "value": [
+    "https://doi.org/10.11588/diglit.54"
+   ]
+  },
+  {
+   "label": "Shelfmark",
+   "value": [
+    "Heidelberg, Universitätsbibliothek Heidelberg, Cod. Pal. germ. 128"
+   ]
+  }
+ ]
+}

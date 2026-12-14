@@ -22,8 +22,8 @@ export const metadata: Metadata = withArticleMeta('how-europe-read-mesoamerican-
   },
 });
 
-const A = 'https://images.sourcelibrary.org/archived/';
-const P = 'https://images.sourcelibrary.org/books/';
+const A = 'https://images.sourcelibrary.org/pages/';
+const P = 'https://images.sourcelibrary.org/pages/';
 
 const CORTES = '6aeaf0c757b73e60374be150';
 const MARTYR = '69e9c969625ec74a14473450';
@@ -133,7 +133,7 @@ export default function HowEuropeReadPage() {
       </Para>
 
       <SourceQuote
-        book={CORTES} page={89} printedPage={33} src={`${A}${CORTES}/89.jpg`}
+        book={CORTES} page={89} printedPage={33} src={`${A}${CORTES}/0089.jpg`}
         source={<><em>Cartas y relaciones de Hernán Cortés</em>, ed. Gayangos (Paris, 1866)</>}
         original="Mas dos libros de los que acá tienen los indios."
       >
@@ -153,7 +153,7 @@ export default function HowEuropeReadPage() {
       </Para>
 
       <SourceQuote
-        book={MARTYR} page={175} src={`${A}${MARTYR}/175.jpg`}
+        book={MARTYR} page={175} src={`${A}${MARTYR}/0175.jpg`}
         source={<>Peter Martyr, <em>De insulis nuper inventis</em>, in <em>De orbe novo</em> (Basel, 1533), fol. 73</>}
         original="Diximus libros habere gentes has: libros attulerunt una cum ceteris muneribus, hi Colluacanae noui coloni, procuratores, nuncii, multos."
       >
@@ -168,7 +168,7 @@ export default function HowEuropeReadPage() {
       </Para>
 
       <SourceQuote
-        book={MARTYR} page={176} src={`${A}${MARTYR}/176.jpg`}
+        book={MARTYR} page={176} src={`${A}${MARTYR}/0176.jpg`}
         source={<>Peter Martyr, <em>De orbe novo</em> (Basel, 1533), fol. 73v</>}
         original="Sunt characteres a nostris ualde dissimiles, taxillis, hamis, laqueis, limis, stellisque ac formis eiusmodi, lineatim exarati nostro more, aegyptias fere formas aemulantur. Interlineatim hominum, animaliumque species, regum praecipue ac procerum depingunt: quare credendum est gesta esse ibi maiorum cuiusque regis conscripta."
       >
@@ -194,7 +194,7 @@ export default function HowEuropeReadPage() {
         In 1902 Zelia Nuttall published a facsimile of a screenfold from Florence and made the boldest claim anyone has made about that line in the list. She argued that this book and its sister in Vienna <Leaf book={NUTTALL} page={20}>are the two</Leaf>. Her chain has several links. The year 1 Reed, which she equates with 1519, is the most prominent date in both. An inscription on the Vienna book names King Manuel of Portugal and Clement VII. Charles V is known to have given away some of the rarities he received.
       </Para>
       <SourceQuote
-        book={NUTTALL} page={21} printedPage={11} src={`${A}${NUTTALL}/21.jpg`}
+        book={NUTTALL} page={21} printedPage={11} src={`${A}${NUTTALL}/0021.jpg`}
         source={<>Zelia Nuttall, <em>Codex Nuttall</em> (Cambridge, Mass., 1902)</>}
       >
         Historical evidence points to the conclusion that they are identical with the &ldquo;native books&rdquo; recorded in the inventory of 1519.
@@ -209,7 +209,7 @@ export default function HowEuropeReadPage() {
       </Para>
 
       <SourceQuote
-        book={LANDA_MS} page={98} src={`${P}${LANDA_MS}/pages/0097.jpg`}
+        book={LANDA_MS} page={98} src={`${P}${LANDA_MS}/0098.jpg`}
         source={<>Relación de las cosas de Yucatán, frame 98. {RAH}</>}
         original="Hallamos les grande numero de libros destas sus letras, y porque no tenian cosa, en que no uviesse supersticion y falsedades del demonio se los quemamos todos, lo qual a maravilla sentian, y les dava pena."
       >
@@ -224,7 +224,7 @@ export default function HowEuropeReadPage() {
       </Para>
 
       <SourceQuote
-        book={ACOSTA} page={415} printedPage={407} src={`${A}${ACOSTA}/415.jpg`}
+        book={ACOSTA} page={415} printedPage={407} src={`${A}${ACOSTA}/0415.jpg`}
         source={<>José de Acosta, <em>Historia natural y moral de las Indias</em> (Seville, 1590), book VI, ch. 7</>}
         original="Pareciole a vn Doctrinero, que todo aquello deuia de ser hechizos, y arte Magica, y porfiò, que se auian de quemar, y quemaronse aquellos libros, lo qual sintieron despues no solo los Indios sino Españoles curiosos, que desseauan saber secretos de aquella tierra."
       >
@@ -241,7 +241,7 @@ export default function HowEuropeReadPage() {
       </Para>
 
       <SourceQuote
-        book={POPOL_VUH} page={9} printedPage={1} src={`${A}${POPOL_VUH}/9.jpg`}
+        book={POPOL_VUH} page={9} printedPage={1} src={`${A}${POPOL_VUH}/0009.jpg`}
         source={<>Popol Vuh, Ximénez manuscript (Newberry Library, Ayer MS 1515), in Ximénez&rsquo;s Spanish</>}
         original="esto escriviremos ya en la ley de Dios, en la cristiandad, lo sacaremos porque ya no ay libro comun, original donde verlo."
       >
@@ -256,7 +256,7 @@ export default function HowEuropeReadPage() {
       </Para>
 
       <SourceQuote
-        book={SAHAGUN} page={14} printedPage="IV" src={`${A}${SAHAGUN}/14.jpg`}
+        book={SAHAGUN} page={14} printedPage="IV" src={`${A}${SAHAGUN}/0014.jpg`}
         source={<>Bernardino de Sahagún, <em>Historia general de las cosas de Nueva España</em>, prologue (Mexico, 1829)</>}
         original="Todas las cosas que conferimos me las dieron por pinturas, que aquella era la escritura que ellos antiguamente usaban: los gramáticos las declararon en su lengua, escribiendo la declaracion al pie de la pintura. Tengo aun ahora estos originales."
       >
@@ -291,7 +291,7 @@ export default function HowEuropeReadPage() {
       </Para>
 
       <SourceQuote
-        book={HORN} page={520} printedPage={490} src={`${A}${HORN}/520.jpg`}
+        book={HORN} page={520} printedPage={490} src={`${A}${HORN}/0520.jpg`}
         source={<>Georg Horn, <em>De originibus Americanis</em> (1669), book IV, ch. 14</>}
         original="Unde irreparabili damno combusti fuerunt. Et Martyr dicit Coluacanorum literas Aegyptiacis similes fuisse, & taxillis, hamis, laqueis, limis, stellis ac ejusmodi formis constitisse"
       >
@@ -308,7 +308,7 @@ export default function HowEuropeReadPage() {
       </Para>
 
       <SourceQuote
-        book={GOETZE} page={20} printedPage={4} src={`${A}${GOETZE}/20.jpg`}
+        book={GOETZE} page={20} printedPage={4} src={`${A}${GOETZE}/0020.jpg`}
         source={<>Johann Christian Götze, <em>Die Merckwürdigkeiten der Königlichen Bibliotheck zu Dreßden</em> (Dresden, 1743-48)</>}
         original="Man hat ihn vor wenig Jahren bey einer Privat-Person in Wien gefunden, und als eine unbekannte Sache gar leicht umsonst erhalten. Ohne Zweiffel ist er aus einer Verlassenschafft eines Spaniers, welcher entweder selbst, oder doch dessen Vorfahren in America gewesen."
       >
@@ -346,7 +346,7 @@ export default function HowEuropeReadPage() {
       </Para>
 
       <SourceQuote
-        book={RAFINESQUE} page={51} printedPage={43} src={`${A}${RAFINESQUE}/51.jpg`}
+        book={RAFINESQUE} page={51} printedPage={43} src={`${A}${RAFINESQUE}/0051.jpg`}
         source={<>C. S. Rafinesque, <em>Atlantic Journal</em> (Philadelphia, 1832)</>}
       >
         A specimen of it has been given by Humboldt in his American Researches, plate 45, from the Dresden Library, and has been ascertained to be Guatimalan instead of Mexican, being totally unlike the Mexican pictorial manuscripts. This page of Demotic has letters and numbers, these represented by strokes meaning 5 and dots meaning unities, as the dots never exceed 4.
@@ -360,7 +360,7 @@ export default function HowEuropeReadPage() {
       </Para>
 
       <SourceQuote
-        book={STEPHENS} page={539} printedPage="453-454" src={`${A}${STEPHENS}/539.jpg`}
+        book={STEPHENS} page={539} printedPage="453-454" src={`${A}${STEPHENS}/0539.jpg`}
         source={<>John Lloyd Stephens, <em>Incidents of Travel in Central America, Chiapas, and Yucatan</em>, vol. II (New York, 1841)</>}
         pageAlt="A page with Catherwood's engraving of carved glyph blocks from the altar at Copán above a smaller block of signs from the Dresden manuscript"
       >
@@ -373,7 +373,7 @@ export default function HowEuropeReadPage() {
       </Para>
 
       <SourceQuote
-        book={LANDA_MS} page={99} src={`${P}${LANDA_MS}/pages/0098.jpg`}
+        book={LANDA_MS} page={99} src={`${P}${LANDA_MS}/0099.jpg`}
         source={<>Relación de las cosas de Yucatán, fol. 45, frame 99. {RAH}</>}
         original="Ma in kati quiere dezir no quiero, ellos lo escriven a partes desta manera."
         pageAlt="A manuscript page with Maya signs drawn in rows, each with a small Latin letter above it, under the heading Siguese su a, b, c"
@@ -394,7 +394,7 @@ export default function HowEuropeReadPage() {
       </Para>
 
       <SourceQuote
-        book={VALENTINI} page={564} printedPage={60} src={`${A}${VALENTINI}/564.jpg`}
+        book={VALENTINI} page={564} printedPage={60} src={`${A}${VALENTINI}/0564.jpg`}
         source={<>Philipp J. J. Valentini, in <em>Proceedings of the American Antiquarian Society</em> (Worcester, 1880)</>}
       >
         My study of the writers on the Spanish Conquest gave me the firmest conviction that the Central-American hieroglyphics stood for objects and nothing else.
@@ -413,7 +413,7 @@ export default function HowEuropeReadPage() {
       </Para>
 
       <PageFigure
-        src={`${A}${FORSTEMANN}/16.jpg`}
+        src={`${A}${FORSTEMANN}/0016.jpg`}
         alt="A printed German page with four signs from Landa's alphabet labelled b, h, o and ma, above a table of the numbers 1 to 19 in dots and bars"
         href={`/book/${FORSTEMANN}?page=16`}
         source={<>Ernst Förstemann, <em>Erläuterungen zur Mayahandschrift</em> (Dresden, 1886), p. 3</>}
@@ -426,7 +426,7 @@ export default function HowEuropeReadPage() {
       </Para>
 
       <SourceQuote
-        book={FORSTEMANN} page={79} printedPage={66} src={`${A}${FORSTEMANN}/79.jpg`}
+        book={FORSTEMANN} page={79} printedPage={66} src={`${A}${FORSTEMANN}/0079.jpg`}
         source={<>Ernst Förstemann, <em>Erläuterungen zur Mayahandschrift</em> (Dresden, 1886)</>}
         original="Meine Hypothese ist folgende: Blatt 46 bis 50 behandeln den grade 584 Tage (genau 583 Tage 22 Stunden) dauernden scheinbaren Umlauf der Venus"
       >
@@ -452,7 +452,7 @@ export default function HowEuropeReadPage() {
       </Para>
 
       <SourceQuote
-        book={THOMAS_1882} page={33} printedPage="xxvi" src={`${A}${THOMAS_1882}/33.jpg`}
+        book={THOMAS_1882} page={33} printedPage="xxvi" src={`${A}${THOMAS_1882}/0033.jpg`}
         source={<>Daniel G. Brinton, introduction to Cyrus Thomas, <em>A Study of the Manuscript Troano</em> (Washington, 1882)</>}
       >
         Instead of proving that this is picture-writing, it indicates that the Mayas used the second or higher grade of phonetic syllabic writing&hellip; Therefore the importance and authenticity of Landa&rsquo;s alphabet are, I think, vindicated by this attempt to treat it as a &ldquo;fabrication.&rdquo;

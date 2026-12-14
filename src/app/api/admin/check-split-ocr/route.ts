@@ -4,13 +4,18 @@ import { withAdminAuth } from '@/lib/auth-helpers';
 
 // GET: Check for split pages that might have bad OCR
 // (pages with crop data where OCR used full spread instead of cropped image)
-export const GET = withAdminAuth(async (request, session) => {
+// POST with ?fix=true: clear the OCR on those pages so they are read again.
+//
+// A GET never writes here: a signed-in admin's browser sends a GET for any
+// link or image it is given, so a write behind a query flag can be triggered
+// by a page the admin merely opens. The flag is honoured on POST only.
+const handle = (canWrite: boolean) => withAdminAuth(async (request, session) => {
   try {
     const db = await getDb();
 
     const { searchParams } = new URL(request.url);
     const bookId = searchParams.get('book_id');
-    const fix = searchParams.get('fix') === 'true';
+    const fix = canWrite && searchParams.get('fix') === 'true';
 
     // Find pages that:
     // 1. Have crop data (are split pages)
@@ -93,7 +98,7 @@ export const GET = withAdminAuth(async (request, session) => {
         suspectPages: data.pages.length,
         pageNumbers: data.pages.map(p => p.page_number).sort((a, b) => (a as number) - (b as number)),
       })),
-      hint: 'Add ?fix=true to clear OCR for these pages so they can be re-processed',
+      hint: 'POST this URL with ?fix=true to clear OCR for these pages so they can be re-processed',
     });
   } catch (error) {
     console.error('Error checking split OCR:', error);
@@ -103,3 +108,6 @@ export const GET = withAdminAuth(async (request, session) => {
     );
   }
 });
+
+export const GET = handle(false);
+export const POST = handle(true);

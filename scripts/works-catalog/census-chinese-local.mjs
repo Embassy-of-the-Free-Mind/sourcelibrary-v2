@@ -27,7 +27,7 @@ const SEED = 42;
 const URL = process.env.SUPABASE_URL, KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const GBOOKS_KEY = process.env.GOOGLE_BOOKS_API_KEY, GEMINI_KEY = process.env.GEMINI_API_KEY;
 const GEMINI_MODEL = 'gemini-3.1-flash-lite';
-const UA = 'SourceLibrary-TranslationCensus/2.0 (derek@sourcelibrary.org)';
+const UA = 'SourceLibrary-TranslationCensus/2.0 (+https://sourcelibrary.org)';
 const H = { apikey: KEY, Authorization: `Bearer ${KEY}` };
 mkdirSync('scripts/output', { recursive: true });
 const VERDICT_CACHE = 'scripts/output/census-chinese-verdicts.json';

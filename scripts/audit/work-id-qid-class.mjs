@@ -62,7 +62,7 @@ export function kindOf(e, isWork, isEdition) {
   return ed && !work ? 'edition' : ed ? 'mixed' : !work ? 'not_a_work' : null;
 }
 
-const UA = 'SourceLibrary-work-id-audit/1.0 (https://sourcelibrary.org; team@sourcelibrary.org)';
+const UA = 'SourceLibrary-work-id-audit/1.0 (+https://sourcelibrary.org)';
 const argv = process.argv.slice(2);
 const OUT = argv.includes('--out') ? argv[argv.indexOf('--out') + 1] : null;
 

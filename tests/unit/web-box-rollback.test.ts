@@ -72,6 +72,21 @@ describe.skipIf(process.platform !== 'linux')('sl-web-deploy --rollback', () => 
     expect(readFileSync(path.join(box, 'log/deploy.log'), 'utf8')).toMatch(new RegExp(`rollback ${C} -> ${B}`));
   });
 
+  it('the app box runs the same script with its own units, ports and user (infrastructure/app-box/deploy.env, #1987)', () => {
+    const box = makeBox();
+    const knobs: Record<string, string> = {};
+    for (const line of readFileSync(path.join(ROOT, 'infrastructure/app-box/deploy.env'), 'utf8').split('\n')) {
+      const m = line.match(/^([A-Z_]+)=(.*)$/);
+      if (m && m[1] !== 'SL_WEB_ROOT') knobs[m[1]] = m[2];
+    }
+    expect(knobs).toMatchObject({ SL_WEB_UNIT: 'sl-app', SL_WEB_USER: 'slapp', SL_WEB_PORTS: '3301 3302' });
+    stub('runuser', 'echo "runuser $2" >> "$STUB_DIR/calls"; while [ "$1" != "--" ]; do shift; done; shift; exec "$@"');
+    const r = deploy(box, ['--rollback'], knobs);
+    expect(r.status, r.stderr).toBe(0);
+    expect(calls().filter((c) => c.startsWith('systemctl restart'))).toEqual(['systemctl restart sl-app@3301', 'systemctl restart sl-app@3302']);
+    expect(calls().filter((c) => c.startsWith('runuser')).every((c) => c === 'runuser slapp')).toBe(true);
+  });
+
   it('never reaches for the network: no git call at all', () => {
     const box = makeBox();
     deploy(box, ['--rollback']);

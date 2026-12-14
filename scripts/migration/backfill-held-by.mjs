@@ -86,7 +86,7 @@ async function main() {
   // Books imported from other providers (MDZ, IA, etc.) that BPH also holds
   // Fetch all BPH UBNs from Supabase to cross-reference
   console.log('Phase 3: Fetching BPH catalog UBNs from Supabase...');
-  const SUPABASE_URL = process.env.SUPABASE_URL || 'https://ykhxaecbbxaaqlujuzde.supabase.co';
+  const SUPABASE_URL = process.env.SUPABASE_URL || 'https://pg-api.sourcelibrary.org';
   const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
   // Fetch all UBNs from bph_works (paginated, Supabase limit is 1000)

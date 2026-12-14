@@ -24,6 +24,9 @@ export interface FlowPage {
    *  (`pages.printed_page`, #4291). The marker shows it, so a reference in the book ("see p. 279", an index entry)
    *  can be found; the scan number stays in the marker's id and link. */
   label?: string;
+  /** The page has text, read in another lane (a Loeb's facing leaf): its number stays visible and linked, joined to
+   *  the next page's, even though its own html is null. Only a leaf with no text at all is reduced to an anchor. */
+  keepMarker?: boolean;
   block?: boolean;
   /** The page's illustrations as ready HTML (<figure>s). They are set at the first paragraph break at or after the
    *  page's start — never inside a sentence that runs over the page. */
@@ -237,7 +240,10 @@ export function joinPagesHtml(pages: FlowPage[]): string {
   const printedRun = pages.some(p => p.label);
 
   pages.forEach((p, idx) => {
-    const marker = pending + pageMarker(p.n, p.href, p.label, printedRun);
+    // A leaf with no text is not read, so it gets no visible marker: a run of blank leaves ("3 4 6 7 8 ... 20") would
+    // stand between two paragraphs as a row of numbers. Its `#p<n>` anchor stays, invisible, so links to it still land.
+    const textless = !bodies[idx] && !(p.figures || '') && !p.keepMarker;
+    const marker = pending + (textless ? `<span id="p${p.n}"></span>` : pageMarker(p.n, p.href, p.label, printedRun));
     pending = '';
     // Figures go where the page describes them, if it does; the rest follow the page's first paragraph.
     const seated = seatFigures(bodies[idx], p.figures || '');

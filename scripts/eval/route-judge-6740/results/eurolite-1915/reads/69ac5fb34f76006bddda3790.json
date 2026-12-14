@@ -1,0 +1,25 @@
+{
+ "page_id": "69ac5fb34f76006bddda3790",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 14949,
+ "image_bytes": 320423,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>95</page-num>\n<header>NOUVELLE INVENTION D'UN NIVEAU A LUNETTE QUI PORTE SA PREUVE ETC. 95</header>\n\nLes Chartæ astronomicæ contiennent de plus — outre quelques autres feuilles — un brouillon plein de ratures de ce manuscrit ou, si l'on veut, de l'article de janvier 1680; c'est sans doute la forme la plus ancienne de l'article. Nous en tirons le dernier alinéa de la Pièce VI.\n\n<image-desc size=\"medium\" type=\"decorative\" significance=\"low\">A horizontal decorative rule separating the text from the lower portion of the page.</image-desc>\n\n<image-desc size=\"large\" type=\"diagram\" significance=\"high\">A line drawing of a scientific instrument, likely a level or plumb-line apparatus, showing a suspended weight within a frame.</image-desc>\n\n<vocab>Chartæ astronomicæ, manuscrit, article, Pièce VI</vocab>\n<<<END>>>",
+   "input_tokens": 4828,
+   "output_tokens": 274,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.001618,
+   "secs": 3.293,
+   "unwrap_problem": null
+  }
+ ]
+}

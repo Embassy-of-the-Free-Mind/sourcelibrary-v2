@@ -12,6 +12,8 @@
  *   - two services share one service_id (both "boxes" would be one box);
  *   - a box in [vars] BOX_BINDINGS has no [[vpc_services]] entry, or a service is in no box;
  *   - BOX_BINDINGS names no box, or an entry is malformed;
+ *   - an app box in APP_BINDINGS (#1987) has no [[vpc_services]] entry, or is also a reader box in BOX_BINDINGS;
+ *   - APP_PERCENT is not "0", "staff" or 1-100, or is on while APP_BINDINGS names no app box;
  *   - `routes` is not a top-level key (a key below a [table] header belongs to that table: on
  *     main before #919 `routes` sat under [observability], so the Worker had no route).
  * A Worker deployed with a placeholder id would find no binding and send every reader to
@@ -152,8 +154,24 @@ export function checkConfig(text) {
   if (boxes.length === 0) problems.push('[vars] BOX_BINDINGS names no box');
   const bound = new Set(services.map((s) => s.binding));
   for (const b of boxes) if (!bound.has(b.binding)) problems.push(`box ${b.label} (${b.binding}) has no [[vpc_services]] entry: it would never be reached`);
-  const named = new Set(boxes.map((b) => b.binding));
-  for (const s of services) if (s.binding && !named.has(s.binding)) problems.push(`[[vpc_services]] ${s.binding} is in no BOX_BINDINGS entry`);
+  // The app box (#1987): APP_BINDINGS as BOX_BINDINGS, each with its own [[vpc_services]] entry, never a reader box.
+  const { boxes: apps, problems: ap } = readBoxBindings(toml.tables.vars?.APP_BINDINGS);
+  problems.push(...ap.map((p) => p.replace(/^BOX_BINDINGS/, 'APP_BINDINGS')));
+  for (const a of apps) {
+    if (!bound.has(a.binding)) problems.push(`app box ${a.binding} has no [[vpc_services]] entry: it would never be reached`);
+    if (boxes.some((b) => b.binding === a.binding)) problems.push(`${a.binding} is in both BOX_BINDINGS and APP_BINDINGS: a reader box must never take an app request`);
+  }
+  const named = new Set([...boxes, ...apps].map((b) => b.binding));
+  for (const s of services) if (s.binding && !named.has(s.binding)) problems.push(`[[vpc_services]] ${s.binding} is in no BOX_BINDINGS or APP_BINDINGS entry`);
+  // APP_PERCENT: "0", "staff" or 1-100; anything else is read as off, so a typo would leave the app box dark while
+  // the file says otherwise. On, it needs an app box, or every app request would silently stay on Vercel.
+  const app = String(toml.tables.vars?.APP_PERCENT ?? '').trim().toLowerCase();
+  const appN = Number(app);
+  if (!(app === '' || app === 'staff' || (/^\d+$/.test(app) && appN >= 0 && appN <= 100))) {
+    problems.push(`[vars] APP_PERCENT is ${JSON.stringify(app)}: use "0" (off), "staff" or 1-100`);
+  } else if ((app === 'staff' || appN > 0) && apps.length === 0) {
+    problems.push(`[vars] APP_PERCENT is ${app} but APP_BINDINGS names no app box: every app request would stay on Vercel`);
+  }
   // The shared copy (#1111): on, it needs an origin the Worker will accept (src/index.ts sharedOrigin()),
   // or every box page would silently take the old path while the file says otherwise.
   const shared = String(toml.tables.vars?.BOX_SHARED ?? '').trim().toLowerCase();

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildVolumeSet, titleStem, volumeNumber, volumeTail, type VolumeCandidate } from '@/lib/volume-set';
+import { buildVolumeSet, buildWorkVolumeSet, titleStem, volumeNumber, volumeTail, type VolumeCandidate } from '@/lib/volume-set';
 
 // Titles below are real book titles from the corpus (2026-10-27), not invented shapes.
 describe('volumeNumber', () => {
@@ -117,5 +117,44 @@ describe('buildVolumeSet', () => {
 
   it('no volume number on the current book → null', () => {
     expect(buildVolumeSet({ id: 'x', title: 'Corpus Hermeticum', language: 'Greek' }, [kr(1)])).toBeNull();
+  });
+});
+
+describe('buildWorkVolumeSet (#2026)', () => {
+  it('finds the set from any order of editions and reports gaps inside 1..highest', () => {
+    const vols = [7, 3, 6].map((n) => ({ id: `o${n}`, title: `Opera Poetica omnia, Vol. ${n}`, language: 'Latin' }));
+    const set = buildWorkVolumeSet(vols)!;
+    expect(set.volumes.map((v) => v.volume)).toEqual([3, 6, 7]);
+    expect(set.highest).toBe(7);
+    expect(set.gaps).toEqual([[1, 2], [4, 5]]);
+    expect([...set.memberIds].sort()).toEqual(['o3', 'o6', 'o7']);
+  });
+
+  it('a complete run has no gaps', () => {
+    const all = Array.from({ length: 64 }, (_, i) => kr(i + 1));
+    const set = buildWorkVolumeSet(all)!;
+    expect(set.volumes).toHaveLength(64);
+    expect(set.gaps).toEqual([]);
+  });
+
+  it('editions without a volume number stay outside the set', () => {
+    const a = { id: 'a', title: 'Mechanica Vol. I (1736)', language: 'Latin', year: 1736 };
+    const b = { id: 'b', title: 'Mechanica Vol. II (1736)', language: 'Latin', year: 1736 };
+    const tr = { id: 't', title: 'Mechanics (English translation)', language: 'English', year: 1900 };
+    const set = buildWorkVolumeSet([tr, a, b])!;
+    expect([...set.memberIds].sort()).toEqual(['a', 'b']);
+  });
+
+  it('agrees with the strip: two books claiming one volume number means no set', () => {
+    const books = [
+      { id: 'x1', title: 'Mechanica Vol. I (1736)', language: 'Latin', year: 1736 },
+      { id: 'x2', title: 'Mechanica Vol. II (1736)', language: 'Latin', year: 1736 },
+      { id: 'x3', title: 'Mechanica Vol. II (1736)', language: 'Latin', year: 1736 },
+    ];
+    expect(buildWorkVolumeSet(books)).toBeNull();
+  });
+
+  it('no volume numbers at all: null, the editions list stays', () => {
+    expect(buildWorkVolumeSet([{ id: 'a', title: 'Corpus Hermeticum' }, { id: 'b', title: 'Picatrix' }])).toBeNull();
   });
 });

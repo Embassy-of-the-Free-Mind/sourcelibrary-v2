@@ -42,6 +42,11 @@ const SHAPES = [
     label: 'give, after a banner message',
     input: { surface: 'give', channel: 'efm_stripe', locale: 'en', amount: 25, frequency: 'once' as const, variant: 'keep_free' },
   },
+  // A give click in a visit that came from a letter names the letter and its version (#658).
+  {
+    label: 'give, from a letter',
+    input: { surface: 'give', channel: 'efm_stripe', locale: 'en', amount: 50, frequency: 'once' as const, campaign: 'year-end-2026-1', content: 'story' },
+  },
 ];
 
 describe('outbound click payloads survive the analytics allowlist', () => {
@@ -111,6 +116,17 @@ describe('outbound click payloads survive the analytics allowlist', () => {
     expect('variant' in outboundClickPayload({ ...give, variant: null }).props).toBe(false);
     expect('variant' in outboundClickPayload(give).props).toBe(false);
     expect('variant' in outboundClickPayload({ ...give, intent: 'inquiry', variant: 'renaissance' }).props).toBe(false);
+  });
+
+  it('a give click names its letter; an inquiry does not', () => {
+    const from = { surface: 'give', channel: 'efm_stripe', campaign: 'year-end-2026-1', content: 'story' };
+    expect(outboundClickPayload(from).props).toMatchObject({ campaign: 'year-end-2026-1', content: 'story' });
+    expect('campaign' in outboundClickPayload({ ...from, intent: 'inquiry' }).props).toBe(false);
+  });
+
+  it('every key the give form and the thank-you page send is kept (#658)', () => {
+    for (const e of ['give_step', 'give_thanks_view']) expect(ALLOWED_EVENTS.has(e), e).toBe(true);
+    for (const k of ['surface', 'step', 'locale', 'amount', 'frequency', 'channel', 'campaign', 'content']) expect(ALLOWED_PROPS.has(k), k).toBe(true);
   });
 
   it('omits locale rather than sending an empty string', () => {

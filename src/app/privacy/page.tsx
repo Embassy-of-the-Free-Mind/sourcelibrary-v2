@@ -16,7 +16,7 @@ export default function PrivacyPage() {
           Privacy Policy
         </h1>
         <div className="prose-content space-y-6 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-          <p><strong>Effective date:</strong> November 24, 2026 (replaces the September 1, 2026 version)</p>
+          <p><strong>Effective date:</strong> December 13, 2026 (replaces the November 24, 2026 version)</p>
 
           <p>
             Source Library is operated by the Embassy of the Free Mind, Amsterdam.
@@ -49,6 +49,14 @@ export default function PrivacyPage() {
             reading right now. It is not linked to your account or to the visit counts,
             and our servers drop it a few minutes after you leave.
           </p>
+          <p>
+            If you read on a computer for a couple of minutes, we also set a reader pass:
+            a signed cookie that lets you skip the &ldquo;security verification&rdquo; check
+            on book pages for 90 days. It carries a random ID and your network provider&rsquo;s
+            number, not your address or account. To spot copied passes used by scrapers, we
+            record each book page opened with a pass: the pass ID, the network, country and
+            book, kept for three months. Delete the cookie and the link is gone.
+          </p>
 
           <h2 className="text-lg font-medium mt-8 mb-3" style={{ color: 'var(--text-primary)' }}>What we collect</h2>
           <ul className="list-disc pl-5 space-y-2">
@@ -58,6 +66,7 @@ export default function PrivacyPage() {
             <li><strong>Reading activity:</strong> Which books and pages you view. Used to personalize your experience; you can clear your reading history from your account.</li>
             <li><strong>Search queries:</strong> What you search for, with a truncated one-way hash of your IP and, if you are signed in, your account ID. Used to improve search.</li>
             <li><strong>Feedback and volunteering:</strong> If you use the feedback form, we store your message, the page it was sent from, your user agent, a truncated hash of your IP, and (only if you provide them) your name and email.</li>
+            <li><strong>Letters to members:</strong> When we email you a letter, we store with your account whether it arrived, whether it was opened and whether a link in it was clicked. We use this to see which letters are worth sending and to stop writing to addresses that do not work. Every letter has an unsubscribe link.</li>
             <li><strong>Pledges:</strong> If you make a pledge, we store the amount, your name, your email, your note if you leave one, your country and a truncated hash of your IP. We use them only to write to you about the pledge, and we publish your name only if you tick the box that allows it.</li>
             <li><strong>AI chat and &ldquo;ask&rdquo; features:</strong> The messages you type are processed to generate a response (see AI processing below); conversation threads in the Embassy chat are stored.</li>
             <li><strong>Anonymous visitor ID:</strong> A random ID stored in your browser identifies your likes and favorites while you are not signed in. It is sent with those actions, and if you later sign in it is used once to attach your existing favorites to your account.</li>

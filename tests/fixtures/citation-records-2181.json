@@ -1,0 +1,198 @@
+[
+  {
+    "book": {
+      "author": "Paracelsus",
+      "contributing_library": "e-rara (Swiss libraries)",
+      "display_title": "Books and Writings of Philippus Theophrastus Bombast von Hohenheim, Parts 1–10",
+      "field_provenance": {
+        "display_title": {
+          "source": "ai_generated"
+        }
+      },
+      "id": "69bd9d546120d54bd0375241",
+      "image_source": {
+        "contributing_library": "Stiftung der Werke von C.G. Jung (Zürich)",
+        "shelfmark": "Zürich, online"
+      },
+      "language": "German",
+      "published": "1589",
+      "slug": "erster-zehender-theil-der-bucher-und-schrifften-des-edlen-huser",
+      "title": "Erster [- zehender] Theil der Bücher und Schrifften des edlen, hochgelehrten und bewehrten philosophi und medici Philippi Theophrasti Bombast von Hohenheim ...",
+      "pages_ocr": 4162,
+      "pages_translated": 4142,
+      "last_translation_at": "2026-12-02T21:43:01.842Z",
+      "content_type": "book",
+      "editions": [
+        {
+          "id": "344c440e-7fd0-4cf6-951f-3716e33ac5ea",
+          "version": "1.0.0",
+          "status": "superseded",
+          "published_at": "2026-07-20T17:25:25.206Z",
+          "doi": "10.5281/zenodo.21460043"
+        },
+        {
+          "id": "7e45c8c4-9bb9-4ec7-8fcc-e1390e1b0246",
+          "version": "1.1.0",
+          "status": "published",
+          "published_at": "2026-11-02T17:28:29.353Z",
+          "doi": "10.5281/zenodo.23891390"
+        }
+      ],
+      "doi": "10.5281/zenodo.23891390",
+      "place_of_publication": "Getruckt zu Basel",
+      "publisher": "durch Conrad Waldkirch"
+    },
+    "page": {
+      "id": "69bd9d546120d54bd037525f",
+      "page_number": 30,
+      "translation": {
+        "updated_at": "2026-04-04T21:03:31.318Z"
+      }
+    }
+  },
+  {
+    "book": {
+      "title": "Ander Theil Gnothi Seauton. Nosce teipsum. Astrologia theologizata",
+      "author": "Weigel, Valentin",
+      "published": "1618",
+      "language": "German",
+      "id": "68679f27fc518f6dbf334eb6",
+      "display_title": "Know Thyself: Astrology Theologized",
+      "format": "quarto",
+      "place_published": "Neustadt",
+      "publisher": "Johan Knuber",
+      "ustc_id": "2136637",
+      "image_source": {
+        "contributing_library": "Embassy of the Free Mind (Bibliotheca Philosophica Hermetica)"
+      },
+      "pages_ocr": 128,
+      "pages_translated": 126,
+      "last_translation_at": "2026-12-02T19:26:42.970Z",
+      "field_provenance": {},
+      "publication_place": "Neustadt an der Weinstrasse",
+      "place_of_publication": "`Newenstatt'|[Halle]",
+      "slug": "know-thyself-o-man-astrology-theologized-weigel",
+      "contributing_library": "Bibliotheca Philosophica Hermetica",
+      "content_type": "book",
+      "edition_external_ids": {
+        "ustc": "2136637",
+        "ustc_scope": "unverified"
+      }
+    },
+    "page": {
+      "id": "6a26ecec52ceadf1cacc72f1",
+      "page_number": 30,
+      "translation": {
+        "updated_at": "2026-10-07T04:10:28.825Z"
+      },
+      "printed_page": {
+        "label": "18",
+        "numbering": "arabic",
+        "rate": 1,
+        "method": "read",
+        "source": "tag",
+        "run_len": 89,
+        "fit_share": 0.93,
+        "fitter": "fitPrintedPages/v1",
+        "run": "backfill-printed-page-4291@2026-10-07T04:50:01.848Z",
+        "at": "2026-10-07T04:50:59.321Z"
+      }
+    }
+  },
+  {
+    "book": {
+      "id": "69525858ab34727b1f0450cf",
+      "title": "Aula Lucis",
+      "display_title": "Aula Lucis, or The House of Light",
+      "author": "Thomas Vaughan",
+      "language": "English",
+      "published": "1652",
+      "image_source": {
+        "contributing_library": "Getty Research Institute"
+      },
+      "pages_ocr": 94,
+      "pages_translated": 92,
+      "place_published": "London",
+      "publisher": "William Leake",
+      "field_provenance": {},
+      "publication_place": "London",
+      "format": "8°",
+      "last_translation_at": "2026-03-26T15:47:27.410Z",
+      "slug": "aula-lucis-or-the-house-of-light-vaughan",
+      "contributing_library": "Internet Archive",
+      "content_type": "book",
+      "ustc_id": 3067865,
+      "edition_external_ids": {
+        "ustc": "3067865",
+        "ustc_scope": "edition"
+      }
+    },
+    "page": {
+      "id": "69525858ab34727b1f0450e3",
+      "page_number": 20,
+      "translation": {
+        "updated_at": "2026-02-19T17:25:06.003Z"
+      },
+      "printed_page": {
+        "label": "6",
+        "numbering": "arabic",
+        "rate": 1,
+        "method": "read",
+        "source": "tag",
+        "run_len": 34,
+        "fit_share": 0.83,
+        "fitter": "fitPrintedPages/v1",
+        "run": "backfill-printed-page-4291@2026-10-03T23:13:59.867Z",
+        "at": "2026-10-03T23:15:15.237Z"
+      }
+    }
+  },
+  {
+    "book": {
+      "id": "69b4d63cf22c8341a90b9e32",
+      "slug": "verae-alchemiae-artis-qve-metallicae-citra-aenigmata-philosophorum",
+      "title": "Verae Alchemiae Artis'qve Metallicae, Citra Aenigmata, Doctrina, Certvs'qve Modus : scriptis tum nouis tum ueteribus nunc primùm & fideliter maiori ex parte editis, comprehensus:quorum elenchum à Praefatione reperies",
+      "display_title": "The Doctrine and Certain Method of the True Art of Alchemy and Metallurgy",
+      "language": "Latin",
+      "published": "1561",
+      "image_source": {
+        "contributing_library": "Bayerische Staatsbibliothek"
+      },
+      "field_provenance": {
+        "display_title": {
+          "source": "ai_enrichment"
+        }
+      },
+      "pages_ocr": 566,
+      "pages_translated": 560,
+      "last_translation_at": "2026-11-13T10:17:42.886Z",
+      "place_of_publication": "Basel",
+      "contributing_library": "Bayerische Staatsbibliothek",
+      "content_type": "book",
+      "ustc_id": 602851,
+      "edition_external_ids": {
+        "ustc": "602851",
+        "ustc_scope": "edition"
+      }
+    },
+    "page": {
+      "id": "69b4d63cf22c8341a90b9e50",
+      "page_number": 30,
+      "translation": {
+        "updated_at": "2026-03-29T09:24:27.884Z"
+      },
+      "printed_page": {
+        "label": "10",
+        "numbering": "arabic",
+        "rate": 1,
+        "method": "read",
+        "source": "tag",
+        "run_len": 231,
+        "fit_share": 0.91,
+        "fitter": "fitPrintedPages/v1",
+        "run": "backfill-printed-page-4291@2026-10-03T23:13:59.867Z",
+        "at": "2026-10-03T23:56:41.435Z"
+      }
+    }
+  }
+]

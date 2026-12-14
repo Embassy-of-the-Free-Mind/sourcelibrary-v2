@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb0cc1442d702bccb926af",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 15702,
+ "image_bytes": 1477104,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>printed</script>\n<page-type>index</page-type>\n<columns>2</columns>\n\ntions 53\nCeana isle, auec sept autres 54\nCeilon isle 24\nCenalo isle 19\nCerimonies sur les mortz 38\nChaioan isle, auec quatre autres 67\nChasse de poissons 12\nChiama isle 55\nChijna la grande 82\nChippit isle 44\nCiau isle 55\nCiloco isle 54\nCipanghu isle 15\nCoches & ses vtilitez 18\nCocodriles 52\nCommēt on voit le roy de Chijna 73\nCōment croissent les gariofles 61\nConspiration cōtre le capitaine general 10\nCornailles, tuans balaines. 32\n\nD Estroict des vnze mille vierges 11\nDeux roys baptisez & ccccc hōmes auec 33\nDiables apparans au trespas. 10\n\n<column-break/>\n\nE Age daucuns 4\nEmpoisonneurs touchant en la main en signe damitie 65\nEntre les Tropiques naissent blancz 16\nEquinoctial 3\nEscripre en escorces de aes subtiles 49\nEuesque de radore a quarante femmes 66\nEude isle, auec plusieurs autres ou naist canelle. 81\n\nF Acon de medicine des geans 9\nFamine es nauires 13\nFemmes se bruslet auec leur mary 81\nFemmes qui concoiuent du vent 71\nFleuue des Sardines 12\nFruietz. 4\n\nG Alian isle 68\nGas mimonnes 5\nGaruda oyseaux grandz emportans beuffles & elephans 71\nGeans 6. 8\nGeās prins par force 9\nGeant qui voulut estre\n\n<vocab>Index, Geographie, Ethnographie, Faune, Flore, Navigation</vocab>\n<<<END>>>",
+   "input_tokens": 5141,
+   "output_tokens": 525,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00207275,
+   "secs": 4.502,
+   "unwrap_problem": null
+  }
+ ]
+}

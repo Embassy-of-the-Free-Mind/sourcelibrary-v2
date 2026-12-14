@@ -1,4 +1,5 @@
-import { NextRequest, NextResponse, after } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
+import { deferDbWrite } from '@/lib/mcp-usage';
 import { readUtm } from '@/lib/email-utm';
 import { getDb } from '@/lib/mongodb';
 import { classifyHeaders, verdictFields } from '@/lib/analytics-ingest';
@@ -85,29 +86,9 @@ function exceedsIpCap(ip: string, ua: string): boolean {
   return s.count > IP_DAILY_CAP && s.uas.size <= 1;
 }
 
-// Bound deferred DB work so a slow Atlas write doesn't hold the serverless slot.
-const DB_TIMEOUT_MS = 3000;
-
-const OK = NextResponse.json({ success: true });
-
-/** Run a best-effort write after the HTTP response is sent (Next.js after()). */
-function deferDbWrite(work: () => Promise<void>): void {
-  const bounded = async () => {
-    try {
-      await Promise.race([
-        work(),
-        new Promise<void>((resolve) => setTimeout(resolve, DB_TIMEOUT_MS)),
-      ]);
-    } catch {
-      // Analytics must never throw to the client or fail the background task loudly.
-    }
-  };
-  try {
-    after(bounded);
-  } catch {
-    // Tests / non-request contexts without after() scope — still attempt the write.
-    void bounded();
-  }
+// A fresh body per request: a Response object cannot be sent twice.
+function accepted(): NextResponse {
+  return NextResponse.json({ success: true });
 }
 
 export async function POST(request: NextRequest) {
@@ -137,15 +118,13 @@ export async function POST(request: NextRequest) {
 
     // Non-human traffic: record the compact class counter only, no pageview.
     if (cls !== 'human') {
-      deferDbWrite(async () => {
-        await recordClass(await getDb(), host, cls);
-      });
-      return OK;
+      deferDbWrite(async () => recordClass(await getDb(), host, cls));
+      return accepted();
     }
 
     // Human: rate-limit same IP + path within 60s (don't double-count reloads).
     if (path && isDuplicate(ip, path)) {
-      return OK;
+      return accepted();
     }
 
     // Parse referrer — filter out self-referrals
@@ -207,9 +186,9 @@ export async function POST(request: NextRequest) {
       ]);
     });
 
-    return OK;
+    return accepted();
   } catch {
     // Silently succeed — analytics must never error to the client
-    return OK;
+    return accepted();
   }
 }

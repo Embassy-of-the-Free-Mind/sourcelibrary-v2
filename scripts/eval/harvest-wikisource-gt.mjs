@@ -58,7 +58,7 @@ const MAX_PER_WORK = parseInt(argOf('per-work', '1'), 10);  // one page per book
 const REF_CHARS = parseInt(argOf('ref-chars', '2000'), 10);
 const OUT = argOf('out', path.join(__dirname, 'ground-truth-wikisource'));
 
-const UA = 'SourceLibrary-GT-Harvest/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org) node-fetch';
+const UA = 'SourceLibrary-GT-Harvest/1.0 (+https://sourcelibrary.org) node-fetch';
 const WS = `https://${WIKI}.wikisource.org/w/api.php`;
 const COMMONS = 'https://commons.wikimedia.org/w/api.php';
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));

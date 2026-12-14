@@ -25,7 +25,7 @@ const args = Object.fromEntries(
 
 const DRY_RUN = args['dry-run'] === 'true';
 const LIMIT = args.limit ? parseInt(args.limit) : Infinity;
-const USER_AGENT = 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org)';
+const USER_AGENT = 'SourceLibrary/1.0 (+https://sourcelibrary.org)';
 
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 

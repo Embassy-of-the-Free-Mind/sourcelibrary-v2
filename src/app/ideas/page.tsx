@@ -30,8 +30,8 @@ export default function IdeasIndexPage() {
         </p>
         <p className="text-secondary leading-relaxed mb-4">
           The passages were found by AI readers that searched and read the pages. Each quotation was checked by
-          program to be on the page it links to, last on {VERIFIED_ON}. Almost all of the English is AI translation
-          that no scholar has reviewed, and each passage says so.{' '}
+          program to be on the page it links to, last on {VERIFIED_ON}. Almost all of the English is Source Library&rsquo;s own
+          translation, which no scholar has reviewed, and each passage says whose words it quotes.{' '}
           <Link href="/articles/search-by-meaning" className="text-accent-rust hover:underline">How search by meaning works</Link>
         </p>
       </div>

@@ -24,10 +24,12 @@ import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
 import { API_LIMITS } from '@/lib/api-limits';
 import { extractImageService } from '@/lib/iiif-image-service';
 import { iiifCanvasId } from '@/lib/iiif-refs';
+import { resolveCanvasImages, safeBookThumbnail, DISPLAY_MAX_W } from '@/lib/iiif-canvas-images';
 import { buildManifestSeeAlso } from '@/lib/iiif-see-also';
 import { getBookIndexFields, type BookIndexProjectionField } from '@/lib/book-index';
 import { displayedImageRights, libraryRightsUri } from '@/lib/types/image-source';
 import { citableUstcId, type UstcCitationInput } from '@/lib/ustc-citation';
+import { bookRecordUrl, sourceRecordUrl } from '@/lib/source-record-url';
 
 /** The manifest's `summary` reads `index.bookSummary.brief` and nothing else off the index (#5184). */
 const MANIFEST_INDEX_FIELDS: readonly BookIndexProjectionField[] = ['bookSummary'];
@@ -141,7 +143,7 @@ function buildProviders(
 
   const partner = resolvePartner(imageSource?.provider);
   const name = partner?.name || imageSource?.provider_name;
-  const homepageUrl = partner?.url || imageSource?.source_url;
+  const homepageUrl = partner?.url || sourceRecordUrl(imageSource);
 
   if (name) {
     const agent: Record<string, unknown> = {
@@ -346,12 +348,13 @@ export async function GET(
         value: { none: [`<a href="https://doi.org/${book.doi}">${book.doi}</a>`] },
       });
     }
-    if (book.image_source?.source_url) {
+    const recordUrl = bookRecordUrl(book as Parameters<typeof bookRecordUrl>[0]);
+    if (recordUrl) {
       metadata.push({
         label: { en: ['Source'] },
         value: {
           none: [
-            `<a href="${book.image_source.source_url}">${book.image_source.provider_name || book.image_source.provider}</a>`,
+            `<a href="${recordUrl}">${book.image_source?.provider_name || book.image_source?.provider}</a>`,
           ],
         },
       });
@@ -420,8 +423,11 @@ export async function GET(
       // The provenance-marked display variant is what we PAINT (#2651): crawlers
       // read manifests and never run JS, so the body is what gets harvested, and
       // #2651's goal is that every image leaving the system carries the mark.
-      const paintedUrl = page.display_photo || originalUrl;
-      const isMarked = Boolean(page.display_photo);
+      // A fenced master is never the body: IIIF viewers load it from the browser (#1464) — see iiif-canvas-images.ts.
+      const images = resolveCanvasImages(BASE, page, originalUrl);
+      const paintedUrl = images?.paintedUrl;
+      const isMarked = Boolean(images?.bodyIsDisplayTier);
+      const bodyMaxW = page.display_photo ? MARKED_DISPLAY_MAX_W : DISPLAY_MAX_W;
       // A `service` must describe the body it is attached to. The marked variant
       // is a plain R2 object with no Image API service, so only attach the
       // upstream service when the body IS that upstream image.
@@ -452,7 +458,7 @@ export async function GET(
         imageBody.width = page.display_width;
         imageBody.height = page.display_height;
       } else if (isMarked && page.image_width && page.image_height) {
-        const bodyW = Math.min(MARKED_DISPLAY_MAX_W, page.image_width);
+        const bodyW = Math.min(bodyMaxW, page.image_width);
         imageBody.width = bodyW;
         imageBody.height = Math.round((page.image_height * bodyW) / page.image_width);
       } else {
@@ -489,19 +495,24 @@ export async function GET(
       // Keep the full-resolution original reachable for legitimate scholarly use —
       // as a labelled `rendering`, not as the thing a bulk harvester takes by
       // default. Only when it is a DIFFERENT image from the one we painted.
-      if (originalUrl && originalUrl !== paintedUrl) {
+      if (images?.renderingUrl) {
         canvas.rendering = [
           {
-            id: originalUrl,
+            id: images.renderingUrl,
             type: 'Image',
             format: 'image/jpeg',
-            label: { en: ['Full-resolution original scan'] },
+            // A proxied master is resized: high resolution for signed-in readers, reading size otherwise (#1464).
+            label: {
+              en: [images.renderingUrl.includes('/api/image?')
+                ? 'High-resolution scan (full size for signed-in readers)'
+                : 'Full-resolution original scan'],
+            },
           },
         ];
       }
 
       // Thumbnail
-      const thumbUrl = page.thumbnail_blob || page.thumbnail;
+      const thumbUrl = images?.thumbUrl;
       if (thumbUrl) {
         canvas.thumbnail = [
           {
@@ -608,7 +619,7 @@ export async function GET(
     if (book.thumbnail) {
       manifest.thumbnail = [
         {
-          id: book.thumbnail,
+          id: safeBookThumbnail(BASE, book.thumbnail),
           type: 'Image',
           format: 'image/jpeg',
         },

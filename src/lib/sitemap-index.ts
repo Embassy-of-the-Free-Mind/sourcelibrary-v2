@@ -17,6 +17,14 @@ import { CHAPTER_BOOKS_PER_CHUNK, CHAPTER_SITEMAP_BOOK_FILTER, CHAPTER_SITEMAP_C
 
 const BASE_URL = 'https://sourcelibrary.org';
 export const BOOKS_PER_CHUNK = 5000;
+/**
+ * Chunk 900 (#1092): books readable in English, most-read first, listed in both
+ * indexes straight after the static pages so the ~150-250 pages Google fetches a
+ * day go to books a searcher can read. Its URLs are also in the book chunks. Must
+ * sit below the highlight chunk (1000) and above any book chunk (2..899).
+ */
+export const PRIORITY_BOOK_CHUNK_ID = 900;
+export const PRIORITY_BOOKS_PER_CHUNK = 5000;
 
 /**
  * Which books the sitemap lists. The book chunks (src/app/sitemap.ts) select
@@ -119,6 +127,7 @@ export async function sitemapIndexResponse({ core }: { core: boolean }) {
   const artworkChunks = Math.ceil(artworkCount / ARTWORKS_PER_CHUNK);
   const chunkIds = [
     0,
+    PRIORITY_BOOK_CHUNK_ID,
     1,
     ...Array.from({ length: bookChunks }, (_, i) => i + 2),
     ...(highlightPageIds().length ? [HIGHLIGHT_CHUNK_ID] : []),

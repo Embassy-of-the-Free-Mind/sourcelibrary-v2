@@ -16,7 +16,7 @@ import { MongoClient } from 'mongodb';
 
 const DRY_RUN = process.argv.includes('--dry-run');
 const LIMIT = parseInt(process.argv.find(a => a.startsWith('--limit='))?.split('=')[1] || '0') || 0;
-const UA = 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org) metadata-backfill';
+const UA = 'SourceLibrary/1.0 (+https://sourcelibrary.org) metadata-backfill';
 const DELAY_MS = 300; // ~3 req/s, well under Wikimedia limits
 
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }

@@ -9,6 +9,8 @@ import { pageWordsForSnippet } from '@/lib/strip-editorial-wrappers';
 import { getReadDb } from '@/lib/mongodb';
 import { LikeTargetType } from '@/lib/types';
 import { buildCropUrl } from '@/lib/social-image-selector';
+import { fenceSafeImageUrl } from '@/lib/fenced-image-url';
+import { getPageImageUrl, type PageImageFields } from '@/lib/page-image-url';
 
 interface PopularImage {
   galleryImageId: string;
@@ -246,7 +248,7 @@ export async function GET(request: NextRequest) {
             bookTitle: book ? (book.display_title || book.title) : 'Unknown',
             bookAuthor: book?.author,
             bookYear: book?.year,
-            thumbnail: page.thumbnail_blob || page.archived_photo || page.cropped_photo || page.photo,
+            thumbnail: getPageImageUrl(page as PageImageFields, 'thumb') ?? fenceSafeImageUrl(page.thumbnail_blob || page.archived_photo || page.cropped_photo || page.photo || '', 400),
             excerpt: text.slice(0, 200) + (text.length > 200 ? '...' : ''),
             likeCount: item.count,
           };

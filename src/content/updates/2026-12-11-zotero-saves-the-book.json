@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-11",
+  "kind": "improved",
+  "topic": "reading",
+  "highlight": false,
+  "title": "Zotero and Google Scholar read what the Cite menu says",
+  "text": "Saving a book page, or its reading view, to Zotero now gives the same record as the Cite menu. An artwork is saved as an artwork and a manuscript as a manuscript, and Wikipedia's citation tool no longer dates a book by the day we catalogued it.",
+  "pr": 2217
+}

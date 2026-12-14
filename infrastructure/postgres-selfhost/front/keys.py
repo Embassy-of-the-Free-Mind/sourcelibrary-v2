@@ -17,7 +17,7 @@ test; nothing mints keys for callers. Python, not node: the Postgres boxes have 
       Refuses, minting nothing, while a key role may execute a SECURITY DEFINER function owned by a superuser
       (#983 item 3; apply sql/owner-role.sql first). Prints nothing. A file that already exists is replaced only with --force.
   keys.py list                       caller, role, gen, enabled, expires_at, changed_at. No key is printed.
-  keys.py disable <caller> [--role anon|service_role]    cut off at its next request
+  keys.py disable <caller> [--role anon|service_role|sl_app_box]    cut off at its next request
   keys.py enable  <caller> [--role …]
   keys.py rotate  <caller> --url … --out DIR             = mint for that one caller (new gen, new file)
 
@@ -32,10 +32,14 @@ needs a rebuild); `keys.py list` shows what is due. ACCESS.md, "Keys".
 import argparse, base64, hashlib, hmac, json, os, re, shlex, subprocess, sys, time
 
 CALLERS = ['web-prod', 'web-preview', 'web-box', 'laptop', 'pipeline']
-ROLES = {'anon': 'SUPABASE_ANON_KEY', 'service_role': 'SUPABASE_SERVICE_ROLE_KEY'}
+ROLES = {'anon': 'SUPABASE_ANON_KEY', 'service_role': 'SUPABASE_SERVICE_ROLE_KEY', 'sl_app_box': 'SUPABASE_SERVICE_ROLE_KEY'}
+DEFAULT_ROLES = ['anon', 'service_role']
 # The web boxes (sl-web-2, sl-web-3) run the site's server code with only SUPABASE_URL and SUPABASE_ANON_KEY
 # (infrastructure/web-box/make-env.mjs), so web-box gets a read key and no write key at all.
-CALLER_ROLES = {'web-box': ['anon']}
+# The app box (infrastructure/app-box, #1987) gets a write key whose role is sl_app_box (infrastructure/app-box/
+# pg-grants.sql: writes on the ten tables the app writes), not service_role. It is not in CALLERS: it is minted only
+# by name (--callers app-box), after pg-grants.sql is applied; before that the caller table refuses the role.
+CALLER_ROLES = {'web-box': ['anon'], 'app-box': ['anon', 'sl_app_box']}
 CALLER_RE = re.compile(r'^[a-z][a-z0-9-]{1,40}$')
 
 
@@ -114,7 +118,7 @@ def mint(callers, url, out, days, db_url_file, force):
         if os.path.exists(path) and not force:
             sys.exit(f'{path} exists; pass --force to replace it (the old keys stop working either way once minted)')
         lines = [f'SUPABASE_URL={url}']
-        for role in CALLER_ROLES.get(caller, list(ROLES)):
+        for role in CALLER_ROLES.get(caller, DEFAULT_ROLES):
             var = ROLES[role]
             gen = psql("""insert into private.api_callers (caller, role, gen, enabled, expires_at, note)
                           values (:'caller', :'role', 1, true, to_timestamp(:'exp'::bigint), 'keys.py mint')

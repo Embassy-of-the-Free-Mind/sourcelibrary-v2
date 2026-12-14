@@ -172,7 +172,7 @@ export default function ConceptDiffusionPage() {
         <p className="text-[var(--text-muted)] text-sm mb-4">
           Search {keywords.length.toLocaleString('en-US')} English keywords or{' '}
           {vocab.length.toLocaleString('en-US')} original-language vocabulary terms. Each line shows how
-          often a term appears across 50-year periods. Toggle between keywords (from AI translations)
+          often a term appears across 50-year periods. Toggle between keywords (from the English translations)
           and vocabulary (from OCR of original texts).
         </p>
         <ConceptDiffusionViz

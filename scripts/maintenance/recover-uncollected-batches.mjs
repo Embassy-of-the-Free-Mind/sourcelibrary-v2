@@ -447,7 +447,7 @@ async function mongoUsageByJob(db, rows) {
 
 /** Every Supabase gemini_usage row the job has. With the Mongo rows: both stores spend-guard sums. */
 async function supabaseUsageRows(batchJobId) {
-  const url = process.env.SUPABASE_URL || 'https://ykhxaecbbxaaqlujuzde.supabase.co';
+  const url = process.env.SUPABASE_URL || 'https://pg-api.sourcelibrary.org';
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!key) throw new Error('SUPABASE_SERVICE_ROLE_KEY unset — cannot tell a metered job from an unmetered one');
   const resp = await fetch(`${url}/rest/v1/gemini_usage?batch_job_id=eq.${encodeURIComponent(batchJobId)}&select=id,status,input_tokens,output_tokens,cost_usd`,

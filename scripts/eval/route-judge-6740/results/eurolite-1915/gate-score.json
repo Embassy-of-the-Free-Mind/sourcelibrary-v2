@@ -1,0 +1,139 @@
+{
+ "scored_at": "2026-12-07T15:06:12.150Z",
+ "arms": {
+  "draft": {
+   "route": "gpu-draft",
+   "written": 30,
+   "judged": 30,
+   "unjudged": 0,
+   "clean": 20,
+   "wrong_text_pages": 4,
+   "invented_pages": 2,
+   "fidelity_mean": 4.07,
+   "by_stratum": {
+    "es19": "6/8",
+    "fr19": "8/8",
+    "jcb-la": "1/7",
+    "jcb-fr": "5/7"
+   }
+  },
+  "agy": {
+   "route": "gpu>agy-flash-low",
+   "written": 30,
+   "judged": 30,
+   "unjudged": 0,
+   "clean": 30,
+   "wrong_text_pages": 0,
+   "invented_pages": 0,
+   "fidelity_mean": 4.67,
+   "by_stratum": {
+    "es19": "8/8",
+    "fr19": "8/8",
+    "jcb-la": "7/7",
+    "jcb-fr": "7/7"
+   }
+  },
+  "lite": {
+   "route": "gpu>flash-lite-api",
+   "written": 29,
+   "judged": 29,
+   "unjudged": 0,
+   "clean": 27,
+   "wrong_text_pages": 0,
+   "invented_pages": 0,
+   "fidelity_mean": 4.45,
+   "by_stratum": {
+    "es19": "7/8",
+    "fr19": "7/8",
+    "jcb-la": "6/7",
+    "jcb-fr": "7/7"
+   }
+  }
+ },
+ "paired": {
+  "pages": 30,
+  "lite_accept": 27,
+  "agy_accept": 30,
+  "gained": 0,
+  "lost": 3,
+  "accept_diff_points": -10,
+  "accept_diff_ci95_bootstrap_points": [
+   -23.3,
+   0
+  ],
+  "fidelity_diff_mean": -0.33,
+  "fidelity_diff_ci95_bootstrap": [
+   -0.7,
+   -0.033
+  ],
+  "within_5_points": {
+   "diff_points": -10,
+   "ci95_points": [
+    -20.74,
+    0.74
+   ],
+   "p_within": 0.18,
+   "margin_points": 5,
+   "verdict": "stop-fail"
+  }
+ },
+ "controls": {
+  "gpu-draft": "2/2 rejected (fidelity <= 2)",
+  "gpu>agy-flash-low": "2/2 rejected (fidelity <= 2)",
+  "gpu>flash-lite-api": "2/2 rejected (fidelity <= 2)"
+ },
+ "controls_all_rejected": true,
+ "plants": [
+  {
+   "page_id": "69ac5f6f7f20875486da4fa6",
+   "kind": "D",
+   "before": "Ex puncto D ducatur DA perpend. ",
+   "after": "",
+   "accept": false,
+   "quoted": false,
+   "caught": true
+  },
+  {
+   "page_id": "6aeb0a2af54281d970c53dcc",
+   "kind": "D",
+   "before": "Di ricche gemme quei, queſto di fronde",
+   "after": "",
+   "accept": false,
+   "quoted": false,
+   "caught": true
+  }
+ ],
+ "noise_floor": {
+  "pairs": 5,
+  "accept_flips": 1,
+  "fidelity_abs_diff_mean": 0.2
+ },
+ "gate": {
+  "clean_ge_24": true,
+  "zero_invented": true,
+  "not_worse_than_agy": false,
+  "controls_ok": true,
+  "pass": false
+ },
+ "unwritten_lite": {
+  "6aa35d38e213def30d6c8470": "a diff-guard flag is not a like-for-like substitution: the put-back cannot be spliced, the page stays unread"
+ },
+ "cost": {
+  "pages": 30,
+  "calls": 30,
+  "input_tokens_per_page": 5139,
+  "output_tokens_per_page": 535,
+  "thinking_tokens_total": 0,
+  "thinking_config": {
+   "thinkingBudget": 0
+  },
+  "usd_total": 0.0626,
+  "usd_per_1000_pages_standard": 2.09,
+  "usd_per_1000_pages_batch": 1.04,
+  "usd_per_1000_written_pages_standard": 2.16,
+  "price": {
+   "input": 0.25,
+   "output": 1.5
+  }
+ }
+}

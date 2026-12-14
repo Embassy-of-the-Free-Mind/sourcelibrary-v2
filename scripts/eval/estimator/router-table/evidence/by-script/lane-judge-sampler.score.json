@@ -1,6 +1,6 @@
 {
  "source": "lane-judge-sampler (#7611)",
- "generated_at": "2026-11-30T04:20:13.015Z",
+ "generated_at": "2026-12-07T04:20:11.340Z",
  "of": "scripts/eval/estimator/router-table/evidence/lane-judge-sampler.score.json",
  "cells": {
   "french-lite|print": {
@@ -129,6 +129,30 @@
      },
      "script_basis": {
       "page": 811
+     }
+    }
+   }
+  },
+  "latin-flash3|print": {
+   "routes": {
+    "agy-h4-low@4-read": {
+     "n": 19,
+     "books": 19,
+     "accept": "16/19",
+     "wrong_text_pages": "3/19",
+     "classes_k_of_n": {
+      "O6": "6/19",
+      "O8": "6/19",
+      "E2": "5/19",
+      "O12": "4/19",
+      "O5": "3/19",
+      "O10": "1/19",
+      "O4": "1/19",
+      "T6": "1/19",
+      "O11": "1/19"
+     },
+     "script_basis": {
+      "page": 19
      }
     }
    }

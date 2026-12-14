@@ -42,3 +42,45 @@ export function pagesServedByTool(name: string, result: unknown): number {
   }
   return 0;
 }
+
+/**
+ * The most pages one call of a PAGE_BUDGET_TOOLS tool can serve, read from its
+ * arguments: what the MCP route reserves before running it (#855). It is
+ * settled afterwards to pagesServedByTool, so asking too much only holds pages
+ * for the length of the call. get_book_text is not here: /text reserves for it,
+ * because only /text knows the span a chapter covers.
+ */
+export const GET_QUOTES_MAX_PAGES = 25;
+
+/** Longest book reference a usage row keeps. An id is 24 or 36 characters; the longest slug is 102 (measured 2026-12-13). */
+export const BOOK_REF_MAX = 200;
+
+/**
+ * The book a PAGE_BUDGET_TOOLS call names, as the caller wrote it (an id or a
+ * slug), for the call's api_usage row (#2223). The connector's rows all carry
+ * the path /api/mcp, so without this a key's connector reading could be counted
+ * in pages but never in books. The review-shift tools name no book in their
+ * arguments (the shift picks it), so they return null.
+ */
+export function bookRefOfTool(name: string, args: Record<string, unknown>): string | null {
+  if (name !== 'get_book_text' && name !== 'get_quote' && name !== 'get_quotes') return null;
+  const ref = typeof args.book_id === 'string' ? args.book_id.trim() : '';
+  return ref && ref.length <= BOOK_REF_MAX ? ref : null;
+}
+
+export function pagesWantedByTool(name: string, args: Record<string, unknown>): number {
+  if (name === 'get_quotes') {
+    if (Array.isArray(args.pages)) {
+      const unique = new Set((args.pages as unknown[]).map(Number).filter((n) => Number.isFinite(n)));
+      return Math.min(GET_QUOTES_MAX_PAGES, unique.size);
+    }
+    const from = Number(args.from);
+    const to = Number(args.to);
+    if (Number.isFinite(from) && Number.isFinite(to) && to >= from) {
+      return Math.min(GET_QUOTES_MAX_PAGES, to - from + 1);
+    }
+    return 0;
+  }
+  // get_quote and the review shifts serve one page a call.
+  return 1;
+}

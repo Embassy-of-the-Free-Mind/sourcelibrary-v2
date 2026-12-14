@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-12",
+  "kind": "improved",
+  "topic": "reading",
+  "highlight": false,
+  "title": "A reported page says what became of the report",
+  "text": "If a reader has reported a problem with a page, the page now says when, and what we found: not checked yet, checked and agreed, corrected, or checked against the scan and found to match it.",
+  "pr": 2309
+}

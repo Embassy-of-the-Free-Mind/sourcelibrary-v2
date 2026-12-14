@@ -70,12 +70,12 @@ const IMG = {
 };
 
 // Plato's Greek, the Aldine first edition (Venice, 1513), from the Internet Archive's copy.
-const ALDINE = 'https://images.sourcelibrary.org/archived/69ae67594b74f168e0c15d24';
+const ALDINE = 'https://images.sourcelibrary.org/pages/69ae67594b74f168e0c15d24';
 const ALD = {
-  timaeus173: `${ALDINE}/173.jpg`,
-  laws227: `${ALDINE}/227.jpg`,
-  laws233: `${ALDINE}/233.jpg`,
-  epinomis390: `${ALDINE}/390.jpg`,
+  timaeus173: `${ALDINE}/0173.jpg`,
+  laws227: `${ALDINE}/0227.jpg`,
+  laws233: `${ALDINE}/0233.jpg`,
+  epinomis390: `${ALDINE}/0390.jpg`,
 };
 const ALDINE_SOURCE = 'first printed Greek edition (Venice: Aldus Manutius, 1513)';
 

@@ -1,0 +1,3281 @@
+{
+ "at": "2026-12-10",
+ "source": "WorldCat Search API v2 (brief bibs), sampled per decade and judged; #2111",
+ "groups": {
+  "lang": [
+   [
+    "la",
+    "Latin"
+   ],
+   [
+    "grc",
+    "Greek"
+   ],
+   [
+    "fr",
+    "French"
+   ],
+   [
+    "de",
+    "German"
+   ],
+   [
+    "it",
+    "Italian"
+   ],
+   [
+    "es",
+    "Spanish"
+   ],
+   [
+    "east",
+    "Arabic, Hebrew, Chinese, Sanskrit"
+   ],
+   [
+    "oth",
+    "Other (and the Bible)"
+   ]
+  ],
+  "subj": [
+   [
+    "rel",
+    "Religion"
+   ],
+   [
+    "cls",
+    "Greek and Latin classics"
+   ],
+   [
+    "occ",
+    "Esoteric and occult"
+   ],
+   [
+    "sci",
+    "Science and medicine"
+   ],
+   [
+    "phi",
+    "Philosophy"
+   ],
+   [
+    "lit",
+    "Literature"
+   ],
+   [
+    "his",
+    "History and travel"
+   ],
+   [
+    "oth",
+    "Other"
+   ]
+  ]
+ },
+ "decades": [
+  {
+   "decade": 1500,
+   "editions": {
+    "total": [
+     348,
+     178,
+     594
+    ],
+    "lang": {
+     "la": 92,
+     "grc": 0,
+     "fr": 188,
+     "de": 23,
+     "it": 0,
+     "es": 0,
+     "east": 0,
+     "oth": 46
+    },
+    "subj": {
+     "rel": 115,
+     "cls": 0,
+     "occ": 9,
+     "sci": 9,
+     "phi": 0,
+     "lit": 165,
+     "his": 32,
+     "oth": 18
+    }
+   },
+   "first": {
+    "total": [
+     259,
+     97,
+     488
+    ],
+    "lang": {
+     "la": 81,
+     "grc": 0,
+     "fr": 113,
+     "de": 22,
+     "it": 0,
+     "es": 0,
+     "east": 0,
+     "oth": 43
+    },
+    "subj": {
+     "rel": 109,
+     "cls": 0,
+     "occ": 7,
+     "sci": 6,
+     "phi": 0,
+     "lit": 91,
+     "his": 29,
+     "oth": 17
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 38,
+   "n_first_judged": 11
+  },
+  {
+   "decade": 1510,
+   "editions": {
+    "total": [
+     298,
+     162,
+     493
+    ],
+    "lang": {
+     "la": 95,
+     "grc": 0,
+     "fr": 132,
+     "de": 24,
+     "it": 0,
+     "es": 0,
+     "east": 5,
+     "oth": 42
+    },
+    "subj": {
+     "rel": 106,
+     "cls": 0,
+     "occ": 8,
+     "sci": 16,
+     "phi": 8,
+     "lit": 119,
+     "his": 29,
+     "oth": 13
+    }
+   },
+   "first": {
+    "total": [
+     185,
+     66,
+     353
+    ],
+    "lang": {
+     "la": 67,
+     "grc": 0,
+     "fr": 64,
+     "de": 18,
+     "it": 0,
+     "es": 0,
+     "east": 3,
+     "oth": 32
+    },
+    "subj": {
+     "rel": 82,
+     "cls": 0,
+     "occ": 5,
+     "sci": 8,
+     "phi": 7,
+     "lit": 53,
+     "his": 21,
+     "oth": 9
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 38,
+   "n_first_judged": 11
+  },
+  {
+   "decade": 1520,
+   "editions": {
+    "total": [
+     739,
+     427,
+     1191
+    ],
+    "lang": {
+     "la": 323,
+     "grc": 6,
+     "fr": 199,
+     "de": 62,
+     "it": 0,
+     "es": 0,
+     "east": 12,
+     "oth": 136
+    },
+    "subj": {
+     "rel": 366,
+     "cls": 12,
+     "occ": 19,
+     "sci": 43,
+     "phi": 25,
+     "lit": 174,
+     "his": 50,
+     "oth": 50
+    }
+   },
+   "first": {
+    "total": [
+     498,
+     239,
+     870
+    ],
+    "lang": {
+     "la": 249,
+     "grc": 0,
+     "fr": 105,
+     "de": 52,
+     "it": 0,
+     "es": 0,
+     "east": 8,
+     "oth": 83
+    },
+    "subj": {
+     "rel": 288,
+     "cls": 3,
+     "occ": 12,
+     "sci": 21,
+     "phi": 22,
+     "lit": 79,
+     "his": 37,
+     "oth": 36
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 37,
+   "n_first_judged": 7
+  },
+  {
+   "decade": 1530,
+   "editions": {
+    "total": [
+     1152,
+     565,
+     2030
+    ],
+    "lang": {
+     "la": 576,
+     "grc": 36,
+     "fr": 117,
+     "de": 189,
+     "it": 9,
+     "es": 0,
+     "east": 18,
+     "oth": 207
+    },
+    "subj": {
+     "rel": 756,
+     "cls": 27,
+     "occ": 9,
+     "sci": 90,
+     "phi": 45,
+     "lit": 108,
+     "his": 45,
+     "oth": 72
+    }
+   },
+   "first": {
+    "total": [
+     600,
+     208,
+     1181
+    ],
+    "lang": {
+     "la": 346,
+     "grc": 2,
+     "fr": 48,
+     "de": 125,
+     "it": 5,
+     "es": 0,
+     "east": 9,
+     "oth": 64
+    },
+    "subj": {
+     "rel": 432,
+     "cls": 4,
+     "occ": 4,
+     "sci": 32,
+     "phi": 28,
+     "lit": 36,
+     "his": 25,
+     "oth": 39
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 44,
+   "n_first_judged": 17
+  },
+  {
+   "decade": 1540,
+   "editions": {
+    "total": [
+     1251,
+     669,
+     2149
+    ],
+    "lang": {
+     "la": 635,
+     "grc": 64,
+     "fr": 83,
+     "de": 175,
+     "it": 28,
+     "es": 18,
+     "east": 0,
+     "oth": 248
+    },
+    "subj": {
+     "rel": 874,
+     "cls": 55,
+     "occ": 0,
+     "sci": 74,
+     "phi": 55,
+     "lit": 92,
+     "his": 18,
+     "oth": 83
+    }
+   },
+   "first": {
+    "total": [
+     775,
+     360,
+     1434
+    ],
+    "lang": {
+     "la": 495,
+     "grc": 6,
+     "fr": 44,
+     "de": 149,
+     "it": 21,
+     "es": 5,
+     "east": 0,
+     "oth": 54
+    },
+    "subj": {
+     "rel": 592,
+     "cls": 11,
+     "occ": 0,
+     "sci": 31,
+     "phi": 40,
+     "lit": 36,
+     "his": 12,
+     "oth": 53
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 47,
+   "n_first_judged": 11
+  },
+  {
+   "decade": 1550,
+   "editions": {
+    "total": [
+     836,
+     415,
+     1533
+    ],
+    "lang": {
+     "la": 436,
+     "grc": 37,
+     "fr": 86,
+     "de": 86,
+     "it": 61,
+     "es": 18,
+     "east": 0,
+     "oth": 110
+    },
+    "subj": {
+     "rel": 516,
+     "cls": 68,
+     "occ": 12,
+     "sci": 68,
+     "phi": 31,
+     "lit": 98,
+     "his": 18,
+     "oth": 25
+    }
+   },
+   "first": {
+    "total": [
+     376,
+     183,
+     686
+    ],
+    "lang": {
+     "la": 243,
+     "grc": 2,
+     "fr": 33,
+     "de": 52,
+     "it": 35,
+     "es": 4,
+     "east": 0,
+     "oth": 7
+    },
+    "subj": {
+     "rel": 270,
+     "cls": 10,
+     "occ": 5,
+     "sci": 22,
+     "phi": 17,
+     "lit": 30,
+     "his": 9,
+     "oth": 12
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 45,
+   "n_first_judged": 11
+  },
+  {
+   "decade": 1560,
+   "editions": {
+    "total": [
+     1272,
+     560,
+     2416
+    ],
+    "lang": {
+     "la": 599,
+     "grc": 55,
+     "fr": 221,
+     "de": 55,
+     "it": 101,
+     "es": 37,
+     "east": 0,
+     "oth": 203
+    },
+    "subj": {
+     "rel": 728,
+     "cls": 129,
+     "occ": 18,
+     "sci": 92,
+     "phi": 37,
+     "lit": 138,
+     "his": 92,
+     "oth": 37
+    }
+   },
+   "first": {
+    "total": [
+     713,
+     264,
+     1464
+    ],
+    "lang": {
+     "la": 431,
+     "grc": 4,
+     "fr": 109,
+     "de": 43,
+     "it": 73,
+     "es": 10,
+     "east": 0,
+     "oth": 43
+    },
+    "subj": {
+     "rel": 481,
+     "cls": 24,
+     "occ": 10,
+     "sci": 38,
+     "phi": 26,
+     "lit": 53,
+     "his": 58,
+     "oth": 23
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 44,
+   "n_first_judged": 11
+  },
+  {
+   "decade": 1570,
+   "editions": {
+    "total": [
+     1431,
+     534,
+     2819
+    ],
+    "lang": {
+     "la": 637,
+     "grc": 52,
+     "fr": 303,
+     "de": 63,
+     "it": 136,
+     "es": 63,
+     "east": 0,
+     "oth": 178
+    },
+    "subj": {
+     "rel": 846,
+     "cls": 125,
+     "occ": 31,
+     "sci": 136,
+     "phi": 0,
+     "lit": 115,
+     "his": 157,
+     "oth": 21
+    }
+   },
+   "first": {
+    "total": [
+     744,
+     247,
+     1708
+    ],
+    "lang": {
+     "la": 422,
+     "grc": 4,
+     "fr": 138,
+     "de": 45,
+     "it": 90,
+     "es": 15,
+     "east": 0,
+     "oth": 29
+    },
+    "subj": {
+     "rel": 513,
+     "cls": 22,
+     "occ": 15,
+     "sci": 51,
+     "phi": 0,
+     "lit": 40,
+     "his": 91,
+     "oth": 12
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 49,
+   "n_first_judged": 11
+  },
+  {
+   "decade": 1580,
+   "editions": {
+    "total": [
+     1068,
+     497,
+     2363
+    ],
+    "lang": {
+     "la": 348,
+     "grc": 54,
+     "fr": 279,
+     "de": 39,
+     "it": 77,
+     "es": 77,
+     "east": 0,
+     "oth": 193
+    },
+    "subj": {
+     "rel": 573,
+     "cls": 62,
+     "occ": 23,
+     "sci": 101,
+     "phi": 8,
+     "lit": 93,
+     "his": 193,
+     "oth": 15
+    }
+   },
+   "first": {
+    "total": [
+     760,
+     255,
+     1925
+    ],
+    "lang": {
+     "la": 340,
+     "grc": 6,
+     "fr": 187,
+     "de": 41,
+     "it": 76,
+     "es": 28,
+     "east": 0,
+     "oth": 82
+    },
+    "subj": {
+     "rel": 467,
+     "cls": 14,
+     "occ": 15,
+     "sci": 51,
+     "phi": 7,
+     "lit": 44,
+     "his": 150,
+     "oth": 12
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 44,
+   "n_first_judged": 12
+  },
+  {
+   "decade": 1590,
+   "editions": {
+    "total": [
+     848,
+     528,
+     1457
+    ],
+    "lang": {
+     "la": 229,
+     "grc": 45,
+     "fr": 261,
+     "de": 19,
+     "it": 70,
+     "es": 64,
+     "east": 6,
+     "oth": 153
+    },
+    "subj": {
+     "rel": 433,
+     "cls": 51,
+     "occ": 19,
+     "sci": 64,
+     "phi": 19,
+     "lit": 76,
+     "his": 178,
+     "oth": 6
+    }
+   },
+   "first": {
+    "total": [
+     335,
+     212,
+     511
+    ],
+    "lang": {
+     "la": 131,
+     "grc": 3,
+     "fr": 102,
+     "de": 12,
+     "it": 40,
+     "es": 13,
+     "east": 3,
+     "oth": 31
+    },
+    "subj": {
+     "rel": 195,
+     "cls": 7,
+     "occ": 7,
+     "sci": 18,
+     "phi": 10,
+     "lit": 20,
+     "his": 76,
+     "oth": 3
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 45,
+   "n_first_judged": 11
+  },
+  {
+   "decade": 1600,
+   "editions": {
+    "total": [
+     913,
+     584,
+     1527
+    ],
+    "lang": {
+     "la": 239,
+     "grc": 49,
+     "fr": 274,
+     "de": 7,
+     "it": 70,
+     "es": 70,
+     "east": 7,
+     "oth": 196
+    },
+    "subj": {
+     "rel": 421,
+     "cls": 84,
+     "occ": 14,
+     "sci": 49,
+     "phi": 35,
+     "lit": 77,
+     "his": 218,
+     "oth": 14
+    }
+   },
+   "first": {
+    "total": [
+     372,
+     243,
+     576
+    ],
+    "lang": {
+     "la": 145,
+     "grc": 3,
+     "fr": 114,
+     "de": 5,
+     "it": 43,
+     "es": 16,
+     "east": 4,
+     "oth": 42
+    },
+    "subj": {
+     "rel": 198,
+     "cls": 11,
+     "occ": 5,
+     "sci": 14,
+     "phi": 18,
+     "lit": 21,
+     "his": 98,
+     "oth": 6
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 44,
+   "n_first_judged": 12
+  },
+  {
+   "decade": 1610,
+   "editions": {
+    "total": [
+     961,
+     596,
+     1670
+    ],
+    "lang": {
+     "la": 318,
+     "grc": 54,
+     "fr": 263,
+     "de": 8,
+     "it": 54,
+     "es": 46,
+     "east": 8,
+     "oth": 209
+    },
+    "subj": {
+     "rel": 457,
+     "cls": 116,
+     "occ": 0,
+     "sci": 23,
+     "phi": 54,
+     "lit": 62,
+     "his": 209,
+     "oth": 39
+    }
+   },
+   "first": {
+    "total": [
+     393,
+     258,
+     592
+    ],
+    "lang": {
+     "la": 188,
+     "grc": 4,
+     "fr": 107,
+     "de": 5,
+     "it": 32,
+     "es": 10,
+     "east": 4,
+     "oth": 45
+    },
+    "subj": {
+     "rel": 215,
+     "cls": 16,
+     "occ": 0,
+     "sci": 7,
+     "phi": 28,
+     "lit": 17,
+     "his": 94,
+     "oth": 17
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 41,
+   "n_first_judged": 12
+  },
+  {
+   "decade": 1620,
+   "editions": {
+    "total": [
+     1405,
+     632,
+     2588
+    ],
+    "lang": {
+     "la": 533,
+     "grc": 79,
+     "fr": 329,
+     "de": 11,
+     "it": 79,
+     "es": 79,
+     "east": 0,
+     "oth": 295
+    },
+    "subj": {
+     "rel": 589,
+     "cls": 181,
+     "occ": 0,
+     "sci": 102,
+     "phi": 68,
+     "lit": 147,
+     "his": 272,
+     "oth": 45
+    }
+   },
+   "first": {
+    "total": [
+     292,
+     188,
+     453
+    ],
+    "lang": {
+     "la": 152,
+     "grc": 3,
+     "fr": 64,
+     "de": 4,
+     "it": 23,
+     "es": 8,
+     "east": 0,
+     "oth": 38
+    },
+    "subj": {
+     "rel": 148,
+     "cls": 13,
+     "occ": 0,
+     "sci": 16,
+     "phi": 18,
+     "lit": 21,
+     "his": 65,
+     "oth": 11
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 39,
+   "n_first_judged": 11
+  },
+  {
+   "decade": 1630,
+   "editions": {
+    "total": [
+     1742,
+     784,
+     3326
+    ],
+    "lang": {
+     "la": 703,
+     "grc": 102,
+     "fr": 410,
+     "de": 15,
+     "it": 88,
+     "es": 59,
+     "east": 0,
+     "oth": 366
+    },
+    "subj": {
+     "rel": 673,
+     "cls": 176,
+     "occ": 15,
+     "sci": 161,
+     "phi": 88,
+     "lit": 234,
+     "his": 322,
+     "oth": 73
+    }
+   },
+   "first": {
+    "total": [
+     396,
+     236,
+     614
+    ],
+    "lang": {
+     "la": 210,
+     "grc": 3,
+     "fr": 84,
+     "de": 5,
+     "it": 27,
+     "es": 6,
+     "east": 0,
+     "oth": 61
+    },
+    "subj": {
+     "rel": 185,
+     "cls": 14,
+     "occ": 3,
+     "sci": 28,
+     "phi": 26,
+     "lit": 37,
+     "his": 84,
+     "oth": 19
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 44,
+   "n_first_judged": 12
+  },
+  {
+   "decade": 1640,
+   "editions": {
+    "total": [
+     1258,
+     592,
+     2284
+    ],
+    "lang": {
+     "la": 440,
+     "grc": 94,
+     "fr": 283,
+     "de": 42,
+     "it": 136,
+     "es": 52,
+     "east": 0,
+     "oth": 210
+    },
+    "subj": {
+     "rel": 430,
+     "cls": 94,
+     "occ": 63,
+     "sci": 147,
+     "phi": 42,
+     "lit": 210,
+     "his": 231,
+     "oth": 42
+    }
+   },
+   "first": {
+    "total": [
+     312,
+     196,
+     497
+    ],
+    "lang": {
+     "la": 143,
+     "grc": 3,
+     "fr": 63,
+     "de": 15,
+     "it": 45,
+     "es": 6,
+     "east": 0,
+     "oth": 37
+    },
+    "subj": {
+     "rel": 131,
+     "cls": 8,
+     "occ": 15,
+     "sci": 28,
+     "phi": 14,
+     "lit": 37,
+     "his": 67,
+     "oth": 12
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 36,
+   "n_first_judged": 12
+  },
+  {
+   "decade": 1650,
+   "editions": {
+    "total": [
+     1127,
+     776,
+     1674
+    ],
+    "lang": {
+     "la": 373,
+     "grc": 76,
+     "fr": 258,
+     "de": 67,
+     "it": 124,
+     "es": 48,
+     "east": 0,
+     "oth": 182
+    },
+    "subj": {
+     "rel": 334,
+     "cls": 57,
+     "occ": 67,
+     "sci": 162,
+     "phi": 29,
+     "lit": 191,
+     "his": 239,
+     "oth": 48
+    }
+   },
+   "first": {
+    "total": [
+     809,
+     487,
+     1291
+    ],
+    "lang": {
+     "la": 349,
+     "grc": 8,
+     "fr": 165,
+     "de": 69,
+     "it": 116,
+     "es": 16,
+     "east": 0,
+     "oth": 87
+    },
+    "subj": {
+     "rel": 294,
+     "cls": 14,
+     "occ": 47,
+     "sci": 89,
+     "phi": 28,
+     "lit": 97,
+     "his": 201,
+     "oth": 39
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 40,
+   "n_first_judged": 9
+  },
+  {
+   "decade": 1660,
+   "editions": {
+    "total": [
+     921,
+     646,
+     1380
+    ],
+    "lang": {
+     "la": 249,
+     "grc": 58,
+     "fr": 205,
+     "de": 51,
+     "it": 124,
+     "es": 51,
+     "east": 0,
+     "oth": 182
+    },
+    "subj": {
+     "rel": 249,
+     "cls": 88,
+     "occ": 51,
+     "sci": 132,
+     "phi": 7,
+     "lit": 132,
+     "his": 219,
+     "oth": 44
+    }
+   },
+   "first": {
+    "total": [
+     543,
+     336,
+     899
+    ],
+    "lang": {
+     "la": 198,
+     "grc": 5,
+     "fr": 112,
+     "de": 44,
+     "it": 100,
+     "es": 15,
+     "east": 0,
+     "oth": 69
+    },
+    "subj": {
+     "rel": 185,
+     "cls": 19,
+     "occ": 30,
+     "sci": 61,
+     "phi": 6,
+     "lit": 57,
+     "his": 156,
+     "oth": 31
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 42,
+   "n_first_judged": 12
+  },
+  {
+   "decade": 1670,
+   "editions": {
+    "total": [
+     1485,
+     1020,
+     2311
+    ],
+    "lang": {
+     "la": 383,
+     "grc": 72,
+     "fr": 371,
+     "de": 60,
+     "it": 132,
+     "es": 108,
+     "east": 0,
+     "oth": 360
+    },
+    "subj": {
+     "rel": 455,
+     "cls": 144,
+     "occ": 48,
+     "sci": 204,
+     "phi": 0,
+     "lit": 144,
+     "his": 431,
+     "oth": 60
+    }
+   },
+   "first": {
+    "total": [
+     619,
+     362,
+     1028
+    ],
+    "lang": {
+     "la": 229,
+     "grc": 5,
+     "fr": 152,
+     "de": 39,
+     "it": 79,
+     "es": 23,
+     "east": 0,
+     "oth": 92
+    },
+    "subj": {
+     "rel": 232,
+     "cls": 21,
+     "occ": 20,
+     "sci": 65,
+     "phi": 0,
+     "lit": 42,
+     "his": 210,
+     "oth": 29
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 44,
+   "n_first_judged": 12
+  },
+  {
+   "decade": 1680,
+   "editions": {
+    "total": [
+     1744,
+     1156,
+     2767
+    ],
+    "lang": {
+     "la": 340,
+     "grc": 99,
+     "fr": 525,
+     "de": 57,
+     "it": 156,
+     "es": 128,
+     "east": 0,
+     "oth": 440
+    },
+    "subj": {
+     "rel": 553,
+     "cls": 199,
+     "occ": 71,
+     "sci": 156,
+     "phi": 28,
+     "lit": 170,
+     "his": 496,
+     "oth": 71
+    }
+   },
+   "first": {
+    "total": [
+     556,
+     368,
+     848
+    ],
+    "lang": {
+     "la": 166,
+     "grc": 5,
+     "fr": 175,
+     "de": 30,
+     "it": 76,
+     "es": 22,
+     "east": 0,
+     "oth": 82
+    },
+    "subj": {
+     "rel": 215,
+     "cls": 22,
+     "occ": 22,
+     "sci": 38,
+     "phi": 12,
+     "lit": 38,
+     "his": 184,
+     "oth": 26
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 38,
+   "n_first_judged": 12
+  },
+  {
+   "decade": 1690,
+   "editions": {
+    "total": [
+     1596,
+     920,
+     2673
+    ],
+    "lang": {
+     "la": 319,
+     "grc": 96,
+     "fr": 586,
+     "de": 105,
+     "it": 108,
+     "es": 87,
+     "east": 0,
+     "oth": 294
+    },
+    "subj": {
+     "rel": 519,
+     "cls": 173,
+     "occ": 70,
+     "sci": 123,
+     "phi": 41,
+     "lit": 214,
+     "his": 393,
+     "oth": 65
+    }
+   },
+   "first": {
+    "total": [
+     388,
+     263,
+     559
+    ],
+    "lang": {
+     "la": 112,
+     "grc": 4,
+     "fr": 141,
+     "de": 41,
+     "it": 38,
+     "es": 11,
+     "east": 0,
+     "oth": 42
+    },
+    "subj": {
+     "rel": 155,
+     "cls": 15,
+     "occ": 17,
+     "sci": 23,
+     "phi": 13,
+     "lit": 37,
+     "his": 112,
+     "oth": 18
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 41,
+   "n_first_judged": 12
+  },
+  {
+   "decade": 1700,
+   "editions": {
+    "total": [
+     1518,
+     824,
+     2691
+    ],
+    "lang": {
+     "la": 396,
+     "grc": 92,
+     "fr": 523,
+     "de": 115,
+     "it": 127,
+     "es": 41,
+     "east": 0,
+     "oth": 224
+    },
+    "subj": {
+     "rel": 512,
+     "cls": 214,
+     "occ": 41,
+     "sci": 139,
+     "phi": 53,
+     "lit": 219,
+     "his": 277,
+     "oth": 62
+    }
+   },
+   "first": {
+    "total": [
+     355,
+     232,
+     517
+    ],
+    "lang": {
+     "la": 41,
+     "grc": 1,
+     "fr": 211,
+     "de": 29,
+     "it": 42,
+     "es": 10,
+     "east": 0,
+     "oth": 21
+    },
+    "subj": {
+     "rel": 139,
+     "cls": 4,
+     "occ": 9,
+     "sci": 46,
+     "phi": 12,
+     "lit": 60,
+     "his": 82,
+     "oth": 3
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 38,
+   "n_first_judged": 12
+  },
+  {
+   "decade": 1710,
+   "editions": {
+    "total": [
+     2061,
+     903,
+     3714
+    ],
+    "lang": {
+     "la": 699,
+     "grc": 143,
+     "fr": 627,
+     "de": 125,
+     "it": 197,
+     "es": 18,
+     "east": 0,
+     "oth": 251
+    },
+    "subj": {
+     "rel": 663,
+     "cls": 376,
+     "occ": 18,
+     "sci": 287,
+     "phi": 54,
+     "lit": 305,
+     "his": 269,
+     "oth": 90
+    }
+   },
+   "first": {
+    "total": [
+     701,
+     162,
+     1772
+    ],
+    "lang": {
+     "la": 110,
+     "grc": 3,
+     "fr": 383,
+     "de": 47,
+     "it": 97,
+     "es": 6,
+     "east": 0,
+     "oth": 53
+    },
+    "subj": {
+     "rel": 271,
+     "cls": 11,
+     "occ": 6,
+     "sci": 144,
+     "phi": 18,
+     "lit": 125,
+     "his": 119,
+     "oth": 7
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 39,
+   "n_first_judged": 11
+  },
+  {
+   "decade": 1720,
+   "editions": {
+    "total": [
+     2011,
+     970,
+     3617
+    ],
+    "lang": {
+     "la": 705,
+     "grc": 172,
+     "fr": 636,
+     "de": 69,
+     "it": 189,
+     "es": 34,
+     "east": 0,
+     "oth": 206
+    },
+    "subj": {
+     "rel": 584,
+     "cls": 395,
+     "occ": 0,
+     "sci": 292,
+     "phi": 34,
+     "lit": 327,
+     "his": 275,
+     "oth": 103
+    }
+   },
+   "first": {
+    "total": [
+     939,
+     263,
+     2326
+    ],
+    "lang": {
+     "la": 154,
+     "grc": 5,
+     "fr": 537,
+     "de": 36,
+     "it": 130,
+     "es": 17,
+     "east": 0,
+     "oth": 59
+    },
+    "subj": {
+     "rel": 334,
+     "cls": 16,
+     "occ": 0,
+     "sci": 205,
+     "phi": 16,
+     "lit": 188,
+     "his": 170,
+     "oth": 11
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 38,
+   "n_first_judged": 10
+  },
+  {
+   "decade": 1730,
+   "editions": {
+    "total": [
+     1893,
+     919,
+     3441
+    ],
+    "lang": {
+     "la": 604,
+     "grc": 159,
+     "fr": 747,
+     "de": 48,
+     "it": 127,
+     "es": 32,
+     "east": 0,
+     "oth": 175
+    },
+    "subj": {
+     "rel": 414,
+     "cls": 382,
+     "occ": 0,
+     "sci": 334,
+     "phi": 32,
+     "lit": 350,
+     "his": 239,
+     "oth": 143
+    }
+   },
+   "first": {
+    "total": [
+     907,
+     250,
+     2186
+    ],
+    "lang": {
+     "la": 126,
+     "grc": 5,
+     "fr": 602,
+     "de": 23,
+     "it": 83,
+     "es": 15,
+     "east": 0,
+     "oth": 52
+    },
+    "subj": {
+     "rel": 248,
+     "cls": 16,
+     "occ": 0,
+     "sci": 246,
+     "phi": 15,
+     "lit": 211,
+     "his": 155,
+     "oth": 16
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 40,
+   "n_first_judged": 12
+  },
+  {
+   "decade": 1740,
+   "editions": {
+    "total": [
+     1850,
+     947,
+     3412
+    ],
+    "lang": {
+     "la": 531,
+     "grc": 182,
+     "fr": 728,
+     "de": 121,
+     "it": 91,
+     "es": 61,
+     "east": 0,
+     "oth": 136
+    },
+    "subj": {
+     "rel": 394,
+     "cls": 379,
+     "occ": 0,
+     "sci": 258,
+     "phi": 15,
+     "lit": 349,
+     "his": 334,
+     "oth": 121
+    }
+   },
+   "first": {
+    "total": [
+     440,
+     267,
+     654
+    ],
+    "lang": {
+     "la": 56,
+     "grc": 3,
+     "fr": 296,
+     "de": 31,
+     "it": 30,
+     "es": 14,
+     "east": 0,
+     "oth": 10
+    },
+    "subj": {
+     "rel": 117,
+     "cls": 8,
+     "occ": 0,
+     "sci": 94,
+     "phi": 4,
+     "lit": 104,
+     "his": 107,
+     "oth": 7
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 41,
+   "n_first_judged": 12
+  },
+  {
+   "decade": 1750,
+   "editions": {
+    "total": [
+     1868,
+     957,
+     3537
+    ],
+    "lang": {
+     "la": 504,
+     "grc": 195,
+     "fr": 650,
+     "de": 162,
+     "it": 97,
+     "es": 97,
+     "east": 0,
+     "oth": 162
+    },
+    "subj": {
+     "rel": 357,
+     "cls": 439,
+     "occ": 0,
+     "sci": 309,
+     "phi": 32,
+     "lit": 309,
+     "his": 357,
+     "oth": 65
+    }
+   },
+   "first": {
+    "total": [
+     286,
+     167,
+     449
+    ],
+    "lang": {
+     "la": 35,
+     "grc": 2,
+     "fr": 173,
+     "de": 27,
+     "it": 21,
+     "es": 15,
+     "east": 0,
+     "oth": 14
+    },
+    "subj": {
+     "rel": 68,
+     "cls": 6,
+     "occ": 0,
+     "sci": 72,
+     "phi": 5,
+     "lit": 59,
+     "his": 74,
+     "oth": 2
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 41,
+   "n_first_judged": 11
+  },
+  {
+   "decade": 1760,
+   "editions": {
+    "total": [
+     2374,
+     929,
+     4609
+    ],
+    "lang": {
+     "la": 577,
+     "grc": 299,
+     "fr": 727,
+     "de": 235,
+     "it": 192,
+     "es": 128,
+     "east": 21,
+     "oth": 193
+    },
+    "subj": {
+     "rel": 449,
+     "cls": 513,
+     "occ": 0,
+     "sci": 385,
+     "phi": 43,
+     "lit": 406,
+     "his": 492,
+     "oth": 86
+    }
+   },
+   "first": {
+    "total": [
+     909,
+     172,
+     2430
+    ],
+    "lang": {
+     "la": 99,
+     "grc": 7,
+     "fr": 483,
+     "de": 96,
+     "it": 103,
+     "es": 51,
+     "east": 12,
+     "oth": 58
+    },
+    "subj": {
+     "rel": 209,
+     "cls": 17,
+     "occ": 0,
+     "sci": 221,
+     "phi": 17,
+     "lit": 190,
+     "his": 248,
+     "oth": 7
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 33,
+   "n_first_judged": 12
+  },
+  {
+   "decade": 1770,
+   "editions": {
+    "total": [
+     1797,
+     888,
+     3429
+    ],
+    "lang": {
+     "la": 392,
+     "grc": 163,
+     "fr": 637,
+     "de": 196,
+     "it": 163,
+     "es": 65,
+     "east": 32,
+     "oth": 147
+    },
+    "subj": {
+     "rel": 261,
+     "cls": 278,
+     "occ": 0,
+     "sci": 294,
+     "phi": 49,
+     "lit": 310,
+     "his": 490,
+     "oth": 114
+    }
+   },
+   "first": {
+    "total": [
+     1063,
+     217,
+     2658
+    ],
+    "lang": {
+     "la": 92,
+     "grc": 5,
+     "fr": 579,
+     "de": 110,
+     "it": 121,
+     "es": 35,
+     "east": 25,
+     "oth": 97
+    },
+    "subj": {
+     "rel": 180,
+     "cls": 13,
+     "occ": 0,
+     "sci": 249,
+     "phi": 28,
+     "lit": 214,
+     "his": 365,
+     "oth": 14
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 37,
+   "n_first_judged": 12
+  },
+  {
+   "decade": 1780,
+   "editions": {
+    "total": [
+     2939,
+     1173,
+     5508
+    ],
+    "lang": {
+     "la": 448,
+     "grc": 224,
+     "fr": 1295,
+     "de": 448,
+     "it": 174,
+     "es": 25,
+     "east": 75,
+     "oth": 249
+    },
+    "subj": {
+     "rel": 324,
+     "cls": 249,
+     "occ": 25,
+     "sci": 374,
+     "phi": 100,
+     "lit": 623,
+     "his": 996,
+     "oth": 249
+    }
+   },
+   "first": {
+    "total": [
+     1483,
+     419,
+     3290
+    ],
+    "lang": {
+     "la": 84,
+     "grc": 6,
+     "fr": 935,
+     "de": 199,
+     "it": 102,
+     "es": 11,
+     "east": 44,
+     "oth": 102
+    },
+    "subj": {
+     "rel": 181,
+     "cls": 10,
+     "occ": 12,
+     "sci": 257,
+     "phi": 46,
+     "lit": 350,
+     "his": 604,
+     "oth": 25
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 40,
+   "n_first_judged": 12
+  },
+  {
+   "decade": 1790,
+   "editions": {
+    "total": [
+     5427,
+     2533,
+     9891
+    ],
+    "lang": {
+     "la": 636,
+     "grc": 440,
+     "fr": 2347,
+     "de": 1027,
+     "it": 196,
+     "es": 49,
+     "east": 196,
+     "oth": 537
+    },
+    "subj": {
+     "rel": 733,
+     "cls": 489,
+     "occ": 49,
+     "sci": 440,
+     "phi": 244,
+     "lit": 1320,
+     "his": 1760,
+     "oth": 391
+    }
+   },
+   "first": {
+    "total": [
+     1030,
+     465,
+     1861
+    ],
+    "lang": {
+     "la": 45,
+     "grc": 4,
+     "fr": 646,
+     "de": 174,
+     "it": 44,
+     "es": 8,
+     "east": 43,
+     "oth": 66
+    },
+    "subj": {
+     "rel": 156,
+     "cls": 7,
+     "occ": 8,
+     "sci": 115,
+     "phi": 42,
+     "lit": 281,
+     "his": 405,
+     "oth": 15
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 41,
+   "n_first_judged": 12
+  },
+  {
+   "decade": 1800,
+   "editions": {
+    "total": [
+     3181,
+     1687,
+     5543
+    ],
+    "lang": {
+     "la": 406,
+     "grc": 372,
+     "fr": 1049,
+     "de": 508,
+     "it": 68,
+     "es": 68,
+     "east": 203,
+     "oth": 508
+    },
+    "subj": {
+     "rel": 609,
+     "cls": 474,
+     "occ": 34,
+     "sci": 203,
+     "phi": 135,
+     "lit": 778,
+     "his": 711,
+     "oth": 237
+    }
+   },
+   "first": {
+    "total": [
+     407,
+     135,
+     840
+    ],
+    "lang": {
+     "la": 23,
+     "grc": 3,
+     "fr": 234,
+     "de": 70,
+     "it": 12,
+     "es": 9,
+     "east": 37,
+     "oth": 18
+    },
+    "subj": {
+     "rel": 94,
+     "cls": 5,
+     "occ": 4,
+     "sci": 39,
+     "phi": 17,
+     "lit": 121,
+     "his": 119,
+     "oth": 7
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 30,
+   "n_first_judged": 12
+  },
+  {
+   "decade": 1810,
+   "editions": {
+    "total": [
+     2390,
+     1398,
+     3898
+    ],
+    "lang": {
+     "la": 327,
+     "grc": 327,
+     "fr": 524,
+     "de": 229,
+     "it": 98,
+     "es": 131,
+     "east": 230,
+     "oth": 524
+    },
+    "subj": {
+     "rel": 720,
+     "cls": 360,
+     "occ": 0,
+     "sci": 131,
+     "phi": 98,
+     "lit": 557,
+     "his": 327,
+     "oth": 196
+    }
+   },
+   "first": {
+    "total": [
+     452,
+     25,
+     1288
+    ],
+    "lang": {
+     "la": 32,
+     "grc": 4,
+     "fr": 195,
+     "de": 53,
+     "it": 30,
+     "es": 29,
+     "east": 70,
+     "oth": 40
+    },
+    "subj": {
+     "rel": 168,
+     "cls": 6,
+     "occ": 0,
+     "sci": 38,
+     "phi": 19,
+     "lit": 130,
+     "his": 83,
+     "oth": 8
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 23,
+   "n_first_judged": 11
+  },
+  {
+   "decade": 1820,
+   "editions": {
+    "total": [
+     2069,
+     1313,
+     3206
+    ],
+    "lang": {
+     "la": 328,
+     "grc": 263,
+     "fr": 394,
+     "de": 99,
+     "it": 66,
+     "es": 131,
+     "east": 165,
+     "oth": 624
+    },
+    "subj": {
+     "rel": 723,
+     "cls": 328,
+     "occ": 0,
+     "sci": 131,
+     "phi": 66,
+     "lit": 328,
+     "his": 328,
+     "oth": 164
+    }
+   },
+   "first": {
+    "total": [
+     332,
+     6,
+     1011
+    ],
+    "lang": {
+     "la": 31,
+     "grc": 3,
+     "fr": 142,
+     "de": 22,
+     "it": 19,
+     "es": 28,
+     "east": 48,
+     "oth": 39
+    },
+    "subj": {
+     "rel": 143,
+     "cls": 5,
+     "occ": 0,
+     "sci": 32,
+     "phi": 11,
+     "lit": 65,
+     "his": 71,
+     "oth": 6
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 20,
+   "n_first_judged": 11
+  },
+  {
+   "decade": 1830,
+   "editions": {
+    "total": [
+     2002,
+     1264,
+     3052
+    ],
+    "lang": {
+     "la": 345,
+     "grc": 207,
+     "fr": 449,
+     "de": 138,
+     "it": 69,
+     "es": 138,
+     "east": 105,
+     "oth": 552
+    },
+    "subj": {
+     "rel": 829,
+     "cls": 173,
+     "occ": 0,
+     "sci": 138,
+     "phi": 104,
+     "lit": 345,
+     "his": 311,
+     "oth": 104
+    }
+   },
+   "first": {
+    "total": [
+     434,
+     47,
+     1149
+    ],
+    "lang": {
+     "la": 38,
+     "grc": 3,
+     "fr": 191,
+     "de": 36,
+     "it": 24,
+     "es": 35,
+     "east": 35,
+     "oth": 72
+    },
+    "subj": {
+     "rel": 200,
+     "cls": 3,
+     "occ": 0,
+     "sci": 41,
+     "phi": 20,
+     "lit": 84,
+     "his": 81,
+     "oth": 5
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 20,
+   "n_first_judged": 12
+  },
+  {
+   "decade": 1840,
+   "editions": {
+    "total": [
+     2786,
+     1843,
+     4332
+    ],
+    "lang": {
+     "la": 540,
+     "grc": 293,
+     "fr": 489,
+     "de": 148,
+     "it": 97,
+     "es": 147,
+     "east": 145,
+     "oth": 926
+    },
+    "subj": {
+     "rel": 1367,
+     "cls": 295,
+     "occ": 0,
+     "sci": 196,
+     "phi": 99,
+     "lit": 343,
+     "his": 437,
+     "oth": 49
+    }
+   },
+   "first": {
+    "total": [
+     217,
+     44,
+     460
+    ],
+    "lang": {
+     "la": 25,
+     "grc": 2,
+     "fr": 88,
+     "de": 16,
+     "it": 14,
+     "es": 16,
+     "east": 21,
+     "oth": 35
+    },
+    "subj": {
+     "rel": 117,
+     "cls": 2,
+     "occ": 0,
+     "sci": 21,
+     "phi": 7,
+     "lit": 29,
+     "his": 40,
+     "oth": 1
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 18,
+   "n_first_judged": 9
+  },
+  {
+   "decade": 1850,
+   "editions": {
+    "total": [
+     3620,
+     2105,
+     5845
+    ],
+    "lang": {
+     "la": 656,
+     "grc": 533,
+     "fr": 356,
+     "de": 239,
+     "it": 178,
+     "es": 237,
+     "east": 354,
+     "oth": 1066
+    },
+    "subj": {
+     "rel": 1900,
+     "cls": 413,
+     "occ": 0,
+     "sci": 119,
+     "phi": 237,
+     "lit": 417,
+     "his": 533,
+     "oth": 0
+    }
+   },
+   "first": {
+    "total": [
+     554,
+     199,
+     1057
+    ],
+    "lang": {
+     "la": 47,
+     "grc": 26,
+     "fr": 48,
+     "de": 107,
+     "it": 43,
+     "es": 48,
+     "east": 140,
+     "oth": 94
+    },
+    "subj": {
+     "rel": 337,
+     "cls": 2,
+     "occ": 0,
+     "sci": 17,
+     "phi": 38,
+     "lit": 95,
+     "his": 66,
+     "oth": 0
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 19,
+   "n_first_judged": 11
+  },
+  {
+   "decade": 1860,
+   "editions": {
+    "total": [
+     3869,
+     2271,
+     6256
+    ],
+    "lang": {
+     "la": 475,
+     "grc": 611,
+     "fr": 272,
+     "de": 136,
+     "it": 339,
+     "es": 204,
+     "east": 611,
+     "oth": 1222
+    },
+    "subj": {
+     "rel": 1833,
+     "cls": 543,
+     "occ": 0,
+     "sci": 68,
+     "phi": 204,
+     "lit": 543,
+     "his": 611,
+     "oth": 68
+    }
+   },
+   "first": {
+    "total": [
+     541,
+     155,
+     1100
+    ],
+    "lang": {
+     "la": 30,
+     "grc": 27,
+     "fr": 32,
+     "de": 53,
+     "it": 72,
+     "es": 36,
+     "east": 216,
+     "oth": 75
+    },
+    "subj": {
+     "rel": 304,
+     "cls": 2,
+     "occ": 0,
+     "sci": 9,
+     "phi": 30,
+     "lit": 116,
+     "his": 70,
+     "oth": 9
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 24,
+   "n_first_judged": 11
+  },
+  {
+   "decade": 1870,
+   "editions": {
+    "total": [
+     4403,
+     2613,
+     6945
+    ],
+    "lang": {
+     "la": 522,
+     "grc": 672,
+     "fr": 298,
+     "de": 373,
+     "it": 298,
+     "es": 224,
+     "east": 746,
+     "oth": 1268
+    },
+    "subj": {
+     "rel": 2089,
+     "cls": 746,
+     "occ": 0,
+     "sci": 0,
+     "phi": 448,
+     "lit": 746,
+     "his": 298,
+     "oth": 75
+    }
+   },
+   "first": {
+    "total": [
+     836,
+     306,
+     1625
+    ],
+    "lang": {
+     "la": 39,
+     "grc": 35,
+     "fr": 42,
+     "de": 175,
+     "it": 75,
+     "es": 47,
+     "east": 299,
+     "oth": 123
+    },
+    "subj": {
+     "rel": 468,
+     "cls": 4,
+     "occ": 0,
+     "sci": 0,
+     "phi": 90,
+     "lit": 215,
+     "his": 46,
+     "oth": 13
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 14,
+   "n_first_judged": 11
+  },
+  {
+   "decade": 1880,
+   "editions": {
+    "total": [
+     4856,
+     2744,
+     7828
+    ],
+    "lang": {
+     "la": 550,
+     "grc": 550,
+     "fr": 275,
+     "de": 275,
+     "it": 458,
+     "es": 183,
+     "east": 1191,
+     "oth": 1374
+    },
+    "subj": {
+     "rel": 1832,
+     "cls": 733,
+     "occ": 0,
+     "sci": 0,
+     "phi": 458,
+     "lit": 1099,
+     "his": 458,
+     "oth": 275
+    }
+   },
+   "first": {
+    "total": [
+     1112,
+     413,
+     2210
+    ],
+    "lang": {
+     "la": 43,
+     "grc": 30,
+     "fr": 40,
+     "de": 133,
+     "it": 120,
+     "es": 40,
+     "east": 455,
+     "oth": 252
+    },
+    "subj": {
+     "rel": 484,
+     "cls": 5,
+     "occ": 0,
+     "sci": 0,
+     "phi": 108,
+     "lit": 374,
+     "his": 84,
+     "oth": 57
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 21,
+   "n_first_judged": 12
+  },
+  {
+   "decade": 1890,
+   "editions": {
+    "total": [
+     5272,
+     3016,
+     8605
+    ],
+    "lang": {
+     "la": 691,
+     "grc": 519,
+     "fr": 432,
+     "de": 259,
+     "it": 432,
+     "es": 346,
+     "east": 1210,
+     "oth": 1383
+    },
+    "subj": {
+     "rel": 2247,
+     "cls": 691,
+     "occ": 0,
+     "sci": 0,
+     "phi": 519,
+     "lit": 1210,
+     "his": 346,
+     "oth": 259
+    }
+   },
+   "first": {
+    "total": [
+     983,
+     325,
+     2005
+    ],
+    "lang": {
+     "la": 47,
+     "grc": 24,
+     "fr": 55,
+     "de": 109,
+     "it": 97,
+     "es": 65,
+     "east": 355,
+     "oth": 231
+    },
+    "subj": {
+     "rel": 467,
+     "cls": 3,
+     "occ": 0,
+     "sci": 0,
+     "phi": 96,
+     "lit": 324,
+     "his": 50,
+     "oth": 42
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 18,
+   "n_first_judged": 11
+  },
+  {
+   "decade": 1900,
+   "editions": {
+    "total": [
+     8816,
+     4697,
+     14462
+    ],
+    "lang": {
+     "la": 1672,
+     "grc": 1064,
+     "fr": 608,
+     "de": 152,
+     "it": 912,
+     "es": 456,
+     "east": 1824,
+     "oth": 2128
+    },
+    "subj": {
+     "rel": 3040,
+     "cls": 1520,
+     "occ": 152,
+     "sci": 0,
+     "phi": 608,
+     "lit": 1976,
+     "his": 1064,
+     "oth": 456
+    }
+   },
+   "first": {
+    "total": [
+     2765,
+     748,
+     6336
+    ],
+    "lang": {
+     "la": 198,
+     "grc": 87,
+     "fr": 135,
+     "de": 112,
+     "it": 360,
+     "es": 152,
+     "east": 931,
+     "oth": 790
+    },
+    "subj": {
+     "rel": 1139,
+     "cls": 14,
+     "occ": 44,
+     "sci": 0,
+     "phi": 204,
+     "lit": 954,
+     "his": 276,
+     "oth": 133
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 22,
+   "n_first_judged": 12
+  },
+  {
+   "decade": 1910,
+   "editions": {
+    "total": [
+     5518,
+     3110,
+     9035
+    ],
+    "lang": {
+     "la": 951,
+     "grc": 1427,
+     "fr": 571,
+     "de": 95,
+     "it": 381,
+     "es": 285,
+     "east": 760,
+     "oth": 1047
+    },
+    "subj": {
+     "rel": 1712,
+     "cls": 1427,
+     "occ": 95,
+     "sci": 190,
+     "phi": 285,
+     "lit": 951,
+     "his": 761,
+     "oth": 95
+    }
+   },
+   "first": {
+    "total": [
+     1685,
+     431,
+     3999
+    ],
+    "lang": {
+     "la": 144,
+     "grc": 149,
+     "fr": 161,
+     "de": 89,
+     "it": 192,
+     "es": 121,
+     "east": 451,
+     "oth": 379
+    },
+    "subj": {
+     "rel": 712,
+     "cls": 14,
+     "occ": 31,
+     "sci": 62,
+     "phi": 106,
+     "lit": 510,
+     "his": 220,
+     "oth": 31
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 18,
+   "n_first_judged": 12
+  },
+  {
+   "decade": 1920,
+   "editions": {
+    "total": [
+     7575,
+     4094,
+     12372
+    ],
+    "lang": {
+     "la": 1634,
+     "grc": 2376,
+     "fr": 743,
+     "de": 297,
+     "it": 297,
+     "es": 297,
+     "east": 744,
+     "oth": 1189
+    },
+    "subj": {
+     "rel": 1485,
+     "cls": 2673,
+     "occ": 149,
+     "sci": 446,
+     "phi": 594,
+     "lit": 891,
+     "his": 1337,
+     "oth": 0
+    }
+   },
+   "first": {
+    "total": [
+     1889,
+     442,
+     4518
+    ],
+    "lang": {
+     "la": 205,
+     "grc": 206,
+     "fr": 175,
+     "de": 233,
+     "it": 125,
+     "es": 105,
+     "east": 431,
+     "oth": 410
+    },
+    "subj": {
+     "rel": 607,
+     "cls": 26,
+     "occ": 47,
+     "sci": 142,
+     "phi": 217,
+     "lit": 470,
+     "his": 379,
+     "oth": 0
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 18,
+   "n_first_judged": 12
+  },
+  {
+   "decade": 1930,
+   "editions": {
+    "total": [
+     6227,
+     3244,
+     10299
+    ],
+    "lang": {
+     "la": 1107,
+     "grc": 1799,
+     "fr": 692,
+     "de": 277,
+     "it": 277,
+     "es": 277,
+     "east": 1245,
+     "oth": 554
+    },
+    "subj": {
+     "rel": 1107,
+     "cls": 1937,
+     "occ": 0,
+     "sci": 415,
+     "phi": 830,
+     "lit": 830,
+     "his": 1107,
+     "oth": 0
+    }
+   },
+   "first": {
+    "total": [
+     675,
+     230,
+     1349
+    ],
+    "lang": {
+     "la": 52,
+     "grc": 59,
+     "fr": 61,
+     "de": 81,
+     "it": 44,
+     "es": 37,
+     "east": 283,
+     "oth": 57
+    },
+    "subj": {
+     "rel": 184,
+     "cls": 8,
+     "occ": 0,
+     "sci": 54,
+     "phi": 123,
+     "lit": 178,
+     "his": 128,
+     "oth": 0
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 15,
+   "n_first_judged": 9
+  },
+  {
+   "decade": 1940,
+   "editions": {
+    "total": [
+     5671,
+     2828,
+     9705
+    ],
+    "lang": {
+     "la": 1174,
+     "grc": 976,
+     "fr": 354,
+     "de": 236,
+     "it": 236,
+     "es": 585,
+     "east": 1136,
+     "oth": 976
+    },
+    "subj": {
+     "rel": 2107,
+     "cls": 1329,
+     "occ": 0,
+     "sci": 118,
+     "phi": 589,
+     "lit": 900,
+     "his": 627,
+     "oth": 0
+    }
+   },
+   "first": {
+    "total": [
+     492,
+     125,
+     1032
+    ],
+    "lang": {
+     "la": 39,
+     "grc": 22,
+     "fr": 22,
+     "de": 49,
+     "it": 26,
+     "es": 55,
+     "east": 198,
+     "oth": 80
+    },
+    "subj": {
+     "rel": 238,
+     "cls": 4,
+     "occ": 0,
+     "sci": 10,
+     "phi": 60,
+     "lit": 131,
+     "his": 49,
+     "oth": 0
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 12,
+   "n_first_judged": 11
+  },
+  {
+   "decade": 1950,
+   "editions": {
+    "total": [
+     9496,
+     4577,
+     18112
+    ],
+    "lang": {
+     "la": 1870,
+     "grc": 1435,
+     "fr": 722,
+     "de": 217,
+     "it": 217,
+     "es": 1148,
+     "east": 1661,
+     "oth": 2226
+    },
+    "subj": {
+     "rel": 3809,
+     "cls": 1939,
+     "occ": 0,
+     "sci": 0,
+     "phi": 652,
+     "lit": 1226,
+     "his": 1870,
+     "oth": 0
+    }
+   },
+   "first": {
+    "total": [
+     1143,
+     372,
+     2316
+    ],
+    "lang": {
+     "la": 189,
+     "grc": 161,
+     "fr": 81,
+     "de": 24,
+     "it": 24,
+     "es": 129,
+     "east": 186,
+     "oth": 349
+    },
+    "subj": {
+     "rel": 621,
+     "cls": 0,
+     "occ": 0,
+     "sci": 0,
+     "phi": 64,
+     "lit": 121,
+     "his": 337,
+     "oth": 0
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 16,
+   "n_first_judged": 10
+  },
+  {
+   "decade": 1960,
+   "editions": {
+    "total": [
+     19504,
+     7338,
+     41154
+    ],
+    "lang": {
+     "la": 3251,
+     "grc": 3901,
+     "fr": 1950,
+     "de": 0,
+     "it": 0,
+     "es": 3251,
+     "east": 1300,
+     "oth": 5851
+    },
+    "subj": {
+     "rel": 7801,
+     "cls": 3901,
+     "occ": 0,
+     "sci": 650,
+     "phi": 0,
+     "lit": 1950,
+     "his": 5201,
+     "oth": 0
+    }
+   },
+   "first": {
+    "total": [
+     2234,
+     740,
+     4750
+    ],
+    "lang": {
+     "la": 315,
+     "grc": 420,
+     "fr": 210,
+     "de": 0,
+     "it": 0,
+     "es": 350,
+     "east": 140,
+     "oth": 799
+    },
+    "subj": {
+     "rel": 1153,
+     "cls": 0,
+     "occ": 0,
+     "sci": 58,
+     "phi": 0,
+     "lit": 174,
+     "his": 849,
+     "oth": 0
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 8,
+   "n_first_judged": 7
+  },
+  {
+   "decade": 1970,
+   "editions": {
+    "total": [
+     18680,
+     7068,
+     37754
+    ],
+    "lang": {
+     "la": 1779,
+     "grc": 1779,
+     "fr": 3558,
+     "de": 0,
+     "it": 0,
+     "es": 1779,
+     "east": 2670,
+     "oth": 7117
+    },
+    "subj": {
+     "rel": 4448,
+     "cls": 1779,
+     "occ": 0,
+     "sci": 890,
+     "phi": 0,
+     "lit": 2669,
+     "his": 8895,
+     "oth": 0
+    }
+   },
+   "first": {
+    "total": [
+     3212,
+     493,
+     8946
+    ],
+    "lang": {
+     "la": 239,
+     "grc": 265,
+     "fr": 531,
+     "de": 0,
+     "it": 0,
+     "es": 265,
+     "east": 398,
+     "oth": 1513
+    },
+    "subj": {
+     "rel": 870,
+     "cls": 0,
+     "occ": 0,
+     "sci": 105,
+     "phi": 0,
+     "lit": 315,
+     "his": 1923,
+     "oth": 0
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 6,
+   "n_first_judged": 4
+  },
+  {
+   "decade": 1980,
+   "editions": {
+    "total": [
+     15816,
+     6147,
+     33209
+    ],
+    "lang": {
+     "la": 0,
+     "grc": 1582,
+     "fr": 3163,
+     "de": 1582,
+     "it": 0,
+     "es": 791,
+     "east": 2373,
+     "oth": 6326
+    },
+    "subj": {
+     "rel": 4745,
+     "cls": 791,
+     "occ": 0,
+     "sci": 791,
+     "phi": 2372,
+     "lit": 2372,
+     "his": 4745,
+     "oth": 0
+    }
+   },
+   "first": {
+    "total": [
+     3589,
+     650,
+     9396
+    ],
+    "lang": {
+     "la": 0,
+     "grc": 340,
+     "fr": 680,
+     "de": 340,
+     "it": 0,
+     "es": 170,
+     "east": 509,
+     "oth": 1550
+    },
+    "subj": {
+     "rel": 1278,
+     "cls": 0,
+     "occ": 0,
+     "sci": 128,
+     "phi": 385,
+     "lit": 385,
+     "his": 1412,
+     "oth": 0
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 7,
+   "n_first_judged": 6
+  },
+  {
+   "decade": 1990,
+   "editions": {
+    "total": [
+     12267,
+     5305,
+     23660
+    ],
+    "lang": {
+     "la": 2044,
+     "grc": 681,
+     "fr": 1363,
+     "de": 1363,
+     "it": 0,
+     "es": 0,
+     "east": 2043,
+     "oth": 4770
+    },
+    "subj": {
+     "rel": 4770,
+     "cls": 681,
+     "occ": 0,
+     "sci": 0,
+     "phi": 2044,
+     "lit": 1363,
+     "his": 3407,
+     "oth": 0
+    }
+   },
+   "first": {
+    "total": [
+     3285,
+     312,
+     9518
+    ],
+    "lang": {
+     "la": 448,
+     "grc": 166,
+     "fr": 331,
+     "de": 331,
+     "it": 0,
+     "es": 0,
+     "east": 497,
+     "oth": 1513
+    },
+    "subj": {
+     "rel": 1480,
+     "cls": 0,
+     "occ": 0,
+     "sci": 0,
+     "phi": 382,
+     "lit": 255,
+     "his": 1168,
+     "oth": 0
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 7,
+   "n_first_judged": 5
+  },
+  {
+   "decade": 2000,
+   "editions": {
+    "total": [
+     13096,
+     6216,
+     24822
+    ],
+    "lang": {
+     "la": 2910,
+     "grc": 728,
+     "fr": 1455,
+     "de": 1455,
+     "it": 0,
+     "es": 0,
+     "east": 1456,
+     "oth": 5093
+    },
+    "subj": {
+     "rel": 6548,
+     "cls": 1455,
+     "occ": 0,
+     "sci": 0,
+     "phi": 2183,
+     "lit": 728,
+     "his": 2183,
+     "oth": 0
+    }
+   },
+   "first": {
+    "total": [
+     1852,
+     193,
+     4676
+    ],
+    "lang": {
+     "la": 382,
+     "grc": 106,
+     "fr": 212,
+     "de": 212,
+     "it": 0,
+     "es": 0,
+     "east": 212,
+     "oth": 727
+    },
+    "subj": {
+     "rel": 1132,
+     "cls": 0,
+     "occ": 0,
+     "sci": 0,
+     "phi": 227,
+     "lit": 76,
+     "his": 417,
+     "oth": 0
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 4,
+   "n_first_judged": 4
+  },
+  {
+   "decade": 2010,
+   "editions": {
+    "total": [
+     18958,
+     8530,
+     35641
+    ],
+    "lang": {
+     "la": 5576,
+     "grc": 2230,
+     "fr": 2230,
+     "de": 0,
+     "it": 0,
+     "es": 0,
+     "east": 4460,
+     "oth": 4460
+    },
+    "subj": {
+     "rel": 7806,
+     "cls": 3346,
+     "occ": 0,
+     "sci": 2230,
+     "phi": 0,
+     "lit": 2230,
+     "his": 3346,
+     "oth": 0
+    }
+   },
+   "first": {
+    "total": [
+     1979,
+     0,
+     5358
+    ],
+    "lang": {
+     "la": 522,
+     "grc": 232,
+     "fr": 232,
+     "de": 0,
+     "it": 0,
+     "es": 0,
+     "east": 464,
+     "oth": 529
+    },
+    "subj": {
+     "rel": 1089,
+     "cls": 0,
+     "occ": 0,
+     "sci": 187,
+     "phi": 0,
+     "lit": 187,
+     "his": 516,
+     "oth": 0
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 7,
+   "n_first_judged": 5
+  },
+  {
+   "decade": 2020,
+   "editions": {
+    "total": [
+     12794,
+     4899,
+     24568
+    ],
+    "lang": {
+     "la": 1968,
+     "grc": 1968,
+     "fr": 1968,
+     "de": 0,
+     "it": 0,
+     "es": 0,
+     "east": 3936,
+     "oth": 2952
+    },
+    "subj": {
+     "rel": 4921,
+     "cls": 2952,
+     "occ": 0,
+     "sci": 1968,
+     "phi": 0,
+     "lit": 1968,
+     "his": 984,
+     "oth": 0
+    }
+   },
+   "first": {
+    "total": [
+     1473,
+     0,
+     4334
+    ],
+    "lang": {
+     "la": 220,
+     "grc": 244,
+     "fr": 244,
+     "de": 0,
+     "it": 0,
+     "es": 0,
+     "east": 488,
+     "oth": 278
+    },
+    "subj": {
+     "rel": 865,
+     "cls": 0,
+     "occ": 0,
+     "sci": 209,
+     "phi": 0,
+     "lit": 209,
+     "his": 191,
+     "oth": 0
+    }
+   },
+   "n_sample": 50,
+   "n_translations": 6,
+   "n_first_judged": 6
+  }
+ ],
+ "ours": {
+  "label": "Source Library, 2024 to 2026",
+  "works": 20526,
+  "first": 15230,
+  "lang_works": {
+   "la": 10891,
+   "grc": 683,
+   "fr": 891,
+   "de": 3324,
+   "it": 382,
+   "es": 76,
+   "east": 1408,
+   "oth": 2871
+  },
+  "lang_first": {
+   "la": 9247,
+   "grc": 188,
+   "fr": 423,
+   "de": 2493,
+   "it": 201,
+   "es": 36,
+   "east": 930,
+   "oth": 1712
+  }
+ }
+}

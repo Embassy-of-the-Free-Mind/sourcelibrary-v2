@@ -137,7 +137,11 @@ const OWNER = 'Embassy-of-the-Free-Mind';
 export const REPOS = ['sourcelibrary-v3', 'sourcelibrary-v2'];
 
 function gh(args) {
-  return JSON.parse(execFileSync('gh', args, { encoding: 'utf8', maxBuffer: 64 << 20, timeout: 120_000 }) || 'null');
+  const out = execFileSync('gh', args, { encoding: 'utf8', maxBuffer: 64 << 20, timeout: 120_000 });
+  // `--paginate --jq .` prints one compact JSON page per line: return the pages as an array, as `--slurp` would.
+  // (`--slurp` itself is gh 2.48+; main runs Ubuntu's gh 2.45, where it fails as "unknown flag", v3 #2154.)
+  if (args.includes('--paginate')) return out.split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l));
+  return JSON.parse(out || 'null');
 }
 
 /**
@@ -150,7 +154,7 @@ export function collectTakenDefaults({ now = new Date(), run = gh } = {}) {
     const defaults = [], evidence = [], seenPr = new Set();
     for (const h of hits ?? []) {
       const issue = { repo: h.repository.name, n: h.number };
-      const comments = run(['api', '--paginate', '--slurp', `repos/${OWNER}/${issue.repo}/issues/${issue.n}/comments?per_page=100`]).flat();
+      const comments = run(['api', '--paginate', '--jq', '.', `repos/${OWNER}/${issue.repo}/issues/${issue.n}/comments?per_page=100`]).flat();
       const found = comments.flatMap((c) => parseTakenDefaults({ id: c.id, at: c.created_at, url: c.html_url, body: c.body }, issue));
       if (!found.length) continue;
       defaults.push(...found);

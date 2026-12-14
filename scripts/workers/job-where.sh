@@ -31,6 +31,7 @@ set -u
 BOXES=${SL_JOB_BOXES:-"main=root@203.0.113.3 cloudlayer=root@203.0.113.4 l7a=root@203.0.113.2 gex45=root@203.0.113.5"}
 MIN_MEM_MB=${MIN_MEM_MB:-4096}; MIN_DISK_GB=${MIN_DISK_GB:-15}; MIN_ROOT_FREE_PCT=${MIN_ROOT_FREE_PCT:-15}; MAX_LOAD_PER_CORE=${MAX_LOAD_PER_CORE:-1.5}
 MAX_SESSION_PCT=${MAX_SESSION_PCT:-80}; MAX_WEEK_PCT=${MAX_WEEK_PCT:-90}; STALE_MIN=${STALE_MIN:-120}
+DRAIN_WEEK_PCT=${DRAIN_WEEK_PCT:-99}  # an account whose reserve Derek released this week (`where` drain=, #1949)
 # Used only while a box's installed wrapper predates `account=` in `where` (logins change: check JOB-HOSTS.md).
 DEFAULT_ACCOUNTS="main=account@example.com cloudlayer=account@example.com l7a=derek@sourcelibrary.org"
 
@@ -112,7 +113,7 @@ printf "$fmt" box load/core mem-free job-disk root-disk jobs account 5-hour week
 # own login), $5 profile (ok|noprofile). The box's readings (load, memory, disks, jobs) come from its `where`.
 login_row() {
   local rlabel="$1" acct="$2" rdy="$3" home="$4" prof="$5" sp="?" wp="?" hr="?" unused="?" score=0 freshness="" ra=""
-  local row wk verdict key
+  local row wk verdict key wcap
   row=$(echo "$acct_table" | awk -v e="$(echo "${acct%\*}" | tr 'A-Z' 'a-z')" '$1==e{print; exit}')
   [ -n "$row" ] && read -r _ sp wp hr unused score ra freshness <<<"$row"
   verdict=ok
@@ -123,7 +124,11 @@ login_row() {
   [ "$verdict" = ok ] && awk -v p="$per" -v m="$MAX_LOAD_PER_CORE" 'BEGIN{exit !(p>m)}' && verdict="skip: load"
   [ "$verdict" = ok ] && [ "$prof" = noprofile ] && verdict="skip: login lacks the job permissions"
   [ "$verdict" = ok ] && [ "$sp" != "?" ] && ge "$sp" "$MAX_SESSION_PCT" && verdict="skip: 5-hour ${sp}%"
-  [ "$verdict" = ok ] && [ "$wp" != "?" ] && ge "$wp" "$MAX_WEEK_PCT" && verdict="skip: week ${wp}%"
+  # The week cap is DRAIN_WEEK_PCT (99) for an account the box reports in drain= (Derek released its reserve this
+  # week with `drain on`, #1949), else MAX_WEEK_PCT: the same answer as weekly_cap in claude-job.sh.
+  wcap=$MAX_WEEK_PCT
+  case ",$drain," in *",$(echo "${acct%\*}" | tr 'A-Z' 'a-z'),"*) wcap=$DRAIN_WEEK_PCT ;; esac
+  [ "$verdict" = ok ] && [ "$wp" != "?" ] && ge "$wp" "$wcap" && verdict="skip: week ${wp}%"
   wk="?"; [ "$wp" != "?" ] && wk="${wp}%/${hr}h"
   case "$freshness" in stale|prereset) [ "$freshness" = stale ] && wk="stale $((ra / 60))h" || wk="stale: pre-reset"
     unused="?"; score="?"; stale=1 ;; esac
@@ -142,8 +147,8 @@ for b in $BOXES; do
   label=${b%%=*}; target=${b#*=}
   line=$(ask "$label" "$target" | grep -m1 '^host=')
   if [ -z "$line" ]; then printf '%-14s %s\n' "$label" "no answer (ssh failed, or the wrapper there has no \`where\` yet)"; continue; fi
-  cores=1 load1=0 load5= mem_free_mb=0 job_disk_free_gb=0 root_free_gb=0 root_free_pct= live_jobs=0 ready=no account= logins=
-  for kv in $line; do case "$kv" in cores=*|load1=*|load5=*|mem_free_mb=*|job_disk_free_gb=*|root_free_gb=*|root_free_pct=*|live_jobs=*|ready=*|account=*|logins=*) eval "${kv%%=*}='${kv#*=}'" ;; esac; done
+  cores=1 load1=0 load5= mem_free_mb=0 job_disk_free_gb=0 root_free_gb=0 root_free_pct= live_jobs=0 ready=no account= logins= drain=
+  for kv in $line; do case "$kv" in cores=*|load1=*|load5=*|mem_free_mb=*|job_disk_free_gb=*|root_free_gb=*|root_free_pct=*|live_jobs=*|ready=*|account=*|logins=*|drain=*) eval "${kv%%=*}='${kv#*=}'" ;; esac; done
   acct=$account
   if [ -z "$acct" ] || [ "$acct" = "?" ]; then
     acct="?"; for m in $DEFAULT_ACCOUNTS; do [ "${m%%=*}" = "$label" ] && acct="${m#*=}*" assumed=1; done

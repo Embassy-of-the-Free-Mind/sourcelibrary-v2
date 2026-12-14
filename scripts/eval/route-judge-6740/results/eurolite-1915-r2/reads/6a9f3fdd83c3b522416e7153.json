@@ -1,0 +1,25 @@
+{
+ "page_id": "6a9f3fdd83c3b522416e7153",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 17383,
+ "image_bytes": 2030221,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Spanish</language>\n<script>printed</script>\n<page-type>text</page-type>\n<header>ESPEDICIONES DE SANDOVAL. 143</header>\n\nlibertase para siempre a los Chalqueses, del mal que por aquella parte podian temer. Los Tlascaleses, y los otros aliados se amedrentaron a vista de tanto peligro: pero Sandoval, animado por el heroico valor que lucia en todas sus acciones, se resolvio a vencer o morir. Empezó a subir con su infanteria, superando al mismo tiempo la aspereza del monte, y el gran numero de enemigos que lo defendian, con flechas, dardos, guijarros, y aun con piedras desmesuradas, las cuales, aunque se rompian al chocar con las rocas interpuestas, herian con sus fragmentos a los Españoles: pero nada fue capaz de contener su impetu. Entraron en la ciudad bañados de sangre, y de sudor, y seguidos por sus aliados. El cansancio, y las heridas inflamaron de tal modo su colera, y con tanta furia se avalanzaron a sus enemigos, que muchos de ellos, huyendo de las espadas, se precipitaron por los tajos del monte. Tanta fue la sangre derramada, que tiñó un arroyo que por alli corria, en terminos que en mas de una hora no pudieron hacer uso los vencedores de sus aguas, para apagar la gran sed que los aquejaba*. “Fue esta, dice Cortés, una de las mas señaladas victorias, en la cual los Españoles dieron las mayores pruebas de su valor, y de su constancia.” La jornada costó la vida a Gonzalo Dominguez, uno de los mas valientes soldados de Cortés, cuya perdida fue mui sensible a todo el egercito.\n\nIrritados los Megicanos con la derrota de Jacapichtla, armaron prontamente veinte mil hombres, y los enviaron en dos mil barcas contra Chalco. Los Chalqueses imploraron, como otras veces, el socorro de los Españoles, y sus mensageros llegaron cuando volvia de Jacapichtla Sandoval con sus tropas, cansado, mal parado, y herido. Cortés, atribuyendo, con demasiada ligereza, las repetidas hostilidades de los Megicanos contra Chalco, a descuido de aquel inapreciable caudillo, sin querer informarse de su conducta, ni oirlo, ni permitirle un momento de reposo, lo mandó ponerse en marcha, con los soldados mas capaces\n\n* Bernal Diaz se burla de Gomara por esta narracion de las aguas teñidas de sangre, y añade que no necesitaban beber de aquella, habiendo alli muchos manantiales: pero si estas se hallaban en el campo de batalla es probable que tambien quedasen teñidas de sangre, y si distaban de aquel punto, no estaban los Españoles en estado de ir a buscarlas. Bernal Diaz no se halló en aquella espedicion, y yo doi mas credito a la relacion de Cortés. “Fue tan grande, dice, la matanza que nuestros Españoles hicieron en los enemigos, y tales los estragos que estos se hicieron entre sí, que todos los presentes afirman que un arroyo que circundaba casi todo aquel sitio quedó teñido de sangre por mas de una hora, de modo que no pudieron beber de sus aguas.”\n\n<vocab>Sandoval, Chalqueses, Tlascaleses, Jacapichtla, Gonzalo Dominguez, Cortés, Bernal Diaz, Gomara, Megicanos, Chalco</vocab>\n<<<END>>>",
+   "input_tokens": 5446,
+   "output_tokens": 802,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.0025645,
+   "secs": 4.861,
+   "unwrap_problem": null
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+[
+ {
+  "number": 615,
+  "title": "eval: lane-judge pair probe, 15 calls: the pair call is the more lenient page judge (#604)",
+  "mergedAt": "2026-11-20T13:29:04Z",
+  "files": [
+   "scripts/eval/experiments/2026-11-20-lane-judge-pair-probe-604.md",
+   "scripts/eval/lane-judge-pair-probe-604/results.json",
+   "scripts/eval/lane-judge-pair-probe-604/run.mjs",
+   "scripts/eval/lane-judge-pair-probe-604/selection.json"
+  ]
+ },
+ {
+  "number": 705,
+  "title": "Pledges admin page shows the year-end banner's numbers (#658)",
+  "mergedAt": "2026-11-21T17:55:56Z",
+  "files": [
+   "src/app/admin/pledges/BannerFunnel.tsx",
+   "src/app/admin/pledges/page.tsx",
+   "src/app/api/pledge/funnel/route.ts",
+   "src/lib/giving-funnel.ts",
+   "tests/unit/giving-funnel.test.ts"
+  ]
+ },
+ {
+  "number": 1035,
+  "title": "English books export their text: single-lane downloads carry the transcription",
+  "mergedAt": "2026-11-25T22:57:54Z",
+  "files": [
+   "src/app/api/[tenant]/books/[id]/download/route.ts",
+   "src/app/api/books/[id]/download/route.ts",
+   "src/lib/english-original-text.ts",
+   "tests/unit/english-original-serve.test.ts"
+  ]
+ },
+ {
+  "number": 1294,
+  "title": "Reader: a Link scrolling switch in Settings (#1282)",
+  "mergedAt": "2026-11-28T12:13:37Z",
+  "files": [
+   "src/components/reader-v2/Reader2C.tsx",
+   "src/components/reader-v2/ReaderSettingsControls.tsx",
+   "src/components/reader-v2/useReaderV2.ts",
+   "src/lib/reader-strings.ts"
+  ]
+ },
+ {
+  "number": 1377,
+  "title": "presence: heartbeat and count poll every 2 min instead of 50 s / 30 s",
+  "mergedAt": "2026-11-29T23:35:03Z",
+  "files": [
+   "src/components/presence/ReaderPresence.tsx",
+   "src/lib/presence.ts"
+  ]
+ },
+ {
+  "number": 2054,
+  "title": "Articles: The Household Book, marriage and raising children in the old books, with EPUBs",
+  "mergedAt": "2026-12-09T16:28:15Z",
+  "files": [
+   "next.config.ts",
+   "public/articles/heroes/09dd3519917c-1280.avif",
+   "public/articles/heroes/09dd3519917c-1920.avif",
+   "public/articles/the-household-book/alciato-chiron.jpg",
+   "public/articles/the-household-book/brant-children.jpg",
+   "public/articles/the-household-book/ellesmere-franklin.jpg",
+   "public/articles/the-household-book/florentine-cradle.jpg",
+   "public/articles/the-household-book/hochholtzer-title.jpg",
+   "public/articles/the-household-book/justinian-betrothal.jpg",
+   "public/articles/the-household-book/mary-school.jpg",
+   "public/articles/the-household-book/narrheit-birching.jpg",
+   "public/articles/the-household-book/orbis-family.jpg",
+   "public/articles/the-household-book/orbis-games.jpg",
+   "public/articles/the-household-book/picart-wedding.jpg",
+   "public/articles/the-household-book/prodigal.jpg",
+   "public/articles/the-household-book/roesslin-nursing.jpg",
+   "public/articles/the-household-book/roesslin-walker.jpg",
+   "public/articles/the-household-book/rosegarden-lyingin.jpg",
+   "public/articles/the-household-book/spiegel-marriage.jpg",
+   "public/articles/the-household-book/spiegel-schoolmaster.jpg",
+   "public/articles/the-household-book/wang-milestones.jpg",
+   "public/articles/the-household-book/yan-jiaozi.jpg",
+   "scripts/articles/article-epub/briefs.json",
+   "scripts/articles/article-epub/mocks/SourceQuote.jsx",
+   "scripts/articles/household-image-check-record.mjs",
+   "scripts/eval/methods/household-publish-image-check.md",
+   "scripts/maintenance/em-dash-allowlist.txt",
+   "src/app/articles/posts.ts",
+   "src/app/articles/the-household-book/page.tsx",
+   "src/content/updates/2026-12-09-the-household-book.json",
+   "src/generated/article-books.json",
+   "src/generated/article-hero-files.json",
+   "src/generated/article-heroes.json",
+   "src/lib/check-methods.ts"
+  ]
+ },
+ {
+  "number": 2050,
+  "title": "Updates: fewer security checks for readers (#2020)",
+  "mergedAt": "2026-12-09T15:24:23Z",
+  "files": [
+   "src/content/updates/2026-12-09-reader-pass.json"
+  ]
+ }
+]

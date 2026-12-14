@@ -14,7 +14,10 @@ import { getEffectiveByline } from '@/lib/byline';
 import { resolveImprintPlace } from '@/lib/imprint';
 import { displayPublished } from '@/lib/publication-date';
 import { citableUstcId } from '@/lib/ustc-citation';
-import { resolveHoldingLibrary } from '@/lib/library-partners';
+import { citationHere } from '@/lib/citable-link';
+import { CitationText } from '@/components/ui/CitationForms';
+import { holdingLibraryUrl, resolveHoldingLibrary } from '@/lib/library-partners';
+import { bookRecordUrl } from '@/lib/source-record-url';
 
 const FIELD_LABELS: Record<string, string> = {
   display_title: 'Display Title',
@@ -144,46 +147,12 @@ export default function BibliographicInfo({
   // The edit modal below still receives the raw book.ustc_id.
   const ustcId = citableUstcId(book);
 
-  // Format a bibliographic citation
-  const formatCitation = () => {
-    const parts: string[] = [];
-
-    // Author (last name first if possible)
-    if (book.author) {
-      parts.push(book.author);
-    }
-
-    // Title in italics (original language)
-    if (book.title) {
-      parts.push(`_${book.title}_`);
-    }
-
-    // Publication info — place via the family resolver (#4043)
-    const pubParts: string[] = [];
-    const citePlace = resolveImprintPlace(book)?.display;
-    if (citePlace) pubParts.push(citePlace);
-    if (book.publisher) pubParts.push(book.publisher);
-    const citePublished = displayPublished(book.published);
-    if (citePublished) pubParts.push(citePublished);
-    if (pubParts.length > 0) {
-      parts.push(pubParts.join(': '));
-    }
-
-    // Format
-    if (book.format) {
-      parts.push(book.format);
-    }
-
-    // USTC — edition-verified numbers only (#1685)
-    if (ustcId) {
-      parts.push(`USTC ${ustcId}`);
-    }
-
-    return parts.join('. ') + '.';
-  };
+  // Same writer as the Cite menu (src/lib/citation.ts), in its bibliography form. Built in the
+  // expanded panel only: its access date is the day the reader opened it, not the day of a cached render.
+  const cited = expanded ? citationHere({ book }) : null;
+  const citation = cited?.bibliography ?? '';
 
   const handleCopy = async () => {
-    const citation = formatCitation();
     try {
       await navigator.clipboard.writeText(citation);
       setCopied(true);
@@ -525,15 +494,22 @@ export default function BibliographicInfo({
                 {resolveHoldingLibrary(book.image_source) && (
                   <div className="flex gap-2">
                     <span className="text-stone-500 w-24 flex-shrink-0">Held by:</span>
-                    <span className="text-stone-100 font-semibold">{resolveHoldingLibrary(book.image_source)}</span>
+                    {showExternalLinks && holdingLibraryUrl(book.image_source) ? (
+                      <a href={holdingLibraryUrl(book.image_source)} target="_blank" rel="noopener noreferrer" className="text-accent-gold font-semibold flex items-center gap-1">
+                        {resolveHoldingLibrary(book.image_source)}
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    ) : (
+                      <span className="text-stone-100 font-semibold">{resolveHoldingLibrary(book.image_source)}</span>
+                    )}
                   </div>
                 )}
                 {book.image_source.provider_name && (
                   <div className="flex gap-2">
                     <span className="text-stone-500 w-24 flex-shrink-0">Scans from:</span>
-                    {showExternalLinks && book.image_source.source_url ? (
+                    {showExternalLinks && bookRecordUrl(book) ? (
                         <a
-                          href={book.image_source.source_url}
+                          href={bookRecordUrl(book)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-accent-gold hover:text-accent-gold flex items-center gap-1"
@@ -757,8 +733,8 @@ export default function BibliographicInfo({
               )}
             </button>
             {/* Preview */}
-            <p className="mt-2 text-xs text-stone-500 font-mono break-all">
-              {formatCitation()}
+            <p className="mt-2 font-body text-[15px] leading-relaxed text-stone-300 [overflow-wrap:break-word]">
+              {cited && <CitationText text={citation} title={cited.title} />}
             </p>
           </div>
         </div>

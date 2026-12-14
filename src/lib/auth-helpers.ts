@@ -336,51 +336,69 @@ export function withAuth(
       );
     }
 
-    const headerTenantId = request.headers.get('x-tenant-id');
-    const membershipRole = await getTenantMembershipRole(session.user.email, headerTenantId);
-
-    let effectiveRole = normalizeRole((session.user as any).role);
-    if (membershipRole && (ROLE_LEVEL[membershipRole] ?? 0) > (ROLE_LEVEL[effectiveRole] ?? 0)) {
-      effectiveRole = membershipRole;
-    }
-
-    // Re-resolve platform-level superadmin at request time. The JWT role is
-    // baked at sign-in, so a grant added afterwards otherwise 403s until the
-    // user re-authenticates (#3048). Only consult the DB when the JWT role is
-    // insufficient, so the common path stays a pure token check.
-    if (
-      (ROLE_LEVEL[effectiveRole] ?? 0) < ROLE_LEVEL[minRole] &&
-      (await isPlatformSuperadmin(session.user.email))
-    ) {
-      effectiveRole = 'superadmin';
-    }
-
-    if ((ROLE_LEVEL[effectiveRole] ?? 0) < ROLE_LEVEL[minRole]) {
+    const verdict = await authorizeSessionRole(request, session, minRole);
+    if (verdict === 'insufficient-role') {
       return NextResponse.json(
         { error: 'Forbidden - Insufficient role' },
         { status: 403 }
       );
     }
-
-    // Phase 1 tenant verification: prevent cross-tenant access
-    if (headerTenantId) {
-      const sessionTenantId = (session.user as any).tenantId;
-
-      // Superadmin can access any tenant (bypass check)
-      if (effectiveRole !== 'superadmin') {
-        const sessionMatchesTenant = Boolean(sessionTenantId) && sessionTenantId === headerTenantId;
-        const membershipMatchesTenant = Boolean(membershipRole);
-        if (!sessionMatchesTenant && !membershipMatchesTenant) {
-          return NextResponse.json(
-            { error: 'Forbidden - Tenant mismatch' },
-            { status: 403 }
-          );
-        }
-      }
+    if (verdict === 'tenant-mismatch') {
+      return NextResponse.json(
+        { error: 'Forbidden - Tenant mismatch' },
+        { status: 403 }
+      );
     }
 
     return handler(request, session, context);
   };
+}
+
+/**
+ * The role resolution `withAuth` applies, callable on its own (#1470): the effective role is the higher of the
+ * session's global role and the caller's membership of the request's tenant (`x-tenant-id`), re-resolved to
+ * superadmin from the platform grant when the token is stale (#3048); a tenant-scoped request also needs the
+ * session or a membership to belong to that tenant. A GET handler that must answer "may this caller do what
+ * the save route allows?" calls this, so the read gate and the write gate cannot drift apart.
+ */
+export async function authorizeSessionRole(
+  request: Request,
+  session: Session,
+  minRole: Role,
+): Promise<'ok' | 'insufficient-role' | 'tenant-mismatch'> {
+  const headerTenantId = request.headers.get('x-tenant-id');
+  const membershipRole = await getTenantMembershipRole(session.user?.email, headerTenantId);
+
+  let effectiveRole = normalizeRole((session.user as any)?.role);
+  if (membershipRole && (ROLE_LEVEL[membershipRole] ?? 0) > (ROLE_LEVEL[effectiveRole] ?? 0)) {
+    effectiveRole = membershipRole;
+  }
+
+  // Re-resolve platform-level superadmin at request time. The JWT role is
+  // baked at sign-in, so a grant added afterwards otherwise 403s until the
+  // user re-authenticates (#3048). Only consult the DB when the JWT role is
+  // insufficient, so the common path stays a pure token check.
+  if (
+    (ROLE_LEVEL[effectiveRole] ?? 0) < ROLE_LEVEL[minRole] &&
+    (await isPlatformSuperadmin(session.user?.email))
+  ) {
+    effectiveRole = 'superadmin';
+  }
+
+  if ((ROLE_LEVEL[effectiveRole] ?? 0) < ROLE_LEVEL[minRole]) return 'insufficient-role';
+
+  // Phase 1 tenant verification: prevent cross-tenant access
+  if (headerTenantId) {
+    const sessionTenantId = (session.user as any)?.tenantId;
+
+    // Superadmin can access any tenant (bypass check)
+    if (effectiveRole !== 'superadmin') {
+      const sessionMatchesTenant = Boolean(sessionTenantId) && sessionTenantId === headerTenantId;
+      const membershipMatchesTenant = Boolean(membershipRole);
+      if (!sessionMatchesTenant && !membershipMatchesTenant) return 'tenant-mismatch';
+    }
+  }
+  return 'ok';
 }
 
 /**

@@ -110,7 +110,7 @@ describe('the truth check (#630 step 2): fires both ways on planted rows', () =>
     expect(truthCheck(reg, extra).unregistered).toEqual([{ provider: 'hetzner-storage-box', id: '1', name: 'planted-box', status: 'active' }]);
     const none = liveObserved();
     none['hetzner-storage-box'].servers = [];
-    expect(truthCheck(reg, none).gone.map((g: { name: string }) => g.name)).toEqual(['sl-masters-1']);
+    expect(truthCheck(reg, none).gone.map((g: { name: string }) => g.name)).toEqual(['sl-masters-1', 'sl-masters-2']);
   });
   it('an unreadable provider is "not checkable", never gone and never an alarm', () => {
     const o = liveObserved();
@@ -157,6 +157,10 @@ const PROBE_OUT = '13.39 11.80 10.92 3/1820 99\n16\nMemTotal:       32020480 kB\
 describe('heartbeats', () => {
   it('parses the probe', () => {
     expect(parseProbe(PROBE_OUT)).toMatchObject({ load5: 11.8, cores: 16, mem_total_mb: 31270, mem_avail_mb: 13223, disk_root_pct: 73, disk_root_free_gb: 78, uptime_s: 3869295, hostname: 'clawdbot' });
+    expect(parseProbe(PROBE_OUT)).toMatchObject({ disk_db_mount: null, disk_db_pct: null });
+    const onVolume = PROBE_OUT.replace('73% /\n', '2% /\nDBDISK /dev/sdb 412715432 224000000 184000000 55% /var/lib/postgresql/17\n');
+    expect(parseProbe(onVolume)).toMatchObject({ disk_root_pct: 2, disk_db_mount: '/var/lib/postgresql/17', disk_db_pct: 55, uptime_s: 3869295 });
+    expect(parseProbe(PROBE_OUT.replace('73% /\n', '73% /\nDBDISK /dev/sda1 1 1 1 73% /\n'))).toMatchObject({ disk_root_pct: 73, disk_db_mount: '/', disk_db_pct: 73 });
     expect(() => parseProbe('ssh: connect to host port 22: Connection refused')).toThrow();
   });
   it('busy_at moves only when the machine is busy, so days idle needs no history', () => {

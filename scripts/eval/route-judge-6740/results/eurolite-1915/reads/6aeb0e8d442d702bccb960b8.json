@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb0e8d442d702bccb960b8",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16086,
+ "image_bytes": 1007945,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>printed</script>\n<page-type>text</page-type>\n\nde Higuiero.\nque ses soldats apres la rendition les appelloient traistres, & leur reprochoient leur trahison : Ie ne sçauroy dit le Roy, que vous y faire: mes soldats sont grossiers & lourdaux qui appellent les choses par leur nom. Ceux qui apres auoit fait reuolter les villes contre le Roy, & fait la guerre tant qu'ils ont peu tenir, exercé toutes sortes de tyrannies sur le pauure peuple, & ruynét tous leurs voisins, & qui se voyas ne pouuoir plus subsister, ny auoir plus rien que prendre, ont vendu cherement les places au Roy, & liuré les pauures habitans à sa mercy, seront bien marris si on les appelle traistres: Mais sera-il mal-aïsé qu'il n'en eschappe quelque mot aux Parisiens, mesmement contre ceux qui ont pris de l'argent, & qui ont marchadé & barquiné pour paruenir à certain prix: I'en veux auoir tant. Car encor qu'ils ayét fait ce qu'ils doiuent, comme les iuges qui font la iustice qu'ils sont tenus faire, si est-ce qu'en prenant de l'argent ils ont tout gaité, & ne doiuent plus receuoir d'hôneur de leur bié fait. Ils ne le peuuét sauuer qu'ô ne les appelle traistres, concussionnaires, marchands & vendeurs de leurs pays, & n'y a que Dieu seul qui puisse faire que les choses faites ne soiét faites: encor ne le peut il faire que par l'oubly, qu'il peut induire en nos esprits pour ne nous souuenir plus de ce qu'il s'est lassé. Et sur ce propos vn de nos poëtes dôt nostre ville d'Eleuthere est assez bien fournie, a dit en six petits\n\n<vocab>Higuiero, traistres, trahison, Roy, soldats, tyrannies, Parisiens, concussionnaires, Eleuthere</vocab>\n<<<END>>>",
+   "input_tokens": 5155,
+   "output_tokens": 506,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00204775,
+   "secs": 3.982,
+   "unwrap_problem": null
+  }
+ ]
+}

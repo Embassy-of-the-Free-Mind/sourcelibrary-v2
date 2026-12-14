@@ -23,6 +23,7 @@ import { galleryFilter } from '@/lib/gallery-scope';
 import { fetchAndCompressImage } from '@/lib/export-page-images';
 import { EPub, type Options } from 'epub-gen-memory';
 import { getBookThumbnailUrl } from '@/lib/utils';
+import { absoluteSiteUrl } from '@/lib/fenced-image-url';
 import { facingTranslationLabel, facingTranslationOf, leafRole } from '@/lib/facing-translation';
 
 export const PAGES_PER_SECTION = 40;
@@ -286,7 +287,8 @@ export async function buildFlowEpub(
   // The cover: the book's own image, recompressed to a JPEG within Kindle's recommended 1600×2560 (the stored
   // thumbnail may be AVIF, which no e-reader reads). Only when the scans may be redistributed.
   let coverFile: string | null = null;
-  const coverUrl = opts.includeImages ? getBookThumbnailUrl(book, 'display') : null;
+  // Absolute: a master-scan cover resolves to a relative /api/image URL (#1464), which a server fetch cannot open.
+  const coverUrl = opts.includeImages ? absoluteSiteUrl(getBookThumbnailUrl(book, 'display')) ?? null : null;
   if (coverUrl) {
     const buf = await fetchAndCompressImage(coverUrl, { colour: true, width: 1600, height: 2560 });
     if (buf) {
@@ -309,7 +311,7 @@ export async function buildFlowEpub(
     imagesIncluded: figures.included,
     imagesNote,
     translationCredit: facing && opts.text === 'translation'
-      ? `${facingTranslationLabel(book)}: the published English, printed facing the original, transcribed from the scan. Source Library's AI translation is not included.`
+      ? `${facingTranslationLabel(book)}: the published English, printed facing the original, transcribed from the scan. Source Library's translation is not included.`
       : null,
     cover: cover ? `file://${cover}` : null,
     cleanup: () => {

@@ -1,5 +1,6 @@
 'use client';
 
+import { fenceSafeImageUrl } from '@/lib/fenced-image-url';
 import { BOOK_VIEW_PAGE_SIZE } from '@/lib/gallery-book-view';
 import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import { useSearchParams, useRouter, usePathname } from 'next/navigation';
@@ -451,8 +452,8 @@ function GalleryCard({ item, priority = false, tenantPrefix = '', collectionScop
   const blobUrl = cardUrl || item.thumbnailUrl || item.extractedUrl;
 
   const displayUrl = useCropFallback
-    ? (cropUrl || toThumbnailUrl(item.imageUrl))
-    : (blobUrl || cropUrl || toThumbnailUrl(item.imageUrl));
+    ? (cropUrl || fenceSafeImageUrl(toThumbnailUrl(item.imageUrl), 600))
+    : (blobUrl || cropUrl || fenceSafeImageUrl(toThumbnailUrl(item.imageUrl), 600));
 
   const galleryImageId = `${item.pageId}-${item.detectionIndex}`;
   // Forward the collection scope so the image viewer keeps prev/next inside the collection.

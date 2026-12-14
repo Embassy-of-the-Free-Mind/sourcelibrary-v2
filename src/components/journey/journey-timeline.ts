@@ -11,7 +11,7 @@
  */
 import type { JourneyData, JourneyPart, JourneyStep } from '@/lib/journey/types';
 
-export type ScreenKey = 'ocr' | 'english' | 'search' | 'links' | 'overview' | 'cite' | 'trace' | 'checks' | 'draft';
+export type ScreenKey = 'ocr' | 'english' | 'search' | 'links' | 'overview' | 'cite' | 'trace' | 'checks';
 
 export interface Seg {
   /** Index into the film's steps (chapters). */
@@ -76,7 +76,6 @@ export function buildTimeline(d: JourneyData, steps: JourneyStep[]): Timeline {
   push({ card: 'p5', d: 3, ch: chk });
   if (d.trace) push({ screen: 'trace', d: 6, ch: chk });
   push({ screen: 'checks', d: 7, ch: chk });
-  if (d.machineDraft) push({ screen: 'draft', d: 5.5, ch: chk });
   push({ end: true, d: 6, ch: chk });
 
   let f0 = 0;

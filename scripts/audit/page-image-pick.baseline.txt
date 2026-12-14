@@ -155,32 +155,30 @@ src/app/api/books/[id]/download/route.ts	const scanUrl = (titlePageScan as any).
 src/app/api/experiments/ocr-quality/[id]/auto-judge/route.ts	const imageUrl = judgment.page.cropped_photo || judgment.page.archived_photo || judgment.page.photo || judgment.page.photo_original;
 src/app/api/experiments/ocr-quality/[id]/route.ts	image_url: page?.archived_photo || page?.photo || '',
 src/app/api/gallery/collections/route.ts	const baseUrl = page.archived_photo || page.cropped_photo || page.photo;
-src/app/api/gallery/image/[id]/route.ts	: (pageData.archived_photo || pageData.cropped_photo || pageData.photo_original || pageData.photo);
 src/app/api/gallery/similar/route.ts	imageUrl: (d.extracted_url || d.thumbnail_url || p.cropped_photo || p.archived_photo || p.photo) as string,
 src/app/api/gallery/similar/route.ts	imageUrl: (det.extracted_url || det.thumbnail_url || page.cropped_photo || page.archived_photo || page.photo) as string,
 src/app/api/identify/route.ts	const imgUrl = p.display_photo || p.cropped_photo || p.archived_photo || p.photo;
 src/app/api/iiif/[id]/manifest/route.ts	const originalUrl = page.archived_photo || page.photo_original || page.photo;
-src/app/api/iiif/[id]/manifest/route.ts	const paintedUrl = page.display_photo || originalUrl;
 src/app/api/likes/mine/route.ts	imageUrl: page.archived_photo || page.cropped_photo || page.photo_original,
-src/app/api/likes/mine/route.ts	image_full: page.archived_photo || page.cropped_photo || page.photo || page.thumbnail_blob,
+src/app/api/likes/mine/route.ts	image_full: getPageImageUrl(page as PageImageFields, 'display') ?? fenceSafeImageUrl(page.archived_photo || page.cropped_photo || page.photo || page.thumbnail_blob || '', 1200),
 src/app/api/likes/mine/route.ts	thumbMap = new Map(thumbnailPages.map(p => [p.book_id, p.archived_photo || p.cropped_photo || p.photo || p.thumbnail_blob]));
-src/app/api/likes/mine/route.ts	thumbnail: page.thumbnail_blob || page.archived_photo || page.cropped_photo || page.photo,
+src/app/api/likes/mine/route.ts	thumbnail: getPageImageUrl(page as PageImageFields, 'thumb') ?? fenceSafeImageUrl(page.thumbnail_blob || page.archived_photo || page.cropped_photo || page.photo || '', 400),
 src/app/api/likes/popular/route.ts	imageUrl: page.archived_photo || page.cropped_photo || page.photo_original,
 src/app/api/likes/popular/route.ts	thumbMap = new Map(thumbnailPages.map(p => [p.book_id, p.archived_photo || p.cropped_photo || p.photo || p.thumbnail_blob]));
-src/app/api/likes/popular/route.ts	thumbnail: page.thumbnail_blob || page.archived_photo || page.cropped_photo || page.photo,
+src/app/api/likes/popular/route.ts	thumbnail: getPageImageUrl(page as PageImageFields, 'thumb') ?? fenceSafeImageUrl(page.thumbnail_blob || page.archived_photo || page.cropped_photo || page.photo || '', 400),
 src/app/api/pages/batch-split/route.ts	const sourceUrl = page.archived_photo || page.photo_original || page.photo;
 src/app/book/[id]/page.tsx	return !!(q.photo || q.photo_original || q.archived_photo || q.cropped_photo
 src/app/book/[id]/split/page.tsx	const bestImage = page.archived_photo || page.cropped_photo || page.photo || page.photo_original;
 src/app/book/[id]/split/page.tsx	const originalImage = page.photo_original || page.photo || page.archived_photo;
 src/app/book/[id]/split/page.tsx	const reviewImage = page.archived_photo || page.cropped_photo || page.photo || page.photo_original || '';
-src/app/gallery/image/[id]/layout.tsx	|| page.archived_photo
 src/components/book/CoverImagePicker.tsx	const baseUrl = typedPage.archived_photo || page.photo_original || page.photo;
 src/components/pipeline/TranslationEditor.tsx	const baseUrl = p.archived_photo || p.photo_original || p.photo;
 src/components/pipeline/TranslationEditor.tsx	{pageDisplayUrl && (page.image_width || page.archived_photo) && (
+src/components/reader/BookOverview.tsx	?? (fenceSafeImageUrl(page.archived_photo || page.photo_original || page.photo || '', 1200) || null);
+src/components/reader/BookOverview.tsx	return getPageImageUrl(page, 'thumb') ?? (fenceSafeImageUrl(page.archived_photo || page.photo || '', 400) || null);
 src/lib/gallery-doc.ts	page?.archived_photo ||
 src/lib/kdp-cover.ts	page?.archived_photo ||
 src/lib/kdp-epub.ts	return page.cropped_photo || page.archived_photo || page.photo || null;
-src/lib/og-page-card.tsx	|| (page as any)?.display_photo || page?.archived_photo || page?.photo;
 src/lib/user-lists.ts	imageUrl: page.archived_photo || page.cropped_photo || page.photo_original || '',
-src/lib/user-lists.ts	thumbnail: page.thumbnail_blob || page.archived_photo || page.cropped_photo || page.photo,
+src/lib/user-lists.ts	thumbnail: getPageImageUrl(page as PageImageFields, 'thumb') ?? fenceSafeImageUrl(page.thumbnail_blob || page.archived_photo || page.cropped_photo || page.photo || '', 400),
 src/lib/utils.ts	const baseUrl = page.archived_photo || page.photo_original || page.photo;

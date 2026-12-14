@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { primeHuntPayloads } from '@/lib/hunt-payloads';
 import { getReadDb } from '@/lib/mongodb';
-import { generateCitations, type Citation } from '@/lib/citation';
+import { generateCitations, translationWrittenAt, type Citation } from '@/lib/citation';
 import { Book, Page, TranslationEdition } from '@/lib/types';
 import { getShortUrl, getRequestBaseUrl } from '@/lib/shortlinks';
 import { readerPageUrl } from '@/lib/slugify';
@@ -18,9 +18,9 @@ import { verifyCitationToken } from '@/lib/citation-token';
 import { isBot, isTrustedBot, botMaxPage } from '@/lib/bot-gate';
 import { logBotRead } from '@/lib/bot-reads';
 import { withApiAuth, type ApiIdentity } from '@/lib/api-auth';
-import { checkPageBudget, bulkBudgetExceededBody } from '@/lib/api-budget';
+import { anonFulltextCeilingReached, ANON_CEILING_MESSAGE, checkPageBudget, bulkBudgetExceededBody } from '@/lib/api-budget';
 import { keyOutOfScope, keyScopeRefusalBody } from '@/lib/api-limits';
-import { isBookReadable } from '@/lib/book-access';
+import { isBookReadable, hasCronAuth } from '@/lib/book-access';
 import { isReaderListedPage, isRepeatCapture } from '@/lib/reader-pages';
 import { languageApparatusFields } from '@/lib/edition-language';
 import { IMPRINT_PLACE_PROJECTION } from '@/lib/imprint';
@@ -36,7 +36,7 @@ import { USTC_CITATION_PROJECTION } from '@/lib/ustc-citation';
  * (published edition → DOI/version/date); languageApparatusFields:
  * language, original_language, text_role, text_role_source, is_translation;
  * generateCitations:
- * author, doi, format, language, published, publisher, slug, ustc_id +
+ * author, doi, format, language, last_translation_at, published, publisher, slug, ustc_id +
  * citationTitle (title, display_title, content_type, resource_type,
  * field_provenance), resolveImprintPlace (IMPRINT_PLACE_FIELDS),
  * resolveHoldingCopy (contributing_library, shelfmark and their
@@ -45,7 +45,7 @@ import { USTC_CITATION_PROJECTION } from '@/lib/ustc-citation';
 const QUOTE_BOOK_PROJECTION = {
   _id: 0, id: 1, slug: 1, collections: 1, title: 1, display_title: 1, author: 1, published: 1,
   language: 1, original_language: 1, text_role: 1, text_role_source: 1, is_translation: 1,
-  visible: 1, pages_count: 1, doi: 1, format: 1, publisher: 1, ustc_id: 1,
+  visible: 1, pages_count: 1, doi: 1, format: 1, publisher: 1, ustc_id: 1, last_translation_at: 1,
   // generateCitations prints ustc_id only when its stored scope is `edition` (#1685).
   ...USTC_CITATION_PROJECTION,
   // resolveQuoteText's English-original test (#7100).
@@ -64,11 +64,12 @@ const QUOTE_BOOK_PROJECTION = {
  * Page — resolveQuoteText: translation.data, ocr.data, translations,
  * translation_es; romanizedForQuote: transliteration, ocr.data;
  * containsMarginalia: ocr.data; getPageImageUrl(page, 'display') for
- * ?include_image=true: the image-field family below; citation: id, printed_page.
+ * ?include_image=true: the image-field family below; citation: id, printed_page,
+ * translation.updated_at (the year the translation was written).
  */
 const QUOTE_PAGE_PROJECTION = {
   _id: 0, id: 1, book_id: 1, seo_indexable: 1, page_number: 1, printed_page: 1, page_type: 1, repeat_of: 1,
-  'ocr.data': 1, 'translation.data': 1, translations: 1, translation_es: 1, transliteration: 1,
+  'ocr.data': 1, 'translation.data': 1, 'translation.updated_at': 1, translations: 1, translation_es: 1, transliteration: 1,
   photo: 1, photo_original: 1, archived_photo: 1, display_photo: 1, cropped_photo: 1, enhanced_photo: 1,
   thumbnail: 1, thumbnail_blob: 1, image_thumb: 1, crop: 1, split_from_spread: 1,
 } as const;
@@ -76,7 +77,7 @@ const QUOTE_PAGE_PROJECTION = {
 /** Neighbours go through resolveQuoteText, and through the citation for id and printed_page. */
 const QUOTE_CONTEXT_PAGE_PROJECTION = {
   _id: 0, id: 1, page_number: 1, printed_page: 1, seo_indexable: 1,
-  'ocr.data': 1, 'translation.data': 1, translations: 1, translation_es: 1,
+  'ocr.data': 1, 'translation.data': 1, 'translation.updated_at': 1, translations: 1, translation_es: 1,
 } as const;
 
 /**
@@ -243,6 +244,11 @@ export const GET = withApiAuth(async (request: NextRequest, context: RouteContex
     const pageNumber = parseInt(searchParams.get('page') || '1');
     const includeOriginal = searchParams.get('include_original') !== 'false';
     const includeContext = searchParams.get('include_context') === 'true';
+    // `sample=1`: the MCP route asks for the anonymous free-sample wall on behalf of a
+    // caller with no key and no account (same flag get_book_text sends to /text). Its
+    // self-call is a trusted bot, so without this the page gate waves it through.
+    // Over the wire the flag can only make a request stricter.
+    const sampleOnly = searchParams.get('sample') === '1';
     const includeImage = searchParams.get('include_image') === 'true';
     // Which EDITION of the page to quote (#4095). Falls back to English when
     // the book has no such edition — and SAYS so, in `quote.lang`. A quote is a
@@ -302,6 +308,18 @@ export const GET = withApiAuth(async (request: NextRequest, context: RouteContex
           partnership: 'https://sourcelibrary.org/llms.txt',
         }, { status: 403 });
       }
+    }
+
+    // The day's shared anonymous allowance is spent (api-budget.ts): a page past the free
+    // sample is withheld from a caller with no account, one page at a time as much as in a
+    // range. The sample's own pages are still quoted. get_quote and get_quotes come through here.
+    if (!hasCronAuth(request) && pageNumber > botMaxPage(book.pages_count || 0) && await anonFulltextCeilingReached(identity)) {
+      return NextResponse.json({
+        error: ANON_CEILING_MESSAGE,
+        accessible_pages: botMaxPage(book.pages_count || 0),
+        sign_in: 'https://sourcelibrary.org/auth/signin',
+        read_on_site: `https://sourcelibrary.org/book/${encodeURIComponent(book.slug || book.id)}/page/${pageNumber}`,
+      }, { status: 429, headers: { 'Retry-After': '3600', 'Cache-Control': 'private, no-store' } });
     }
 
     const page = await db.collection('pages').findOne(
@@ -375,7 +393,7 @@ export const GET = withApiAuth(async (request: NextRequest, context: RouteContex
     // not under a `/de` locale (which does not exist and 307s), and carries no
     // "trans. Source Library" credit: the words are the leaf's (#7458).
     const servesTranscription = quotable.source === 'ocr_original';
-    const citation = generateCitations(book, pageNumber, resolvedBookId, page.id, getRequestBaseUrl(request.headers), currentEdition, servesTranscription ? undefined : quotable.lang, page.printed_page, { transcription: servesTranscription });
+    const citation = generateCitations(book, pageNumber, resolvedBookId, page.id, getRequestBaseUrl(request.headers), currentEdition, servesTranscription ? undefined : quotable.lang, page.printed_page, { transcription: servesTranscription, translatedAt: translationWrittenAt(page, quotable.lang) });
 
     // Build response
     const response: QuoteResponse = {
@@ -531,7 +549,7 @@ export const GET = withApiAuth(async (request: NextRequest, context: RouteContex
         if (!pg) return null;
         const gated = await pageGateForRequest(db, request, {
           book_id: resolvedBookId, page_number: pg.page_number, seo_indexable: (pg as { seo_indexable?: boolean }).seo_indexable,
-        });
+        }, { asAnon: sampleOnly });
         return gated ? null : pg;
       };
       const [prevOpen, nextOpen] = await Promise.all([gateNeighbour(prevPage), gateNeighbour(nextPage)]);
@@ -551,7 +569,7 @@ export const GET = withApiAuth(async (request: NextRequest, context: RouteContex
         if (!pg || !resolved?.text) return {};
         // Same arguments as the cited page's own citation above, for this page.
         const transcription = resolved.source === 'ocr_original';
-        const c = generateCitations(book, pg.page_number, resolvedBookId, pg.id, baseUrl, currentEdition, transcription ? undefined : resolved.lang, pg.printed_page, { transcription });
+        const c = generateCitations(book, pg.page_number, resolvedBookId, pg.id, baseUrl, currentEdition, transcription ? undefined : resolved.lang, pg.printed_page, { transcription, translatedAt: translationWrittenAt(pg, resolved.lang) });
         return {
           text: resolved.text,
           citation: {
@@ -583,7 +601,7 @@ export const GET = withApiAuth(async (request: NextRequest, context: RouteContex
     const gate = await pageGateForRequest(
       db, request,
       { book_id: resolvedBookId, page_number: pageNumber, seo_indexable: page.seo_indexable },
-      { exempt: verifyCitationToken(page.id, searchParams.get('cite')) },
+      { exempt: verifyCitationToken(page.id, searchParams.get('cite')), asAnon: sampleOnly },
     );
     if (gate) {
       return NextResponse.json(

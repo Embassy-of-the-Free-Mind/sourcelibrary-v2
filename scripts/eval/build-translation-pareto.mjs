@@ -616,6 +616,23 @@ if (fs.existsSync(G4.file)) {
   TRACKS.push({ id: 'g4-argon-6729', writeup: G4.writeup, judges: 2 });
 }
 
+// #1965: each entry names the exact model id its run files or write-up hold, and how that is known. No reply's model
+// version was kept by any of these runs, so nothing here is 'answered': 'requested' is the id the run sent, 'typed'
+// is an id a session wrote into the run's files (subagent runs). An engine not listed here has no id recorded.
+// Data file only: /quality/pareto shows engines by number (#7263, src/app/quality/pareto-alias.ts).
+const CLI = '+antigravity-cli';
+const TYPED = { [HAIKU]: 'claude-haiku-4-5-20251001', [SONNET]: 'claude-sonnet-5-5', [OPUS]: 'claude-opus-5-5' };
+function versionOf(engine) {
+  if (TYPED[engine]) return { id: TYPED[engine], source: 'typed' };
+  if (engine === 'production-per-book') return { id: `${LITE}, ${FLASH}`, source: 'requested' };
+  const [name] = engine.split('|');   // the Syriac arms: <engine>|<input>
+  const base = name.split('+')[0];
+  // every Gemini Flash arm run through the CLI asked for the -low variant (#6182, #6295, #6331 write-ups)
+  const id = name.endsWith(CLI) && !base.endsWith('-low') ? `${base}-low` : base;
+  return /^(gemini-\d|claude-(opus|sonnet|haiku)-\d)/.test(id) ? { id, source: 'requested' } : { id: null, source: null };
+}
+for (const chart of charts) for (const p of chart.panels) for (const x of [...p.placed, ...p.no_cost]) x.version = { ...versionOf(x.engine), written_up: p.date };
+
 // One primary panel per language: the round with the most engines on shared pages, among the panels not graded
 // not_fit (all not_fit: the one with the most engines); ties go to more works, then more pages.
 const NOT_FIT = p => p.grade.level === 'not_fit';

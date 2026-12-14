@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb0903442d702bccb8a845",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 15837,
+ "image_bytes": 1453962,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Latin</language>\n<script>printed</script>\n<page-type>text</page-type>\n<header>COSMOGRAPHIAE.</header>\n\n->DE AMERICA ET CIRCVM-<-\n->iacentibus Inſulis.<-\n\nCa. XXVIII.\n\n<image-desc size=\"small\" type=\"decorative\" significance=\"low\">Decorative initial A</image-desc>America, quæ nunc quarta pars terræ dicitur, ab Americo Veſpucio eiuſdem inuentore nomen ſortita est, Et non immerito, quoniã mari undiq; clauditur Inſula appellatur. Ptolemæo aut & antiquioribus per nimiã eius distantiam incognita permanſit. Inuenta quidem est anno Chriſti 1497. ex mandato regis Caſtiliæ, propter eius quoq; magnitudinem Nouus mundus appellatur; In ea incolæ nudi pænitus incedunt. Anthopophagi ſunt crudeliſſimi, In ſagittãdi arte certiſſimi, Nulliq; obediunt, Dominis ac Regibus carent, In utroq; ſexu Natatores exiſtunt fortiſſimi. Ferrum cæteraq; metalla non habent, ſed piſciũ & animaliũ dentibus ſuas armant ſagittas. In ea quoq; reperitur animal habẽs ſub pectore utrem quendam natiuu quo fetus hic inde ſecũ fert, nec, niſi lactandi gratia, promere ſolet. Currendo ſunt leues admodũ uelociſſimi. Diuitiæ eorum ſunt uariorũ colorũ auiũ plumæ ac lapillorũ quorundã multitudo, quos ornatus cauſſa ad aures & labia ſuſpendunt. Vniones & aurum cæteraq; ſimilia habent. In dando liberaliſſimi cupidiſſimiq; accipienda perhibentur.\n\nSanguinem quoq; in lumbis & tibiarum pulpis comminuunt. Alij defunctos cum aqua uictuq; inhumant.\n\n<vocab>America, Americus Vespucius, Novus mundus, Anthopophagi, Indigenae</vocab>\n<<<END>>>",
+   "input_tokens": 5201,
+   "output_tokens": 531,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00209675,
+   "secs": 5.451,
+   "unwrap_problem": null
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Source Library Concept Diffusion Dataset",
-    "description": "Keyword and vocabulary frequency dataset from Source Library — a digital library of 2,500+ pre-modern texts on alchemy, Hermeticism, Kabbalah, philosophy, and theology. English keywords extracted from AI translations of each page, original-language vocabulary from OCR output. Time series across 50-year periods from 1200 to 1950.",
+    "description": "Keyword and vocabulary frequency dataset from Source Library — a digital library of 2,500+ pre-modern texts on alchemy, Hermeticism, Kabbalah, philosophy, and theology. English keywords extracted from the English translations of each page, original-language vocabulary from OCR output. Time series across 50-year periods from 1200 to 1950.",
     "version": "2.0",
     "generated_at": "2026-03-09T10:06:18.262Z",
     "source": "https://sourcelibrary.org",
@@ -1342,7 +1342,7 @@
   },
   "schema": {
     "keywords": {
-      "description": "English-language concept keywords extracted from AI translations",
+      "description": "English-language concept keywords extracted from the English translations",
       "fields": {
         "term": "The keyword (English)",
         "n": "Number of unique books containing this keyword",

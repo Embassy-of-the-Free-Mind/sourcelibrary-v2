@@ -18,6 +18,8 @@ const fludd = {
   author: 'Robert Fludd',
   published: '1619',
   language: 'Latin',
+  // The credit's year is a stored one (#2181); with none stored it has no year.
+  last_translation_at: '2025-11-02T00:00:00Z',
 } as unknown as Book;
 
 const cite = (printed?: Parameters<typeof pageLocator>[1]) =>
@@ -56,7 +58,7 @@ describe('generateCitations with a printed page — Fludd scan 219 → printed 2
   });
   it('without a printed page the citation is unchanged', () => {
     const c = cite();
-    expect(c.inline).toMatch(/, p\. 219, trans\. Source Library \d{4}\)$/);
+    expect(c.inline).toMatch(/ \[\d{4}\] 2025, p\. 219, trans\. Source Library\)$/);
     expect(c.locator).toBe('p. 219');
     expect(c.printed_page).toBeUndefined();
   });

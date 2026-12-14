@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getReadDb } from '@/lib/mongodb';
+import { withCuratorAuth } from '@/lib/auth-helpers';
 
 export const dynamic = 'force-dynamic';
 
@@ -7,6 +8,13 @@ export const dynamic = 'force-dynamic';
 function escapeRegex(str: string): string {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
+
+const MAX_LIMIT = 50;
+const MAX_QUERY_CHARS = 100;
+const MAX_QUERY_WORDS = 8;
+// A query that matches nothing reads all 250K catalogue rows (0.8 s for one word, measured
+// 2026-12-13); no index can serve an unanchored, case-insensitive match. This stops a slow one.
+const MAX_SCAN_MS = 5000;
 
 interface CatalogResult {
   id: string;
@@ -23,11 +31,16 @@ interface CatalogResult {
   imageUrl?: string;
 }
 
-export async function GET(request: NextRequest) {
+// Curators only (ops #31): the one caller is the catalogue lookup on the upload form, which
+// only staff can submit. Each call is a scan of the whole catalogue, so it is not a route for
+// anonymous callers. Same gate as its sibling /api/ustc/search.
+export const GET = withCuratorAuth(async (request: NextRequest) => {
   const searchParams = request.nextUrl.searchParams;
-  const query = searchParams.get('q')?.toLowerCase() || '';
+  const query = (searchParams.get('q')?.toLowerCase() || '').trim().slice(0, MAX_QUERY_CHARS);
   const source = searchParams.get('source') || 'all'; // 'ia', 'bph', or 'all'
-  const limit = parseInt(searchParams.get('limit') || '20', 10);
+  // 1 to 50: the two callers ask for 10 and 20, and `limit=0` means "no limit" to MongoDB.
+  const asked = parseInt(searchParams.get('limit') || '20', 10);
+  const limit = Number.isFinite(asked) ? Math.min(Math.max(asked, 1), MAX_LIMIT) : 20;
 
   if (!query || query.length < 2) {
     return NextResponse.json({
@@ -41,7 +54,7 @@ export async function GET(request: NextRequest) {
     const db = await getReadDb();
 
     // Split query into words and search for all of them
-    const words = query.split(/\s+/).filter(w => w.length >= 2);
+    const words = query.split(/\s+/).filter(w => w.length >= 2).slice(0, MAX_QUERY_WORDS);
 
     // Build query - each word must match in title, author, year, or description
     const wordConditions = words.map(word => {
@@ -66,7 +79,7 @@ export async function GET(request: NextRequest) {
     }
 
     const docs = await db.collection('external_catalog')
-      .find(searchQuery)
+      .find(searchQuery, { maxTimeMS: MAX_SCAN_MS })
       .limit(limit)
       .toArray();
 
@@ -99,4 +112,4 @@ export async function GET(request: NextRequest) {
       error: 'Search failed'
     }, { status: 500 });
   }
-}
+});

@@ -6,7 +6,7 @@ import { meteredReaderEnabled } from '@/lib/free-preview';
 
 export const metadata: Metadata = {
   title: 'FAQ | Source Library',
-  description: 'Common questions about AI translation quality, OCR accuracy, scholarly standards, and how Source Library handles primary source texts.',
+  description: 'Common questions about translation quality, OCR accuracy, scholarly standards, and how Source Library handles primary source texts.',
   alternates: { canonical: '/about/faq' },
 };
 
@@ -22,7 +22,7 @@ function getFaqs(bookCount: string): FAQItem[] {
     answer: (
       <>
         <p>
-          Our translations are AI-generated and clearly marked as such. They are
+          Our translations are
           <strong> working translations</strong>, not peer-reviewed scholarly editions.
           They exist to make texts accessible that would otherwise remain locked behind
           Latin, Greek, Arabic, or German, languages most readers cannot access.
@@ -30,7 +30,7 @@ function getFaqs(bookCount: string): FAQItem[] {
         <p>
           Every translation is displayed alongside the original language text and the
           scanned page image. Readers can verify any passage against the source. We do
-          not present AI translations as authoritative; we present them as a bridge
+          not present our translations as authoritative; we present them as a bridge
           to the original.
         </p>
         <p>
@@ -41,11 +41,11 @@ function getFaqs(bookCount: string): FAQItem[] {
     ),
   },
   {
-    question: 'How is this different from other AI translation projects?',
+    question: 'How is this different from other projects that translate with language models?',
     answer: (
       <>
         <p>
-          Most AI translation projects start from existing digital text, often
+          Most such projects start from existing digital text, often
           low-quality OCR scraped from Internet Archive or similar sources. The text
           is already corrupted before translation begins. Garbage in, garbage out.
         </p>
@@ -122,7 +122,7 @@ function getFaqs(bookCount: string): FAQItem[] {
         </p>
         <p>
           Many of these texts have <em>never</em> been translated into any modern language.
-          A working AI translation that gets the reader 80% of the way is better than
+          A working translation that gets the reader 80% of the way is better than
           no translation at all. And for scholars who do read the original languages,
           the transcription itself (searchable, citable, linked to the page
           image) is the real value.
@@ -178,7 +178,7 @@ function getFaqs(bookCount: string): FAQItem[] {
           record the license for every book and respect institutional terms of use.
         </p>
         <p>
-          Our AI-generated translations and OCR transcriptions are original outputs. We
+          Our translations and OCR transcriptions are original outputs. We
           publish scholarly editions with DOIs via Zenodo under open access terms.
         </p>
       </>
@@ -230,7 +230,7 @@ function getFaqs(bookCount: string): FAQItem[] {
           we have published as scholarly editions, DOIs are available via Zenodo.
         </p>
         <p>
-          For AI translations, cite them as such: <em>&ldquo;AI-assisted translation,
+          Cite our translations as: <em>&ldquo;Translation,
           Source Library (sourcelibrary.org), accessed [date].&rdquo;</em> The original
           language text and page images are the primary source; the translation is an aid.
         </p>

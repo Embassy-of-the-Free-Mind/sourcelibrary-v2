@@ -12,7 +12,11 @@ import BookDetailPage, { generateMetadata as parentGenerateMetadata } from '@/ap
 
 export async function generateMetadata({ params }: { params: Promise<{ tenant: string; slug: string }> }): Promise<Metadata> {
     const { tenant, slug } = await params;
-    const meta = await parentGenerateMetadata({ params: Promise.resolve({ id: slug }) });
+    const meta = await parentGenerateMetadata({
+      params: Promise.resolve({ id: slug }),
+      // Read only for the host the citation tags name (src/lib/citation-tags.ts).
+      tenantContext: { id: null, slug: tenant, isEmbedded: true, source: 'embed-path' },
+    });
     // The parent's canonical is relative, so it resolves against sourcelibrary.org, which
     // now 308s BPH books back here: a canonical loop. BPH books are canonical on their own host.
     if (tenant === 'bph' && meta.alternates?.canonical) {

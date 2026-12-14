@@ -16,7 +16,7 @@ export const metadata: Metadata = withArticleMeta('nobody-knows-what-has-been-sc
       'There is no global registry of digitized books. The case for building a shared one.',
     images: [
       {
-        url: 'https://images.sourcelibrary.org/archived/69b51d1f47b06ecd58183e84/9.jpg',
+        url: 'https://images.sourcelibrary.org/pages/69b51d1f47b06ecd58183e84/0009.jpg',
         width: 1200,
         height: 630,
       },
@@ -24,7 +24,7 @@ export const metadata: Metadata = withArticleMeta('nobody-knows-what-has-been-sc
   },
   twitter: {
     card: 'summary_large_image',
-    images: [{ url: 'https://images.sourcelibrary.org/archived/69b51d1f47b06ecd58183e84/9.jpg' }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/69b51d1f47b06ecd58183e84/0009.jpg' }],
   },
   alternates: {
     canonical: '/articles/nobody-knows-what-has-been-scanned',
@@ -39,14 +39,14 @@ export default function GlobalScanRegistryPage() {
         title="Nobody Knows What Has Been Scanned"
         description="There is no global registry of digitized books. Every library that wants to scan responsibly has to privately rebuild the same census. The case for a shared one."
         datePublished="2026-08-09"
-        image="https://images.sourcelibrary.org/archived/69b51d1f47b06ecd58183e84/9.jpg"
+        image="https://images.sourcelibrary.org/pages/69b51d1f47b06ecd58183e84/0009.jpg"
       />
       <ContentPageLayout
         header={
           <ContentHeader feature headerVariant="dark"
             title="Nobody Knows What Has Been Scanned"
             subtitle="The case for a global registry of digitized books"
-            image="https://images.sourcelibrary.org/archived/69b51d1f47b06ecd58183e84/9.jpg"
+            image="https://images.sourcelibrary.org/pages/69b51d1f47b06ecd58183e84/0009.jpg"
             imageAlt="Title page of a volume of Zwinger's Theatrum Humanae Vitae, the largest encyclopedia of its age"
           >
             <p className="text-stone-400 text-sm mt-4">9 August 2026 &middot; 6 min read</p>

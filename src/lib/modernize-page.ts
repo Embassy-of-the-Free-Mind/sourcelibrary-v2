@@ -175,6 +175,8 @@ export async function generateModernization(
       $set: {
         'modernized.data': result.text,
         'modernized.model': MODERNIZATION_MODEL,
+        'modernized.model_version': result.call?.modelVersion || MODERNIZATION_MODEL,
+        'modernized.model_version_source': result.call?.modelVersion ? 'response' : 'requested',
         'modernized.updated_at': new Date(),
         'modernized.source': source,
         [`modernized.${HASH_FIELD[source]}`]: sourceHash,

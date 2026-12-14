@@ -73,7 +73,7 @@ vi.mock('@/lib/mcp-usage', async (importOriginal) => ({
   logMcpToolCall: vi.fn(),
   logMcpInitialize: vi.fn(),
 }));
-vi.mock('@/lib/api-usage', () => ({ getPagesServedLast24h: vi.fn(async () => 0), logApiUsage: vi.fn() }));
+vi.mock('@/lib/api-usage', () => ({ getPagesServedLast24h: vi.fn(async () => 0), getAnonPagesServedToday: vi.fn(async () => 0), logApiUsage: vi.fn() }));
 vi.mock('@/lib/rate-limit', () => ({
   getClientIp: (r: Request) => r.headers.get('x-forwarded-for') || 'unknown',
   peekRateLimit: () => ({ count: 0, limit: 60, remaining: 60, resetAt: 0 }),
@@ -181,12 +181,13 @@ describe('real /text, connector account token', () => {
     CALLER.identity = mcpAccountIdentity('user-42') as unknown as Record<string, unknown>;
     const acct = await json(ask);
     expect(numbers(acct).length).toBeLessThan(50);
-    // The anonymous connector call, with the sample switch out of the way, is
-    // the partner rung alone: the same window.
+    // The anonymous connector call is held to the free sample whether or not the
+    // sign-in switch is on, so it can never read more than the account token does.
     delete process.env.MCP_ACCOUNT_SIGNIN;
     CALLER.identity = { kind: 'anon' };
     const anon = await json(ask);
-    expect(numbers(acct)).toEqual(numbers(anon));
+    expect(numbers(anon)).toEqual(Array.from({ length: 10 }, (_, i) => i + 1));
+    expect(numbers(anon).length).toBeLessThanOrEqual(numbers(acct).length);
     // A signed-in reader on the site (a cookie session, not the token) keeps the whole book.
     CALLER.identity = { kind: 'session', userId: 'user-42' };
     expect(numbers(await json(ask))).toHaveLength(50);

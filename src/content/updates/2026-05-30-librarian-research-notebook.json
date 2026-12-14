@@ -1,0 +1,10 @@
+{
+  "date": "2026-05-30",
+  "kind": "improved",
+  "topic": "assistants",
+  "highlight": true,
+  "title": "Librarian: read its research notebook as you chat",
+  "text": "In a research chat, signed-in readers now see the findings the Librarian saves in a panel above the question box: each quotation, its note, and a link to the exact page. The notebook can be exported from the same panel.",
+  "href": "/librarian",
+  "linkLabel": "Ask the Librarian"
+}

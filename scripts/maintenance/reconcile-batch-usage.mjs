@@ -49,7 +49,7 @@ const MONGODB_URI = process.env.MONGODB_URI;
 // makes every REST call 404 with an empty body, which reads like a missing
 // table rather than a bad host.
 const clean = (v) => (v || '').replace(/\\n/g, '').trim();
-const SUPABASE_URL = clean(process.env.SUPABASE_URL) || 'https://ykhxaecbbxaaqlujuzde.supabase.co';
+const SUPABASE_URL = clean(process.env.SUPABASE_URL) || 'https://pg-api.sourcelibrary.org';
 const SUPABASE_SERVICE_KEY = clean(process.env.SUPABASE_SERVICE_ROLE_KEY);
 
 const DRY_RUN = process.argv.includes('--dry-run');

@@ -1062,9 +1062,6 @@ export default function LibrarianClient({ featuredPassage, bookCount, lang = 'en
                       <p className="text-[#444] text-sm font-body max-w-[400px] mx-auto leading-relaxed">
                         {t.emptyLead(books)}
                       </p>
-                      <p className="text-[#6b6560] text-xs font-body mt-1.5">
-                        {t.emptyDisclaimer}
-                      </p>
                       <div className="flex flex-wrap justify-center gap-2 mt-5">
                         {suggestions.map((suggestion, i) => (
                           <button

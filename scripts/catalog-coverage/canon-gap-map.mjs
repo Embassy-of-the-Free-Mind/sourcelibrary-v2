@@ -54,7 +54,7 @@ const CACHE = process.env.GAPMAP_CACHE || '/root/works-catalog-cache/gap-map';
 const OUT = args.out || 'scripts/catalog-coverage/results/canon-gap-map-2026-10.json';
 const MD = args.md || `${CACHE}/canon-gap-map.md`;
 mkdirSync(`${CACHE}/dl`, { recursive: true });
-const UA = 'SourceLibrary-CanonGapMap/1.0 (derek@sourcelibrary.org)';
+const UA = 'SourceLibrary-CanonGapMap/1.0 (+https://sourcelibrary.org)';
 const GH_TOKEN = process.env.GITHUB_TOKEN || (() => { try { return execSync('gh auth token', { encoding: 'utf8' }).trim(); } catch { return null; } })();
 const DL_CAP = 2e9;
 const stats = { bytes_fetched: 0, bytes_from_cache: 0, http_calls: 0 };

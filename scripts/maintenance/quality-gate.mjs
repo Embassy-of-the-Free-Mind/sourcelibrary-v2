@@ -45,11 +45,12 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { MongoClient } from 'mongodb';
 import {
-  GATE_STEPS, SAMPLE_BOOKS, RUN_PAGES, GATES_COLLECTION, NTFY_TOPIC, assertStep, isTestStep,
+  GATE_STEPS, SAMPLE_BOOKS, RUN_PAGES, GATES_COLLECTION, assertStep, isTestStep,
   gateStatus, lastGate, windowStartAfter, windowBooks, enrolBrake, recordGate, parseFailureClasses, driverGate,
 } from '../lib/quality-gate.mjs';
 import { screenTranslatedPage, screenOcrPage, summariseScreens, drawSample, median } from '../lib/quality-gate-screens.mjs';
 import { transcriptionBody } from '../lib/blank-page-guard.mjs';
+import { ntfyPollText } from '../lib/ntfy-send.mjs';
 import { getPageSource } from '../lib/page-image-url.mjs';
 import { pageExposure } from '../lib/review-vocabulary.mjs';
 
@@ -217,8 +218,8 @@ async function cmdRecord(db) {
 async function pollNtfyFor(needle, { sinceSec, tries = 6 } = {}) {
   for (let i = 0; i < tries; i++) {
     try {
-      const res = await fetch(`${NTFY_TOPIC}/json?poll=1&since=${sinceSec}`);
-      const lines = (await res.text()).split('\n').filter(Boolean).map((l) => JSON.parse(l));
+      // both topics, with the token (#1431): the NO-GO push now goes to the quiet one
+      const lines = (await ntfyPollText(`/json?poll=1&since=${sinceSec}`)).split('\n').filter(Boolean).map((l) => JSON.parse(l));
       const hit = lines.find((m) => m.event === 'message' && String(m.message || '').includes(needle));
       if (hit) return { id: hit.id, time: new Date(hit.time * 1000).toISOString(), title: hit.title, priority: hit.priority };
     } catch { /* retry */ }

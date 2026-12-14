@@ -184,6 +184,7 @@ export async function runGemini(model, imageBuffer, prompt, opts = {}) {
   }).catch(() => {});
 
   return {
+    servedModel: data.modelVersion ?? null,
     text,
     model,
     inputTokens,
@@ -241,6 +242,8 @@ async function runClaudeOpenRouter(model, imageBuffer, prompt, opts = {}) {
   const inputTokens = u.prompt_tokens || 0, outputTokens = u.completion_tokens || 0;
   const native = ch.native_finish_reason || ch.finish_reason || 'unknown';
   return {
+    servedModel: data.model ?? null,
+    servedProvider: data.provider ?? null,
     text: ch.message?.content || '', model, inputTokens, outputTokens,
     thinkingTokens: u.completion_tokens_details?.reasoning_tokens || 0,
     costUsd: typeof u.cost === 'number' ? u.cost : calcCost(model, inputTokens, outputTokens),
@@ -278,6 +281,8 @@ async function runOpenRouterVision(model, imageBuffer, prompt, opts = {}) {
   const u = data.usage || {};
   const native = ch.native_finish_reason || ch.finish_reason || 'unknown';
   return {
+    servedModel: data.model ?? null,
+    servedProvider: data.provider ?? null,
     text: ch.message?.content || '', model, inputTokens: u.prompt_tokens || 0, outputTokens: u.completion_tokens || 0,
     thinkingTokens: u.completion_tokens_details?.reasoning_tokens || 0,
     costUsd: typeof u.cost === 'number' ? u.cost : 0,
@@ -315,6 +320,7 @@ export async function runClaude(model, imageBuffer, prompt, opts = {}) {
   const outputTokens = resp.usage?.output_tokens || 0;
 
   return {
+    servedModel: resp.model ?? null,
     text,
     model,
     inputTokens,
@@ -360,6 +366,7 @@ export async function runMistralOcr(model, imageBuffer, _prompt, _opts = {}) {
   const pagesProcessed = data.usage_info?.pages_processed ?? (data.pages?.length || 1);
 
   return {
+    servedModel: data.model ?? null,
     text,
     model,
     inputTokens: 0,
@@ -411,6 +418,7 @@ export async function runMistralChat(model, imageBuffer, prompt, opts = {}) {
   const outputTokens = data.usage?.completion_tokens || 0;
 
   return {
+    servedModel: data.model ?? null,
     text,
     model,
     inputTokens,
@@ -471,6 +479,7 @@ export async function runMuleRouter(model, imageBuffer, prompt, opts = {}) {
   const outputTokens = data.usage?.completion_tokens || 0;
 
   return {
+    servedModel: data.model ?? null,
     text,
     model,
     inputTokens,
@@ -528,6 +537,7 @@ export async function runScaleway(model, imageBuffer, prompt, opts = {}) {
   const outputTokens = data.usage?.completion_tokens || 0;
 
   return {
+    servedModel: data.model ?? null,
     text,
     model,
     inputTokens,

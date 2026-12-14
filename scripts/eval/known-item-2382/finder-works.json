@@ -1,0 +1,504 @@
+{
+ "quintilian-io-1-latinlibrary": {
+  "a": "Quintilian",
+  "w": "Institutio oratoria",
+  "aka": [
+   "Institutes of Oratory",
+   "The Education of an Orator"
+  ]
+ },
+ "yanzhitui-c589-jiaxun": {
+  "a": "顏之推",
+  "w": "顏氏家訓",
+  "aka": [
+   "Family Instructions for the Yan Clan",
+   "Yanshi jiaxun"
+  ]
+ },
+ "yuancai-1179-shifan": {
+  "a": "袁采",
+  "w": "袁氏世範",
+  "aka": [
+   "Precepts for Social Life",
+   "Yuanshi shifan"
+  ]
+ },
+ "jerome-1893-ep107-laeta": {
+  "a": "Jerome",
+  "w": "Letters",
+  "aka": [
+   "Epistolae",
+   "Epistulae"
+  ]
+ },
+ "seneca-de-ira-2-latinlibrary": {
+  "a": "Seneca",
+  "w": "De ira",
+  "aka": [
+   "On Anger"
+  ]
+ },
+ "montaigne-1595-essais-ii8": {
+  "a": "Montaigne",
+  "w": "Essais",
+  "aka": [
+   "Essays"
+  ]
+ },
+ "brant-1499-narrenschiff": {
+  "a": "Brant",
+  "w": "Narrenschiff",
+  "aka": [
+   "Ship of Fools",
+   "Stultifera navis"
+  ]
+ },
+ "plato-laws-jowett-perseus": {
+  "a": "Plato",
+  "w": "Laws",
+  "aka": [
+   "Leges",
+   "Νόμοι"
+  ]
+ },
+ "wollstonecraft-1792-vindication": {
+  "a": "Wollstonecraft",
+  "w": "Vindication of the Rights of Woman",
+  "aka": []
+ },
+ "aristotle-1908-ross-ethics": {
+  "a": "Aristotle",
+  "w": "Nicomachean Ethics",
+  "aka": [
+   "Ethica Nicomachea"
+  ]
+ },
+ "quran-uthmani-text": {
+  "a": null,
+  "w": "Quran",
+  "aka": [
+   "Koran",
+   "Alcoran",
+   "القرآن"
+  ]
+ },
+ "musonius-1905-hense-reliquiae": {
+  "a": "Musonius Rufus",
+  "w": "Reliquiae",
+  "aka": [
+   "Discourses",
+   "Diatribes",
+   "Fragments"
+  ]
+ },
+ "an-suttacentral": {
+  "a": null,
+  "w": "Anguttara Nikaya",
+  "aka": [
+   "Aṅguttara Nikāya",
+   "Numerical Discourses"
+  ]
+ },
+ "hegel-1821-grundlinien": {
+  "a": "Hegel",
+  "w": "Grundlinien der Philosophie des Rechts",
+  "aka": [
+   "Elements of the Philosophy of Right",
+   "Philosophy of Right"
+  ]
+ },
+ "nietzsche-1878-menschliches": {
+  "a": "Nietzsche",
+  "w": "Menschliches, Allzumenschliches",
+  "aka": [
+   "Human, All Too Human"
+  ]
+ },
+ "ptahhotep-1906-gunn": {
+  "a": "Gunn",
+  "w": "Instruction of Ptah-hotep",
+  "aka": [
+   "Maxims of Ptahhotep"
+  ]
+ },
+ "lucretius-drn-latinlibrary": {
+  "a": "Lucretius",
+  "w": "De rerum natura",
+  "aka": [
+   "On the Nature of Things"
+  ]
+ },
+ "alberti-1960-famiglia": {
+  "a": "Alberti",
+  "w": "Della famiglia",
+  "aka": [
+   "I libri della famiglia",
+   "On the Family"
+  ]
+ },
+ "alberti-1960-famiglia-libro-primo": {
+  "a": "Alberti",
+  "w": "Della famiglia",
+  "aka": [
+   "I libri della famiglia",
+   "On the Family"
+  ]
+ },
+ "aristotle-ne-bywater-perseus": {
+  "a": "Aristotle",
+  "w": "Ethica Nicomachea",
+  "aka": [
+   "Nicomachean Ethics"
+  ]
+ },
+ "aquinas-scg-corpus-thomisticum": {
+  "a": "Thomas Aquinas",
+  "w": "Summa contra gentiles",
+  "aka": [
+   "Summa against the Gentiles",
+   "On the Truth of the Catholic Faith"
+  ]
+ },
+ "aristotle-politics-ross-perseus": {
+  "a": "Aristotle",
+  "w": "Politica",
+  "aka": [
+   "Politics"
+  ]
+ },
+ "poxy-1-91-nursing-receipt": {
+  "a": "Grenfell",
+  "w": "Oxyrhynchus Papyri",
+  "aka": []
+ },
+ "poxy-4-744-hilarion": {
+  "a": "Grenfell",
+  "w": "Oxyrhynchus Papyri",
+  "aka": []
+ },
+ "plutarch-1914-perrin-cato-maior": {
+  "a": "Plutarch",
+  "w": "Lives",
+  "aka": [
+   "Parallel Lives",
+   "Vitae parallelae",
+   "Cato Maior"
+  ]
+ },
+ "hesiod-works-evelyn-white-1914": {
+  "a": "Hesiod",
+  "w": "Works and Days",
+  "aka": [
+   "Opera et dies",
+   "Ἔργα καὶ Ἡμέραι"
+  ]
+ },
+ "mishnah-sefaria-torat-emet": {
+  "a": null,
+  "w": "Mishnah",
+  "aka": [
+   "Mishna",
+   "משנה"
+  ]
+ },
+ "erasmus-1550-sherry-de-pueris": {
+  "a": "Erasmus",
+  "w": "De pueris",
+  "aka": [
+   "De pueris statim ac liberaliter instituendis",
+   "On the Education of Children"
+  ]
+ },
+ "montaigne-1595-essais-i26": {
+  "a": "Montaigne",
+  "w": "Essais",
+  "aka": [
+   "Essays"
+  ]
+ },
+ "xenophon-dakyns-memorabilia": {
+  "a": "Xenophon",
+  "w": "Memorabilia",
+  "aka": [
+   "Recollections of Socrates",
+   "Ἀπομνημονεύματα"
+  ]
+ },
+ "aristotle-politics-jowett-1885": {
+  "a": "Aristotle",
+  "w": "Politics",
+  "aka": [
+   "Politica"
+  ]
+ },
+ "aristotle-1885-jowett-politics": {
+  "a": "Aristotle",
+  "w": "Politics",
+  "aka": [
+   "Politica"
+  ]
+ },
+ "therigatha-suttacentral": {
+  "a": null,
+  "w": "Therigatha",
+  "aka": [
+   "Therīgāthā",
+   "Psalms of the Sisters",
+   "Verses of the Elder Nuns"
+  ]
+ },
+ "decretales-gregorii-ix-lib-4": {
+  "a": "Gregory IX",
+  "w": "Decretales",
+  "aka": [
+   "Decretals",
+   "Liber Extra"
+  ]
+ },
+ "liji-zh-wikisource": {
+  "a": null,
+  "w": "禮記",
+  "aka": [
+   "Book of Rites",
+   "Liji",
+   "礼记"
+  ]
+ },
+ "xiaojing-jinwen": {
+  "a": null,
+  "w": "孝經",
+  "aka": [
+   "Classic of Filial Piety",
+   "Xiaojing"
+  ]
+ },
+ "liqingzhao-jinshilu-houxu-wikisource": {
+  "a": "李清照",
+  "w": "金石錄",
+  "aka": [
+   "Jinshi lu",
+   "Records on Metal and Stone"
+  ]
+ },
+ "poxy-1-119-theon": {
+  "a": "Grenfell",
+  "w": "Oxyrhynchus Papyri",
+  "aka": []
+ },
+ "marguerite-1559-heptameron": {
+  "a": "Marguerite de Navarre",
+  "w": "Heptameron",
+  "aka": [
+   "L'Heptaméron"
+  ]
+ },
+ "rousseau-1762-emile": {
+  "a": "Rousseau",
+  "w": "Emile",
+  "aka": [
+   "Émile, ou De l'éducation",
+   "Emile, or On Education"
+  ]
+ },
+ "hammurabi-1903-johns": {
+  "a": "Hammurabi",
+  "w": "Code of Hammurabi",
+  "aka": [
+   "Laws of Hammurabi",
+   "Oldest Code of Laws in the World"
+  ]
+ },
+ "erasmus-1878-colloquies-bailey": {
+  "a": "Erasmus",
+  "w": "Colloquies",
+  "aka": [
+   "Colloquia",
+   "Colloquia familiaria"
+  ]
+ },
+ "montaigne-1595-essais": {
+  "a": "Montaigne",
+  "w": "Essais",
+  "aka": [
+   "Essays"
+  ]
+ },
+ "pickthall-1930-glorious-koran": {
+  "a": "Pickthall",
+  "w": "Meaning of the Glorious Koran",
+  "aka": [
+   "Quran",
+   "Koran"
+  ]
+ },
+ "ghazali-ihya-riyadat-al-nafs": {
+  "a": "Ghazali",
+  "w": "Ihya ulum al-din",
+  "aka": []
+ },
+ "kant-1803-paedagogik": {
+  "a": "Kant",
+  "w": "Über Pädagogik",
+  "aka": []
+ },
+ "ghazali-ihya-adab-al-nikah": {
+  "a": "Ghazali",
+  "w": "Ihya ulum al-din",
+  "aka": []
+ },
+ "dionysius-1937-cary-roman-antiquities": {
+  "a": "Dionysius of Halicarnassus",
+  "w": "Roman Antiquities",
+  "aka": []
+ },
+ "mill-1869-subjection": {
+  "a": "John Stuart Mill",
+  "w": "The Subjection of Women",
+  "aka": []
+ },
+ "glikl-1910-denkwuerdigkeiten": {
+  "a": "Glückel von Hameln",
+  "w": "Denkwürdigkeiten",
+  "aka": []
+ },
+ "heloise-epistola-prima": {
+  "a": "Heloise",
+  "w": "Epistolae",
+  "aka": []
+ },
+ "yisajudang-1800-taegyo-singi": {
+  "a": "Yi Sajudang",
+  "w": "Taegyo singi",
+  "aka": []
+ },
+ "gaius-institutiones-1-latinlibrary": {
+  "a": "Gaius",
+  "w": "Institutiones",
+  "aka": []
+ },
+ "mill-1851-statement-on-marriage": {
+  "a": "John Stuart Mill",
+  "w": "Statement on Marriage",
+  "aka": []
+ },
+ "spencer-1861-education": {
+  "a": "Herbert Spencer",
+  "w": "Education: Intellectual, Moral, and Physical",
+  "aka": []
+ },
+ "winslow-1894-diary": {
+  "a": "Winslow",
+  "w": "Diary of Anna Green Winslow",
+  "aka": []
+ },
+ "chrysostom-1889-ephesians-hom21": {
+  "a": "Chrysostom",
+  "w": "Homilies on Ephesians",
+  "aka": []
+ },
+ "abutsu-1279-izayoi-nikki": {
+  "a": "Abutsu",
+  "w": "Izayoi nikki",
+  "aka": []
+ },
+ "luther-1921-bente-large-catechism": {
+  "a": "Luther",
+  "w": "Large Catechism",
+  "aka": []
+ },
+ "dn31-singalovada-pali": {
+  "a": null,
+  "w": "Sigalovada Sutta",
+  "aka": []
+ },
+ "zuozhuan-zh-wikisource": {
+  "a": null,
+  "w": "左傳",
+  "aka": []
+ },
+ "christine-autres-balades-xxvi": {
+  "a": "Christine de Pizan",
+  "w": "Autres balades",
+  "aka": []
+ },
+ "schlegel-1798-athenaeum-fragmente": {
+  "a": "Schlegel",
+  "w": "Athenaeum",
+  "aka": []
+ },
+ "key-1909-century-of-the-child": {
+  "a": "Ellen Key",
+  "w": "The Century of the Child",
+  "aka": []
+ },
+ "rilke-1904-brief-7": {
+  "a": "Rilke",
+  "w": "Briefe an einen jungen Dichter",
+  "aka": []
+ },
+ "fleming-1934-journals": {
+  "a": "Marjory Fleming",
+  "w": "Journals",
+  "aka": []
+ },
+ "dhuoda-1887-manuel": {
+  "a": "Dhuoda",
+  "w": "Manuel",
+  "aka": []
+ },
+ "chrysostom-npnf-hom20-ephesians": {
+  "a": "Chrysostom",
+  "w": "Homilies on Ephesians",
+  "aka": []
+ },
+ "tirmidhi-jami-3895": {
+  "a": "Tirmidhi",
+  "w": "Jami",
+  "aka": []
+ },
+ "menagier-de-paris-pichon": {
+  "a": null,
+  "w": "Le Ménagier de Paris",
+  "aka": []
+ },
+ "fukuzawa-1899-shin-onna-daigaku": {
+  "a": "Fukuzawa",
+  "w": "Shin onna daigaku",
+  "aka": []
+ },
+ "tan-1897-renxue": {
+  "a": "譚嗣同",
+  "w": "仁學",
+  "aka": []
+ },
+ "shenfu-fusheng-liuji-wikisource": {
+  "a": "沈復",
+  "w": "浮生六記",
+  "aka": []
+ },
+ "shen-yixiu-liyuji": {
+  "a": "沈宜修",
+  "w": "鸝吹集",
+  "aka": []
+ },
+ "hyegyong-hanjungnok": {
+  "a": "Hyegyong",
+  "w": "Hanjungnok",
+  "aka": []
+ },
+ "rassundari-1876-amar-jiban": {
+  "a": "Rassundari Devi",
+  "w": "Amar Jiban",
+  "aka": []
+ },
+ "michitsuna-haha-kagero-nikki": {
+  "a": "Michitsuna no haha",
+  "w": "Kagero nikki",
+  "aka": []
+ },
+ "fenelon-1687-education-filles": {
+  "a": "Fenelon",
+  "w": "De l'education des filles",
+  "aka": []
+ }
+}

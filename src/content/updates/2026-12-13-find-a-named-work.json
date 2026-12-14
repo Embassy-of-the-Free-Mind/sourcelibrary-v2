@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-13",
+  "kind": "new",
+  "topic": "assistants",
+  "highlight": false,
+  "title": "Assistants can ask which book holds a named work",
+  "text": "A connected AI assistant can now ask for a work by author and title, such as Seneca's On Anger, and get the book that holds it, the page where the work starts when the book's contents show it, and the other editions. If we do not hold the work, it is told so plainly.",
+  "pr": 2384
+}

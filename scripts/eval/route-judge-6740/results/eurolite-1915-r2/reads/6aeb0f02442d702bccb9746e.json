@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb0f02442d702bccb9746e",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 15459,
+ "image_bytes": 1381868,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Latin</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>691</page-num>\n<sig>Xx ij</sig>\n<image-desc size=\"medium\" type=\"decorative\" significance=\"low\">Decorative headpiece featuring a central face surrounded by foliage and fruit.</image-desc>\n\nB E L G I C A.\nB R V X E L L I S.\n\n<image-desc size=\"small\" type=\"decorative\" significance=\"low\">Decorative drop cap A.</image-desc>Anno 1558. exeunte Decembri in exe-\nquiarum Caroli v. pompa funebri\nnauis fupra L. pedes longa Phil. re-\ngem Hifpaniæ admirabili arte & ope-\npræceffit, cuius finiftræ parti fequentia in-\nfcripta legebantur:\n\nNon auri fitis aut famæ ambitiofa cupido,\nNon fceptri perfuafit amor, tot adire labores:\nHumani fed te generis pia cura coëgit\nNauibus ignotas inueftigare per oras,\nQueis facra inferres, populos Chriftoque dicares,\nMembra falutiferæ luftrans afpergine lymphæ.\n\nFide Indis inuecta,\nTuneto capto & reftituto, captiuisque\nMetone Coroneque vi captis. (reductis.\nGermania Bohemiæque fedatis.\nGeldria recepta.\nAlphrodifio deleto.\n\nAd latus dextrum.\nSucceffus neque te, Cæfar, fpes certa petiti,\nDeftituit: donec te littore foluit Ibero:\nNeptuno fternente viam, & Tritonibus vdis,\nAufpiciis veneranda tuis, transque æquora vecta\n\n<vocab>Carolus V, Philippus II, Belgica, Bruxellis, funeral procession, navigation, exploration, Christianity, military campaigns</vocab>\n<<<END>>>",
+   "input_tokens": 5081,
+   "output_tokens": 485,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00199775,
+   "secs": 4.068,
+   "unwrap_problem": null
+  }
+ ]
+}

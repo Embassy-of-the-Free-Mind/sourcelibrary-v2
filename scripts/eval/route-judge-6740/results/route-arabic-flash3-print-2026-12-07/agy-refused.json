@@ -1,0 +1,35 @@
+{
+ "stopped": "2026-12-07T11:40:34Z: judge.mjs correct stopped the agy arm at the first refusal (cli-ocr printed QUOTA after three 403 ToS answers)",
+ "calls": [
+  {
+   "page_id": "6953619d9c494f9f9f042650",
+   "book_id": "6953619d9c494f9f9f042608",
+   "page_number": 72,
+   "model": "gemini-4-hydrogen-low",
+   "started_at": "2026-12-07T11:40:31.412Z",
+   "exit": 3,
+   "error_class": "exit_3",
+   "stderr_tail": "PERMISSION_DENIED 403: service disabled for this account (Terms of Service), v3#182"
+  },
+  {
+   "page_id": "695361ba9c494f9f9f042adc",
+   "book_id": "695361ba9c494f9f9f042a69",
+   "page_number": 115,
+   "model": "gemini-4-hydrogen-low",
+   "started_at": "2026-12-07T11:40:31.520Z",
+   "exit": 3,
+   "error_class": "exit_3",
+   "stderr_tail": "PERMISSION_DENIED 403: service disabled for this account (Terms of Service), v3#182"
+  },
+  {
+   "page_id": "6953dd3e77f38f6761be7249",
+   "book_id": "6953dd3e77f38f6761be722c",
+   "page_number": 29,
+   "model": "gemini-4-hydrogen-low",
+   "started_at": "2026-12-07T11:40:31.543Z",
+   "exit": 3,
+   "error_class": "exit_3",
+   "stderr_tail": "PERMISSION_DENIED 403: service disabled for this account (Terms of Service), v3#182"
+  }
+ ]
+}

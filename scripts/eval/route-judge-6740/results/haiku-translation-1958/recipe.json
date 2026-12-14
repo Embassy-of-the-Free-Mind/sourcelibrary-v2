@@ -1,0 +1,13 @@
+{
+ "question": "model",
+ "issue": 1958,
+ "stage": "translation",
+ "languages": ["la", "de", "fr", "zh", "it", "grc", "es", "pi"],
+ "baseline": "flash-lite",
+ "arms": ["haiku", "sonnet", "flash-lite", "hydrogen-low", "incumbent"],
+ "batch": { "pages_per_call": 1, "tested": null },
+ "noise_floor": { "repeat_kind": "repeat", "from": null },
+ "feeds": "route",
+ "router_evidence": "none — per-language n of 16 to 36 pages, one draw; the result is a DECISION per language, not a router cell",
+ "waive": { "R1": "cell rr is the reader-request stratum: 5 pages from each of the 3 requested books by design (the brief asks for pages from those books); its intervals are by book. Cells panel and new are one page per book." }
+}

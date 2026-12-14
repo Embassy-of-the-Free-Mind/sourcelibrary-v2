@@ -192,7 +192,7 @@ export default function TechniqueIsLocalPage() {
           This summer we ran a probe-based survey of first-person experience across the corpus:
           retrieval by experiential probe sentences, classification, a verbatim-quote gate, and
           embedding of the surviving passages. It is a draft working paper: single-model
-          classification of AI-translated text, no human-validated subset yet. The same caveat covers
+          classification of our English translations, no human-validated subset yet. The same caveat covers
           the subtle-body numbers above, which come from the same survey. Treat everything in this
           section as provisional, including the phrase this post takes as its title, which is
           offered as the hypothesis we would most like someone to falsify, not as a finding.

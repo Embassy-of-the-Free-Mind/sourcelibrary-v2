@@ -41,7 +41,7 @@ import path from 'node:path';
 import { parseJapaneseCatalogueDate } from '../lib/japanese-era.mjs';
 
 const BASE = 'https://kokusho.nijl.ac.jp';
-const UA = 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org) nijl-kokusho-enumerate';
+const UA = 'SourceLibrary/1.0 (+https://sourcelibrary.org) nijl-kokusho-enumerate';
 const args = process.argv.slice(2);
 const arg = (n, d) => { const a = args.find(x => x.startsWith(`--${n}=`)); return a ? a.slice(n.length + 3) : d; };
 const FROM = +arg('from', 1450), TO = +arg('to', 1599), BIN = +arg('bin', 50);

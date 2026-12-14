@@ -1,5 +1,5 @@
 /**
- * Work record (/admin/laura): one person's Source Library work, for the team.
+ * Work record (/admin/lauras-work): one person's Source Library work, for the team.
  *
  * Renderer only. This repo is public, so the record itself (unfinished work, local prototypes, open
  * decisions) is NOT in it: it lives in one ops_reports document, the pattern src/lib/work-board.ts and
@@ -36,10 +36,26 @@ export interface WorkPr {
   date: string;
 }
 
+/** One big redesign: `item` is the entry whose screenshot and links the card uses, `also` any further entries. */
+export interface WorkOverviewCard {
+  title: string;
+  item: string;
+  also?: string[];
+  line: string;
+}
+
+export interface WorkOverview {
+  big: WorkOverviewCard[];
+  /** Titles of the other finished entries, newest first. */
+  smaller: string[];
+}
+
 export interface WorkRecord {
   name: string;
   updated: string;
   intro: string;
+  /** Optional: records pushed before the overview existed have none. */
+  overview?: WorkOverview;
   items: WorkItem[];
   prs: WorkPr[];
   limits: string[];

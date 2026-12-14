@@ -439,6 +439,71 @@ for a in d.get("accounts", []):
             if l.get("key") == sys.argv[3]: print(int(l.get("percent") or 0))
 ' "$f" "$(claude_json)" "$key" 2>/dev/null | head -1
 }
+# Spend-down (v3 #1949, Derek 2026-12-08: "I want to leave 10% that I can use if necessary -- but if I want to spend it
+# down, I want to"). The last 10% of a week is Derek's reserve; he releases it by calling `drain on` (here, or on
+# every box from the laptop with scripts/workers/drain-week.sh). A flag is a file in DRAIN_DIR named for the login's
+# email, or `all`, holding the UTC time it was set. It counts only inside the week it was set in: set after this
+# login's week began (reset minus 7 days) and before the reset. So it lapses at the reset by itself, and the next
+# week starts with the reserve back. No meter reading = no flag (and no weekly check either, as before).
+DRAIN_DIR=${DRAIN_DIR:-/root/.claude-limits/drain}
+drain_active() {  # exit 0 when this login's reserve has been released for the current week
+  local f=${CLAUDE_LIMITS_FILE:-/root/.claude-limits/latest.json}
+  [ -d "$DRAIN_DIR" ] && [ -f "$f" ] && [ -n "$(find "$f" -mmin -30 2>/dev/null)" ] || return 1
+  python3 -c '
+import json, os, sys
+from datetime import datetime, timezone, timedelta
+def t(s): return datetime.fromisoformat(s.strip().replace("Z", "+00:00"))
+d = json.load(open(sys.argv[1])); me = d.get("claude_code_account")
+try: me = json.load(open(sys.argv[2]))["oauthAccount"]["emailAddress"] or me
+except Exception: pass
+reset = None
+for a in d.get("accounts", []):
+    if (a.get("email") or "").lower() == (me or "").lower() and a.get("ok"):
+        for l in a.get("limits", []):
+            if l.get("key") == "weekly_all:all" and l.get("resets_at"): reset = t(l["resets_at"])
+now = datetime.now(timezone.utc)
+if not me or reset is None or now >= reset: sys.exit(1)
+for name in ((me or "").lower(), "all"):
+    try: set_at = t(open(os.path.join(sys.argv[3], name)).read())
+    except Exception: continue
+    if reset - timedelta(days=7) <= set_at < reset: sys.exit(0)
+sys.exit(1)
+' "$f" "$(claude_json)" "$DRAIN_DIR" 2>/dev/null
+}
+# Every account on the meter whose reserve is released this week, comma-joined (lowercase), for `where`'s drain=
+# field: job-where.sh scores each login row on the laptop and needs the same answer drain_active gives here.
+drain_released() {
+  local f=${CLAUDE_LIMITS_FILE:-/root/.claude-limits/latest.json}
+  [ -d "$DRAIN_DIR" ] && [ -f "$f" ] && [ -n "$(find "$f" -mmin -30 2>/dev/null)" ] || return 0
+  python3 -c '
+import json, os, sys
+from datetime import datetime, timezone, timedelta
+def t(s): return datetime.fromisoformat(s.strip().replace("Z", "+00:00"))
+d = json.load(open(sys.argv[1])); now = datetime.now(timezone.utc); out = []
+def flag(name):
+    try: return t(open(os.path.join(sys.argv[2], name)).read())
+    except Exception: return None
+for a in d.get("accounts", []):
+    e = (a.get("email") or "").lower()
+    w = next((l for l in a.get("limits", []) if l.get("key") == "weekly_all:all" and l.get("resets_at")), None)
+    if not e or not a.get("ok") or not w: continue
+    reset = t(w["resets_at"])
+    if now >= reset: continue
+    if any(s and reset - timedelta(days=7) <= s < reset for s in (flag(e), flag("all"))): out.append(e)
+print(",".join(sorted(set(out))))
+' "$f" "$DRAIN_DIR" 2>/dev/null
+}
+drain_cmd() {  # drain on|off|status [email|all]: release or keep this box's reserve for the current week
+  local what=${1:-status} who; who=$(echo "${2:-all}" | tr 'A-Z' 'a-z')
+  case "$who" in */*|.*|"") echo "drain: '$who' is not an email or all" >&2; return 2 ;; esac
+  case "$what" in
+    on) mkdir -p "$DRAIN_DIR" && date -u +%FT%TZ > "$DRAIN_DIR/$who" && echo "drain on: $who (until its weekly reset)" ;;
+    off) rm -f "$DRAIN_DIR/$who" && echo "drain off: $who" ;;
+    status) ls "$DRAIN_DIR" 2>/dev/null | while read -r n; do echo "drain flag: $n set $(cat "$DRAIN_DIR/$n")"; done
+      drain_active && echo "this login: reserve released (cap ${DRAIN_WEEKLY_PCT}%)" || echo "this login: reserve kept (cap ${MAX_WEEKLY_PCT}%)" ;;
+    *) echo "usage: claude-job.sh drain on|off|status [email|all]" >&2; return 2 ;;
+  esac
+}
 # The independent read of review-and-take (v3#1718). Fable judges; when this login's Fable week is at 80% or more
 # the reader is Opus. No meter (absent, stale, account not in it) reads as Fable. READER_MODEL overrides.
 reader_model() {
@@ -496,6 +561,11 @@ PY
   local rc=$?; [ $rc -eq 0 ] || head -c 400 "$out.err" >&2; rm -f "$out" "$out.err"; return $rc
 }
 MAX_WEEKLY_PCT=${MAX_WEEKLY_PCT:-90}
+# Derek's reserve (#1949, drain_active above): a start is refused at MAX_WEEKLY_PCT (90), or at DRAIN_WEEKLY_PCT (99)
+# once he has released the reserve for this login's week. Without the flag the only way past 90% was
+# JOB_IGNORE_LIMIT, an override that a reviewing agent refuses to set, and rightly: the 10% is his to release.
+DRAIN_WEEKLY_PCT=${DRAIN_WEEKLY_PCT:-99}
+weekly_cap() { if drain_active; then echo "$DRAIN_WEEKLY_PCT"; else echo "$MAX_WEEKLY_PCT"; fi; }
 
 # Burn alarm (#1863). On 2026-12-03/04 the USTC judge (#1804) took team@ from 16% to 76% of its week in seven hours,
 # and nothing paged: the weekly cap only stops a job at MAX_WEEKLY_PCT, after the spend. While a job runs, this
@@ -534,7 +604,8 @@ burn_watch() {  # $1 job name; runs in the background for the life of run()
 #   root-NNpct-free     under MIN_ROOT_FREE_PCT (15) percent of the root disk is free (#6223). Off: JOB_IGNORE_DISK=1
 #   load-N.NN-per-core  the 5-minute load is over MAX_LOAD_PER_CORE (1.5) per core. The 5-minute figure, because
 #                       l7a's archive tick swings the 1-minute load from 1 to 60 every ten minutes. Off: JOB_IGNORE_LOAD=1
-#   weekly-NNpct        this box's Claude account is at MAX_WEEKLY_PCT (90) or more of its week. Off: JOB_IGNORE_LIMIT=1
+#   weekly-NNpct        this box's Claude account is at MAX_WEEKLY_PCT (90) or more of its week, or at DRAIN_WEEKLY_PCT
+#                       (99) in a week Derek released with `drain on` (weekly_cap). Off: JOB_IGNORE_LIMIT=1
 # The three switches act on `where` and `start` alike: a caller who sets one gets the same answer from both.
 MAX_LOAD_PER_CORE=${MAX_LOAD_PER_CORE:-1.5}  # job-where.sh skips a box over the same line
 load5_per_core() { awk -v c="$(nproc 2>/dev/null)" '{printf "%.2f", $2 / (c > 0 ? c : 1)}' /proc/loadavg 2>/dev/null; }
@@ -556,7 +627,7 @@ ready_state() {
   per=$(load5_per_core)
   [ -z "${JOB_IGNORE_LOAD:-}" ] && [ -n "$per" ] && awk -v p="$per" -v m="$MAX_LOAD_PER_CORE" 'BEGIN { exit !(p > m) }' && why="$why,load-${per}-per-core"
   wk=$(weekly_pct)
-  [ -z "${JOB_IGNORE_LIMIT:-}" ] && [ -n "$wk" ] && [ "$wk" -ge "$MAX_WEEKLY_PCT" ] && why="$why,weekly-${wk}pct"
+  [ -z "${JOB_IGNORE_LIMIT:-}" ] && [ -n "$wk" ] && [ "$wk" -ge "$(weekly_cap)" ] && why="$why,weekly-${wk}pct"
   why=${why#,}
   if [ -n "$why" ]; then echo "no:$why"; else echo yes; fi
 }
@@ -587,7 +658,7 @@ start_refusal() {  # $1 job name, $2 ready_state's answer -> prints why; returns
     return 5
   fi
   if [ -n "$wk" ]; then
-    echo "REFUSED: this box's Claude account is at ${wk}% of its weekly limit (>= ${MAX_WEEKLY_PCT}%). Place it elsewhere (scripts/workers/job-where.sh), or JOB_IGNORE_LIMIT=1."
+    echo "REFUSED: this box's Claude account is at ${wk}% of its weekly limit (>= $(weekly_cap)%; the last 10% is Derek's reserve, released only by \`drain on\`). Place it elsewhere (scripts/workers/job-where.sh), or JOB_IGNORE_LIMIT=1."
     return 6
   fi
   echo "warn: \`where\` reports this box as ready=$rs, so job-where.sh, box.sh pick and the spare lane place nothing here. This start names the box, so it goes ahead."
@@ -1178,7 +1249,7 @@ where_line() {
   # logins= the box's other Claude logins (#931); job-where.sh scores each as its own row. Last, so readers that
   # split on spaces keep every field they had; "-" when there are none.
   logins=$(extra_logins "${acct:-}")
-  echo "host=$HOST cores=$cores load1=$load load5=$load5 mem_free_mb=$mem job_disk_free_gb=$disk root_free_gb=$(root_free_gb) root_free_pct=$(root_free_pct) live_jobs=$live weekly_pct=${wk:-?} account=${acct:-?} ready=$ready pace=$pace logins=${logins:--}"
+  echo "host=$HOST cores=$cores load1=$load load5=$load5 mem_free_mb=$mem job_disk_free_gb=$disk root_free_gb=$(root_free_gb) root_free_pct=$(root_free_pct) live_jobs=$live weekly_pct=${wk:-?} account=${acct:-?} ready=$ready pace=$pace logins=${logins:--} drain=$(d=$(drain_released); echo "${d:--}")"
 }
 
 # Claim guard (#239). On 2026-11-13 job error-zoo-site-244 commented "taking this" on #244 at 13:22Z, and a second job
@@ -1338,4 +1409,5 @@ case "${1:-status}" in
       printf '%s\t%s\t%s\n' "$n" "$old" "$(landing_check "$n")"
     done ;;
   where) where_line ;;
+  drain) drain_cmd "${2:-status}" "${3:-}"; exit $? ;;  # Derek's reserve, released per week (#1949)
 esac

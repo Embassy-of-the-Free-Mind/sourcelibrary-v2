@@ -10,7 +10,6 @@
  * re-translation sweep.
  */
 import data from '@/data/idea-pages.json';
-import { READER_UI_STRINGS } from '@/lib/reader-strings';
 
 export type QuoteSource = 'machine' | 'original' | 'published' | 'edited';
 
@@ -60,11 +59,11 @@ export function traditionsOf(idea: Idea): string[] {
   return [...TRADITION_ORDER.filter((t) => have.has(t)), ...[...have].filter((t) => !TRADITION_LABELS[t])];
 }
 
-/** Whose words the quoted English is, said to the reader. Machine drafts use the reader's own line. */
+/** Whose words the quoted English is, said to the reader. Ours is a translation like any other (#2070). */
 export function sourceNote(p: IdeaPassage): string {
-  if (p.source === 'machine') return READER_UI_STRINGS.en.info.machineDraftNotice;
+  if (p.source === 'machine') return 'Translated by Source Library.';
   if (p.source === 'original') return 'The book’s own words.';
-  if (p.source === 'edited') return 'AI translation, corrected by an editor.';
+  if (p.source === 'edited') return 'Translated by Source Library, corrected by an editor.';
   return 'A published translation.';
 }
 

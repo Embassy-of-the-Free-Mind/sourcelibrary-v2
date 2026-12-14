@@ -1,0 +1,207 @@
+{
+ "generated_by": "scripts/eval/route-judge-6740/paired-arm.mjs score (#6553)",
+ "recipe": {
+  "question": "model",
+  "issue": 1961,
+  "stage": "ocr",
+  "languages": [
+   "la",
+   "de",
+   "fr",
+   "grc",
+   "bo",
+   "zh"
+  ],
+  "baseline": "lite",
+  "arms": [
+   "lite",
+   "haiku",
+   "sonnet"
+  ],
+  "batch": {
+   "pages_per_call": 1,
+   "tested": null
+  },
+  "noise_floor": {
+   "repeat_kind": "repeat",
+   "from": null
+  },
+  "feeds": "cost",
+  "router_evidence": "none — 10 pages a frame cell, one draw, three readers; a pointer for a cell test, not router-table evidence (#1961 forbids a routing change)",
+  "waive": {}
+ },
+ "judges": {
+  "opus": {
+   "cells": {
+    "gate-b": {
+     "routes": {
+      "lite": {
+       "n": 124,
+       "books": 124,
+       "unjudged": 0,
+       "accept": "56/124",
+       "accept_wilson": [
+        0.367,
+        0.539
+       ],
+       "accept_by_book": [
+        0.363,
+        0.54
+       ],
+       "wrong_text_pages": "58/124",
+       "wrong_text_wilson": [
+        0.382,
+        0.555
+       ],
+       "fidelity_mean": 3.45,
+       "counts": true,
+       "words": 36720,
+       "misleads_per_1k": 6.15,
+       "wrong_text_per_1k": 7.16
+      },
+      "haiku": {
+       "n": 129,
+       "books": 129,
+       "unjudged": 0,
+       "accept": "64/129",
+       "accept_wilson": [
+        0.411,
+        0.581
+       ],
+       "accept_by_book": [
+        0.411,
+        0.581
+       ],
+       "wrong_text_pages": "55/129",
+       "wrong_text_wilson": [
+        0.344,
+        0.513
+       ],
+       "fidelity_mean": 3.35,
+       "counts": true,
+       "words": 35994,
+       "misleads_per_1k": 6.89,
+       "wrong_text_per_1k": 5.78
+      },
+      "sonnet": {
+       "n": 124,
+       "books": 124,
+       "unjudged": 0,
+       "accept": "86/124",
+       "accept_wilson": [
+        0.608,
+        0.768
+       ],
+       "accept_by_book": [
+        0.605,
+        0.774
+       ],
+       "wrong_text_pages": "33/124",
+       "wrong_text_wilson": [
+        0.196,
+        0.35
+       ],
+       "fidelity_mean": 3.92,
+       "counts": true,
+       "words": 34119,
+       "misleads_per_1k": 3.08,
+       "wrong_text_per_1k": 2.11
+      }
+     },
+     "controls": {
+      "lite": {
+       "n": 6,
+       "passed": true
+      },
+      "haiku": {
+       "n": 6,
+       "passed": true
+      },
+      "sonnet": {
+       "n": 6,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 18,
+      "accept_flips": "2/18",
+      "flip_rate": 0.11,
+      "fidelity_abs_diff": 0.06
+     },
+     "against_baseline": {
+      "lite -> haiku": {
+       "shared_pages": 124,
+       "better": "24/124",
+       "worse": "34/124",
+       "accept_gained": 14,
+       "accept_lost": 8,
+       "accept_sign_test_p": 0.29,
+       "fidelity_diff": -0.06,
+       "within_margin": {
+        "diff_points": 4.84,
+        "ci95_points": [
+         -2.53,
+         12.2
+        ],
+        "p_within": 1,
+        "margin_points": 5,
+        "verdict": "stop-pass"
+       }
+      },
+      "lite -> sonnet": {
+       "shared_pages": 120,
+       "better": "59/120",
+       "worse": "10/120",
+       "accept_gained": 33,
+       "accept_lost": 4,
+       "accept_sign_test_p": 0,
+       "fidelity_diff": 0.5,
+       "within_margin": {
+        "diff_points": 24.17,
+        "ci95_points": [
+         15.22,
+         33.11
+        ],
+        "p_within": 1,
+        "margin_points": 5,
+        "verdict": "stop-pass"
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "rule": "R1",
+   "ok": true,
+   "detail": "3 arm(s), one page per book each",
+   "waived": false
+  },
+  {
+   "rule": "R2",
+   "ok": true,
+   "detail": "ids opaque, packet fields carry no arm name",
+   "waived": false
+  },
+  {
+   "rule": "R3",
+   "ok": true,
+   "detail": "controls for all 3 arm(s)",
+   "waived": false
+  },
+  {
+   "rule": "R4",
+   "ok": true,
+   "detail": "18 same-arm repeat rows",
+   "waived": false
+  },
+  {
+   "rule": "R5",
+   "ok": true,
+   "detail": "1 page a call",
+   "waived": false
+  }
+ ]
+}

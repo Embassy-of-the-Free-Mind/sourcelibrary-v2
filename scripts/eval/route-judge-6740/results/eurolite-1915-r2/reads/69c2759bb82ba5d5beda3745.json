@@ -1,0 +1,25 @@
+{
+ "page_id": "69c2759bb82ba5d5beda3745",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 14656,
+ "image_bytes": 184546,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>handwritten</script>\n<page-type>text</page-type>\n<page-num>95</page-num>\n<warning>Handwritten French cursive script</warning>\n\n->Société<-\n->Du<-\n->Palladium.<-\n\n---\n\n->Grade<-\n->de<-\n->Compagnon d'Ulisse.<-\n\n<vocab>Société, Palladium, Grade, Compagnon, Ulisse</vocab>\n<<<END>>>",
+   "input_tokens": 4717,
+   "output_tokens": 129,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00137275,
+   "secs": 2.57,
+   "unwrap_problem": null
+  }
+ ]
+}

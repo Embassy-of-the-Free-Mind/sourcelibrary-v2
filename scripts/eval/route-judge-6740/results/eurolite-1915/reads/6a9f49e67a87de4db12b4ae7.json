@@ -1,0 +1,25 @@
+{
+ "page_id": "6a9f49e67a87de4db12b4ae7",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 15481,
+ "image_bytes": 311337,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Spanish, Nahuatl</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>108</page-num>\n\n->— 108 —<-\n\n**INFINITIVO.**\n\n*Nieznequi, vel nicnequi niez, quiero ser, o estar, etc.*\n\n**IMPERSONAL.**\n\n**PRESENTE.**\n\n*Eloac*<sup>(1)</sup>, todos estan.\n\n**PRETERITO IMPERFECTO.**\n\n*Eloaca.*\n\n**PRETERITO PERFECTO Y PLVSQVAMPERFECTO.**\n\n*Oeloaca.*\n\n**FVTVRO.**\n\n*Eloaz.*\n\n**IMPERATIVO.**\n\n*Ma eloa.*\n\n**OPTATIVO PRETERITO IMPERFECTO.**\n\n*Ma cloani.*\n\n**SVBIVNCTIVO PRESENTE.**\n\n*Yntla eloac.*\n\n**PRETERITO IMPERFECTO.**\n\n*Yntla eloani.*\n\n**PRETERITO PERFECTO Y PLVSQVAMPERFECTO.**\n\n*Yntla oeloani.*\n\n**FVTVRO.**\n\n*Yntla eloaz.*\n\n**NICAC.**\n\nEste verbo *nicac* quiere dezir estar en hiesto. Dizese de hombres, arboles, maderas, casa, silla, o vanco, o de qualquiera otra cosa que este en hiesta o hincada si es larga; y\n\n<sup>(1)</sup> Suivant Paredes, *yeloa*; prétérit, *yeloac*. (Voir le *Compendio*, p. 68.) — Dans ce mot l’y ne se prononce pas, ou se prononce très-faiblement.\n\n<vocab>Nahuatl, verbos, gramática, lingüística, Paredes, Compendio</vocab>\n<<<END>>>",
+   "input_tokens": 5043,
+   "output_tokens": 430,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00190575,
+   "secs": 6.756,
+   "unwrap_problem": null
+  }
+ ]
+}

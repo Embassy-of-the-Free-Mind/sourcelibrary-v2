@@ -140,8 +140,8 @@ export async function GET(request: NextRequest) {
       });
     }
 
-    // Overview mode — read pre-computed snapshot from system_config.
-    // Live aggregation is extremely slow on slow networks and is disabled.
+    // Overview: served only from the snapshot in system_config, which a job
+    // precomputes. Aggregating the whole catalogue per request is too slow.
     const cached = await db.collection('system_config')
       .findOne({ _id: 'timeline_overview' } as any)
       .catch(() => null);
@@ -152,10 +152,7 @@ export async function GET(request: NextRequest) {
       });
     }
 
-    return NextResponse.json(
-      { error: 'Timeline overview not precomputed' },
-      { status: 503 },
-    );
+    return NextResponse.json({ error: 'Timeline snapshot is missing' }, { status: 503 });
   } catch (error) {
     console.error('Timeline API error:', error);
     return NextResponse.json({ error: 'Failed to fetch timeline data' }, { status: 500 });

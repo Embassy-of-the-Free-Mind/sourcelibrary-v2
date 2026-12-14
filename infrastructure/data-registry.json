@@ -465,7 +465,7 @@
         "enforced": null,
         "where": null
       },
-      "evidence": "src/lib/bot-access-log.ts:19",
+      "evidence": "src/lib/bot-access-log.ts:20",
       "note": null,
       "size": {
         "count": 203807,
@@ -2080,7 +2080,7 @@
         "enforced": null,
         "where": null
       },
-      "evidence": "src/lib/bot-access-log.ts:22",
+      "evidence": "src/lib/bot-access-log.ts:23",
       "note": "Written by the proxy's bot log (src/lib/bot-access-log.ts); read by GET /api/analytics/bots.",
       "size": {
         "count": 44293,
@@ -3930,7 +3930,7 @@
       },
       "provenance": {
         "required": false,
-        "field": "kind, status, claimed_at, sent_at, resend_id"
+        "field": "kind, batch, version, status, claimed_at, sent_at, resend_id, readings"
       },
       "integrity": {
         "rule": "one row per (user_id, kind): the unique index is the gate, claimed before the send",
@@ -5648,11 +5648,11 @@
     {
       "engine": "mongo",
       "name": "kdp_publications",
-      "purpose": "Amazon KDP book publications: seeded candidates, quality flags, bundle and status for the admin KDP page",
+      "purpose": "Amazon KDP book publications from the retired KDP export (seeded candidates, quality flags, bundle and status); kept as a record, nothing reads it",
       "owner": "sourcelibrary",
       "layer": "corpus",
       "block": null,
-      "status": "live",
+      "status": "dead",
       "robustness": {
         "kind": "irreplaceable",
         "rebuild_from": null
@@ -5673,8 +5673,8 @@
         "enforced": null,
         "where": null
       },
-      "evidence": "src/app/api/admin/kdp/publications/route.ts:1",
-      "note": "Read by /admin/kdp. Provenance field not checked. 39 rows.",
+      "evidence": "src/lib/edition-epub.ts:12",
+      "note": "Its reader /admin/kdp was removed with the KDP export (v3 #2072, 2026-12-09); the rows are kept, not deleted. 39 rows.",
       "size": {
         "count": 39,
         "bytes": 98304,

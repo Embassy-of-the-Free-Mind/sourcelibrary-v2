@@ -75,7 +75,7 @@ const HOLD = HOLD_REASON ? {
 if (HOLD?.release_when?.kind === 'issue') HOLD.issue = Number(HOLD.release_when.ref) || null;
 // Refuse before the first insert: a hold that throws after insertBookIfNew leaves the book imported and unheld (#7860).
 if (HOLD) { try { makeHoldMarker(HOLD); } catch (e) { console.error(`${e.message}\n  pass --release-when issue:<N> | decision:<words> | test:<check> | date:YYYY-MM-DD`); process.exit(2); } }
-const UA = 'SourceLibrary acquisition (contact: derek@sourcelibrary.org)';
+const UA = 'SourceLibrary acquisition (+https://sourcelibrary.org)';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 // Two-failures rule for IA: two 429/503 in a row → back off (shared across workers), doubling to 16 min; past that, exit 75.
 let throttled = 0, backoffMin = 1, pausedUntil = 0;
@@ -186,7 +186,10 @@ async function main() {
     // A multi-volume item names its volume in IA's `volume`, not in its title. Without it every volume carries
     // the set's one title, keys to one edition_key, and the gate refuses volumes 2..n as duplicates of volume 1
     // (#8049: Siete Partidas, Münster's Cosmographie, 18 volumes refused). extractVolume() reads "(vol. N)".
-    const iaVolume = firstOf(meta.volume);
+    // A library's copy note is not a volume: Wellcome scans carry `volume: "Copy 1"`, which made a one-volume book
+    // "Lives of the Necromancers (vol. Copy 1)" (#2359). A value that opens with a copy word is not appended.
+    const iaVolumeRaw = firstOf(meta.volume);
+    const iaVolume = iaVolumeRaw && !/^\s*(cop(y|ies)|another copy|ex(emplar)?\.?)\b/i.test(iaVolumeRaw) ? iaVolumeRaw : null;
     if (iaVolume && !/\b(vol(ume)?|tom(us|o|e)?|band|teil|deel|pt|part|liber)\b\.?\s*\(?\s*[\divxlcdm]/i.test(b.title)) b.title = `${b.title} (vol. ${iaVolume})`; // imprint-write-ok: the manifest input row before insert, not a books write
     const bookId = new ObjectId(), bookIdStr = bookId.toHexString();
     const slug = await uniqueSlug(db, slugify(`${b.title} ${b.author}`));

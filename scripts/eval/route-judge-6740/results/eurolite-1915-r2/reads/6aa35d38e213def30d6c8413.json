@@ -1,0 +1,25 @@
+{
+ "page_id": "6aa35d38e213def30d6c8413",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 15844,
+ "image_bytes": 1212714,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Spanish</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>18</page-num>\n<header>FRANCISCO DE QUEVEDO</header>\n\nvedad y diferencia es el afeite con que más nos\natrae. Con esto acaricia nuestros deseos, llé-\nvalos tras sí y ellos a nosotros.\n\nSea por todas las experiencias mi suceso,\n5 pues cuando más apurado me había de tener el\nconocimiento destas cosas, me hallé todo en\npoder de la confusión, poseído de la vanidad de\ntal manera, que en la gran población del mundo,\nperdido ya, corría donde tras la hermosura me\n10 llevaban los ojos, y adonde tras la conversa-\nción los amigos, de una calle en otra, hecho\nfábula de todos. Y en lugar de desear salida al\nlaberinto, procuraba que se me alargase el en-\ngaño. Ya por la calle de la ira, descompuesto,\n15 seguía las pendencias pisando sangre y heridas;\nya por la de la gula veía responder a los brindis\nturbados. Al fin, de una calle en otra andaba,\nsiendo infinitas, de tal manera confuso, que la\nadmiración aún no dejaba sentido para el can-\n20 sancio, cuando llamado de voces descompues-\ntas y tirado porfiadamente del manteo, volví\nla cabeza.\n\nEra un viejo venerable en sus canas, mal-\ntratado, roto por mil partes el vestido y pisado.\n25 No por eso ridículo: antes severo y digno de\nrespeto.\n\n<note>21 “unas grandes y descompuestas voces y tirado muy porfiadamente del manteo.” (Edic. de Barcelona, 1635.)</note>\n\n<vocab>Francisco de Quevedo, vanidad, laberinto, confusión, vejez</vocab>\n<<<END>>>",
+   "input_tokens": 5030,
+   "output_tokens": 468,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.0019595,
+   "secs": 5.497,
+   "unwrap_problem": null
+  }
+ ]
+}

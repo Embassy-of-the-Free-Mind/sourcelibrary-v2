@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb0af2f54281d970c56815",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16006,
+ "image_bytes": 957857,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>printed</script>\n<page-type>text</page-type>\n<header>LE VOYAGE</header>\n\n<margin>Façon d'audience du Roy des Indes.</margin>\nque cinq cens lieuës. Le Roy de ce païs ne se la\nse iamais voir, ny parler, sinon à vn homme se\n& si aucun demande quelque chose, l'vn le di\nl'autre, & l'autre à l'autre, iusques au cinquantie\nme, qui est celuy qui parle au Roy. Quant aux for\nteresses de ce païs, le Capitaine Alfonse susdict\na toutes basties à la mode des nostres, lequel nous\ntrouuâmes aux Indes & en Ormus auec tout plein\nd'Ambassadeurs des regions circonuoisines, entre\nlesquels celuy du Sophy luy donna de beaux che\nuaux, grand nombre de Turquoises, & vne cime\nterre fort riche, auec vn foureau d'or couuert de\nperles & de pierres precieuses, monstrant que son\nmaistre desiroit grandement l'amytié du Roy de\nPortugal, & de tous les Chrestiens. Plusieurs de\nde noz gens passerent en Perse, & furent en sa\ncourt honorablement receus, & emporterent de\nbeaux presens, apres qu'ils eurent, auant qu'estre\narriuez, cheminé trois mois par terre, ce pendant\nque Don Garzia de la Gorgnia neueu du capi\ntaine Maieur, faisoit son conte de passer le de\nstroict de la mer rouge, pour combattre l'armée du\n<margin>Suachen.</margin>\nSultan, & faire vne forteresse ou en Dalacia, ou\nen Suachen, qui est vne Isle soubs le dixhuitiéme\ndegré, ou s'embarquent les Religieux, qui passent\nd'Ethiopie en Hierusalem. Mais apres que le\ndict Capitaine, eut laissé Ormus, & qu'il sen re\ntournoit par les Indes auec mille hommes & seize\nvoiles, il recent lettres de Melchias de Diupatam\n<margin>Bon\nsoir\ngran\ndoir</margin>\nterre\n\n<vocab>Roy des Indes, Capitaine Alfonse, Sophy, Portugal, Chrestiens, Perse, Don Garzia de la Gorgnia, mer rouge, Sultan, Dalacia, Suachen, Ethiopie, Hierusalem, Ormus, Melchias de Diupatam</vocab>\n<<<END>>>",
+   "input_tokens": 5136,
+   "output_tokens": 603,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.0021885,
+   "secs": 4.226,
+   "unwrap_problem": null
+  }
+ ]
+}

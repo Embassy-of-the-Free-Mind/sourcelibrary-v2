@@ -4,7 +4,7 @@ import ContentPageLayout, { ContentHeader } from '@/components/layout/ContentPag
 import { withArticleMeta } from '@/lib/article-metadata';
 import { ByLanguageChart } from '../how-many-translated-into-english/Charts';
 
-const HERO = 'https://images.sourcelibrary.org/archived/6990505e7d19f3f2aac1e2b7/5.jpg';
+const HERO = 'https://images.sourcelibrary.org/pages/6990505e7d19f3f2aac1e2b7/0005.jpg';
 const HERO_ALT =
   'Engraved frontispiece of Athanasius Kircher, Turris Babel (Amsterdam, 1679): robed figures in the foreground, the tower rising in the background under a sky of angels.';
 

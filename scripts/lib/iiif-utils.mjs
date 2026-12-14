@@ -236,7 +236,7 @@ export async function rateLimitedFetch(url, opts = {}) {
   const {
     timeout = 30000,
     maxMs = 15 * 60_000,
-    userAgent = 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org)',
+    userAgent = 'SourceLibrary/1.0 (+https://sourcelibrary.org)',
     retries = 3,
   } = opts;
 

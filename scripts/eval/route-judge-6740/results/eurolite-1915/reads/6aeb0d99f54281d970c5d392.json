@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb0d99f54281d970c5d392",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16156,
+ "image_bytes": 1912953,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>156</page-num>\n<header>THEORIQ. DV MIROIR DV MONDE.</header>\n\nMeridionale : Les parties plus prochaines de nous, & de l'Equinoctial, sont les Canibales. Les parties plus Meridionales soubz le cercle de Capricorne, sont ceulx du Bresil.\nET tendāt plus oultre vers le Pole antartique (soubz vn meridien) est la region des Geans. Et à la partie Occidentale, & plus loingtaine de nous, approchante à l'equinoctial, comme les Canibales, excepté qu'elle est Septentrionale, est la region nommee Parias, dont la plus prochaine est Dariana. En icelle Amerique est le Peru, la description de laquelle, & de plusieurs autres, qui ont esté trouuees depuis le temps de Ptolomee, ie lairray pour abreuiation de nostre matiere. Et pource qu'en ceste matiere est requise l'intelligence des longitudes, & latitudes, la pluspart desquelles ont esté obseruees & redigees en tables par Ptolomee, comme ia est predict d'icelles, t'ay mis icy vn extraict sommaire, & ce pour ton soulagement, lequel te seruira pour congnoistre de combien de degrés les cités principales, & lieux circonuoyins, tant de nostre Europe, que des autres parties de la terre, distent par leur cercle meridional, de l'equinoctial. Et combien de degrés le cercle meridional desdictes cités, vers l'Orient, ou Occident, en l'equinoctial, diste du cercle meridional des Iles fortunees, dequoy t'ay faict mention en la page 79. chapitre xxi. & en ceste façon le temps, ou degrés des nombres ont esté prins, dont les premiers monstrent les longitudes, & les derniers les latitudes, comme le tout pourras veoir par les tables sequentes.\n\n<vocab>Meridionale, Equinoctial, Canibales, Capricorne, Bresil, Pole antartique, Geans, Parias, Dariana, Amerique, Peru, Ptolomee, longitudes, latitudes, Europe, Iles fortunees</vocab>\n<<<END>>>",
+   "input_tokens": 5140,
+   "output_tokens": 559,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.0021235,
+   "secs": 6.481,
+   "unwrap_problem": null
+  }
+ ]
+}

@@ -388,7 +388,7 @@ export default function HarmonyMadeByHandPage() {
 
         <div className="max-w-md mx-auto">
           <PageFigure
-            src="https://images.sourcelibrary.org/archived/69b3e5e7304c1c6b3950a83c/96.jpg"
+            src="https://images.sourcelibrary.org/pages/69b3e5e7304c1c6b3950a83c/0096.jpg"
             alt="Manuscript page of Greek text with a tall red drawing at the left of a one-string instrument: a long box with a peg at the top and a string running down to a round sound-bowl, labelled monochord canon"
             href={`/book/${PTOLEMY_MS}?page=96`}
             source={<>Ptolemy, <em>Harmonics</em>, Greek manuscript of the early fifteenth century</>}
@@ -431,7 +431,7 @@ export default function HarmonyMadeByHandPage() {
 
         <div className="max-w-md mx-auto">
           <PageFigure
-            src="https://images.sourcelibrary.org/archived/695688febe7c607c5f03c1da/46.jpg"
+            src="https://images.sourcelibrary.org/pages/695688febe7c607c5f03c1da/0046.jpg"
             alt="Woodcut of six smiths swinging hammers of different sizes at one anvil, with handwritten Latin notes on ratios in the margins"
             href={`/book/${GAFFURIUS_THEORICA}?page=46`}
             source={<>Franchino Gaffurio, <em>Theorica musicae</em> (Milan, 1492)</>}
@@ -585,7 +585,7 @@ export default function HarmonyMadeByHandPage() {
 
         <div className="max-w-lg mx-auto">
           <PageFigure
-            src="https://images.sourcelibrary.org/archived/69c6614901a26ccff09f5036/99.jpg"
+            src="https://images.sourcelibrary.org/pages/69c6614901a26ccff09f5036/0099.jpg"
             alt="Chinese woodblock diagram across two leaves: twelve L-shaped bars of decreasing length, each labelled with the name of a pitch pipe and its length"
             href={`/book/${ZHU_PIPES}?page=99`}
             source={<>Zhu Zaiyu, <em>Yuelü quanshu</em>, Qing manuscript copy for the Siku quanshu</>}
@@ -638,7 +638,7 @@ export default function HarmonyMadeByHandPage() {
 
         <div className="max-w-md mx-auto">
           <PageFigure
-            src="https://images.sourcelibrary.org/archived/695575d2f63a757109174bb7/533.jpg"
+            src="https://images.sourcelibrary.org/pages/695575d2f63a757109174bb7/0533.jpg"
             alt="Printed French page with woodcuts of metal tuning cones: a funnel-shaped cone joined by a bar to a solid cone, and a single hollow cone"
             href={`/book/${MERSENNE}?page=533`}
             source={<>Marin Mersenne, <em>Harmonie universelle</em> (Paris, 1636&ndash;37)</>}
@@ -988,7 +988,7 @@ export default function HarmonyMadeByHandPage() {
 
         <div className="max-w-sm mx-auto">
           <PageFigure
-            src="https://images.sourcelibrary.org/archived/6992cddac8c0c1ab515dcded/8.jpg"
+            src="https://images.sourcelibrary.org/pages/6992cddac8c0c1ab515dcded/0008.jpg"
             alt="Chinese woodcut in two parts: a doctor's hand laying three fingertips on another person's upturned wrist, and below, a person taking their own pulse with one hand across the other wrist"
             href={`/book/${SANCAI_57}?page=8`}
             source={<>Wang Qi and Wang Siyi, <em>Sancai tuhui</em> (1609)</>}
@@ -1072,7 +1072,7 @@ export default function HarmonyMadeByHandPage() {
 
         <div className="max-w-sm mx-auto">
           <PageFigure
-            src="https://images.sourcelibrary.org/archived/69dbcc121040d1d5e20bc839/154.jpg"
+            src="https://images.sourcelibrary.org/pages/69dbcc121040d1d5e20bc839/0154.jpg"
             alt="Woodcut under a Gothic arch: a crowned king seated with a sword across his lap, and a young man in a tall hat standing before him playing a frame harp"
             href={`/book/${SPECULUM}?page=154`}
             source={<><em>Dat speghel onser behoudenisse</em> (Culemborg, 1483)</>}
@@ -1166,7 +1166,7 @@ export default function HarmonyMadeByHandPage() {
 
         <div className="max-w-sm mx-auto">
           <PageFigure
-            src="https://images.sourcelibrary.org/archived/6992cdae43713c66ea637ec9/9.jpg"
+            src="https://images.sourcelibrary.org/pages/6992cdae43713c66ea637ec9/0009.jpg"
             alt="Chinese woodcut of a tall wooden bell frame on two carved bases, hung with two rows of six small bells"
             href={`/book/${SANCAI_45}?page=9`}
             source={<>Wang Qi and Wang Siyi, <em>Sancai tuhui</em> (1609)</>}

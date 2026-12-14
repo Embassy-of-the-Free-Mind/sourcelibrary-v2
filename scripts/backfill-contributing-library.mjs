@@ -141,7 +141,7 @@ async function phase2(db) {
           signal: AbortSignal.timeout(10000),
           // Contact-carrying UA per #4353; anonymous bulk fetch at high
           // concurrency got this IP connection-refused by IA on 2026-08-29.
-          headers: { 'User-Agent': 'SourceLibraryArchiver/1.0 (derek@sourcelibrary.org)' },
+          headers: { 'User-Agent': 'SourceLibraryArchiver/1.0 (+https://sourcelibrary.org)' },
         });
         if (!resp.ok) { failed++; return; }
         const data = await resp.json();
@@ -350,7 +350,7 @@ async function phase4(db) {
           signal: AbortSignal.timeout(10000),
           // Contact-carrying UA per #4353; anonymous bulk fetch at high
           // concurrency got this IP connection-refused by IA on 2026-08-29.
-          headers: { 'User-Agent': 'SourceLibraryArchiver/1.0 (derek@sourcelibrary.org)' },
+          headers: { 'User-Agent': 'SourceLibraryArchiver/1.0 (+https://sourcelibrary.org)' },
         });
         if (!resp.ok) { failed++; return; }
         const data = await resp.json();

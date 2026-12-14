@@ -118,6 +118,6 @@ describe('the copy clause is orthogonal to the rendering credit (#3724)', () => 
     } as unknown as Book);
     expect(c.footnote).toContain('Copy: British Library, London');
     expect(c.footnote).not.toContain('trans. Source Library');
-    expect(c.bibtex).not.toContain('translator = {Source Library}');
+    expect(c.bibtex).not.toContain('translator = {{Source Library}}');
   });
 });

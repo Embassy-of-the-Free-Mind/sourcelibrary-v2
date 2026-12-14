@@ -192,7 +192,8 @@ Which translation is better? Reply: A, B, or TIE`;
           condition_b: matchup.condB,
           winner,
           judge_type: 'ai',
-          judge_model: JUDGE_MODEL,
+          judge_model: result.model,
+          judge_model_requested: JUDGE_MODEL,
           ai_response: response,
           created_at: new Date().toISOString(),
         });

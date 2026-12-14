@@ -14,8 +14,7 @@
       "VERCEL_URL": 2
     },
     "src/app/api/deploy-warm/route.ts": {
-      "x-vercel-cache": 1,
-      "x-vercel-signature": 1
+      "x-vercel-cache": 1
     },
     "src/app/api/embassy/chat/route.ts": {
       "x-vercel-oidc-token": 1

@@ -1,0 +1,10 @@
+{
+  "date": "2026-02-23",
+  "kind": "new",
+  "topic": "explore",
+  "highlight": true,
+  "title": "Browse by Contributing Library",
+  "text": "Each library or archive that supplied scans has a page listing its books, from the Bibliotheca Philosophica Hermetica to the Internet Archive, Gallica and the Bodleian.",
+  "href": "/libraries",
+  "linkLabel": "See the libraries"
+}

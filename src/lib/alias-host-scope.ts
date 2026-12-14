@@ -98,7 +98,18 @@ const DEPLOYMENT_ALLOWED_EXACT = new Set([
  * here would catch every preview deployment too — those get their own,
  * lighter policy below rather than this allowlist.
  */
-export const DEPLOYMENT_ALIAS_HOSTS = new Set(['sourcelibrary-v2.vercel.app']);
+export const DEPLOYMENT_ALIAS_HOSTS = new Set([
+  'sourcelibrary-v2.vercel.app',
+  // The production-branch alias (#1470 round 4). It runs the production build,
+  // Vercel Deployment Protection does not cover production-branch aliases, and
+  // it sits outside Cloudflare. Under the preview policy below it served every
+  // route that policy does not list (/api/pages, /api/mcp, ...) to anonymous
+  // callers, so a pool blocked at the edge by its browser string read the same
+  // text here with a 200. Its name follows from public facts (project, branch,
+  // team). It IS production, so a redirect to the canonical domain loses
+  // nothing, and no script in this repo points at it.
+  'sourcelibrary-v2-git-release-dereklomas-projects.vercel.app',
+]);
 
 /**
  * Preview deployments (`sourcelibrary-v2-git-*.vercel.app` and the

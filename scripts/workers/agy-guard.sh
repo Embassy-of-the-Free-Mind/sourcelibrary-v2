@@ -127,20 +127,6 @@ for a in "$@"; do
 done
 [ "$print" = 1 ] || exec "$REAL" "$@"
 
-# /quota spends nothing, so none of the rules below (one-model hold, heavy cap, Claude floor) apply to it. Before
-# v3 #1472 it went through them under flash-low's name; with that model gone, an account held to it could not read
-# its own meter, and every gate that reads the meter failed closed.
-# Any --model the caller named is replaced by QUOTA_MODEL, so callers that still name a withdrawn model can read too.
-for a in "$@"; do
-  if [ "$a" = /quota ]; then
-    qargs=(); skip=0
-    for b in "$@"; do
-      [ "$skip" = 1 ] && { skip=0; continue; }
-      case "$b" in --model) skip=1 ;; --model=*) ;; *) qargs+=("$b") ;; esac
-    done
-    exec "$REAL" "${qargs[@]}" --model "$QUOTA_MODEL"
-  fi
-done
 
 # A Google account suspended for "violation of Terms of Service" (v3 #182). On 2026-11-12 19:12-21:55Z every call on
 # the james and milo logins got `PERMISSION_DENIED (code 403): This service has been disabled in this account for
@@ -150,14 +136,21 @@ done
 # CLI logs every call to $HOME/.gemini/antigravity-cli/log/cli-*.log, so:
 #   - if one of this account's logs from the last AGY_TOS_WINDOW_MIN (30) minutes holds that message, the call is
 #     refused as "refused (config)": the caller stops its run once, and no quota stop is written for the pool;
-#   - one call every AGY_TOS_PROBE_MIN (15) minutes is let through as the probe;
-#   - the account is released only by EVIDENCE: a finished model call, made since the last probe was let through,
+#   - once flagged, the account gets NOTHING from this box: no model call, no probe, and no /quota read (a /quota read
+#     is a signed-in request to Google too; callers read a refused /quota as "unreadable" and fail closed). Derek,
+#     2026-12-07: "stop hitting the suspended accounts". In the 3 h before, the 15-minute probes had sent 31 model
+#     calls and the lanes' meters 840 /quota reads into the four suspended logins across the four boxes;
+#   - RELEASE IS BY HAND, after Google grants the appeal: `rm /root/agy-quota/tos/<account>.suspended` on every box
+#     (`main` is the default login, otherwise the AGY_HOME basename such as .agy-james). Setting AGY_TOS_PROBE_MIN
+#     (minutes) turns the old automatic probe back on for that caller, and the rules below apply to it;
+#   - with probing on, one call every AGY_TOS_PROBE_MIN minutes is let through as the probe, and
+#     the account is released only by EVIDENCE: a finished model call, made since the last probe was let through,
 #     whose log holds neither that message nor a run error. A quiet window is not evidence. On 2026-12-03 the one job
 #     on a login stopped calling when it was suspended at 22:04Z; at 22:40Z the 30-minute window held no bad reply
 #     because it held no calls, the guard paged "works again", and two calls went into the suspended account before
 #     it was flagged a second time. Now a quiet window with the flag set means "probe", never "lifted";
-#   - the first refusal pages ntfy (at most once per 6 h per account) and the release pages that the suspension
-#     lifted. State: $TOS_DIR/<account>.{suspended,probe}. /quota is never refused.
+#   - the first refusal pages ntfy (at most once per 6 h per account) and a probe release pages that the suspension
+#     lifted. State: $TOS_DIR/<account>.{suspended,probe}.
 TOS_DIR="${AGY_TOS_DIR:-$(dirname "$QUOTA_DIR")/tos}"
 tos_page() {  # title, priority, message
   local s="${AGY_NTFY_SH:-/root/sourcelibrary/scripts/workers/ntfy-send.sh}"
@@ -188,9 +181,14 @@ tos_clean_since() {  # $1 log dir, $2 probe file. Prints a finished clean model 
 tos_check() {
   local logdir="$HOME/.gemini/antigravity-cli/log" acct=main hit clean seen a
   [ "${AGY_TOS_CHECK:-1}" = 0 ] && return 0
+  [ -n "$AGY_HOME" ] && acct=$(basename "$AGY_HOME")
+  # A flagged account is fenced outright unless a caller opted into probing: nothing reaches Google (2026-12-07).
+  if [ -f "$TOS_DIR/$acct.suspended" ] && [ -z "${AGY_TOS_PROBE_MIN:-}" ]; then
+    echo "agy-guard: quota reached (refused (config)): account $acct is suspended by Google for 'violation of Terms of Service' since $(cat "$TOS_DIR/$acct.suspended" 2>/dev/null); no calls, probes or /quota reads until it is released by hand: rm $TOS_DIR/$acct.suspended (v3 #182)" >&2
+    exit 75
+  fi
   for a in "$@"; do [ "$a" = /quota ] && return 0; done
   [ -d "$logdir" ] || return 0
-  [ -n "$AGY_HOME" ] && acct=$(basename "$AGY_HOME")
   # The newest 200 logs of the window are plenty (a lane writes ~20 a minute at most), and keep the grep cheap.
   hit=$(find "$logdir" -maxdepth 1 -name 'cli-*.log' -mmin -"${AGY_TOS_WINDOW_MIN:-30}" -print 2>/dev/null \
     | xargs -r ls -t 2>/dev/null | head -200 | xargs -r grep -lF 'violation of Terms of Service' 2>/dev/null | head -1)
@@ -213,16 +211,31 @@ tos_check() {
     [ -f "$TOS_DIR/$acct.suspended" ] || echo "$(date -u +%FT%TZ) suspended $(basename "$hit")" >> "$TOS_DIR/$acct.log"
     date -u +%FT%TZ > "$TOS_DIR/$acct.suspended"
     tos_page "agy account $acct SUSPENDED by Google (ToS) on $(hostname)" high \
-      "Its calls return 'This service has been disabled in this account for violation of Terms of Service' ($seen). agy-guard now refuses its calls on this box and lets one probe through every ${AGY_TOS_PROBE_MIN:-15} min; it pages again when a probe comes back clean. Do not log in again or move its lanes to another box. Appeal or wait: v3 #182."
+      "Its calls return 'This service has been disabled in this account for violation of Terms of Service' ($seen). agy-guard now refuses every call on this box, /quota included, with no probes. Do not log in again or move its lanes to another box. After Google grants the appeal, release it by hand on every box: rm $TOS_DIR/$acct.suspended (v3 #182)."
   fi
-  if [ -z "$(find "$TOS_DIR/$acct.probe" -mmin -"${AGY_TOS_PROBE_MIN:-15}" 2>/dev/null)" ]; then
+  if [ -n "${AGY_TOS_PROBE_MIN:-}" ] && [ -z "$(find "$TOS_DIR/$acct.probe" -mmin -"$AGY_TOS_PROBE_MIN" 2>/dev/null)" ]; then
     # This call is the probe. Record the newest log so far: only a call that starts after this one can release the account.
     ls "$logdir" 2>/dev/null | grep '^cli-.*\.log$' | sort | tail -1 > "$TOS_DIR/$acct.probe"; return 0
   fi
-  echo "agy-guard: quota reached (refused (config)): account $acct is suspended by Google for 'violation of Terms of Service' ($seen); probing every ${AGY_TOS_PROBE_MIN:-15} min (v3 #182)" >&2
+  echo "agy-guard: quota reached (refused (config)): account $acct is suspended by Google for 'violation of Terms of Service' ($seen); ${AGY_TOS_PROBE_MIN:+probing every $AGY_TOS_PROBE_MIN min}${AGY_TOS_PROBE_MIN:-no probes; release by hand: rm $TOS_DIR/$acct.suspended} (v3 #182)" >&2
   exit 75
 }
 tos_check "$@"
+
+# /quota spends nothing, so none of the rules below (one-model hold, heavy cap, Claude floor) apply to it. Before
+# v3 #1472 it went through them under flash-low's name; with that model gone, an account held to it could not read
+# its own meter, and every gate that reads the meter failed closed.
+# Any --model the caller named is replaced by QUOTA_MODEL, so callers that still name a withdrawn model can read too.
+for a in "$@"; do
+  if [ "$a" = /quota ]; then
+    qargs=(); skip=0
+    for b in "$@"; do
+      [ "$skip" = 1 ] && { skip=0; continue; }
+      case "$b" in --model) skip=1 ;; --model=*) ;; *) qargs+=("$b") ;; esac
+    done
+    exec "$REAL" "${qargs[@]}" --model "$QUOTA_MODEL"
+  fi
+done
 
 # A box-wide cap on agy calls running at once (v3 #70). Every lane picks its own --concurrency and nothing added
 # them up: on 2026-11-12 gex45's cron lines asked for 36 calls at once, 22 were running at 1.5-2 GB each, the box sat

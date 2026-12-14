@@ -225,7 +225,7 @@ primary whose Postgres is stopped is still the primary). Restored copies never a
 - **Failover (the primary is gone):** on the replica, `sudo -u postgres psql -c 'select pg_promote()'`,
   then `touch /etc/sl-postgres/is-primary /var/lib/sl-pg-alarms/archive-expected
   /var/lib/sl-pg-alarms/backup-expected`, `systemctl enable --now sl-pg-backup.timer postgrest`, and point
-  readers at it. It archives to the same bucket on a new timeline (the `.history` file and the `.partial`
+  readers at it. The fundraising database has its own PostgREST: `fundraising/setup.sh service` (v3 #2227). It archives to the same bucket on a new timeline (the `.history` file and the `.partial`
   segment go up at once). Do not start the old primary while it is out: started as a primary, it writes on
   its old timeline. **While the subscription from Supabase exists** (live copy, before the switch), the
   replica holds that subscription too, enabled (`pg_subscription` is copied with everything else), and the
@@ -260,14 +260,58 @@ Drilled 2026-11-22 (`sl-pg-1` ccx43 Falkenstein, `sl-pg-2` cx53 Nuremberg, 186 G
 | Lag, 1 GB write (937 MB of WAL in 3.6 s) | at most 15 MB behind, write lag ≤ 31 ms, replay lag ≤ 57 ms, 0 bytes behind within 1 s of the end; idle: 0 bytes |
 | Network, `sl-web-2` (Falkenstein) → primary | `sl-pg-1` 0.75 ms, `sl-pg-2` (Nuremberg) 3.0 ms per round trip |
 
+**These times were taken with both boxes on their own disks.** Since 2026-12-11 `sl-pg-2`'s database is on a
+network volume that commits about 6.6 times slower (below), and nothing in the table has been run on it: the failover, the
+switchback, both restores and the replay lag under a heavy write are **unmeasured on the volume**. The same holds for
+production running on `sl-pg-2` after a promote. Idle streaming is measured: 0 bytes behind. Before a long
+bulk write on `sl-pg-1` (a reload, a large index build), watch the slot's retained WAL: the volume took 65–94 MB/s in the
+long copies below, and a standby that falls more than 40 GB behind loses its slot and must be rebuilt.
+
+#### `sl-pg-2`'s data volume (2026-12-11)
+
+`sl-pg-2`'s disk was 76% full, so its cluster moved to a 400 GB Hetzner volume (`sl-pg-2-data`, id 107838799, $30.68 a
+month; ext4, 1% reserved). `sl-pg-1` keeps its data on its own disk.
+
+- **The mount.** `/var/lib/postgresql/17`, by `/dev/disk/by-id/scsi-0HC_Volume_107838799` in `/etc/fstab`
+  (`defaults,nofail 0 2`: a missing volume must not stop the box from booting). The data directory is still
+  `/var/lib/postgresql/17/main`, so no Postgres setting changed. The mount is one level up to keep `lost+found` out of it.
+- **Postgres never starts on an empty directory.** `systemd/postgresql-data-volume.conf` is installed as
+  `/etc/systemd/system/postgresql@17-main.service.d/20-sl-data-volume.conf`: `RequiresMountsFor=` waits for the mount and
+  fails with it, and `AssertPathIsMountPoint=` holds even if the fstab line is lost. The directory under the mount is empty
+  and immutable (`chattr +i`), so `make-replica.sh` and `restore-drill.sh full`, which write to `17/main`, cannot
+  fill the root disk by mistake when the volume is missing. Checked with `systemctl show` and `systemd-analyze condition`,
+  not with a reboot.
+- **If `postgres-down` pages after a boot:** `findmnt /var/lib/postgresql/17`. Empty: attach the volume in the Hetzner
+  console, `mount /var/lib/postgresql/17`, `systemctl start postgresql@17-main`. The replica catches up from its slot.
+- **If the volume is lost:** `umount` it if it is still there, remove its fstab line and the drop-in, `systemctl
+  daemon-reload`, `chattr -i /var/lib/postgresql/17`, then `replica/make-replica.sh <primary-private-address>` builds a new
+  copy on the root disk (about 230 GB on a 301 GB disk: it fits, above the 75% alarm). The old directory was deleted once
+  the copy was proven, so there is no quicker way back to the root disk.
+- **To grow it:** raise the size in the Hetzner console, then `resize2fs /dev/disk/by-id/scsi-0HC_Volume_107838799`,
+  mounted and with Postgres running. A volume cannot be made smaller.
+
+| The move | Measured |
+|---|---|
+| First copy, replica running (228 GB) | 987 s, 231 MB/s |
+| Second pass, replica running (34.7 GB changed) | 532 s, 65 MB/s |
+| Replica stopped | 184 s, of which 177 s the last pass (16.8 GB, 94 MB/s); 2,470 files and 228,865,943,125 bytes on both sides |
+| Start to streaming (caught up) | 12 s; `sl-pg-1` kept at most 34 MB of WAL for it (cap 40 GB) |
+| Every page read back with its checksum (`pg_basebackup` to nowhere), while streaming | 226.7 GB in 1,956 s (116 MB/s), no error |
+| Commit speed, `pg_test_fsync`, 8 kB `fdatasync` | root disk 3,111 a second (0.32 ms), volume 471 a second (2.1 ms) |
+
 ### Alarms
 
 `alarms/check.sh` every 5 minutes (`sl-pg-alarms.timer`) to ntfy: `postgres-down`, `replica-lag`, `disk-75`,
+`disk-75-data` (the database's own disk where that is a volume; `disk-75` reads `/` only),
 `wal-archive`, `backup-old`, `restore-test-failed`, `logship-old` (the nightly log copy, Logs below), and `logical-lag` where the subscription from Supabase exists
 (#969; it and the copy's guard are in [`live-copy/README.md`](live-copy/README.md)). `wal-archive` pages on WAL that has not reached the bucket (a
 failure newer than the last success, a finished segment waiting more than 30 min, or `archive_mode` not
 on), never on silence: an idle primary writes no WAL (it paged for 7 h over an idle `sl-pg-1`, 2026-11-22). Each pages once, again every 6 h while it lasts, and once
 when it clears. Test one: `ALARM_TEST=<name> alarms/check.sh` (it fires and clears it).
+On the shared topic only `postgres-down` and `front-down` sound (#1431, Derek 2026-12-11); the rest, the disk alarms included,
+go to the quiet topic that the 06:00 UTC digest reads.
+To see a disk message without paging anyone: `ALARM_STATE=$(mktemp -d) DISK_MAX=10 NTFY_ENV_FILE=/nonexistent
+NTFY_LIB=<a script that prints its arguments> alarms/check.sh`.
 
 **The page channel (v3 #1155).** `postgres-down` on this box, and `peer-silent` (the other database box left no
 heartbeat for 15 minutes: it is off, or its alarm timer stopped) also go to a topic that carries nothing else

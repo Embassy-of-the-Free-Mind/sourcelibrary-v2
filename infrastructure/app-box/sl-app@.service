@@ -1,0 +1,31 @@
+# One `next start` process per port on the app box (#1987). Instances: sl-app@3301, sl-app@3302.
+# PRIOR ART: infrastructure/web-box/sl-web@.service, line for line but for the user, folders and env file, and
+# no write guard at run time: this box's writes are bounded by its database logins (mongo-role.js, pg-grants.sql),
+# and it must reach the outside services sign-in and admin use (Google OAuth, email, Stripe), which the reader
+# guard refuses. The build still runs under the guard in build mode (deploy.env SL_WEB_BUILD_GUARD).
+[Unit]
+Description=Source Library app box, next start on port %i
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=slapp
+Group=slapp
+Slice=sl-app.slice
+WorkingDirectory=/srv/sl-app/current
+EnvironmentFile=/etc/sl-app/env
+Environment=PORT=%i
+ExecStart=/srv/sl-app/current/node_modules/.bin/next start -p %i -H localhost
+Restart=always
+RestartSec=3
+MemoryMax=4G
+StandardOutput=append:/srv/sl-app/log/next-%i.log
+StandardError=append:/srv/sl-app/log/next-%i.log
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/srv/sl-app
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

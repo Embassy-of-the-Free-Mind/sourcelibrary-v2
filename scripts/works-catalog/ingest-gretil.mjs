@@ -24,7 +24,7 @@
  */
 import { pgClient, fetchRetry, sleep, upsertWorks, upsertSources } from './lib.mjs';
 
-const UA = 'SourceLibrary-WorksCatalog/1.0 (derek@sourcelibrary.org)';
+const UA = 'SourceLibrary-WorksCatalog/1.0 (+https://sourcelibrary.org)';
 const RAW = 'https://raw.githubusercontent.com/INDOLOGY/GRETIL-mirror/master';
 const SITE = 'https://gretil.sub.uni-goettingen.de';
 const args = Object.fromEntries(process.argv.slice(2).filter(a => a.startsWith('--')).map(a => {

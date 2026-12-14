@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb08d0f54281d970c51df0",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16973,
+ "image_bytes": 1595644,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Latin</language>\n<script>printed</script>\n<page-type>text</page-type>\n<sig>I</sig>\n\n# De Norinberga.\n\nhaut mentior ignarus: tam diues librorum/ vt similis Bibliotheca vtriusque lingue nusquam per Germaniam reperiri queat. At quam Vafri sint mercatores/ et domi et foris/ cunctis constare arbitror. ¶ Artificum vo ingenia nedum Germani sed Itali quoque ac Galli extremique mirant Hispani/ eosque persepe requirunt: Testantur ipsa opera/ que longissime mittunt. Quippe extant figure passionis domini (quas nuper Albertus Durer depinxit atque in es excidit/ idemque impressit) adeo subtiles sane atque ex vera perspectiva efformate/ vt Mercatores vel ex tota Europa emant/ suis exemplaria pictoribus. ¶ Noui Ioannem Meuschel/ virum q peregre pfectum/ multis regibus seruiit/ musice peritissimus/ Tubarum nedum inflator/ sed egregius quoque exculptor: nobiscum sepe humano concentui tube sonoritatem permiscet: Eius tube vltra septingenta missa sunt miliaria. ¶ Quis vo solertior Petro Fischer in celandis fundendisque metallis? Vidi ego totum sacellum ab eo in es fusum imaginibusque celatum/ In quo multi sane mortales stare/ missamque audire poterunt De Sarcophagis candelabrisque eius/ mirant quicunque conspexerint/ tanta est subtilitas concinnaque pportio fusari in es grande imagini. ¶ Quis denique non laudet ingenium Erhardi Etzlaub Cuius Horologia Rome quoque desiderant Artifex certe industrius/ Geographie Astronomieque principiis egregie eruditus/ qui pulcerrimam effinxit tabulam Germanie/ Germanica quidem lingua: In qua cernere licet/ vrbium distantias fluuiorumque cursus/ exactius certe/ quam vel in Ptolomei Tabulis. ¶ Inueniunt indies subtiliora. Item Petrus Mele/ Iuuenis adhuc admodum/ opa efficit/ que vel doctissimi admirant Mathematici Nam ex ferro paruo fabricat horologia plurimis digesta rotulis/ que quocunque vertant/ absque vllo pondere et monstrant et pulsant xl. horas/ etiam si in sinu Marsupiove contineant. ¶ Et si Musica que audires certamen i die S. Katherine/ non possis, profecto non mirari/ tot cantores tam consonas voces simul reperiri. Tres namque tuc misse a tribus scholarum rectoribus/ doctis circumstantibus arbitris/ decantant. Qua in re nec Antuerpia quoque aut vlla germanie ciuitas hac nostra supior est. Videt itaque vrbe ista/ egregie se e media vindicasse barbarie/ simulque virtutis situsque medio consedisse: Que pinde huic nostre descriptionis merito esse centru visa est.\n\nDe pte meridionali germanie. La. v\n\n<margin>Artificum solertia.</margin>\n<margin>Albertus Durer.</margin>\n<margin>Ioannes Meuschel.</margin>\n<margin>Petrus Fischer</margin>\n<margin>Erhard Etzlaub.</margin>\n<margin>Petrus Mele.</margin>\n<margin>Certamen musicum.</margin>\n\n<vocab>Norinberga, Albertus Durer, Ioannes Meuschel, Petrus Fischer, Erhard Etzlaub, Petrus Mele, Germania, Musica, Horologia, Geographia, Astronomia</vocab>\n<<<END>>>",
+   "input_tokens": 5666,
+   "output_tokens": 854,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.0026975,
+   "secs": 8.485,
+   "unwrap_problem": null
+  }
+ ]
+}

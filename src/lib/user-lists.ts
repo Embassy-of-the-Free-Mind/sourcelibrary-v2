@@ -14,6 +14,8 @@ import { randomBytes } from 'crypto';
 import type { Db } from 'mongodb';
 import type { ListTargetType, ListVisibility, UserList } from '@/lib/types/lists';
 import { getBookThumbnailUrl } from '@/lib/utils';
+import { fenceSafeImageUrl } from '@/lib/fenced-image-url';
+import { getPageImageUrl, type PageImageFields } from '@/lib/page-image-url';
 import { buildCropUrl } from '@/lib/social-image-selector';
 
 export const LIST_TITLE_MAX = 100;
@@ -169,7 +171,7 @@ export async function enrichListItems(
         added_at: item.added_at,
         title: `Page ${page.page_number}`,
         subtitle: bookTitle(page.book_id),
-        thumbnail: page.thumbnail_blob || page.archived_photo || page.cropped_photo || page.photo,
+        thumbnail: getPageImageUrl(page as PageImageFields, 'thumb') ?? fenceSafeImageUrl(page.thumbnail_blob || page.archived_photo || page.cropped_photo || page.photo || '', 400),
         href: `/book/${page.book_id}/page-number/${page.page_number}`,
       });
     } else {

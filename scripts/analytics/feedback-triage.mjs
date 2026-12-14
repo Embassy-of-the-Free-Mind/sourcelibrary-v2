@@ -11,6 +11,8 @@
 // Run (report):   set -a; source .env.production.local; set +a; node scripts/analytics/feedback-triage.mjs [--days N] [--all] [--channel web|mcp]
 // Mark read:      ... feedback-triage.mjs --mark-read <id,id,...> --apply
 // Mark addressed: ... feedback-triage.mjs --mark-addressed <id,id,...> --note "what was done" [--link URL] --apply
+// Page outcome:   add --outcome confirmed|fixed|no_problem_found to either mode, on page-report rows only: it sets
+//                 the line readers see on that page (v3#2307, src/lib/page-report-status.ts). Never emails.
 //
 // NOTE: --mark-addressed here writes Mongo state ONLY. It does NOT send the
 // submitter the auto-reply email — that fires solely from the admin API
@@ -83,6 +85,14 @@ await withMongo(async (db) => {
     const set = markAddr
       ? { read: true, read_at: new Date(), addressed: true, addressed_at: new Date(), addressed_by: 'feedback-triage-skill', addressed_action: (arg('--note') || '').slice(0, 1000), ...(arg('--link') ? { addressed_link: arg('--link') } : {}), updated_at: new Date() }
       : { read: true, read_at: new Date(), updated_at: new Date() };
+    const outcome = arg('--outcome');
+    if (outcome) {
+      if (!['confirmed', 'fixed', 'no_problem_found'].includes(outcome)) { console.log('--outcome must be confirmed, fixed or no_problem_found'); process.exitCode = 1; return; }
+      const notPageReports = await fb.countDocuments({ _id: { $in: ids.map((i) => new ObjectId(i)) }, 'page_report.page_id': { $not: { $type: 'string' } } });
+      if (notPageReports) { console.log(`--outcome applies only to page reports; ${notPageReports} of these are not. Nothing written.`); process.exitCode = 1; return; }
+      Object.assign(set, { page_outcome: outcome, page_outcome_at: new Date(), page_outcome_by: 'feedback-triage-skill' });
+      console.log(`readers will see outcome "${outcome}" on these pages (within a day: the reader page is cached 24 h)`);
+    }
     console.log(`${APPLY ? 'APPLYING' : 'DRY-RUN'} ${markAddr ? 'mark-addressed' : 'mark-read'} on ${ids.length} rows`);
     if (markAddr) {
       const withEmail = await fb.countDocuments({ _id: { $in: ids.map((i) => new ObjectId(i)) }, email: { $regex: '@' } });

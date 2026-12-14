@@ -50,7 +50,7 @@ import { anchorProblem } from '../lib/author-anchor-classes.mjs';
 const APPLY = process.argv.includes('--apply');
 const REVERT = process.argv.includes('--revert');
 const BACKUP = 'scripts/output/author-anchor-repair-3800-backup.json';
-const UA = 'SourceLibrary-anchor-repair-3800/1.0 (https://sourcelibrary.org; team@sourcelibrary.org)';
+const UA = 'SourceLibrary-anchor-repair-3800/1.0 (+https://sourcelibrary.org)';
 
 // Verified 2026-08-09. from = the invalid anchor the audit found; the write
 // guards on it so a doc corrected by hand since is never touched.

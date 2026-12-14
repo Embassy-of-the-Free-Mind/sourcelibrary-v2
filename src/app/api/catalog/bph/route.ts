@@ -6,6 +6,7 @@ import { getBookThumbnailUrl } from '@/lib/utils';
 import { logSearchEvent } from '@/lib/search-event-log';
 import { resolveTenantId } from '@/lib/tenant-context';
 import { bookIdsNamedBy, withReadableBookLinks } from '@/lib/bph-catalog-book-links';
+import { absoluteSiteUrl } from '@/lib/fenced-image-url';
 
 export const dynamic = 'force-dynamic';
 
@@ -284,7 +285,7 @@ export async function GET(req: NextRequest) {
         thumbnail?: string | null;
         thumbnail_blob?: string | null;
       }>) {
-        covers.set(b.id, getBookThumbnailUrl(b, 'display'));
+        covers.set(b.id, absoluteSiteUrl(getBookThumbnailUrl(b, 'display')) ?? null);
       }
     } catch (err) {
       console.error('[catalog/bph] readable-book lookup failed', err);

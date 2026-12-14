@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb0d54f54281d970c5cb3a",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 15975,
+ "image_bytes": 1690800,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Latin</language>\n<script>printed</script>\n<page-type>text</page-type>\n\nmauit interuentus: qui etiam in communis adorationis\n& fidei testimoniu Regi Emanueli Crucem dono\nmiserunt: qua nos tibi adferimus Beatissime Pater.\nPrætereo nobilissima atq3 celebratissima emporia:\nZofolam plurimi auri feracem/ quæ Aethiopiã ab\nAsia discriminat: Quiloen insulã longe dititissima:\nac sinus Arabici regnũ melinde. Transeo Canenor:\nCoxi: Corilan/in India: Quor3 reges & satrapes par\ntim nobis fœdere iuncti/ partim tributarii effecti/\npartim diciõi etiã fideiq3 nostræ addicti sunt. Quid\nq3 Mecam ipsam & pfidi Maumeti sepulchrũ iam\nsubimus: Visimus & diuũ Thomã apostolũ. Vt spe\nrare christianis liceat breui futur3 ut ois maumetica\nperfidia heresisq3 aboleatur. Sanctissimũq3 christi\nsepulchrũ/ quod nos æterna captiuitate liberauit:\nprohdolor tanto tempore a canibus conculcatum:\natq3 pessundatũ : longo uelut postliminio (Iulium\nmodo sidus adfulserit ) in pristinã redeat libertatẽ\natq3 ita Christi fides in uniuerseum orbem propages\ntur. Quod ipsum Ioannes apostolus prædixit/fore\nut destruatur repente sarracenica Babilon. Et quo\nfacilius id fieri possit : potentissimo Christicola\nrum domino præstan (quem uulgus præl byterum\nIoannem indigenæ Abassi uocant ) iam enitimur/\nsperamusq3 coniungi/ missis eo lega is: & oblato fa\ncillimo aditu. Inuenimus & pleraq3 alia nõ minus\nadmiranda: Que singula non modo referre/ sed ne\nanimoquidem concipere fas esset. Quæ omnia Bea\n\n<vocab>Emanuel, Zofolam, Aethiopia, Asia, Quiloen, Arabici, Melinde, Canenor, Coxi, Corilan, India, Mecam, Maumeti, Thomã, Christi, Ioannes, Sarracenica, Babilon, Christicolarum, Ioannem, Abassi</vocab>\n<<<END>>>",
+   "input_tokens": 5254,
+   "output_tokens": 599,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.002212,
+   "secs": 6.008,
+   "unwrap_problem": null
+  }
+ ]
+}

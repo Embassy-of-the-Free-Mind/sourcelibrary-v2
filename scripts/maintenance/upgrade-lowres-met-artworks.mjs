@@ -28,7 +28,7 @@ import sharp from 'sharp';
 const DRY_RUN = process.argv.includes('--dry-run');
 const MAX_DIM = parseInt(process.argv.find((_, i, a) => a[i - 1] === '--max-dim') || '') || 1200;
 const MET_API = 'https://collectionapi.metmuseum.org/public/collection/v1';
-const UA = 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org)';
+const UA = 'SourceLibrary/1.0 (+https://sourcelibrary.org)';
 const DELAY_MS = 300;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

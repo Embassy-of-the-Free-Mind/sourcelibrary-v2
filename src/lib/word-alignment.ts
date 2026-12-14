@@ -28,6 +28,7 @@ import { stripEditorialWrappers } from './strip-editorial-wrappers';
 import { normalizeForSearch, locateSpan } from './align-text';
 import { logGeminiCall } from './gemini-logger';
 import { getGeminiClient } from './gemini-client';
+import { modelVersionFields } from '@/lib/model-version';
 
 export const WORD_ALIGNMENT_VERSION = 1;
 const ALIGNMENT_MODEL = 'gemini-3.1-flash-lite';
@@ -54,6 +55,8 @@ export interface AlignmentPair {
 export interface WordAlignmentData {
   version: number;
   model: string;
+  model_version?: string;
+  model_version_source?: string;
   created_at: Date;
   /** sha256 of the STRIPPED ocr text this alignment was computed from. */
   ocr_hash: string;
@@ -223,7 +226,7 @@ async function generatePairs(
   sourceText: string,
   translationText: string,
   language: string,
-): Promise<Array<{ src: string; en: string }>> {
+): Promise<{ pairs: Array<{ src: string; en: string }>; version: ReturnType<typeof modelVersionFields> }> {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) throw new Error('No GEMINI_API_KEY configured');
   const genAI = getGeminiClient({ selfMetered: true, reason: 'this module logs its own row after the call' });
@@ -276,7 +279,7 @@ Rules:
   const parsed = JSON.parse(result.response.text()) as {
     pairs?: Array<{ src: string; en: string }>;
   };
-  return Array.isArray(parsed.pairs) ? parsed.pairs : [];
+  return { pairs: Array.isArray(parsed.pairs) ? parsed.pairs : [], version: modelVersionFields(ALIGNMENT_MODEL, result.response) };
 }
 
 /**
@@ -351,8 +354,9 @@ export async function getOrCreateWordAlignment(
 
   const startTime = Date.now();
   let rawPairs: Array<{ src: string; en: string }>;
+  let version: ReturnType<typeof modelVersionFields>;
   try {
-    rawPairs = await generatePairs(sourceText, translationText, language);
+    ({ pairs: rawPairs, version } = await generatePairs(sourceText, translationText, language));
   } catch (e) {
     await logGeminiCall({
       type: 'other',
@@ -388,6 +392,7 @@ export async function getOrCreateWordAlignment(
   const alignment: WordAlignmentData = {
     version: WORD_ALIGNMENT_VERSION,
     model: ALIGNMENT_MODEL,
+    ...version,
     created_at: new Date(),
     ocr_hash: ocrHash,
     translation_hash: translationHash,

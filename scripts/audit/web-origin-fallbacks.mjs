@@ -73,6 +73,13 @@
  * no Next process answering: Caddy's own 502/503), `tls` (the VPC service refuses Caddy's
  * certificate), `vpc` (any other Workers VPC code). Other tokens (`timeout`, `status_500`,
  * `unproven_403`, …) name no cause.
+ * The hedged first try (#1554, the Worker's HEDGE_MS): a first box with no headers after HEDGE_MS is asked again on the
+ * other box, and the first good answer wins. A first box that only LOST that race carries no token in blob6 and is
+ * not counted, failed or tried: the reader waited HEDGE_MS for the other box, not the first-box timeout this per-box
+ * rule exists for. A first box that reached its own timeout (or failed) during the hedge still carries its token and
+ * counts as before, and a hung box still shows here, as `breaker_open` (a lost hedge counts toward its breaker).
+ * The summary says how many hedges fired (blob12 `first` | `second` | `none`) and from which first box (blob13); never as a
+ * failed/sent pair, which web-origin-raise.mjs would read as one.
  * PERCENT is read from the Worker's own points (double4), so it cannot drift from the
  * deployed value; WEB_ORIGIN_PERCENT and the state file only stand in when the window holds
  * no point.
@@ -175,9 +182,9 @@ const STATE_FILE = process.env.WEB_ORIGIN_WATCH_STATE || '/var/lib/sourcelibrary
 const N = 'SUM(_sample_interval * double3) AS n';
 export const QUERY =
   `SELECT blob1 AS outcome, blob2 AS reason, blob3 AS kind, blob4 AS box, blob5 AS cache, blob6 AS errors, ` +
-  `blob7 AS who, blob8 AS asked, blob11 AS family, double2 AS status, double4 AS percent, double5 AS bot_percent, ${N} FROM ${DATASET} ` +
+  `blob7 AS who, blob8 AS asked, blob11 AS family, blob12 AS hedge, blob13 AS hedge_from, double2 AS status, double4 AS percent, double5 AS bot_percent, ${N} FROM ${DATASET} ` +
   `WHERE timestamp > NOW() - INTERVAL '${WINDOW_MIN}' MINUTE ` +
-  `GROUP BY outcome, reason, kind, box, cache, errors, who, asked, family, status, percent, bot_percent FORMAT JSON`;
+  `GROUP BY outcome, reason, kind, box, cache, errors, who, asked, family, hedge, hedge_from, status, percent, bot_percent FORMAT JSON`;
 export const PULSE_QUERY =
   `SELECT SUM(_sample_interval) AS n FROM ${DATASET} ` +
   `WHERE timestamp > NOW() - INTERVAL '${CANARY_LOOKBACK_MIN}' MINUTE FORMAT JSON`;
@@ -230,7 +237,8 @@ export function failedRow(r) {
   // An API 4xx from a box is the route's own answer to the caller (a missing parameter, a 429): a
   // box 5xx never reaches the caller (it falls back), and a box 404 is checked with Vercel above (#1539).
   // The same for an image (#1561): 400 without `url`, 413 for a source over the size cap, 429 over a budget.
-  if (r.kind === 'api' || r.kind === 'image') return false;
+  // The same for the app box (#1987): a 401, 403 or 404 is the app's own answer to that caller.
+  if (r.kind === 'api' || r.kind === 'image' || r.kind === 'app') return false;
   return r.outcome === 'box' && status >= 400;
 }
 /**
@@ -276,7 +284,7 @@ export function assess(rows, { maxShare = MAX_SHARE, minFallbacks = MIN_FALLBACK
   const kinds = {};
   let touched = 0; // every request sent to a box, cache hits included
   let readers = 0; // the same, staff and bots left out (the canary is staff; a crawler is not a reader)
-  for (const kind of ['page', 'asset', 'api', 'image']) {
+  for (const kind of ['page', 'asset', 'api', 'image', 'app']) {
     let hits = 0, sent = 0, failed = 0, stray = 0;
     const groups = { readers: { sent: 0, failed: 0 }, bots: { sent: 0, failed: 0 }, families: { sent: 0, failed: 0, by: {} } };
     for (const r of rows) {
@@ -301,7 +309,8 @@ export function assess(rows, { maxShare = MAX_SHARE, minFallbacks = MIN_FALLBACK
   }
   const boxes = {};
   for (const r of rows) {
-    if (!sentToBox(r) || r.cache === 'hit' || r.kind === 'api' || r.kind === 'image') continue;
+    // The app box (#1987) is one machine with its own dial and line, not a reader box: kept out of the per-box lines.
+    if (!sentToBox(r) || r.cache === 'hit' || r.kind === 'api' || r.kind === 'image' || r.kind === 'app') continue;
     const n = num(r.n);
     // An `error` point's blob6 is the exception text, not box errors.
     const toks = r.outcome === 'error' ? [] : errorTokens(r.errors);
@@ -334,25 +343,33 @@ export function assess(rows, { maxShare = MAX_SHARE, minFallbacks = MIN_FALLBACK
     s.fail = over(s.failed, s.tried);
   }
   const failing = Object.entries(boxes).filter(([, s]) => s.fail).map(([b]) => b);
+  // Hedged first tries (#1554): counted for the summary only; the rule above is unchanged by them.
+  const hedges = { first: 0, second: 0, none: 0 };
+  const hedgeFrom = {};
+  for (const r of rows) {
+    if (!(r.hedge in hedges)) continue;
+    hedges[r.hedge] += num(r.n);
+    if (r.hedge_from) hedgeFrom[r.hedge_from] = (hedgeFrom[r.hedge_from] ?? 0) + num(r.n);
+  }
   const percent = deployedPercent(rows) ?? expectedPercent;
   const botPercent = deployedBotPercent(rows);
   // Only the crawlers fail (#1314): the remedy is BOT_PERCENT, and readers are not shown failing.
   const readersFail = kinds.page.groups.readers.fail || kinds.asset.groups.readers.fail;
   const botsFail = kinds.page.groups.bots.fail || kinds.asset.groups.bots.fail;
   const familiesFail = kinds.page.groups.families.fail;
-  const botsOnly = botsFail && !readersFail && !familiesFail && !kinds.api.fail && !kinds.image.fail;
+  const botsOnly = botsFail && !readersFail && !familiesFail && !kinds.api.fail && !kinds.image.fail && !kinds.app.fail;
   // Only the page families fail (#1538): the remedy is FAMILY_PERCENT, and /book keeps its boxes.
-  const familiesOnly = familiesFail && !readersFail && !botsFail && !kinds.api.fail && !kinds.image.fail;
+  const familiesOnly = familiesFail && !readersFail && !botsFail && !kinds.api.fail && !kinds.image.fail && !kinds.app.fail;
   // Readers the split would have sent to a box: those it kept on Vercel by bucket (sampled,
   // weighted), times the box share over the Vercel share. Not an API call (#1539) or a family page (#1538).
   let outside = 0;
-  for (const r of rows) if (r.outcome === 'vercel' && r.reason === 'bucket' && r.kind !== 'api' && r.kind !== 'image' && !r.family) outside += num(r.n);
+  for (const r of rows) if (r.outcome === 'vercel' && r.reason === 'bucket' && r.kind !== 'api' && r.kind !== 'image' && r.kind !== 'app' && !r.family) outside += num(r.n);
   const expected = percent > 0 && percent < 100 ? (outside * percent) / (100 - percent) : 0;
   const isQuiet = percent > 0 && readers === 0;
   const quiet = isQuiet ? quietExpected + expected : 0;
   const runs = isQuiet ? quietRuns + 1 : 0;
   const level =
-    kinds.page.fail || kinds.asset.fail || kinds.api.fail || kinds.image.fail || failing.length ? 'fail'
+    kinds.page.fail || kinds.asset.fail || kinds.api.fail || kinds.image.fail || kinds.app.fail || failing.length ? 'fail'
     : quiet >= SILENT_MIN_EXPECTED && runs >= SILENT_MIN_RUNS ? 'silent'
     : touched === 0 && percent === 0 ? 'idle'
     : 'ok';
@@ -378,6 +395,11 @@ export function assess(rows, { maxShare = MAX_SHARE, minFallbacks = MIN_FALLBACK
     summary += `; images: ${kinds.image.failed} of ${kinds.image.sent} box misses failed (${pct(kinds.image)}, ${kinds.image.hits} shared-copy hits)`;
     if (kinds.image.fail) summary += ' (the image slice: set IMAGE_PERCENT to 0, workers/web-origin/README.md "The image slice")';
   }
+  // The app box (#1987), once any request was sent to it: its own line and its own remedy.
+  if (kinds.app.sent || kinds.app.hits) {
+    summary += `; app: ${kinds.app.failed} of ${kinds.app.sent} failed (${pct(kinds.app)})`;
+    if (kinds.app.fail) summary += ' (the app box: set APP_PERCENT to 0, infrastructure/app-box/README.md "Stop")';
+  }
   // The page families apart, once any family page was sent to a box (#1538).
   const fams = kinds.page.groups.families;
   if (fams.sent) {
@@ -391,6 +413,11 @@ export function assess(rows, { maxShare = MAX_SHARE, minFallbacks = MIN_FALLBACK
   };
   const perBox = Object.entries(boxes).map(([b, s]) => `${b} ${s.failed}/${s.tried}${causes(s)}`).join(', ');
   if (perBox) summary += `; per box: ${perBox}`;
+  const fired = hedges.first + hedges.second + hedges.none;
+  // Never "n/m" or "n of m": web-origin-raise.mjs reads every such pair in the line as failed/sent.
+  // Which first box was slow, so a box getting worse shows here even while the hedges cover it (`×` keeps it off badPairs).
+  const from = Object.entries(hedgeFrom).sort(([a], [b]) => a.localeCompare(b)).map(([b, n]) => `${b} ×${n}`).join(', ');
+  if (fired) summary += `; hedges: ${fired} fired, the second box won ${hedges.second}, the first ${hedges.first}, neither ${hedges.none}${from ? ` (first box ${from})` : ''}`;
   if (failing.length) summary += `; failing box: ${failing.join(', ')}`;
   // `shared` is the boxes' shared name (#1111), tried before the bindings: readers it failed were served by a
   // box over its binding (or Vercel), so the remedy is to turn the shared path off, not PERCENT.
@@ -401,14 +428,16 @@ export function assess(rows, { maxShare = MAX_SHARE, minFallbacks = MIN_FALLBACK
     if (isQuiet) summary += `; no reader reached a box yet (PERCENT ${percent}, quiet run ${runs} of ${SILENT_MIN_RUNS}, about ${quiet.toFixed(1)} expected so far, silent at ${SILENT_MIN_EXPECTED})`;
     summary += `, last ${WINDOW_MIN} min`;
   }
-  const hard = ['page', 'asset', 'api', 'image'].some((k) => kinds[k].share >= HARD_SHARE && kinds[k].failed >= MIN_FALLBACKS);
+  const hard = ['page', 'asset', 'api', 'image', 'app'].some((k) => kinds[k].share >= HARD_SHARE && kinds[k].failed >= MIN_FALLBACKS);
   // Only the API slice fails (#1539): the remedy is API_PERCENT, and pages are not shown failing.
-  const apiOnly = kinds.api.fail && !kinds.page.fail && !kinds.asset.fail && !kinds.image.fail && !failing.length;
+  const apiOnly = kinds.api.fail && !kinds.page.fail && !kinds.asset.fail && !kinds.image.fail && !kinds.app.fail && !failing.length;
   // Only the image slice fails (#1561): the remedy is IMAGE_PERCENT.
-  const imageOnly = kinds.image.fail && !kinds.page.fail && !kinds.asset.fail && !kinds.api.fail && !failing.length;
+  const imageOnly = kinds.image.fail && !kinds.page.fail && !kinds.asset.fail && !kinds.api.fail && !kinds.app.fail && !failing.length;
   // Both slices fail and nothing else does: both dials, never PERCENT (it would stop neither).
-  const slicesOnly = kinds.api.fail && kinds.image.fail && !kinds.page.fail && !kinds.asset.fail && !failing.length;
-  return { level, hard, kinds, boxes, percent, botPercent, botsOnly, apiOnly, imageOnly, slicesOnly, familiesOnly, quietExpected: quiet, quietRuns: runs, summary };
+  const slicesOnly = kinds.api.fail && kinds.image.fail && !kinds.page.fail && !kinds.asset.fail && !kinds.app.fail && !failing.length;
+  // Only the app box fails (#1987): the remedy is APP_PERCENT; the reader boxes keep their share.
+  const appOnly = kinds.app.fail && !kinds.page.fail && !kinds.asset.fail && !kinds.api.fail && !kinds.image.fail && !failing.length;
+  return { level, hard, kinds, boxes, hedges, percent, botPercent, botsOnly, apiOnly, imageOnly, slicesOnly, appOnly, familiesOnly, quietExpected: quiet, quietRuns: runs, summary };
 }
 
 /** A missing dataset means the Worker has never written a point: not deployed, or PERCENT=0 and no staff. */
@@ -571,15 +600,39 @@ const STOP_API =
 const STOP_IMAGE =
   'Take the image calls off the boxes: Cloudflare dashboard → Workers → sourcelibrary-web-origin → Settings → Variables → IMAGE_PERCENT = 0 ' +
   '(or from the laptop: cd workers/web-origin && npx wrangler deploy --var IMAGE_PERCENT:0). Pages are not failing; PERCENT can stay.';
+/** Only the app box fails (#1987): sign-in, admin and keyed calls back on Vercel; reader boxes keep their share. */
+const STOP_APP =
+  'Take the app paths off the app box: Cloudflare dashboard → Workers → sourcelibrary-web-origin → Settings → Variables → APP_PERCENT = 0 ' +
+  '(or from the laptop: cd workers/web-origin && npx wrangler deploy --var APP_PERCENT:0). Reader pages are not failing; PERCENT can stay.';
 /** Only the page families fail (#1538): /book keeps its boxes. */
 const STOP_FAMILIES =
   'Take the page families off the boxes: Cloudflare dashboard → Workers → sourcelibrary-web-origin → Settings → Variables → ' +
   'FAMILY_PERCENT and FAMILY_BOT_PERCENT empty (or from the laptop: cd workers/web-origin && npx wrangler deploy ' +
   '--var FAMILY_PERCENT: --var FAMILY_BOT_PERCENT:). Book pages are not failing; PERCENT and BOT_PERCENT can stay.';
 
+/**
+ * Wake or quiet (#1431): the ntfyPost options for a transition's page. Class reader-down when the boxes fail
+ * readers (every `fail` but the app box's sign-in/admin calls and the crawlers) or no reader reaches a box
+ * (`silent`); the way back from either is its all-clear (on the alarm topic, no louder than low). Everything
+ * else here (canary, challenged, unknown, the standby) goes to the quiet topic. Pure.
+ */
+export function wakeFor(prev, next, verdict) {
+  if (next === 'fail' && !verdict?.appOnly && !verdict?.botsOnly) return { wake: 'reader-down' };
+  if (next === 'silent') return { wake: 'reader-down' };
+  if ((next === 'ok' || next === 'idle') && (prev === 'fail' || prev === 'silent')) return { wake: 'reader-down', cleared: true };
+  return {};
+}
+
 /** The ntfy page for a transition, or null when nothing changed. Pure. */
 export function pageFor(prev, next, verdict, error) {
   if (prev === next) return null;
+  if (next === 'fail' && verdict?.appOnly) {
+    return {
+      title: 'web-origin: app box failing sign-in/admin/keyed calls — set APP_PERCENT to 0',
+      priority: 'high',
+      body: `${verdict.summary}. Over ${MAX_SHARE * 100}% of the requests sent to the app box were failed by it. ${STOP_APP} (#1987)`,
+    };
+  }
   if (next === 'fail' && verdict?.apiOnly) {
     return {
       title: 'web-origin: boxes failing API calls — set API_PERCENT to 0',
@@ -1011,7 +1064,7 @@ async function main() {
       await ntfyPost(process.env.WEB_ORIGIN_WATCH_TOPIC || null, {
         headers: { Title: page.title, Priority: page.priority, Tags: 'web-origin' },
         body: page.body,
-      }).catch((e) => console.error(`ntfy failed: ${e.message}`));
+      }, wakeFor(prev, level, verdict)).catch((e) => console.error(`ntfy failed: ${e.message}`));
     }
     writeState({
       level,

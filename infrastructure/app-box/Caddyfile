@@ -1,0 +1,116 @@
+# Caddy on the app box (#1987): the one door to the two `next start` processes (sl-app@3301, sl-app@3302).
+#
+# PRIOR ART: infrastructure/web-box/Caddyfile, which this follows. Differences, all on purpose:
+#   - every path is proxied, not a list: the Worker decides what comes here (workers/web-origin isAppRequest()),
+#     and an app request is any method with any body (sign-in, admin, keyed and write API calls, MCP).
+#   - its own secret (SL_APP_SECRET, the Worker's APP_SECRET), never the reader boxes' BOX_SECRET.
+#   - its own asset prefix, /_app (make-env.mjs SL_ASSET_PREFIX), served from /srv/sl-app/static.
+#   - /_app/healthz answers /api/health (a Mongo ping) for the uptime probe through the Worker.
+# Reached only through the Cloudflare Tunnel (cloudflared-sl-app.service): it binds loopback, and the host firewall
+# opens no port but ssh from main.
+#
+# Environment (/etc/sl-app/caddy.env, root:caddy 0640): SL_APP_SITE (the Host and SNI the Worker's VPC service
+# sends, e.g. app1.sourcelibrary.org:8443, as the reader boxes), SL_APP_TLS (`internal`: the tunnel's origin certificate check is off for
+# a loopback service; README), SL_APP_SECRET.
+{
+	admin localhost:2019
+	auto_https disable_redirects
+	log default {
+		output stderr
+		format filter {
+			request>headers>X-Sl-Origin-Secret delete
+			request>headers>X-Sl-Operator-Pass delete
+			request>headers>Authorization delete
+			request>headers>Cookie delete
+			wrap json
+		}
+	}
+	servers {
+		trusted_proxies static private_ranges
+	}
+}
+
+{$SL_APP_SITE} {
+	tls {$SL_APP_TLS}
+	bind {$SL_APP_BIND:127.0.0.1 ::1}
+	# Keys, cookies and the secret never reach the access log: this box is where signed-in readers land.
+	log {
+		output file /var/log/caddy/sl-app.log {
+			roll_size 100MiB
+			roll_keep 5
+		}
+		format filter {
+			request>headers>X-Sl-Origin-Secret delete
+			request>headers>X-Sl-Operator-Pass delete
+			request>headers>Authorization delete
+			request>headers>Cookie delete
+			resp_headers>Set-Cookie delete
+			wrap json
+		}
+	}
+
+	@nosecret not header X-SL-Origin-Secret {$SL_APP_SECRET}
+	handle @nosecret {
+		respond 403
+	}
+
+	# Vercel caps a request body at 4.5 MB; the Worker buffers app bodies to that cap (APP_MAX_BODY_BYTES) to be able
+	# to replay one on Vercel. Anything bigger was refused before it got here.
+	request_body {
+		max_size 5MB
+	}
+
+	handle /_app/healthz {
+		rewrite * /api/health
+		reverse_proxy localhost:3301 localhost:3302 {
+			lb_policy first
+			header_up Host sourcelibrary.org
+			header_up -X-SL-Origin-Secret
+			header_down X-SL-Origin app
+		}
+	}
+
+	handle_path /_app/* {
+		header X-SL-Origin app
+		@static path /_next/static/*
+		handle @static {
+			root * /srv/sl-app/static
+			header Cache-Control "public, max-age=31536000, immutable"
+			file_server
+		}
+		respond 404
+	}
+
+	handle {
+		reverse_proxy localhost:3301 localhost:3302 {
+			lb_policy round_robin
+			# A write is never retried on the other process: a request that reached Next may have written.
+			lb_retries 0
+			health_uri /favicon.ico
+			health_interval 5s
+			health_timeout 5s
+			health_fails 2
+			health_headers {
+				Host sourcelibrary.org
+			}
+			header_up Host sourcelibrary.org
+			header_up X-Forwarded-Host sourcelibrary.org
+			header_up X-Forwarded-Proto https
+			header_up -X-SL-Origin-Secret
+			header_up CF-Connecting-IP {http.request.header.X-SL-Client-IP}
+			header_up CF-IPCountry {http.request.header.X-SL-Client-Country}
+			header_up X-Forwarded-For {http.request.header.X-SL-Client-IP}
+			header_up -X-Real-IP
+			header_up -True-Client-IP
+			header_up -X-Vercel-Forwarded-For
+			header_up -X-Vercel-IP-Country
+			header_up -X-Vercel-IP-Country-Region
+			header_up -X-Vercel-IP-City
+			header_up -X-Vercel-IP-Latitude
+			header_up -X-Vercel-IP-Longitude
+			header_up -X-SL-Client-IP
+			header_up -X-SL-Client-Country
+			header_down X-SL-Origin app
+		}
+	}
+}

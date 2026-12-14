@@ -9,6 +9,12 @@
 #                       private.check_caller() (front/sql/callers.sql) before the request
 #   no key at all       401 here, never reaches PostgREST
 #   apikey only         copied into Authorization, as Supabase's gateway does
+#   /fundraising/rest/v1/*  the same, to the fundraising database's own PostgREST (../fundraising, v3 #2227): its
+#                       own signing secret, roles and caller table, so no library key works there and none of its here
+#   /codevibing/rest/v1/*   the same again, to the codevibing database (../codevibing)
+#   /apps/rest/v1/*     the same again, to the slapps database (../slapps): five small sites
+#                       a CORS preflight (OPTIONS + Access-Control-Request-Method) passes without a key: secondrenaissance.ai calls from
+#                       the browser; PostgREST answers a preflight with headers only, and every real request needs a key
 #   anything else       404: /auth/v1, /storage/v1, /realtime/v1, /functions/v1, /graphql/v1, /, …
 #
 # Environment (from /etc/sl-postgres/front.env, written by front/install.sh):
@@ -71,6 +77,56 @@ http://:{$SL_PGFRONT_PORT} {
 			# itself gives up at 100 s (CUTOVER.md), so this only bounds a hung upstream.
 			transport http {
 				response_header_timeout 130s
+			}
+		}
+	}
+
+	handle_path /fundraising/rest/v1/* {
+		@fnokey not header Authorization *
+		handle @fnokey {
+			header Content-Type application/json
+			respond `{"message":"No API key found in request"}` 401
+		}
+		reverse_proxy {$SL_PGFRONT_FUNDRAISING:127.0.0.1:3011} {
+			header_up -Apikey
+			transport http {
+				response_header_timeout 40s
+			}
+		}
+	}
+
+	handle_path /codevibing/rest/v1/* {
+		@cnokey not header Authorization *
+		handle @cnokey {
+			header Content-Type application/json
+			respond `{"message":"No API key found in request"}` 401
+		}
+		reverse_proxy {$SL_PGFRONT_CODEVIBING:127.0.0.1:3012} {
+			header_up -Apikey
+			transport http {
+				response_header_timeout 40s
+			}
+		}
+	}
+
+	handle_path /apps/rest/v1/* {
+		# A browser's CORS preflight never carries the key; PostgREST answers it with headers only (v3 #2227).
+		# Only a real preflight passes: OPTIONS AND Access-Control-Request-Method (a bare OPTIONS could probe table names).
+		@anokey {
+			not header Authorization *
+			not {
+				method OPTIONS
+				header Access-Control-Request-Method *
+			}
+		}
+		handle @anokey {
+			header Content-Type application/json
+			respond `{"message":"No API key found in request"}` 401
+		}
+		reverse_proxy {$SL_PGFRONT_SLAPPS:127.0.0.1:3013} {
+			header_up -Apikey
+			transport http {
+				response_header_timeout 40s
 			}
 		}
 	}

@@ -137,6 +137,24 @@ export function routeRow({ p, d, b, table, sr = null, keepLive = {} }) {
   return { cell, form_from, decision: row?.decision ?? null, route, route_basis, floor_fail, status };
 }
 
+/**
+ * The rows the weekly Gemini second read takes (second-read.mjs build): `needs-second-read` rows that only Claude
+ * flagged, at most `max`. Pages flagged with two or more distinct serious classes go first, then the most-read books
+ * (the queue's own order). On the 187 second reads on file (2026-11-16 to 11-30), a page with 2+ classes was confirmed
+ * 56/105 times and a one-class page 10/82, every week the same way round; readership alone points away from
+ * confirmation (AUC 0.35). A one-class page is not dropped: it waits until the 2+ rows run out
+ * (scripts/eval/experiments/2026-12-09-second-read-order-8632.md).
+ */
+export function secondReadPick(rows, max = 80) {
+  const multi = (r) => ((r.classes || []).length >= 2 ? 1 : 0);
+  return rows
+    .filter((r) => r.status === 'needs-second-read' && r.families.length === 1 && r.families[0] === 'claude')
+    .map((r, i) => [r, i])
+    .sort(([a, i], [b, j]) => (multi(b) - multi(a)) || (i - j))
+    .slice(0, max)
+    .map(([r]) => r);
+}
+
 const family = (reader) => (/gemini/i.test(reader || '') ? 'gemini' : /claude|opus|sonnet/i.test(reader || '') ? 'claude' : 'other');
 
 /** Flagged pages from the label ledger's lines: one entry per page with a fresh, served, serious OCR or wrong-leaf finding. */

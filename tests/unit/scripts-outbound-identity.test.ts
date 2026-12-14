@@ -1,11 +1,12 @@
 import { describe, it, expect } from 'vitest';
 import { execFileSync } from 'node:child_process';
 
-// #7771: scripts present one identity to other institutions' servers, with a contact address.
-// A purpose tag may follow the closing parenthesis ("... derek@sourcelibrary.org) oai-pmh-harvest").
-// Before this, 43 different SourceLibrary/1.0 strings named derek@, contact@, team@, a
-// university address, or no contact at all.
-const CANON = 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org)';
+// #7771: scripts present one identity to other institutions' servers, with a contact.
+// A purpose tag may follow the closing parenthesis ("...sourcelibrary.org) oai-pmh-harvest").
+// Before #7771, 43 different SourceLibrary/1.0 strings named different addresses or none.
+// The contact is the site URL, not a person's inbox: this string goes to every server a
+// script fetches from.
+const CANON = 'SourceLibrary/1.0 (+https://sourcelibrary.org)';
 
 describe('scripts send one Source Library identity', () => {
   it('every SourceLibrary/1.0 User-Agent literal under scripts/ is the canonical one', () => {

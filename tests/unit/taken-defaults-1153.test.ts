@@ -150,3 +150,22 @@ describe('the report: situation and the /admin/work Broke list', () => {
     expect(formatTakenDefaults(null, now)).toEqual([]);
   });
 });
+
+// v3 #2154: main runs Ubuntu's gh 2.45, which has no `--slurp` (gh 2.48+). Every nightly read that used it failed as
+// "unknown flag: --slurp", and situation printed "GitHub could not be read" for days. Pages come back one compact
+// JSON array per line with `--paginate --jq .` on every gh version.
+describe('gh calls run on main', () => {
+  it('no script under scripts/ passes --slurp to gh', () => {
+    const root = path.resolve(__dirname, '../../scripts');
+    const hits: string[] = [];
+    const walk = (d: string) => {
+      for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+        const f = path.join(d, e.name);
+        if (e.isDirectory()) { if (e.name !== 'node_modules') walk(f); }
+        else if (/\.(mjs|js|ts|sh|py)$/.test(e.name) && /['"\s]--slurp['"\s]/.test(fs.readFileSync(f, 'utf8'))) hits.push(path.relative(root, f));
+      }
+    };
+    walk(root);
+    expect(hits).toEqual([]);
+  });
+});

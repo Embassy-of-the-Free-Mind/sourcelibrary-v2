@@ -244,3 +244,38 @@ describe('pr-tier: a very large PR is held for a human read (#8353)', () => {
   });
 });
 
+describe('pr-tier: a change to who may read or call is held (ops #31)', () => {
+  const ACCESS = 'access gates: who may read or call (role wrappers, the cron secret, the hidden-book and anonymous gates, OAuth)';
+
+  it.each([
+    ['a route put behind a role wrapper', 'src/app/api/books/[id]/quality-score/route.ts', 'export const POST = withAdminAuth(async (_request, _session, context) => {'],
+    ['a route put behind plain withAuth', 'src/app/api/books/status/route.ts', 'export const GET = withAuth(async (request: NextRequest) => {'],
+    ['a minRole on its own line', 'src/app/api/books/status/route.ts', "}, { minRole: 'editor' });"],
+    ['a route that starts checking the cron secret', 'src/app/api/deploy-warm/route.ts', '  const authError = verifyCronAuth(request);'],
+    ['a route that starts asking the hidden-book gate', 'src/app/api/pages/[id]/modernize/route.ts', '    if (!(await isBookIdReadable(db, page.book_id, request))) {'],
+    ['a handler that starts reading the cron secret itself', 'src/app/api/x/route.ts', '  if (!hasCronAuth(request)) return refused();'],
+    ['a handler that starts requiring a role inline', 'src/app/api/x/route.ts', "  const denied = await requireRole(session, 'admin');"],
+    ['a route that starts limiting anonymous callers', 'src/app/api/search/ai-expand/route.ts', '  const gate = await anonActionGate(request, {'],
+  ])('%s', (_label, file, line) => {
+    expect(reasons([file], scannableAddedLines(diffOf(file, [line])))).toContain(ACCESS);
+  });
+
+  it.each([
+    'src/lib/book-access.ts', 'src/lib/cron-auth.ts', 'src/lib/anon-gate.ts', 'src/lib/public-submission-guard.ts',
+    'src/lib/oauth/mcp-account-token.ts', 'src/lib/oidc/provider.ts', 'src/app/oauth/authorize/route.ts', 'src/lib/passkey-route.ts', 'src/lib/bot-gate.ts', 'src/lib/revalidate-auth.ts',
+  ])('%s holds on its path', (file) => {
+    expect(reasons([file], [])).toContain(ACCESS);
+  });
+
+  it('a comment or a test that names a wrapper does not hold', () => {
+    const comment = diffOf('src/app/api/x/route.ts', ['// was withAuth( before #1', ' * verifyCronAuth( is called by the caller']);
+    expect(reasons(['src/app/api/x/route.ts'], scannableAddedLines(comment))).not.toContain(ACCESS);
+    const test = diffOf('tests/unit/x.test.ts', ["vi.mock('@/lib/auth-helpers', () => ({ withAuth: (h) => h }));", 'export const GET = withAuth(handler);']);
+    expect(reasons(['tests/unit/x.test.ts'], scannableAddedLines(test))).not.toContain(ACCESS);
+  });
+
+  it('an ordinary route change does not hold', () => {
+    const diff = diffOf('src/app/api/books/library/route.ts', ['const limit = Math.min(50, n);', 'const author = book.author;']);
+    expect(reasons(['src/app/api/books/library/route.ts'], scannableAddedLines(diff))).not.toContain(ACCESS);
+  });
+});

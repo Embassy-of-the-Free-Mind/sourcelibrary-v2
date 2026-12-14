@@ -17,7 +17,7 @@ const MIN = 60_000;
 const CLEAN = 'SEND_USER_CASCADE_MESSAGE_LATENCY latency breakdown\nCLI store manager shutting down\n';
 const TOS = 'SEND_USER_CASCADE_MESSAGE_LATENCY latency breakdown\nPERMISSION_DENIED (code 403): This service has been disabled in this account for violation of Terms of Service.\nPrint mode: run ended with error and no response\nCLI store manager shutting down\n';
 
-const setup = () => {
+const setup = ({ probe = true } = {}) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'agytos-'));
   const logdir = path.join(root, '.gemini/antigravity-cli/log');
   fs.mkdirSync(logdir, { recursive: true });
@@ -33,9 +33,10 @@ const setup = () => {
   fs.writeFileSync(path.join(root, 'tos-body'), TOS);
   fs.writeFileSync(path.join(root, 'clean-body'), CLEAN);
   const env = { ...process.env, HOME: root, AGY_HOME: '', AGY_REAL: real, AGY_GUARD_DIR: path.join(root, 'q/heavy'), AGY_SLOT_DIR: path.join(root, 'q/slots'),
-    AGY_TOS_DIR: tos, AGY_NTFY_SH: ntfy, NTFY_PAGES: pages, STUB_RAN: ran, STUB_LOGDIR: logdir, STUB_TOS_BODY: path.join(root, 'tos-body'), STUB_CLEAN_BODY: path.join(root, 'clean-body') };
+    AGY_TOS_DIR: tos, AGY_TOS_PROBE_MIN: probe ? '15' : '', AGY_NTFY_SH: ntfy, NTFY_PAGES: pages, STUB_RAN: ran, STUB_LOGDIR: logdir, STUB_TOS_BODY: path.join(root, 'tos-body'), STUB_CLEAN_BODY: path.join(root, 'clean-body') };
   /** One print-mode call through the guard. `name` is the log's start stamp; `reply` is what Google answers if it runs. */
   const call = (name: string, reply: 'tos' | 'clean') => spawnSync('bash', [SCRIPT, '-p', 'hi', '--model', 'gemini-3.8-flash-low'], { encoding: 'utf8', env: { ...env, STUB_NAME: name, STUB_REPLY: reply } });
+  const quota = () => spawnSync('bash', [SCRIPT, '-p', '/quota', '--output-format', 'json'], { encoding: 'utf8', env: { ...env, STUB_NAME: 'quota', STUB_REPLY: 'clean' } });
   const lines = (f: string) => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8').trim().split('\n').filter(Boolean) : []);
   const age = (f: string, minutes: number) => { const t = new Date(Date.now() - minutes * MIN); fs.utimesSync(f, t, t); };
   const log = (name: string) => path.join(logdir, `cli-${name}.log`);
@@ -49,10 +50,44 @@ const setup = () => {
     for (const n of ['20261203_220416', '20261203_220418']) age(log(n), 40);
     age(path.join(tos, 'main.probe'), 20);
   };
-  return { call, lines, age, log, flagged, suspendedThenQuiet, ran, pages, tos };
+  return { call, quota, lines, age, log, flagged, suspendedThenQuiet, ran, pages, tos };
 };
 
-describe('agy-guard releases a suspended account only on a clean call (v3 #182)', () => {
+// The default since 2026-12-07 (Derek: "stop hitting the suspended accounts"): a flagged account gets nothing from the
+// box, not a probe and not a /quota read, until someone removes the flag by hand after Google grants the appeal.
+describe('agy-guard sends nothing to a suspended account by default (v3 #182)', () => {
+  it('refuses the call that first sees the ToS reply, and every call after it, without probing', () => {
+    const { call, lines, log, flagged, ran } = setup({ probe: false });
+    fs.writeFileSync(log('20261203_220416'), TOS);
+    expect(call('20261203_220418', 'tos').status).toBe(75);
+    expect(flagged()).toBe(true);
+    const later = call('20261203_224057', 'clean');
+    expect(later.status).toBe(75);
+    expect(later.stderr).toContain('released by hand');
+    expect(lines(ran)).toEqual([]);                                  // nothing reached the CLI
+  });
+
+  it('refuses a /quota read on a flagged account and passes one on an unflagged account', () => {
+    const { quota, flagged, tos } = setup({ probe: false });
+    expect(quota().status).toBe(0);
+    fs.mkdirSync(tos, { recursive: true });
+    fs.writeFileSync(path.join(tos, 'main.suspended'), '2026-12-05T23:16:00Z\n');
+    expect(flagged()).toBe(true);
+    expect(quota().status).toBe(75);
+  });
+
+  it('lets calls through again once the flag is removed by hand', () => {
+    const { call, lines, tos } = setup({ probe: false });
+    fs.mkdirSync(tos, { recursive: true });
+    fs.writeFileSync(path.join(tos, 'main.suspended'), '2026-12-05T23:16:00Z\n');
+    expect(call('20261207_120000', 'clean').status).toBe(75);
+    fs.rmSync(path.join(tos, 'main.suspended'));
+    expect(call('20261207_120100', 'clean').status).toBe(0);
+    expect(lines(path.join(tos, 'main.log'))).toEqual([]);
+  });
+});
+
+describe('with AGY_TOS_PROBE_MIN set, agy-guard releases a suspended account only on a clean call (v3 #182)', () => {
   it('flags the account on the first ToS reply, lets one probe through, and refuses the next call', () => {
     const { call, lines, log, flagged, ran, tos } = setup();
     fs.writeFileSync(log('20261203_220416'), TOS);

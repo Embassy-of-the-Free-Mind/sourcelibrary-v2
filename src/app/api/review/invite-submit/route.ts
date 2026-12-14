@@ -2,8 +2,13 @@ import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase';
 import { verifyInviteToken } from '@/lib/review-invite-token';
 import { isValidRating } from '@/lib/review-queue';
+import { jsonFitsWithin } from '@/lib/public-submission-guard';
 
 export const maxDuration = 5;
+
+// `passages` is stored as sent, beside the verdict. Twenty entries was the only
+// bound, and each entry could be any size. Same cap as /api/review/submit's detail.
+const MAX_PASSAGES_CHARS = 32_000;
 
 /**
  * POST /api/review/invite-submit
@@ -43,6 +48,9 @@ export async function POST(request: NextRequest) {
   const note = rawNote.trim() === '' ? null : rawNote.trim().slice(0, 4000);
   const passages = Array.isArray(body.passages) ? body.passages.slice(0, 20) : [];
 
+  if (!jsonFitsWithin(passages, MAX_PASSAGES_CHARS)) {
+    return NextResponse.json({ error: 'passages too large' }, { status: 400 });
+  }
   if (rating !== null && !isValidRating(queue, rating)) {
     return NextResponse.json({ error: 'invalid rating' }, { status: 400 });
   }

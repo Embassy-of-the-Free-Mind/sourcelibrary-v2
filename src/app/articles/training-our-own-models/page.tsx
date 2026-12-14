@@ -11,7 +11,7 @@ import BarChart, { type BarRow } from './BarChart';
 // gold sample (#3884); the August Greek tune from #4320. If a number is not in one of
 // those, it does not belong here.
 
-const HERO = 'https://images.sourcelibrary.org/archived/69a99ce86c7545e2236e12de/100.jpg';
+const HERO = 'https://images.sourcelibrary.org/pages/69a99ce86c7545e2236e12de/0100.jpg';
 const HERO_ALT =
   'Page 88 of Bekker’s 1854 edition of the Suda, the Byzantine lexicon: two columns of polytonic Greek, the entries from Ἀναγυράσιος δαίμων to ἀναδρομαί.';
 

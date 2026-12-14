@@ -9,7 +9,8 @@ import { highlightPageEntries, HIGHLIGHT_LIST_DATE } from '@/lib/highlight-pages
 import { HISTORIES } from '@/app/explore/histories/histories';
 import { mapThemeForConcept, sourcesHref } from '@/lib/explore-maps';
 import { sibuCodes } from '@/lib/sibu-catalogue';
-import { BOOKS_PER_CHUNK, sitemapBookFilter } from '@/lib/sitemap-index';
+import { BOOKS_PER_CHUNK, PRIORITY_BOOK_CHUNK_ID, PRIORITY_BOOKS_PER_CHUNK, sitemapBookFilter } from '@/lib/sitemap-index';
+import { READABLE_IN_ENGLISH_FILTER } from '@/lib/page-counts';
 import { bookIsIndexable } from '@/lib/book-indexable';
 import {
   CHAPTER_BOOKS_PER_CHUNK, CHAPTER_SELECT_PROJECTION, CHAPTER_SITEMAP_BOOK_FILTER, CHAPTER_SITEMAP_CHUNK_OFFSET,
@@ -24,6 +25,7 @@ import {
 //   0 = static pages + blog + categories
 //   1 = collections + libraries + languages + works + authors
 //   2+ = books (up to 5000 per chunk)
+//   900 = priority books (#1092): readable in English, most-read first (also in 2+)
 //   1000 = highlight pages (#1158): the only single pages crawlers may read
 //   2000+ = gallery images (public, gallery_quality >= 0.7; with <image:loc>)
 //   3000+ = artwork pages (books with resource_type; with <image:loc>)
@@ -139,7 +141,7 @@ async function computeSitemapIds() {
 
   // Chunk 0 = static, 1 = dynamic non-books, 2+ = books, 1000+ = reader pages,
   // 2000+ = gallery images, 3000+ = artworks
-  const ids = [{ id: 0 }, { id: 1 }];
+  const ids = [{ id: 0 }, { id: PRIORITY_BOOK_CHUNK_ID }, { id: 1 }];
   for (let i = 0; i < bookChunks; i++) {
     ids.push({ id: 2 + i });
   }
@@ -216,6 +218,10 @@ export default async function sitemap({
     return chunkId === PAGE_CHUNK_OFFSET ? getHighlightPages() : [];
   }
 
+  // Chunk 900: the priority books (#1092). 901-999 are empty; book chunks are 2..899.
+  if (chunkId === PRIORITY_BOOK_CHUNK_ID) return getPriorityBooks();
+  if (Number.isFinite(chunkId) && chunkId > PRIORITY_BOOK_CHUNK_ID) return [];
+
   // Chunk 2+: Books (paginated)
   const bookChunkIndex = (chunkId ?? -1) - 2;
   if (!Number.isFinite(bookChunkIndex) || bookChunkIndex < 0) return [];
@@ -243,6 +249,7 @@ function staticPages(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/ai-partners`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE_URL}/census`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.7 },
     { url: `${BASE_URL}/about/progress`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.6 },
+    { url: `${BASE_URL}/progress`, lastModified: new Date('2026-12-11'), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE_URL}/developers`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.6 },
     { url: `${BASE_URL}/connect`, lastModified: new Date('2026-09-29'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/gallery`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.7 },
@@ -368,6 +375,44 @@ async function getChapterPages(chunkIndex: number): Promise<MetadataRoute.Sitema
   }, []);
 }
 
+// The URL entry for one book front page, shared by the book chunks and the priority chunk.
+type SitemapBook = {
+  slug?: string; updated_at?: unknown; pages_ocr?: number | null; pages_translated?: number | null;
+  is_first_translation?: boolean; human_read_count?: number;
+};
+const BOOK_SITEMAP_PROJECTION = { slug: 1, updated_at: 1, pages_ocr: 1, pages_translated: 1, is_first_translation: 1, human_read_count: 1 };
+
+function bookEntries(books: SitemapBook[]): MetadataRoute.Sitemap {
+  return books
+    // Same rule as the book page's robots meta (src/lib/book-indexable.ts): a
+    // noindex page in a sitemap is a contradiction Search Console reports.
+    .filter((book) => book.slug && bookIsIndexable(book))
+    .map((book) => {
+      let lastModified: Date;
+      try {
+        lastModified = book.updated_at ? new Date(book.updated_at as string | Date) : new Date();
+        if (isNaN(lastModified.getTime())) lastModified = new Date();
+      } catch {
+        lastModified = new Date();
+      }
+
+      const translated = (book.pages_translated ?? 0) > 0;
+      let priority = 0.5;
+      if (translated) priority = 0.7;
+      if (book.is_first_translation) priority = 0.85;
+      // Reading visits by people (#5048); read_count is inflated by proxy pools. 5 visits ≈ 990 live books.
+      if ((book.human_read_count ?? 0) >= 5) priority = Math.max(priority, 0.85);
+      if (book.is_first_translation && translated) priority = 0.9;
+
+      return {
+        url: `${BASE_URL}/book/${book.slug}`,
+        lastModified,
+        changeFrequency: 'weekly' as const,
+        priority,
+      };
+    });
+}
+
 async function getBooks(chunkIndex: number): Promise<MetadataRoute.Sitemap> {
   const bookFilter = await sitemapBookFilter();
   return safeQuery('books', async (db) => {
@@ -376,41 +421,36 @@ async function getBooks(chunkIndex: number): Promise<MetadataRoute.Sitemap> {
       // untranslated and short ones, minus BPH's (they redirect to the BPH host).
       bookFilter,
       {
-        projection: { slug: 1, updated_at: 1, pages_ocr: 1, pages_translated: 1, is_first_translation: 1, human_read_count: 1 },
+        projection: BOOK_SITEMAP_PROJECTION,
         sort: { _id: 1 },
         skip: chunkIndex * BOOKS_PER_CHUNK,
         limit: BOOKS_PER_CHUNK,
         maxTimeMS: 25000,
       }
     ).toArray();
+    return bookEntries(books as SitemapBook[]);
+  }, [] as MetadataRoute.Sitemap);
+}
 
-    return books
-      // Same rule as the book page's robots meta (src/lib/book-indexable.ts): a
-      // noindex page in a sitemap is a contradiction Search Console reports.
-      .filter((book) => book.slug && bookIsIndexable(book as { pages_ocr?: number | null; pages_translated?: number | null }))
-      .map((book) => {
-        let lastModified: Date;
-        try {
-          lastModified = book.updated_at ? new Date(book.updated_at) : new Date();
-          if (isNaN(lastModified.getTime())) lastModified = new Date();
-        } catch {
-          lastModified = new Date();
-        }
-
-        let priority = 0.5;
-        if (book.pages_translated > 0) priority = 0.7;
-        if (book.is_first_translation) priority = 0.85;
-        // Reading visits by people (#5048); read_count is inflated by proxy pools. 5 visits ≈ 990 live books.
-        if (book.human_read_count >= 5) priority = Math.max(priority, 0.85);
-        if (book.is_first_translation && book.pages_translated > 0) priority = 0.9;
-
-        return {
-          url: `${BASE_URL}/book/${book.slug}`,
-          lastModified,
-          changeFrequency: 'weekly' as const,
-          priority,
-        };
-      });
+// Priority chunk (#1092): the books a searcher can actually read, most-read first.
+// Google fetches only ~150-250 of our HTML pages a day and we list ~114K URLs, so
+// both indexes name this chunk right after the static pages. Its URLs are also in
+// the book chunks; a URL may appear in two sitemaps. Measured 2026-12-08: 29,725
+// live books are readable in English; the top 5,000 by human reads all have at
+// least one read, and the query takes ~5 s.
+async function getPriorityBooks(): Promise<MetadataRoute.Sitemap> {
+  const bookFilter = await sitemapBookFilter();
+  return safeQuery('priority-books', async (db) => {
+    const books = await db.collection('books').find(
+      { ...bookFilter, ...READABLE_IN_ENGLISH_FILTER },
+      {
+        projection: BOOK_SITEMAP_PROJECTION,
+        sort: { human_read_count: -1, _id: 1 },
+        limit: PRIORITY_BOOKS_PER_CHUNK,
+        maxTimeMS: 25000,
+      }
+    ).toArray();
+    return bookEntries(books as SitemapBook[]);
   }, [] as MetadataRoute.Sitemap);
 }
 

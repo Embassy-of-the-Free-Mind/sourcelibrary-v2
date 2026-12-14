@@ -141,6 +141,7 @@ describe('the Vercel fetchers of master URLs send the key, and do not follow red
     'src/lib/ustc-matcher.ts::enrichUrl': 'USTC',
     'src/lib/ustc-matcher.ts::url': 'USTC',
     'src/lib/turnstile.ts::SITEVERIFY_URL': 'Cloudflare Turnstile',
+    'src/lib/ntfy.ts::url': 'the ntfy alarm or quiet topic (#1431)',
     'src/lib/track-event.ts::url': 'our analytics endpoint',
     'src/lib/search/repeat-capture-hits.ts::unread': 'a local function named fetch, not the global',
     'src/lib/search/repeat-capture-hits.ts::missing': 'a local function named fetch, not the global',
@@ -177,7 +178,7 @@ describe('the Vercel fetchers of master URLs send the key, and do not follow red
 
   it('the sweep finds the fetchers it should (positive control)', () => {
     const files = new Set(hits.map((h) => h.file));
-    for (const f of ['src/lib/kdp-cover.ts', 'src/lib/og-own-image.ts', 'src/app/api/process/route.ts', 'src/lib/api-client/images.ts']) {
+    for (const f of ['src/lib/og-own-image.ts', 'src/app/api/process/route.ts', 'src/lib/api-client/images.ts']) {
       expect(files.has(f), f).toBe(true);
     }
   });

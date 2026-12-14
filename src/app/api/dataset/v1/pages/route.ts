@@ -4,7 +4,7 @@ import { resolveApiKey, checkKeyRequestRate } from '@/lib/dataset/api-keys';
 import { apiTermsRequiredBody } from '@/lib/api-terms-version';
 import { logAccess } from '@/lib/dataset/access-logger';
 import { apiKeyIdentity, keyCollections } from '@/lib/api-limits';
-import { checkPageBudget, bulkBudgetExceededBody } from '@/lib/api-budget';
+import { checkPageBudget, bulkBudgetExceededBody, reservePageBudget, type PageReservation } from '@/lib/api-budget';
 import { getClientIp } from '@/lib/rate-limit';
 import { DatasetPageRecord } from '@/lib/dataset/types';
 import { markForExport } from '@/lib/provenance';
@@ -61,6 +61,18 @@ function parseCursor(after: string | null): Record<string, unknown> | null {
  * log is read once per book in the response, through indexes.
  */
 export async function GET(request: NextRequest) {
+  // The pages this call reserved (#855). This door's served pages are counted
+  // from the access log, which serveBulk writes and awaits; the reservation only
+  // holds them until then, so it settles to 0 whatever the call returned.
+  const held: { reservation: PageReservation | null } = { reservation: null };
+  try {
+    return await serveBulk(request, held);
+  } finally {
+    await held.reservation?.settle(0).catch((err) => console.error('[dataset] reservation settle failed:', err));
+  }
+}
+
+async function serveBulk(request: NextRequest, held: { reservation: PageReservation | null }): Promise<Response> {
   // Authenticate
   const { doc: apiKey, termsRequired } = await resolveApiKey(request.headers.get('authorization'));
   if (termsRequired) return NextResponse.json(apiTermsRequiredBody(), { status: 403 });
@@ -98,7 +110,7 @@ export async function GET(request: NextRequest) {
   // A capped key is served no more rows than it has left today. Before #828 the
   // check ran once, ahead of the read, so the first call of the day could take
   // 10,000 rows on a 2,000-page key. `budget.limit` is -1 for an uncapped key.
-  const limit = budget.limit > 0 ? Math.min(requestedLimit, budget.remaining) : requestedLimit;
+  const askLimit = budget.limit > 0 ? Math.min(requestedLimit, budget.remaining) : requestedLimit;
 
   // Check permissions
   if (language && apiKey.permissions.languages !== '*') {
@@ -116,6 +128,17 @@ export async function GET(request: NextRequest) {
         { status: 403 }
       );
     }
+  }
+
+  // That remainder is as this call read it; keys sent together each read the same
+  // one. Reserve the rows before reading them, and serve no more than the grant (#855).
+  let limit = askLimit;
+  if (budget.limit > 0) {
+    held.reservation = await reservePageBudget({ identity: apiKeyIdentity(apiKey), request, route: 'dataset.pages', want: askLimit });
+    if (held.reservation.granted === 0) {
+      return NextResponse.json(bulkBudgetExceededBody(held.reservation.check), { status: 429, headers: { 'Retry-After': held.reservation.check.busy ? '5' : '3600' } });
+    }
+    limit = held.reservation.granted;
   }
 
   const db = await getReadDb();

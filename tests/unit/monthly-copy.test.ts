@@ -15,7 +15,7 @@
  */
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { spawnSync } from 'child_process';
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, chmodSync, rmSync, existsSync, readdirSync } from 'fs';
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, chmodSync, rmSync, existsSync, readdirSync, statSync } from 'fs';
 import { tmpdir } from 'os';
 import path from 'path';
 
@@ -32,12 +32,20 @@ case "$kind $1" in
     for f in $(ls "$d"); do [ -f "$d/$f" ] && echo "2026-11-24 23:00:00 $(wc -c < "$d/$f" | tr -d ' ') $f"; done ;;
   "s3api head-object") k="$(arg --bucket "$@")/$(arg --key "$@")"; f="$STUB_DIR/bucket/$k"
     [ -f "$f" ] || exit 254
+    case "$*" in *VersionId*) printf '%s\\t%s\\n' "$(date -u -r "$f" +%FT%T+00:00)" "\${STUB_NO_VERSION:-v1}"; exit 0 ;; esac
     printf '%s\\t"%s"\\t%s\\n' "$(wc -c < "$f" | tr -d ' ')" "$(md5sum < "$f" | cut -c1-32)" "$(cat "$STUB_DIR/class/$k" 2>/dev/null || echo None)" ;;
   "s3 cp") src=\${@: -2:1}; dst=\${@: -1}; k=\${dst#s3://}; f="$STUB_DIR/bucket/$k"
     mkdir -p "$(dirname "$f")" "$(dirname "$STUB_DIR/class/$k")"
     case "$src" in s3://*) cp "$STUB_DIR/bucket/\${src#s3://}" "$f" ;; *) cp "$src" "$f" ;; esac
     [ -n "\${STUB_CORRUPT:-}" ] && case "$k" in *.archive.gz) echo x >> "$f" ;; esac
     c=$(arg --storage-class "$@"); echo "\${STUB_CLASS_OVERRIDE:-\${c:-STANDARD}}" > "$STUB_DIR/class/$k" ;;
+  # Object Lock: one "<mode> <date>" per key, strict like the provider's (a COMPLIANCE lock is never replaced)
+  "s3api put-object-retention") [ -n "\${STUB_NO_LOCK:-}" ] && { echo "InvalidRequest: no Object Lock on this bucket" >&2; exit 254; }
+    l="$STUB_DIR/lock/$(arg --key "$@")"; [ -f "$l" ] && exit 254
+    [ -n "\${STUB_LOCK_LOST:-}" ] && exit 0
+    r=$(arg --retention "$@"); r=\${r#Mode=}; mkdir -p "$(dirname "$l")"
+    printf '%s\\t%s\\n' "\${r%%,*}" "\${r##*=}" > "$l" ;;
+  "s3api get-object-retention") cat "$STUB_DIR/lock/$(arg --key "$@")" 2>/dev/null || exit 254 ;;
   *) exit 9 ;;
 esac
 `;
@@ -88,6 +96,7 @@ function run(env: Record<string, string> = {}) {
     code: r.status, out: r.stdout + r.stderr, pages: read('pages.log'), calls: read('calls.log'),
     stamp: existsSync(stampFile) ? JSON.parse(readFileSync(stampFile, 'utf8')) : null,
     monthly: (m: string) => (existsSync(path.join(B(), 'monthly', m)) ? readdirSync(path.join(B(), 'monthly', m)).sort() : []),
+    lock: (key: string) => read(path.join('lock', key)).trim().split('\t'),
     cls: (key: string) => readFileSync(path.join(dir, 'class', 'bkt', key), 'utf8').trim(),
   };
 }
@@ -178,5 +187,56 @@ describe('monthly-copy.sh', () => {
     const r = run();
     expect(r.code).toBe(1);
     expect(r.stamp.note).toContain('no fallback dump with a manifest');
+  });
+
+  // v3 #2246: the cold copies are locked so that no key can delete them
+  it('locks the dump and its manifest, COMPLIANCE, 390 days from each copy, and nothing else', () => {
+    const cur = ago(2);
+    dump(cur);
+    const r = run();
+    expect(r.code).toBe(0);
+    const m = `monthly/${cur.slice(0, 7)}`;
+    for (const k of [`${m}/${cur}.archive.gz`, `${m}/fallback-${cur}.json`]) {
+      const [mode, until] = r.lock(k);
+      expect(mode).toBe('COMPLIANCE');
+      const made = Math.floor(statSync(path.join(B(), k)).mtimeMs / 1000);
+      expect(Date.parse(until) / 1000).toBe(made + 390 * 86400);
+    }
+    expect(r.calls.match(/^s3api put-object-retention /gm)).toHaveLength(2);
+    expect(r.calls).not.toContain('put-object-lock-configuration');
+  });
+
+  it('a rerun checks the lock and does not set it again', () => {
+    dump(ago(2));
+    expect(run().code).toBe(0);
+    const r = run();
+    expect(r.code).toBe(0);
+    expect(r.calls.match(/^s3api put-object-retention /gm)).toHaveLength(2); // both from the first run
+  });
+
+  it.each([
+    ['the bucket refuses the lock', { STUB_NO_LOCK: '1' }, 'could NOT be locked'],
+    ['the lock does not read back', { STUB_LOCK_LOST: '1' }, 'its lock reads'],
+    ['the copy has no version id', { STUB_NO_VERSION: 'None' }, 'no version id'],
+  ])('pages when %s; the copy itself stays', (_why, env, note) => {
+    const cur = ago(2);
+    dump(cur);
+    const r = run(env as Record<string, string>);
+    expect(r.code).toBe(1);
+    expect(r.stamp.ok).toBe(false);
+    expect(r.stamp.note).toContain(note);
+    expect(r.pages).toContain('monthly backup copy failed');
+    expect(r.monthly(cur.slice(0, 7))).toContain(`${cur}.archive.gz`);
+  });
+
+  it('a lock with another date than this script sets pages', () => {
+    const cur = ago(2);
+    dump(cur);
+    const k = `monthly/${cur.slice(0, 7)}/${cur}.archive.gz`;
+    mkdirSync(path.dirname(path.join(dir, 'lock', k)), { recursive: true });
+    writeFileSync(path.join(dir, 'lock', k), 'COMPLIANCE\t2036-01-01T00:00:00+00:00\n');
+    const r = run();
+    expect(r.code).toBe(1);
+    expect(r.stamp.note).toContain('2036-01-01');
   });
 });

@@ -185,10 +185,6 @@ export interface ReaderStrings {
     originalFallback: string;
     /** Pane header over the romanisation column — shorter than the Views row. */
     romanisedHeader: string;
-    /** The AI label on the romanisation pane, and its tooltip. */
-    aiTranslated: string;
-    aiShort: string;
-    aiTitle: string;
     /** Corpus editions (#4350): chip on a translation that is the corpus's
      *  own scholarly work — must never read as AI output. */
     corpusChip: (shortName: string) => string;
@@ -254,11 +250,6 @@ export interface ReaderStrings {
     ungroundedLabel: string;
     /** The same page with the Notes toggle off. */
     ungroundedHidden: string;
-    /** Amber notice over a page the OCR marked handwritten or mixed (#7098):
-     *  the bold label, then the caution that follows its colon. */
-    handwrittenManuscript: string;
-    mixedManuscript: string;
-    uncertainReadings: string;
     /** Page-number and folio chips in the Page Info bar, from the OCR's own numbering. */
     pageNumberLabel: (n: string) => string;
     folioLabel: (f: string) => string;
@@ -298,7 +289,7 @@ export interface ReaderStrings {
   facing: {
     /** The pane label, before " · <translator>, <year>". */
     loebTranslation: string;
-    /** Our AI translation, one click away. */
+    /** Our translation, one click away. */
     sourceLibraryTranslation: string;
     showSourceLibraryTranslation: string;
     showLoebTranslation: string;
@@ -392,18 +383,15 @@ export interface ReaderStrings {
      * `ocr.model` / `translation.model` stay in the record and the API.
      */
     machineTranscript: string;
-    machineTranslation: string;
-    /** A machine translation a person has since edited (`translation.edited_by` / `edited_at`). */
-    machineTranslationEdited: string;
-    /** The drawer's quiet notice (Derek, 2026-11-04): every text carries errors, the scan is the source. The
-     *  machine-made kind is said by machineTranscript / machineTranslation, so this need not repeat it. */
-    machineNotice: string;
+    ourTranslation: string;
+    /** Our translation, since edited by a person (`translation.edited_by` / `edited_at`). */
+    ourTranslationEdited: string;
     /** Corpus editions (#4350): no scan exists, and the text (for ETCSL, the
      *  translation too) is the corpus editors' scholarly work, not AI's. */
     corpusNoScan: (witnessCount: number) => string;
     corpusTranscript: (name: string, org?: string) => string;
     /** Syriac pages read by a specialist Kraken model (#4883), by route: Sophro Mhiro for
-     *  manuscripts, omnisyr for print. Replaces machineTranscript + machineNotice on those pages. */
+     *  manuscripts, omnisyr for print. Replaces machineTranscript on those pages, and adds the measured notice. */
     krakenTranscript: (route: 'manuscript' | 'print') => string;
     krakenNotice: (route: 'manuscript' | 'print') => string;
     /** Label for the link under krakenNotice to the by-eye check it cites (KRAKEN_EVIDENCE_URL). */
@@ -428,10 +416,6 @@ export interface ReaderStrings {
     transcriptChipTextSource: (shortName: string, license: string) => string;
     /** Drawer form: full source name, version when known, licence. */
     textSourceTranscript: (name: string, license: string, version: string | null) => string;
-    /** Translation pane line and drawer line for an unreviewed machine translation (#5571). */
-    machineDraftNotice: string;
-    /** machineDraftNotice with the month the translation was produced, when the record has one (#7263). */
-    machineDraftNoticeDated: (month: string) => string;
     /** A month as a reader reads it. Spelled out per locale, not Intl: Latin has no ICU data, and server and browser must print the same words. */
     producedMonth: (date: Date) => string;
     /** A provenance label with that month: "Machine transcription of the scan, March 2026". */
@@ -455,16 +439,12 @@ export interface ReaderStrings {
     /** Follows qualityBook: the kinds of serious error that check found most often, commonest first (at most two). */
     /** Ends the book line (#7082, a reader asked "how serious really?"): what "serious" means. */
     qualitySeeReview: string;
-    /** The book line when the newest review has findings but its verdict is not `fix` (#1259): the review is named, no page share. */
-    qualityReviewed: (o: { ai: boolean; image: boolean; read: number; date: string }) => string;
-    /** The book line when the newest review found no serious error on the pages it read (#7896). */
-    qualityChecked: (o: { ai: boolean; image: boolean; read: number; date: string }) => string;
     qualityDetectorLink: string;
     licenceLink: string;
     sourceLink: string;
     corpusTranslation: (name: string) => string;
     corpusNotice: string;
-    corpusAiNotice: (name: string) => string;
+    corpusOurEnglishNotice: (name: string) => string;
   };
 
   /** Cite panel. */
@@ -636,10 +616,21 @@ export interface ReaderStrings {
     cancel: string;
     thanks: string;
     failed: string;
+    /** What became of the newest reader report on this page (v3#2307); dates arrive already formatted. */
+    status: {
+      reported: (date: string) => string;
+      open: string;
+      confirmed: string;
+      fixed: (date: string) => string;
+      /** The text changed after the report, with no one saying it was the fix. */
+      revised: (date: string) => string;
+      noProblem: (date: string) => string;
+      lookedInto: (date: string) => string;
+    };
   };
 
   /**
-   * The Derge Tengyur section note under the machine-draft line (#6120). Every number comes from
+   * The Derge Tengyur section note at the top of the translation pane (#6120). Every number comes from
    * src/data/tengyur-section-quality.json; these are only the sentences around them.
    */
   tengyurNote: {
@@ -899,11 +890,8 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
 
       originalFallback: 'Original',
       romanisedHeader: 'Romanised',
-      aiTranslated: 'AI translated',
-      aiShort: 'AI',
-      aiTitle: 'Produced with AI assistance',
       corpusChip: (shortName) => `${shortName} translation`,
-      corpusChipTitle: (name) => `The English follows the scholarly translation of the ${name}. It is not machine-made`,
+      corpusChipTitle: (name) => `The English follows the scholarly translation of the ${name}`,
       tabletWitness: 'Tablet witness',
       witnessCount: (index, total) => `Tablet ${index} of ${total}`,
       witnessNotSource: (shortName) => `The text follows the ${shortName} edition. It is not read from this photograph`,
@@ -919,7 +907,7 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       transcriptionOf: (language) => `${language} transcription`,
       transcriptionHint: 'The printed text, read by machine',
       englishTranslation: 'English translation',
-      englishTranslationHint: 'Translated with AI assistance',
+      englishTranslationHint: 'Translated from the original',
       romanisedTranscription: 'Romanised transcription',
       romanisedTranscriptionHint: 'The same words in Latin letters',
 
@@ -947,9 +935,6 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       descriptionHidden: (pageTypeLabel: string) => `${pageTypeLabel} page. Turn Notes on to read the description.`,
       ungroundedLabel: 'Little or no text was transcribed on this page · written by the model',
       ungroundedHidden: 'Little or no text was transcribed on this page. Turn Notes on to read what the model wrote.',
-      handwrittenManuscript: 'Handwritten manuscript',
-      mixedManuscript: 'Mixed manuscript',
-      uncertainReadings: 'transcription may contain uncertain readings',
       pageNumberLabel: (n) => `p. ${n}`,
       folioLabel: (f) => `f. ${f}`,
       traceRateLimited: 'Tracing limit reached. Sign in (free) to keep going.',
@@ -982,7 +967,7 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       sourceLibraryTranslation: 'Source Library translation',
       showSourceLibraryTranslation: 'Show the Source Library translation',
       showLoebTranslation: 'Show the Loeb translation',
-      sourceLibraryTranslationNote: 'Our AI translation of the original on this page, not the published one.',
+      sourceLibraryTranslationNote: 'Our translation of the original on this page, not the published one.',
       englishLeafNote: (p: string) => `This page is the published English translation of p. ${p}, printed facing it.`,
       goToOriginal: 'Go to the original',
       openingPages: (a: string, b: string) => `pp. ${a}–${b}`,
@@ -1045,9 +1030,8 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       fieldTranscript: 'Transcript',
       scannedFrom: (pageNumber) => `Photographed from the printed edition${pageNumber != null ? `, p. ${pageNumber}` : ''}`,
       machineTranscript: 'Machine transcription of the scan',
-      machineTranslation: 'AI translation of the transcript',
-      machineTranslationEdited: 'AI translation of the transcript, corrected by hand',
-      machineNotice: 'All transcription and translation carry errors. The scan is the source.',
+      ourTranslation: 'Translation of the transcript',
+      ourTranslationEdited: 'Translation of the transcript, corrected by hand',
       corpusNoScan: (witnessCount) => witnessCount > 0
         ? `None. This is a digital text edition. The composition survives on ${witnessCount} clay tablet${witnessCount === 1 ? '' : 's'} catalogued at CDLI.`
         : 'None. This is a digital text edition; no page images exist.',
@@ -1074,8 +1058,6 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       transcriptChipCorpus: (shortName) => `Corpus: ${shortName}`,
       transcriptChipTextSource: (shortName, license) => `Text: ${shortName}, ${license}`,
       textSourceTranscript: (name, license, version) => `Text: ${name}${version ? ` (${version})` : ''}, ${license}`,
-      machineDraftNotice: 'Translated by Source Library.',
-      machineDraftNoticeDated: (month) => `Translated ${month} by Source Library.`,
       producedMonth: (date) => `${['January','February','March','April','May','June','July','August','September','October','November','December'][date.getUTCMonth()]} ${date.getUTCFullYear()}`,
       producedLabel: (label, month) => `${label}, ${month}`,
       missingPages: (first, last) => (last ? `Pages ${first}–${last} are missing from this scan.` : `Page ${first} is missing from this scan.`),
@@ -1109,14 +1091,12 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
         return `${start} and found serious errors on ${serious} of them${read > serious ? (read - serious === 1 ? '; the other page had none' : `; the other ${read - serious} had none`) : ''}.`;
       },
       qualitySeeReview: 'See the review',
-      qualityReviewed: ({ ai, image, read, date }) => `${ai ? 'An AI reviewer' : 'A reviewer'} read ${read} ${read === 1 ? 'page' : 'pages'} of this book${image ? (read === 1 ? ' against the scan' : ' against the scans') : ''} on ${date}.`,
-      qualityChecked: ({ ai, image, read, date }) => `${ai ? 'An AI reviewer' : 'A reviewer'} checked ${read} ${read === 1 ? 'page' : 'pages'} of this book${image ? (read === 1 ? ' against the scan' : ' against the scans') : ''} on ${date} and found no serious errors.`,
       qualityDetectorLink: 'What the check looks for',
       licenceLink: 'licence',
       sourceLink: 'source',
-      corpusTranslation: (name) => `Scholarly translation from the ${name}, not machine-made`,
-      corpusNotice: 'This page reproduces a scholarly corpus edition: the transliteration and translation are the work of its editors, not of AI. The page divisions are ours; the corpus divides the text by lines, not pages.',
-      corpusAiNotice: (name) => `The transliteration follows the ${name}; the English is a machine translation of it and may contain errors.`,
+      corpusTranslation: (name) => `Scholarly translation from the ${name}`,
+      corpusNotice: 'This page reproduces a scholarly corpus edition: the transliteration and translation are the work of its editors. The page divisions are ours; the corpus divides the text by lines, not pages.',
+      corpusOurEnglishNotice: (name) => `The transliteration follows the ${name}; the English is our translation of it.`,
     },
     cite: {
       copyCitation: 'Copy citation',
@@ -1228,6 +1208,15 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       cancel: 'Cancel',
       thanks: 'Thank you. We will look at this page.',
       failed: 'That did not send. Try again in a moment.',
+      status: {
+        reported: (d) => `A reader reported a problem with this page on ${d}.`,
+        open: 'It has not been checked yet.',
+        confirmed: 'We checked it and agree; the page is waiting for a new reading.',
+        fixed: (d) => `The text was corrected on ${d}.`,
+        revised: (d) => `The text of this page has been revised since, on ${d}.`,
+        noProblem: (d) => `We checked it against the scan on ${d} and the text matches it.`,
+        lookedInto: (d) => `We looked into it on ${d}.`,
+      },
     },
     tengyurNote: TENGYUR_NOTE_EN,
     history: {
@@ -1419,11 +1408,8 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
 
       originalFallback: 'Original',
       romanisedHeader: 'Romanizada',
-      aiTranslated: 'Traducido por IA',
-      aiShort: 'IA',
-      aiTitle: 'Generado con ayuda de IA',
       corpusChip: (shortName) => `Traducción ${shortName}`,
-      corpusChipTitle: (name) => `El inglés sigue la traducción académica de ${name}. No es obra de una máquina`,
+      corpusChipTitle: (name) => `El inglés sigue la traducción académica de ${name}`,
       tabletWitness: 'Tablilla testigo',
       witnessCount: (index, total) => `Tablilla ${index} de ${total}`,
       witnessNotSource: (shortName) => `El texto sigue la edición ${shortName}. No se leyó de esta fotografía`,
@@ -1439,7 +1425,7 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       transcriptionOf: (language) => `Transcripción (${language})`,
       transcriptionHint: 'El texto impreso, leído por una máquina',
       englishTranslation: 'Traducción al inglés',
-      englishTranslationHint: 'Traducida con ayuda de IA',
+      englishTranslationHint: 'Traducida del original',
       romanisedTranscription: 'Transcripción romanizada',
       romanisedTranscriptionHint: 'Las mismas palabras en letras latinas',
 
@@ -1472,9 +1458,6 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       descriptionHidden: (pageTypeLabel: string) => `Página de ${pageTypeLabel.toLowerCase()}. Activa las notas para leer la descripción.`,
       ungroundedLabel: 'Se transcribió poco o ningún texto en esta página · escrito por el modelo',
       ungroundedHidden: 'Se transcribió poco o ningún texto en esta página. Activa las notas para leer lo que escribió el modelo.',
-      handwrittenManuscript: 'Manuscrito',
-      mixedManuscript: 'Manuscrito mixto',
-      uncertainReadings: 'la transcripción puede contener lecturas inciertas',
       pageNumberLabel: (n) => `p. ${n}`,
       folioLabel: (f) => `f. ${f}`,
       traceRateLimited: 'Has alcanzado el límite de cotejos. Inicia sesión (gratis) para continuar.',
@@ -1507,7 +1490,7 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       sourceLibraryTranslation: 'Traducción de Source Library',
       showSourceLibraryTranslation: 'Ver la traducción de Source Library',
       showLoebTranslation: 'Ver la traducción Loeb',
-      sourceLibraryTranslationNote: 'Nuestra traducción automática del original de esta página, no la publicada.',
+      sourceLibraryTranslationNote: 'Nuestra traducción del original de esta página, no la publicada.',
       englishLeafNote: (p: string) => `Esta página es la traducción inglesa publicada de la p. ${p}, impresa enfrente.`,
       goToOriginal: 'Ir al original',
       openingPages: (a: string, b: string) => `págs. ${a}–${b}`,
@@ -1570,9 +1553,8 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       fieldTranscript: 'Transcripción',
       scannedFrom: (pageNumber) => `Fotografiada a partir de la edición impresa${pageNumber != null ? `, p. ${pageNumber}` : ''}`,
       machineTranscript: 'Transcripción automática del escaneo',
-      machineTranslation: 'Traducción por IA de la transcripción',
-      machineTranslationEdited: 'Traducción por IA de la transcripción, corregida a mano',
-      machineNotice: 'Toda transcripción y toda traducción contienen errores. El escaneo es la fuente.',
+      ourTranslation: 'Traducción de la transcripción',
+      ourTranslationEdited: 'Traducción de la transcripción, corregida a mano',
       corpusNoScan: (witnessCount) => witnessCount > 0
         ? `Ninguno. Es una edición digital de texto. La composición sobrevive en ${witnessCount} tablilla${witnessCount === 1 ? '' : 's'} de arcilla catalogada${witnessCount === 1 ? '' : 's'} en CDLI.`
         : 'Ninguno. Es una edición digital de texto; no existen imágenes de página.',
@@ -1599,8 +1581,6 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       transcriptChipCorpus: (shortName) => `Corpus: ${shortName}`,
       transcriptChipTextSource: (shortName, license) => `Texto: ${shortName}, ${license === 'public domain' ? 'dominio público' : license}`,
       textSourceTranscript: (name, license, version) => `Texto: ${name}${version ? ` (${version})` : ''}, ${license === 'public domain' ? 'dominio público' : license}`,
-      machineDraftNotice: 'Traducido por Source Library.',
-      machineDraftNoticeDated: (month) => `Traducido en ${month} por Source Library.`,
       producedMonth: (date) => `${['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][date.getUTCMonth()]} de ${date.getUTCFullYear()}`,
       producedLabel: (label, month) => `${label}, ${month}`,
       missingPages: (first, last) => (last ? `Faltan en este escaneo las páginas ${first}–${last}.` : `Falta en este escaneo la página ${first}.`),
@@ -1634,14 +1614,12 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
         return `${start} y encontró errores graves en ${serious} de ellas${read > serious ? (read - serious === 1 ? '; la otra no tenía ninguno' : `; las otras ${read - serious} no tenían ninguno`) : ''}.`;
       },
       qualitySeeReview: 'Ver la revisión',
-      qualityReviewed: ({ ai, image, read, date }) => `${ai ? 'Un revisor de IA' : 'Un revisor'} leyó ${read} ${read === 1 ? 'página' : 'páginas'} de este libro${image ? (read === 1 ? ' junto a la imagen' : ' junto a las imágenes') : ''} el ${date}.`,
-      qualityChecked: ({ ai, image, read, date }) => `${ai ? 'Un revisor de IA' : 'Un revisor'} revisó ${read} ${read === 1 ? 'página' : 'páginas'} de este libro${image ? (read === 1 ? ' junto a la imagen' : ' junto a las imágenes') : ''} el ${date} y no encontró errores graves.`,
       qualityDetectorLink: 'Qué busca la comprobación',
       licenceLink: 'licencia',
       sourceLink: 'fuente',
-      corpusTranslation: (name) => `Traducción académica procedente de ${name}, no obra de una máquina`,
-      corpusNotice: 'Esta página reproduce una edición académica de corpus: la transliteración y la traducción son obra de sus editores, no de la IA. La división en páginas es nuestra; el corpus divide el texto por líneas, no por páginas.',
-      corpusAiNotice: (name) => `La transliteración sigue ${name}; el inglés es una traducción automática de ella y puede contener errores.`,
+      corpusTranslation: (name) => `Traducción académica procedente de ${name}`,
+      corpusNotice: 'Esta página reproduce una edición académica de corpus: la transliteración y la traducción son obra de sus editores. La división en páginas es nuestra; el corpus divide el texto por líneas, no por páginas.',
+      corpusOurEnglishNotice: (name) => `La transliteración sigue ${name}; el inglés es nuestra traducción de ella.`,
     },
     cite: {
       copyCitation: 'Copiar la cita',
@@ -1753,6 +1731,15 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       cancel: 'Cancelar',
       thanks: 'Gracias. Revisaremos esta página.',
       failed: 'No se ha enviado. Inténtalo de nuevo en un momento.',
+      status: {
+        reported: (d) => `Un lector señaló un problema en esta página el ${d}.`,
+        open: 'Todavía no se ha revisado.',
+        confirmed: 'La revisamos y tiene razón; la página espera una nueva lectura.',
+        fixed: (d) => `El texto se corrigió el ${d}.`,
+        revised: (d) => `El texto de esta página se ha revisado desde entonces, el ${d}.`,
+        noProblem: (d) => `La cotejamos con el escaneo el ${d} y el texto coincide.`,
+        lookedInto: (d) => `La revisamos el ${d}.`,
+      },
     },
     tengyurNote: {
       rated: ({ section, n, date, revAgent, voice }) =>
@@ -1974,11 +1961,8 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
 
       originalFallback: 'Textus primigenius',
       romanisedHeader: 'Litteris Latinis',
-      aiTranslated: 'Intellegentia artificiali conversum',
-      aiShort: 'IA',
-      aiTitle: 'Intellegentia artificiali adiuvante factum',
       corpusChip: (shortName) => `Conversio ${shortName}`,
-      corpusChipTitle: (name) => `Textus Anglicus conversionem doctam sequitur (${name}); machina factus non est`,
+      corpusChipTitle: (name) => `Textus Anglicus conversionem doctam sequitur (${name})`,
       tabletWitness: 'Tabula testis',
       witnessCount: (index, total) => `Tabula ${index} ex ${total}`,
       witnessNotSource: (shortName) => `Textus editionem ${shortName} sequitur; ex hoc photographemate non legitur`,
@@ -1994,7 +1978,7 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       transcriptionOf: () => 'Textus Latinus',
       transcriptionHint: 'Textus impressus, machina lectus',
       englishTranslation: 'Conversio Anglica',
-      englishTranslationHint: 'Intellegentia artificiali adiuvante conversa',
+      englishTranslationHint: 'Ex archetypo conversa',
       romanisedTranscription: 'Transcriptio litteris Latinis',
       romanisedTranscriptionHint: 'Eadem verba litteris Latinis scripta',
 
@@ -2022,9 +2006,6 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       descriptionHidden: (pageTypeLabel: string) => `Pagina: ${pageTypeLabel}. Notas ostende, ut descriptionem legas.`,
       ungroundedLabel: 'Paulum aut nihil textus ex hac pagina transcriptum · a machina scriptum',
       ungroundedHidden: 'Paulum aut nihil textus ex hac pagina transcriptum. Notas ostende, ut quae machina scripsit legas.',
-      handwrittenManuscript: 'Codex manu scriptus',
-      mixedManuscript: 'Codex mixtus',
-      uncertainReadings: 'transcriptio lectiones incertas continere potest',
       pageNumberLabel: (n) => `p. ${n}`,
       folioLabel: (f) => `f. ${f}`,
       traceRateLimited: 'Finis vestigationum attactus est. Intra (gratis), ut pergas.',
@@ -2057,7 +2038,7 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       sourceLibraryTranslation: 'Versio Source Library',
       showSourceLibraryTranslation: 'Versionem Source Library ostende',
       showLoebTranslation: 'Versionem Loebianam ostende',
-      sourceLibraryTranslationNote: 'Versio nostra machinalis huius paginae, non edita.',
+      sourceLibraryTranslationNote: 'Versio nostra huius paginae, non edita.',
       englishLeafNote: (p: string) => `Haec pagina est versio Anglica edita paginae ${p}, ex adverso impressa.`,
       goToOriginal: 'Ad textum primigenium',
       openingPages: (a: string, b: string) => `pp. ${a}–${b}`,
@@ -2120,9 +2101,8 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       fieldTranscript: 'Transcriptio',
       scannedFrom: (pageNumber) => `Ex editione impressa photographice descripta${pageNumber != null ? `, p. ${pageNumber}` : ''}`,
       machineTranscript: 'Transcriptio ex imagine machina facta',
-      machineTranslation: 'Conversio ex transcriptione ab intellegentia artificiali facta',
-      machineTranslationEdited: 'Conversio ex transcriptione ab intellegentia artificiali facta, manu emendata',
-      machineNotice: 'Omnis transcriptio omnisque conversio menda habent. Imago fons est.',
+      ourTranslation: 'Conversio ex transcriptione',
+      ourTranslationEdited: 'Conversio ex transcriptione, manu emendata',
       corpusNoScan: (witnessCount) => witnessCount > 0
         ? `Nulla: haec est editio textus digitalis. Opus in ${witnessCount} ${witnessCount === 1 ? 'tabula fictili' : 'tabulis fictilibus'} apud CDLI relatis servatur.`
         : 'Nulla: haec est editio textus digitalis; imagines paginarum nullae exstant.',
@@ -2149,8 +2129,6 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       transcriptChipCorpus: (shortName) => `Corpus: ${shortName}`,
       transcriptChipTextSource: (shortName, license) => `Textus: ${shortName}, ${license}`,
       textSourceTranscript: (name, license, version) => `Textus: ${name}${version ? ` (${version})` : ''}, ${license}`,
-      machineDraftNotice: 'A Source Library conversum.',
-      machineDraftNoticeDated: (month) => `A Source Library conversum, ${month}.`,
       producedMonth: (date) => `mense ${['Ianuario','Februario','Martio','Aprili','Maio','Iunio','Iulio','Augusto','Septembri','Octobri','Novembri','Decembri'][date.getUTCMonth()]} ${date.getUTCFullYear()}`,
       producedLabel: (label, month) => `${label}, ${month}`,
       missingPages: (first, last) => (last ? `Paginae ${first}–${last} in hac imagine desunt.` : `Pagina ${first} in hac imagine deest.`),
@@ -2186,14 +2164,12 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
         return `${start} et menda gravia in ${serious} earum invenit${read > serious ? (read - serious === 1 ? '; reliqua nullum habet' : `; reliquae ${read - serious} nulla habent`) : ''}.`;
       },
       qualitySeeReview: 'Recensionem vide',
-      qualityReviewed: ({ ai, image, read, date }) => `${ai ? 'Recensor artificialis' : 'Recensor'} ${read} ${read === 1 ? 'paginam' : 'paginas'} huius libri ${image ? (read === 1 ? 'cum imagine collatam ' : 'cum imaginibus collatas ') : ''}legit (${date}).`,
-      qualityChecked: ({ ai, image, read, date }) => `${ai ? 'Recensor artificialis' : 'Recensor'} ${read} ${read === 1 ? 'paginam' : 'paginas'} huius libri ${image ? (read === 1 ? 'cum imagine collatam ' : 'cum imaginibus collatas ') : ''}legit (${date}) nec menda gravia invenit.`,
       qualityDetectorLink: 'Quid probatio quaerat',
       licenceLink: 'licentia',
       sourceLink: 'fons',
-      corpusTranslation: (name) => `Conversio docta ex ${name}; machina facta non est`,
-      corpusNotice: 'Haec pagina editionem corporis docti refert: transcriptio et conversio editorum eius opus sunt, non intellegentiae artificialis. Divisio in paginas nostra est: corpus textum per versus dividit, non per paginas.',
-      corpusAiNotice: (name) => `Transcriptio ${name} sequitur; textus Anglicus ex ea machina conversus est et menda habere potest.`,
+      corpusTranslation: (name) => `Conversio docta ex ${name}`,
+      corpusNotice: 'Haec pagina editionem corporis docti refert: transcriptio et conversio editorum eius opus sunt. Divisio in paginas nostra est: corpus textum per versus dividit, non per paginas.',
+      corpusOurEnglishNotice: (name) => `Transcriptio ${name} sequitur; textus Anglicus ex ea a nobis conversus est.`,
     },
     cite: {
       copyCitation: 'Citationem exscribe',
@@ -2312,6 +2288,15 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       cancel: 'Omitte',
       thanks: 'Gratias agimus. Hanc paginam inspiciemus.',
       failed: 'Mitti non potuit. Paulo post iterum tempta.',
+      status: {
+        reported: (d) => `Lector quidam die ${d} vitium in hac pagina indicavit.`,
+        open: 'Nondum inspectum est.',
+        confirmed: 'Inspeximus et assentimur; pagina novam lectionem exspectat.',
+        fixed: (d) => `Textus die ${d} correctus est.`,
+        revised: (d) => `Textus huius paginae postea, die ${d}, retractatus est.`,
+        noProblem: (d) => `Die ${d} cum imagine contulimus, et textus congruit.`,
+        lookedInto: (d) => `Die ${d} rem inspeximus.`,
+      },
     },
     // Unreachable on /la (Latin-language books only); English kept so the type stays total.
     tengyurNote: TENGYUR_NOTE_EN,
@@ -2507,11 +2492,8 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
 
       originalFallback: 'Origineel',
       romanisedHeader: 'Latijns schrift',
-      aiTranslated: 'Vertaald met AI',
-      aiShort: 'AI',
-      aiTitle: 'Gemaakt met hulp van AI',
       corpusChip: (shortName) => `Vertaling ${shortName}`,
-      corpusChipTitle: (name) => `Het Engels volgt de wetenschappelijke vertaling van het ${name}. Het is niet door een machine gemaakt`,
+      corpusChipTitle: (name) => `Het Engels volgt de wetenschappelijke vertaling van het ${name}`,
       tabletWitness: 'Tablet als getuige',
       witnessCount: (index, total) => `Tablet ${index} van ${total}`,
       witnessNotSource: (shortName) => `De tekst volgt de editie van ${shortName}. Hij is niet van deze foto afgelezen`,
@@ -2527,7 +2509,7 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       transcriptionOf: () => 'Nederlandse tekst',
       transcriptionHint: 'De gedrukte tekst, door een machine gelezen',
       englishTranslation: 'Engelse vertaling',
-      englishTranslationHint: 'Vertaald met hulp van AI',
+      englishTranslationHint: 'Vertaald uit het origineel',
       romanisedTranscription: 'Transcriptie in Latijns schrift',
       romanisedTranscriptionHint: 'Dezelfde woorden in Latijnse letters',
 
@@ -2555,9 +2537,6 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       descriptionHidden: (pageTypeLabel: string) => `Pagina: ${pageTypeLabel}. Zet Noten aan om de beschrijving te lezen.`,
       ungroundedLabel: 'Weinig of geen tekst getranscribeerd op deze pagina · geschreven door het model',
       ungroundedHidden: 'Weinig of geen tekst getranscribeerd op deze pagina. Zet Noten aan om te lezen wat het model schreef.',
-      handwrittenManuscript: 'Handgeschreven manuscript',
-      mixedManuscript: 'Gemengd manuscript',
-      uncertainReadings: 'de transcriptie kan onzekere lezingen bevatten',
       pageNumberLabel: (n) => `p. ${n}`,
       folioLabel: (f) => `f. ${f}`,
       traceRateLimited: 'Je hebt de limiet voor traceren bereikt. Log in (gratis) om verder te gaan.',
@@ -2590,7 +2569,7 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       sourceLibraryTranslation: 'Vertaling van Source Library',
       showSourceLibraryTranslation: 'Toon de vertaling van Source Library',
       showLoebTranslation: 'Toon de Loeb-vertaling',
-      sourceLibraryTranslationNote: 'Onze AI-vertaling van het origineel op deze pagina, niet de gepubliceerde.',
+      sourceLibraryTranslationNote: 'Onze vertaling van het origineel op deze pagina, niet de gepubliceerde.',
       englishLeafNote: (p: string) => `Deze pagina is de gepubliceerde Engelse vertaling van p. ${p}, er tegenover gedrukt.`,
       goToOriginal: 'Naar het origineel',
       openingPages: (a: string, b: string) => `pp. ${a}–${b}`,
@@ -2653,9 +2632,8 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       fieldTranscript: 'Transcriptie',
       scannedFrom: (pageNumber) => `Gefotografeerd uit de gedrukte editie${pageNumber != null ? `, p. ${pageNumber}` : ''}`,
       machineTranscript: 'Machinale transcriptie van de scan',
-      machineTranslation: 'AI-vertaling van de transcriptie',
-      machineTranslationEdited: 'AI-vertaling van de transcriptie, met de hand gecorrigeerd',
-      machineNotice: 'Elke transcriptie en elke vertaling bevat fouten. De scan is de bron.',
+      ourTranslation: 'Vertaling van de transcriptie',
+      ourTranslationEdited: 'Vertaling van de transcriptie, met de hand gecorrigeerd',
       corpusNoScan: (witnessCount) => witnessCount > 0
         ? `Geen. Dit is een digitale tekstuitgave. De tekst is bewaard gebleven op ${witnessCount} ${witnessCount === 1 ? 'kleitablet' : 'kleitabletten'}, gecatalogiseerd bij CDLI.`
         : 'Geen. Dit is een digitale tekstuitgave; er bestaan geen pagina-afbeeldingen.',
@@ -2682,8 +2660,6 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       transcriptChipCorpus: (shortName) => `Corpus: ${shortName}`,
       transcriptChipTextSource: (shortName, license) => `Tekst: ${shortName}, ${license}`,
       textSourceTranscript: (name, license, version) => `Tekst: ${name}${version ? ` (${version})` : ''}, ${license}`,
-      machineDraftNotice: 'Vertaald door Source Library.',
-      machineDraftNoticeDated: (month) => `Vertaald in ${month} door Source Library.`,
       producedMonth: (date) => `${['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'][date.getUTCMonth()]} ${date.getUTCFullYear()}`,
       producedLabel: (label, month) => `${label}, ${month}`,
       missingPages: (first, last) => (last ? `Pagina's ${first}–${last} ontbreken in deze scan.` : `Pagina ${first} ontbreekt in deze scan.`),
@@ -2718,14 +2694,12 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
         return `${start} en vond ernstige fouten op ${serious} daarvan${read > serious ? (read - serious === 1 ? '; de andere had er geen' : `; de andere ${read - serious} hadden er geen`) : ''}.`;
       },
       qualitySeeReview: 'Bekijk de beoordeling',
-      qualityReviewed: ({ ai, image, read, date }) => `Bij een controle op ${date} las ${ai ? 'een AI-beoordelaar' : 'een beoordelaar'} ${read} ${read === 1 ? 'pagina' : 'pagina’s'} van dit boek${image ? (read === 1 ? ' naast de scan' : ' naast de scans') : ''}.`,
-      qualityChecked: ({ ai, image, read, date }) => `Bij een controle op ${date} las ${ai ? 'een AI-beoordelaar' : 'een beoordelaar'} ${read} ${read === 1 ? 'pagina' : 'pagina’s'} van dit boek${image ? (read === 1 ? ' naast de scan' : ' naast de scans') : ''} en vond geen ernstige fouten.`,
       qualityDetectorLink: 'Waar de controle op let',
       licenceLink: 'licentie',
       sourceLink: 'bron',
-      corpusTranslation: (name) => `Wetenschappelijke vertaling uit het ${name}, niet door een machine gemaakt`,
-      corpusNotice: 'Deze pagina geeft een wetenschappelijke corpuseditie weer: de transliteratie en vertaling zijn het werk van de redacteuren ervan, niet van AI. De indeling in pagina’s is van ons; het corpus deelt de tekst in regels in, niet in pagina’s.',
-      corpusAiNotice: (name) => `De transliteratie volgt het ${name}; het Engels is daar een machinevertaling van en kan fouten bevatten.`,
+      corpusTranslation: (name) => `Wetenschappelijke vertaling uit het ${name}`,
+      corpusNotice: 'Deze pagina geeft een wetenschappelijke corpuseditie weer: de transliteratie en vertaling zijn het werk van de redacteuren ervan. De indeling in pagina’s is van ons; het corpus deelt de tekst in regels in, niet in pagina’s.',
+      corpusOurEnglishNotice: (name) => `De transliteratie volgt het ${name}; het Engels is daar onze vertaling van.`,
     },
     cite: {
       copyCitation: 'Bronvermelding kopiëren',
@@ -2837,6 +2811,15 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       cancel: 'Annuleren',
       thanks: 'Bedankt. We gaan naar deze pagina kijken.',
       failed: 'Dat is niet verstuurd. Probeer het zo nog eens.',
+      status: {
+        reported: (d) => `Een lezer meldde op ${d} een probleem met deze pagina.`,
+        open: 'Dit is nog niet nagekeken.',
+        confirmed: 'We hebben het nagekeken en zijn het eens; de pagina wacht op een nieuwe lezing.',
+        fixed: (d) => `De tekst is op ${d} verbeterd.`,
+        revised: (d) => `De tekst van deze pagina is sindsdien herzien, op ${d}.`,
+        noProblem: (d) => `We hebben het op ${d} met de scan vergeleken en de tekst klopt.`,
+        lookedInto: (d) => `We hebben het op ${d} bekeken.`,
+      },
     },
     // Unreachable on /nl (Dutch-language books only); English kept so the type stays total.
     tengyurNote: TENGYUR_NOTE_EN,
@@ -3035,11 +3018,8 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
 
       originalFallback: '原文',
       romanisedHeader: '罗马字转写',
-      aiTranslated: 'AI 翻译',
-      aiShort: 'AI',
-      aiTitle: '借助 AI 生成',
       corpusChip: (shortName) => `${shortName} 译本`,
-      corpusChipTitle: (name) => `英文依据 ${name} 的学术译本，并非机器生成`,
+      corpusChipTitle: (name) => `英文依据 ${name} 的学术译本`,
       tabletWitness: '泥板见证本',
       witnessCount: (index, total) => `第 ${index} 块泥板，共 ${total} 块`,
       witnessNotSource: (shortName) => `文本依据 ${shortName} 版本，并非从这张照片识读`,
@@ -3055,7 +3035,7 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       transcriptionOf: () => '原文',
       transcriptionHint: '印刷文字，由机器识读',
       englishTranslation: '英文译文',
-      englishTranslationHint: '借助 AI 翻译',
+      englishTranslationHint: '译自原文',
       romanisedTranscription: '罗马字转写',
       romanisedTranscriptionHint: '同样的文字，以拉丁字母拼写',
 
@@ -3083,9 +3063,6 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       descriptionHidden: (pageTypeLabel: string) => `本页类型：${pageTypeLabel}。打开“注释”即可阅读说明。`,
       ungroundedLabel: '本页几乎未转录出文字 · 由模型撰写',
       ungroundedHidden: '本页几乎未转录出文字。打开“注释”即可阅读模型撰写的内容。',
-      handwrittenManuscript: '手写稿',
-      mixedManuscript: '手写与印刷混合稿',
-      uncertainReadings: '转录可能含有不确定的释读',
       pageNumberLabel: (n) => `第 ${n} 页`,
       folioLabel: (f) => `第 ${f} 叶`,
       traceRateLimited: '已达到对照次数上限。登录（免费）后可继续使用。',
@@ -3118,7 +3095,7 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       sourceLibraryTranslation: 'Source Library 译文',
       showSourceLibraryTranslation: '显示 Source Library 译文',
       showLoebTranslation: '显示洛布译文',
-      sourceLibraryTranslationNote: '这是我们对本页原文的 AI 译文，并非出版译本。',
+      sourceLibraryTranslationNote: '这是我们对本页原文的译文，并非出版译本。',
       englishLeafNote: (p: string) => `本页是第 ${p} 页的出版英译，印在其对页。`,
       goToOriginal: '前往原文',
       openingPages: (a: string, b: string) => `第 ${a}–${b} 页`,
@@ -3181,9 +3158,8 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       fieldTranscript: '转录',
       scannedFrom: (pageNumber) => `拍摄自印本${pageNumber != null ? `，第 ${pageNumber} 页` : ''}`,
       machineTranscript: '扫描图的机器转录',
-      machineTranslation: '根据转录文本的 AI 译文',
-      machineTranslationEdited: '根据转录文本的 AI 译文，经人工校正',
-      machineNotice: '任何转录和翻译都会有错误。扫描图才是依据。',
+      ourTranslation: '根据转录文本的译文',
+      ourTranslationEdited: '根据转录文本的译文，经人工校正',
       corpusNoScan: (witnessCount) => witnessCount > 0
         ? `无。这是数字文本版。该作品保存在 CDLI 著录的 ${witnessCount} 块泥板上。`
         : '无。这是数字文本版，没有页面图像。',
@@ -3210,8 +3186,6 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       transcriptChipCorpus: (shortName) => `语料库：${shortName}`,
       transcriptChipTextSource: (shortName, license) => `文本：${shortName}，${license}`,
       textSourceTranscript: (name, license, version) => `文本：${name}${version ? `（${version}）` : ''}，${license}`,
-      machineDraftNotice: 'Source Library 翻译。',
-      machineDraftNoticeDated: (month) => `Source Library 翻译（${month}）。`,
       producedMonth: (date) => `${date.getUTCFullYear()}年${date.getUTCMonth() + 1}月`,
       producedLabel: (label, month) => `${label}（${month}）`,
       missingPages: (first, last) => (last ? `本扫描件缺第 ${first}–${last} 页。` : `本扫描件缺第 ${first} 页。`),
@@ -3245,14 +3219,12 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
         return `${start}，发现其中 ${serious} 页有严重错误${read > serious ? `，其余 ${read - serious} 页没有` : ''}。`;
       },
       qualitySeeReview: '查看审校记录',
-      qualityReviewed: ({ ai, image, read, date }) => `${ai ? 'AI 审校员' : '审校员'}于 ${date} ${image ? '对照扫描图' : ''}审读了本书 ${read} 页。`,
-      qualityChecked: ({ ai, image, read, date }) => `${ai ? 'AI 审校员' : '审校员'}于 ${date} ${image ? '对照扫描图' : ''}审读了本书 ${read} 页，未发现严重错误。`,
       qualityDetectorLink: '这项检查查什么',
       licenceLink: '许可',
       sourceLink: '来源',
-      corpusTranslation: (name) => `学术译本，出自 ${name}，并非机器生成`,
-      corpusNotice: '本页转载一部学术语料库版本：转写和翻译出自其编者之手，而非 AI。分页是我们做的；语料库按行而不是按页划分文本。',
-      corpusAiNotice: (name) => `转写依据 ${name}；英文是据此生成的机器翻译，可能有错误。`,
+      corpusTranslation: (name) => `学术译本，出自 ${name}`,
+      corpusNotice: '本页转载一部学术语料库版本：转写和翻译出自其编者之手。分页是我们做的；语料库按行而不是按页划分文本。',
+      corpusOurEnglishNotice: (name) => `转写依据 ${name}；英文是我们据此所作的翻译。`,
     },
     cite: {
       copyCitation: '复制引用',
@@ -3364,6 +3336,15 @@ export const READER_UI_STRINGS: Record<Locale, ReaderStrings> = {
       cancel: '取消',
       thanks: '谢谢。我们会检查这一页。',
       failed: '发送失败，请稍后再试。',
+      status: {
+        reported: (d) => `有读者于${d}报告了此页的问题。`,
+        open: '尚未检查。',
+        confirmed: '我们已检查并确认问题；此页正在等待重新识读。',
+        fixed: (d) => `文本已于${d}更正。`,
+        revised: (d) => `此页文本已于${d}修订。`,
+        noProblem: (d) => `我们已于${d}与扫描图像核对，文本与之相符。`,
+        lookedInto: (d) => `我们已于${d}处理此报告。`,
+      },
     },
     // Unreachable on /zh (Chinese-language books only); English kept so the type stays total.
     tengyurNote: TENGYUR_NOTE_EN,

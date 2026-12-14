@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-26",
+  "kind": "fixed",
+  "topic": "assistants",
+  "highlight": false,
+  "title": "Librarian: quotations kept when you write in another language",
+  "text": "A question to the Librarian in Spanish, Portuguese or another language often got an answer with its quotations missing. The Librarian now quotes the page's own words and gives a translation into your language beneath them, and a quotation it translates stays as a paraphrase with its page link.",
+  "pr": 1091
+}

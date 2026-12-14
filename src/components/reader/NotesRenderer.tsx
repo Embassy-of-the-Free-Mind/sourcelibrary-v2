@@ -655,23 +655,13 @@ function MetadataPanel({ metadata }: { metadata: ExtractedMetadata }) {
   };
 
   const hasMetadata = metadata.language || metadata.pageType || metadata.pageNumber || metadata.folio ||
-    metadata.signature || metadata.warning || metadata.scriptType || metadata.meta.length > 0 || metadata.abbreviations.length > 0 ||
+    metadata.signature || metadata.warning || metadata.scriptType?.toLowerCase().includes('rashi') || metadata.meta.length > 0 || metadata.abbreviations.length > 0 ||
     metadata.vocabulary.length > 0 || metadata.summary || metadata.keywords.length > 0;
 
   if (!hasMetadata) return null;
 
   return (
     <div className="mb-4 border border-stone-200 rounded-lg overflow-hidden bg-stone-50/50">
-      {/* Handwritten manuscript notice */}
-      {metadata.scriptType && metadata.scriptType !== 'printed' && !metadata.scriptType.toLowerCase().includes('rashi') && (
-        <div className="px-3 py-2 bg-amber-50 border-b border-amber-200 text-sm text-amber-800 flex items-start gap-2">
-          <span className="font-semibold">✍</span>
-          <span>
-            <span className="font-medium">{metadata.scriptType === 'handwritten' ? strings.handwrittenManuscript : strings.mixedManuscript}</span>
-            {`: ${strings.uncertainReadings}`}
-          </span>
-        </div>
-      )}
       {/* Rashi script warning */}
       {metadata.scriptType?.toLowerCase().includes('rashi') && (
         <div className="px-3 py-2 bg-amber-50 border-b border-amber-200 text-sm text-amber-800 flex items-start gap-2">
@@ -1139,17 +1129,8 @@ export default function NotesRenderer({ text, className = '', showMetadata = tru
       lang={langCode}
     >
       {/* Warning banners — always shown even when full metadata panel is hidden */}
-      {!showMetadata && (metadata.scriptType && metadata.scriptType !== 'printed' || metadata.warning) && (
+      {!showMetadata && (metadata.scriptType?.toLowerCase().includes('rashi') || metadata.warning) && (
         <div className="mb-3 rounded-lg overflow-hidden border border-stone-200">
-          {metadata.scriptType && metadata.scriptType !== 'printed' && !metadata.scriptType.toLowerCase().includes('rashi') && (
-            <div className="px-3 py-2 bg-amber-50 border-b border-amber-200 text-sm text-amber-800 flex items-start gap-2">
-              <span className="font-semibold flex-shrink-0">✍</span>
-              <span>
-                <span className="font-medium">{metadata.scriptType === 'handwritten' ? readerStrings.handwrittenManuscript : readerStrings.mixedManuscript}</span>
-                {`: ${readerStrings.uncertainReadings}`}
-              </span>
-            </div>
-          )}
           {metadata.scriptType?.toLowerCase().includes('rashi') && (
             <div className="px-3 py-2 bg-amber-50 border-b border-amber-200 text-sm text-amber-800 flex items-start gap-2">
               <span className="font-semibold flex-shrink-0">⚠</span>

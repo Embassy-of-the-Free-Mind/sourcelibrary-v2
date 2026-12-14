@@ -44,7 +44,7 @@ export default function SourceLibraryPublicBetaLaunch() {
       <h2 className="text-xl font-serif text-stone-800 mt-10 mb-4">A new scale of access</h2>
 
       <p className="text-secondary leading-relaxed mb-6 font-body">
-        Powered by frontier AI translation, Source Library draws on digitised collections from the
+        Powered by frontier language models, Source Library draws on digitised collections from the
         world&rsquo;s foremost research libraries, including the{' '}
         <a href="https://sourcelibrary.org/libraries/bavarian-state-library" className="text-accent-rust hover:underline">
           Bavarian State Library

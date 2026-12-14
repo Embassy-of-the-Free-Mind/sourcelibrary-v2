@@ -741,7 +741,7 @@ source-library search "alchemy" --json | jq .results`}
           </div>
           <div>
             <span className="text-sm font-medium text-muted">With DOI</span>
-            <p className="font-mono text-stone-700 text-sm">Author, Title, trans. Source Library (Year), p. N. DOI: 10.5281/zenodo.xxxxx</p>
+            <p className="font-mono text-stone-700 text-sm">Author, Title, trans. Source Library, version 1.0.0 (Source Library, Year), N, from the edition Place: Printer, Year. https://doi.org/10.5281/zenodo.xxxxx</p>
           </div>
         </div>
       </section>

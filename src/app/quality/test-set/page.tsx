@@ -3,6 +3,7 @@ import Link from 'next/link';
 import ContentPageLayout from '@/components/layout/ContentPageLayout';
 import SiteHeader from '@/components/layout/SiteHeader';
 import RAW from '@/data/test-set-264.json';
+import SCORES from '@/data/test-set-264-scores.json';
 import { testSetAnchor } from '@/lib/error-zoo-heat';
 
 // The OCR test set drawn from the library itself (issue 264, stage 1). The reader: someone at a desk with a new
@@ -32,6 +33,13 @@ type Cell = {
   share_of_library: number; share_of_set: number;
 };
 const DATA = RAW as unknown as Omit<typeof RAW, 'cells'> & { cells: Cell[] };
+
+// Scored engines (issue 1961): aggregates from scripts/eval/dataset/test-set-264/scores/*.jsonl, built by
+// scripts/eval/testset-stage3-1961/scores-summary.mjs. No page id and no text.
+type ScoreCell = { cer_n: number; cer_usable: number; cer_median: number | null; judged_n: number; judged_usable: number; judged_usable_ci: number[] | null };
+type Engine = { engine: string; model_served: string[]; rows: number; cer_n: number; judged_n: number; first_read: string; last_read: string; judge: string[]; cells: Record<string, ScoreCell> };
+const ENGINES = (SCORES as unknown as { engines: Engine[] }).engines;
+const share = (k: number, n: number) => `${k} of ${n}`;
 
 const LINK = 'text-amber-800 underline decoration-amber-800/30 underline-offset-2 hover:decoration-amber-800';
 const SRC = 'https://github.com/Embassy-of-the-Free-Mind/sourcelibrary-v2/blob/main/scripts/eval/test-set-264/';
@@ -153,7 +161,23 @@ function CellBlock({ c }: { c: Cell }) {
         <dt className="text-stone-900 font-semibold">Known weaknesses</dt>
         <dd>{w.length ? <ul className="list-disc pl-5 space-y-1">{w.map((x) => <li key={x}>{x}</li>)}</ul> : 'None recorded.'}</dd>
         <dt className="text-stone-900 font-semibold">Engines scored</dt>
-        <dd>None yet.</dd>
+        <dd>
+          {(() => {
+            const rows = ENGINES.map((e) => ({ e, s: e.cells[c.id] })).filter((x) => x.s && (x.s.cer_n || x.s.judged_n));
+            if (!rows.length) return 'None yet.';
+            return (
+              <ul className="space-y-1">
+                {rows.map(({ e, s: sc }) => (
+                  <li key={e.engine}>
+                    <span className="font-mono">{e.engine}</span>:{' '}
+                    {sc.judged_n ? `${share(sc.judged_usable, sc.judged_n)} judged pages usable` : 'not judged here'}
+                    {sc.cer_n ? `; ${share(sc.cer_usable, sc.cer_n)} typed-reference pages within the character-error bar (median ${sc.cer_median})` : ''}.
+                  </li>
+                ))}
+              </ul>
+            );
+          })()}
+        </dd>
       </dl>
       <p className="mt-3 text-sm"><a href="#cells" className={LINK}>Back to the table</a></p>
     </section>
@@ -180,14 +204,53 @@ export default function TestSetPage() {
           <p className="text-base text-stone-700 leading-relaxed mt-3">
             {num(t.reserve_pages)} of the {num(t.drawn_pages)} drawn pages are a sealed reserve, held back so that a score can be
             checked on pages no one has tuned against. A further {num(t.existing_rows)} pages we already hold a reference or a
-            judged read for are rows in their cells. No engine has been scored on this set yet. Earlier results, on panels
+            judged read for are rows in their cells. {ENGINES.length ? `${ENGINES.length} engines have been scored on it so far (below); the sealed reserve has not been read.` : 'No engine has been scored on this set yet.'} Earlier results, on panels
             chosen another way, stay on <Link href="/quality/pareto" className={LINK}>quality against price and time</Link>.
           </p>
           <p className="text-base text-stone-600 mt-3">
-            <a href="#cells" className={LINK}>The cells</a> {'·'} <a href="#cell-detail" className={LINK}>Each cell</a> {'·'}{' '}
+            <a href="#scored" className={LINK}>Engines scored</a> {'·'} <a href="#cells" className={LINK}>The cells</a> {'·'} <a href="#cell-detail" className={LINK}>Each cell</a> {'·'}{' '}
             <a href="#method" className={LINK}>How it was drawn</a>
           </p>
         </header>
+
+        {ENGINES.length > 0 && (
+          <section id="scored" className="mt-10 scroll-mt-16 max-w-5xl">
+            <h2 className="font-serif text-3xl text-stone-900 mb-2">Engines scored so far</h2>
+            <p className="text-stone-700 mb-4 max-w-3xl">
+              Each engine read the same pages. A page counts as usable when a blind Opus judge, with the page image open, accepts the
+              read and finds no invented text in it; a read that failed counts as unusable. Typed-reference pages are scored by character
+              error against the reference (at most 0.15 for print, 0.25 for manuscript). These are small samples, 10 to 80 pages a
+              cell: read the counts, not the percentages, and see the cell for where the evidence is thin. The Tibetan and Chinese cells
+              are not read well by any of them.
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm tabular-nums">
+                <thead>
+                  <tr className="text-left text-stone-600 border-b border-stone-300 align-bottom">
+                    <th className="font-normal py-2 pr-3">engine (exact id)</th>
+                    <th className="font-normal py-2 pr-3 text-right">pages read</th>
+                    <th className="font-normal py-2 pr-3 text-right">typed-reference pages</th>
+                    <th className="font-normal py-2 pr-3 text-right">judged pages</th>
+                    <th className="font-normal py-2 pr-3">read</th>
+                    <th className="font-normal py-2">judge</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {ENGINES.map((e) => (
+                    <tr key={e.engine} className="border-b border-stone-200">
+                      <th scope="row" className="text-left font-normal py-1.5 pr-3 font-mono">{e.model_served.join(', ') || e.engine}</th>
+                      <td className="py-1.5 pr-3 text-right">{num(e.rows)}</td>
+                      <td className="py-1.5 pr-3 text-right">{num(e.cer_n)}</td>
+                      <td className="py-1.5 pr-3 text-right">{num(e.judged_n)}</td>
+                      <td className="py-1.5 pr-3 whitespace-nowrap">{e.first_read === e.last_read ? e.first_read : `${e.first_read} to ${e.last_read}`}</td>
+                      <td className="py-1.5 font-mono">{e.judge.join(', ') || 'none'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
 
         <section id="cells" className="mt-10 scroll-mt-16 max-w-5xl">
           <h2 className="font-serif text-3xl text-stone-900 mb-2">The cells</h2>

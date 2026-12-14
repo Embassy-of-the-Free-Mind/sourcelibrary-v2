@@ -1,6 +1,9 @@
 name: Preview on demand
 
-# Label a PR `preview` to get a Vercel preview of it (#7008). Previews are opt-in (#5976):
+# Label a PR `preview` to get a preview of it (#7008). Once the preview box is brought up (#1988; the repository
+# variable BOX_PREVIEWS=1 says so) it also builds there: infrastructure/preview-box, at
+# https://preview.sourcelibrary.org/_preview/pr-<n>, staff only, behind Cloudflare Access. Vercel builds as before.
+# Previews are opt-in (#5976):
 # vercel.json `git.deploymentEnabled` builds only `release` (production) and `preview/**`.
 # This pushes the PR's head to `preview/pr-<n>`, again on every new commit while the label
 # is on, and deletes that branch when the PR closes or the label comes off. The preview's
@@ -81,8 +84,23 @@ jobs:
         run: |
           WHY=""
           [ "$AUTO_PREVIEW" = true ] && WHY="Labelled \`preview\` automatically: every file in this PR is article content. Remove the label to stop the builds (~7 min each); it will not be added again. "
-          gh pr comment ${{ github.event.pull_request.number }} --body \
-            "${WHY}Preview building from \`$BRANCH\` at ${HEAD_SHA:0:7}. The link appears in the Vercel check on this PR in about 6 minutes, and the preview rebuilds on each new commit while the \`preview\` label stays on."
+          # preview/pr-<n> is always slug pr-<n> (infrastructure/preview-box/preview-url.mjs; tested). Not read from
+          # that file: an older PR's head does not have it.
+          # The repository variable BOX_PREVIEWS=1 is set once the box serves (infrastructure/preview-box/README.md,
+          # Bring-up); until then the comment names only the Vercel preview, so no PR carries a dead link.
+          if [ "${{ vars.BOX_PREVIEWS }}" = 1 ]; then
+            BOX_URL="https://preview.sourcelibrary.org/_preview/pr-${{ github.event.pull_request.number }}"
+            gh pr comment ${{ github.event.pull_request.number }} --body \
+              "${WHY}Preview building from \`$BRANCH\` at ${HEAD_SHA:0:7}.
+
+          - **Box preview:** $BOX_URL (staff sign-in through Cloudflare Access; ready in about 6 minutes, and until then the page says it is building). The link picks this preview for your browser; [the list](https://preview.sourcelibrary.org/_preview/) shows the others.
+          - **Vercel preview:** the link appears in the Vercel check on this PR in about 6 minutes (kept for the trial week, #1988).
+
+          Both rebuild on each new commit while the \`preview\` label stays on."
+          else
+            gh pr comment ${{ github.event.pull_request.number }} --body \
+              "${WHY}Preview building from \`$BRANCH\` at ${HEAD_SHA:0:7}. The link appears in the Vercel check on this PR in about 6 minutes, and the preview rebuilds on each new commit while the \`preview\` label stays on."
+          fi
 
       - name: Remove the preview branch
         if: github.event.action == 'closed' || (github.event.action == 'unlabeled' && github.event.label.name == 'preview')

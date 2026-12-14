@@ -60,7 +60,7 @@ const at = (book: string, page: number) => `${book}?page=${page}`;
 // SourceQuote takes the bare slug.
 const slug = (book: string) => book.replace('/book/', '');
 
-const IMG = (bookId: string, page: number) => `https://images.sourcelibrary.org/archived/${bookId}/${page}.jpg`;
+const IMG = (bookId: string, page: number) => `https://images.sourcelibrary.org/pages/${bookId}/${String(page).padStart(4, '0')}.jpg`;
 const PAGE_IMG = {
   xenophon269: IMG('6a08a3c48fae3d3f19b792aa', 269),
   legge284: IMG('6a087ebab2a99026ccf70177', 284),

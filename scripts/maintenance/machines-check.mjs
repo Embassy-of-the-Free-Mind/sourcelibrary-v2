@@ -61,7 +61,9 @@ async function hetznerStorageBoxes() {
       const r = await fetch(`https://api.hetzner.com/v1/storage_boxes?per_page=50&page=${page}`, { headers: { Authorization: `Bearer ${tok}` }, signal: T(20_000) });
       if (!r.ok) throw new Error(`storage_boxes ${r.status}`);
       const j = await r.json();
-      for (const b of j.storage_boxes || []) servers.push({ id: String(b.id), name: b.name, status: b.status, lease: b.labels?.['lease-until'] ?? null, role: b.labels?.role ?? null });
+      // Both Storage Boxes were labelled `lease=permanent` when ordered (not `role=permanent` as the Cloud servers are):
+      // read that as the same thing, so a permanent box is not reported as unlabelled every morning (v3 #2154).
+      for (const b of j.storage_boxes || []) servers.push({ id: String(b.id), name: b.name, status: b.status, lease: b.labels?.['lease-until'] ?? null, role: b.labels?.role ?? (b.labels?.lease === 'permanent' ? 'permanent' : null) });
       if (!j.meta?.pagination?.next_page) break;
     }
     return { readable: true, servers };

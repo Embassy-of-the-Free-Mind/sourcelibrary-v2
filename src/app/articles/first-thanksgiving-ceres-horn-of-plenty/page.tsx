@@ -86,7 +86,7 @@ const BOOK = {
   love: '/book/the-fast-and-thanksgiving-days-of-new-england-william-deloss-love',
 };
 
-const IMG = (book: string, page: number) => `https://images.sourcelibrary.org/archived/${book}/${page}.jpg`;
+const IMG = (book: string, page: number) => `https://images.sourcelibrary.org/pages/${book}/${String(page).padStart(4, '0')}.jpg`;
 // Winslow's book is a microfilm scan served from the Internet Archive; the frame is the reader page minus one.
 const FILM = (item: string, page: number) => {
   const frame = String(page - 1).padStart(4, '0');

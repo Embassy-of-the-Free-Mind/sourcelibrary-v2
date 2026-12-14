@@ -69,3 +69,17 @@ describe('markImage read-back', () => {
     expect(Math.max(d.raw_z, d.hp_z)).toBeLessThan(5);
   });
 });
+
+describe('detectWatermark says when it cannot tell (#1464)', () => {
+  it('a blank page is inconclusive, not unmarked', async () => {
+    const blank = await sharp({ create: { width: 1200, height: 1600, channels: 3, background: { r: 9, g: 9, b: 9 } } }).jpeg().toBuffer();
+    const d = await detectWatermark(blank, { editionId: ID, key });
+    expect(d.present).toBe(false);
+    expect(d.inconclusive).toBe(true);
+  });
+  it('a textured unmarked page is a real negative, not inconclusive', async () => {
+    const d = await detectWatermark(await noiseScan(1200, 1600, 40), { editionId: ID, key });
+    expect(d.present).toBe(false);
+    expect(d.inconclusive).toBeUndefined();
+  });
+});

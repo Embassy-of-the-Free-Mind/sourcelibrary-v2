@@ -47,7 +47,7 @@ export default function MeaningPage() {
         <ContentHeader feature headerVariant="dark"
           title="Search by Meaning"
           subtitle="How the library finds passages that say the same thing in different words, what that makes possible, and what does not work yet."
-          image="https://images.sourcelibrary.org/archived/86fe639a-5f3d-4e9e-9d99-128742a10809/84.jpg"
+          image="https://images.sourcelibrary.org/pages/86fe639a-5f3d-4e9e-9d99-128742a10809/0084.jpg"
           imageAlt="A manuscript page of close English handwriting, numbered 70 at the top."
         >
           <p>8 October 2026</p>
@@ -114,7 +114,7 @@ export default function MeaningPage() {
           ))}
         </div>
         <p className={`${P} mt-5`}>
-          The quotations are from our machine translations; follow each link to see the original page beside it. This
+          The quotations are from our translations; follow each link to see the original page beside it. This
           was the best result of 25 tries, not a typical one. The typical result is under{' '}
           <a href="#gaps" className={A}>what does not work yet</a>.
         </p>

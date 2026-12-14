@@ -17,8 +17,11 @@ ST=${ALARM_STATE:-/var/lib/sl-db-alarm-watch}; mkdir -p "$ST"
 MAX=${MAX_AGE_S:-900}; REPEAT_H=${REPEAT_H:-6}; now=$(date +%s)
 HERE=$(cd "$(dirname "$0")" && pwd)
 NTFY_LIB=${NTFY_LIB:-$HERE/../../../scripts/lib/ntfy.sh}
-notify() { bash "$NTFY_LIB" ${NTFY:+"--url=$NTFY"} -s -m 20 -H "Title: database alarms: $2" -H "Priority: $1" -H "Tags: rotating_light" \
-  -d "$3 — owner: self-hosted MongoDB (v3 #346), runbook infrastructure/mongo-selfhost/README.md, Alarms" >/dev/null || true; }
+# Wake (#1431): a member whose own alarms are off, or that main cannot reach, may be a database down that nothing
+# else can page for, so this is class database-down (NTFY_WAKE on the call), as the Postgres pair watch is.
+# Returns curl's status (-f: an HTTP error is a failure), so a firing that never reached ntfy is not remembered as paged.
+notify() { bash "$NTFY_LIB" ${NTFY:+"--url=$NTFY"} -sf -m 20 -H "Title: database alarms: $2" -H "Priority: $1" -H "Tags: rotating_light" \
+  -d "$3 — owner: self-hosted MongoDB (v3 #346), runbook infrastructure/mongo-selfhost/README.md, Alarms" >/dev/null; }
 # one line from the member: its clock, the end of its last alarm run (0 = none since boot), the timer, the run's
 # result, seconds since boot
 probe() { ssh -n -o BatchMode=yes -o ConnectTimeout=10 "root@$1" 't=$(systemctl show sl-alarms.service -p ExecMainExitTimestamp --value); echo "$(date +%s) $([ -n "$t" ] && date -d "$t" +%s || echo 0) $(systemctl is-active sl-alarms.timer) $(systemctl show sl-alarms.service -p Result --value) $(cut -d. -f1 /proc/uptime)"' 2>/dev/null; }
@@ -32,20 +35,37 @@ verdict() { # verdict <member> <address> -> one line when something is wrong, no
   elif [ "$3" = 0 ]; then echo "$1: no alarm run since it started $(( ${6:-0} / 60 )) min ago"
   elif [ $(( $2 - $3 )) -gt "$MAX" ]; then echo "$1: last alarm run $(( ($2 - $3) / 60 )) min ago"
   elif [ "${5:-}" != success ]; then echo "$1: last alarm run ended '${5:-unknown}'"; fi; }
-bad=""; n=0
+bad=""; names=""; n=0
 while read -r m a _; do
   case "$m" in sl-db-*) ;; *) continue ;; esac
   n=$(( n + 1 )); v=$(verdict "$m" "$a")
   [ -n "$v" ] && { sleep 90; v=$(verdict "$m" "$a"); }
-  [ -n "$v" ] && bad+="$v; "
+  [ -n "$v" ] && { bad+="$v; "; names+="$m "; }
 done < "$F"
-[ "$n" -gt 0 ] || bad="no member listed in the servers file; "
+[ "$n" -gt 0 ] || { bad="no member listed in the servers file; "; names="(no-members) "; }
 f=$ST/members.firing
+# An alarm pages once (#1654, Derek 2026-12-11): members.paged holds "<epoch the firing sounded> <member>...". A
+# re-notify while every failing member is already in it is a repeat: NTFY_REPEAT_SINCE makes ntfy.sh send it at min.
+# A member not in it sounds (and rewrites it). Cleared: both files go, so the next firing sounds.
+p=$ST/members.paged
 if [ -n "$bad" ]; then
   msg="a member's own alarms are not running, so its disk, cache, listener and backups are unwatched: ${bad}on the member: systemctl status sl-alarms.timer sl-alarms.service"
-  if [ ! -f "$f" ] || [ $(( now - $(stat -c %Y "$f") )) -ge $(( REPEAT_H * 3600 )) ]; then notify 4 "not running" "$msg"; echo "$msg" > "$f"; fi
+  # A member that recovered leaves the paged list at once, so its next failure sounds even while another stays down.
+  if [ -f "$p" ] && read -r ps pm < "$p" && [[ "$ps" =~ ^[0-9]+$ ]]; then
+    keep=""; for x in $pm; do case " $names " in *" $x "*) keep+="$x " ;; esac; done
+    [ "$keep " = "$pm " ] || echo "$ps $keep" > "$p"
+  fi
+  if [ ! -f "$f" ] || [ $(( now - $(stat -c %Y "$f") )) -ge $(( REPEAT_H * 3600 )) ]; then
+    rs=""
+    if [ -f "$p" ] && read -r ps pm < "$p" && [[ "$ps" =~ ^[0-9]+$ ]]; then
+      rs=$ps; for x in $names; do case " $pm " in *" $x "*) ;; *) rs="" ;; esac; done
+    fi
+    if NTFY_WAKE=database-down NTFY_REPEAT_SINCE=$rs notify 4 "not running" "$msg" && [ -z "$rs" ]; then echo "$now $names" > "$p"; fi
+    echo "$msg" > "$f"
+  fi
   echo "$(date -u +%FT%TZ) FIRING: $bad"
 else
-  [ -f "$f" ] && { notify 2 "running again" "was: $(cat "$f")"; rm -f "$f"; }
+  [ -f "$f" ] && { NTFY_WAKE=database-down NTFY_CLEARED=1 notify 2 "running again" "was: $(cat "$f")"; rm -f "$f"; }
+  rm -f "$p"
   echo "$(date -u +%FT%TZ) ok: $n members, every alarm run under $(( MAX / 60 )) min old"
 fi

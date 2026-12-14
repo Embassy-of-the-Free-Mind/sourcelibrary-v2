@@ -3,6 +3,7 @@
 import { trackEvent } from '@/lib/track-event';
 import { outboundClickPayload, type OutboundIntent } from '@/lib/outbound-click';
 import { visitBannerMessage } from '@/lib/giving-banner-gate';
+import { currentVisitCampaign } from '@/lib/email-utm';
 
 /**
  * A link that hands the visitor to a destination we don't own — the Embassy's
@@ -67,7 +68,7 @@ export default function OutboundLink({
         let session: Storage | undefined;
         try { session = window.sessionStorage; } catch { /* no store */ }
         const variant = visitBannerMessage(session);
-        const { event, props } = outboundClickPayload({ surface, channel, locale, intent, amount, frequency, variant });
+        const { event, props } = outboundClickPayload({ surface, channel, locale, intent, amount, frequency, variant, ...currentVisitCampaign() });
         trackEvent(event, props);
       }}
       {...(openInNewTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}

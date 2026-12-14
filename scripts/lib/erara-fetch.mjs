@@ -43,7 +43,7 @@ import { pathToFileURL } from 'node:url';
 import { ntfyPost } from './ntfy-send.mjs';
 
 /** The repo's one identity to other institutions (#7771, tests/unit/scripts-outbound-identity.test.ts), tagged with this door. */
-export const ERARA_USER_AGENT = 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org) erara-fetch';
+export const ERARA_USER_AGENT = 'SourceLibrary/1.0 (+https://sourcelibrary.org) erara-fetch';
 export const ERARA_MAX_PER_SECOND = 2;
 /** 403/429 answers in a row that latch the stop. */
 export const ERARA_STOP_AFTER = 2;

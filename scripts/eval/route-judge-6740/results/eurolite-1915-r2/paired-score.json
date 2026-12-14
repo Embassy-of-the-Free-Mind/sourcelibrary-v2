@@ -1,0 +1,608 @@
+{
+ "generated_by": "scripts/eval/route-judge-6740/paired-arm.mjs score (#6553)",
+ "recipe": {
+  "question": "route",
+  "issue": 1915,
+  "stage": "ocr",
+  "languages": [
+   "es",
+   "fr",
+   "la"
+  ],
+  "baseline": "gpu-draft",
+  "arms": [
+   "gpu-draft",
+   "gpu>agy-flash-low",
+   "gpu>flash-lite-api"
+  ],
+  "batch": {
+   "pages_per_call": 1,
+   "tested": null
+  },
+  "noise_floor": {
+   "repeat_kind": "repeat",
+   "from": null
+  },
+  "feeds": "route",
+  "router_evidence": "none — the European GPU-draft lanes are ocr-filler / armc lanes outside router_cells; the router table is not edited (brief)",
+  "waive": {},
+  "note": "Round 2 (job eurolite-gate-2): pages drawn at random from every stored GPU draft; cells = the four lanes; the absolute bar decides, agy is a reported comparison only."
+ },
+ "judges": {
+  "opus": {
+   "cells": {
+    "es19": {
+     "routes": {
+      "gpu-draft": {
+       "n": 15,
+       "books": 15,
+       "unjudged": 0,
+       "accept": "15/15",
+       "accept_wilson": [
+        0.796,
+        1
+       ],
+       "accept_by_book": [
+        1,
+        1
+       ],
+       "wrong_text_pages": "0/15",
+       "wrong_text_wilson": [
+        0,
+        0.204
+       ],
+       "fidelity_mean": 4.8,
+       "counts": true,
+       "words": 4449,
+       "misleads_per_1k": 0.45,
+       "wrong_text_per_1k": 0
+      },
+      "gpu>agy-flash-low": {
+       "n": 9,
+       "books": 9,
+       "unjudged": 0,
+       "accept": "9/9",
+       "accept_wilson": [
+        0.701,
+        1
+       ],
+       "accept_by_book": [
+        1,
+        1
+       ],
+       "wrong_text_pages": "0/9",
+       "wrong_text_wilson": [
+        0,
+        0.299
+       ],
+       "fidelity_mean": 4.89,
+       "counts": true,
+       "words": 2596,
+       "misleads_per_1k": 0,
+       "wrong_text_per_1k": 0
+      },
+      "gpu>flash-lite-api": {
+       "n": 13,
+       "books": 13,
+       "unjudged": 0,
+       "accept": "13/13",
+       "accept_wilson": [
+        0.772,
+        1
+       ],
+       "accept_by_book": [
+        1,
+        1
+       ],
+       "wrong_text_pages": "0/13",
+       "wrong_text_wilson": [
+        0,
+        0.228
+       ],
+       "fidelity_mean": 4.85,
+       "counts": true,
+       "words": 4239,
+       "misleads_per_1k": 0.24,
+       "wrong_text_per_1k": 0
+      }
+     },
+     "controls": {
+      "gpu-draft": {
+       "n": 1,
+       "passed": true
+      },
+      "gpu>agy-flash-low": {
+       "n": 1,
+       "passed": true
+      },
+      "gpu>flash-lite-api": {
+       "n": 1,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 3,
+      "accept_flips": "1/3",
+      "flip_rate": 0.33,
+      "fidelity_abs_diff": 0
+     },
+     "against_baseline": {
+      "gpu-draft -> gpu>agy-flash-low": {
+       "shared_pages": 9,
+       "better": "1/9",
+       "worse": "1/9",
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "accept_sign_test_p": null,
+       "fidelity_diff": 0,
+       "within_margin": {
+        "diff_points": 0,
+        "ci95_points": [
+         -21.78,
+         21.78
+        ],
+        "p_within": 0.67,
+        "margin_points": 5,
+        "verdict": "extend to 60"
+       }
+      },
+      "gpu-draft -> gpu>flash-lite-api": {
+       "shared_pages": 13,
+       "better": "1/13",
+       "worse": "0/13",
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "accept_sign_test_p": null,
+       "fidelity_diff": 0.08,
+       "within_margin": {
+        "diff_points": 0,
+        "ci95_points": [
+         -15.08,
+         15.08
+        ],
+        "p_within": 0.74,
+        "margin_points": 5,
+        "verdict": "extend to 60"
+       }
+      }
+     }
+    },
+    "fr19": {
+     "routes": {
+      "gpu-draft": {
+       "n": 15,
+       "books": 15,
+       "unjudged": 0,
+       "accept": "10/15",
+       "accept_wilson": [
+        0.417,
+        0.848
+       ],
+       "accept_by_book": [
+        0.4,
+        0.867
+       ],
+       "wrong_text_pages": "4/15",
+       "wrong_text_wilson": [
+        0.109,
+        0.52
+       ],
+       "fidelity_mean": 4.13,
+       "counts": true,
+       "words": 8672,
+       "misleads_per_1k": 1.38,
+       "wrong_text_per_1k": 0.92
+      },
+      "gpu>agy-flash-low": {
+       "n": 9,
+       "books": 9,
+       "unjudged": 0,
+       "accept": "9/9",
+       "accept_wilson": [
+        0.701,
+        1
+       ],
+       "accept_by_book": [
+        1,
+        1
+       ],
+       "wrong_text_pages": "0/9",
+       "wrong_text_wilson": [
+        0,
+        0.299
+       ],
+       "fidelity_mean": 4.67,
+       "counts": true,
+       "words": 2268,
+       "misleads_per_1k": 0.88,
+       "wrong_text_per_1k": 0
+      },
+      "gpu>flash-lite-api": {
+       "n": 8,
+       "books": 8,
+       "unjudged": 0,
+       "accept": "8/8",
+       "accept_wilson": [
+        0.676,
+        1
+       ],
+       "accept_by_book": [
+        1,
+        1
+       ],
+       "wrong_text_pages": "0/8",
+       "wrong_text_wilson": [
+        0,
+        0.324
+       ],
+       "fidelity_mean": 4.88,
+       "counts": true,
+       "words": 2055,
+       "misleads_per_1k": 0,
+       "wrong_text_per_1k": 0
+      }
+     },
+     "controls": {
+      "gpu-draft": {
+       "n": 1,
+       "passed": true
+      },
+      "gpu>agy-flash-low": {
+       "n": 1,
+       "passed": true
+      },
+      "gpu>flash-lite-api": {
+       "n": 1,
+       "passed": true
+      }
+     },
+     "noise_floor": null,
+     "against_baseline": {
+      "gpu-draft -> gpu>agy-flash-low": {
+       "shared_pages": 9,
+       "better": "1/9",
+       "worse": "2/9",
+       "accept_gained": 1,
+       "accept_lost": 0,
+       "accept_sign_test_p": 1,
+       "fidelity_diff": 0.11,
+       "within_margin": {
+        "diff_points": 11.11,
+        "ci95_points": [
+         -9.42,
+         31.64
+        ],
+        "p_within": 0.94,
+        "margin_points": 5,
+        "verdict": "stop-pass"
+       }
+      },
+      "gpu-draft -> gpu>flash-lite-api": {
+       "shared_pages": 8,
+       "better": "0/8",
+       "worse": "0/8",
+       "accept_gained": 0,
+       "accept_lost": 0,
+       "accept_sign_test_p": null,
+       "fidelity_diff": 0,
+       "within_margin": {
+        "diff_points": 0,
+        "ci95_points": [
+         -24.5,
+         24.5
+        ],
+        "p_within": 0.66,
+        "margin_points": 5,
+        "verdict": "extend to 60"
+       }
+      }
+     }
+    },
+    "jcb-la": {
+     "routes": {
+      "gpu-draft": {
+       "n": 15,
+       "books": 15,
+       "unjudged": 0,
+       "accept": "7/15",
+       "accept_wilson": [
+        0.248,
+        0.699
+       ],
+       "accept_by_book": [
+        0.2,
+        0.733
+       ],
+       "wrong_text_pages": "5/15",
+       "wrong_text_wilson": [
+        0.152,
+        0.583
+       ],
+       "fidelity_mean": 3.53,
+       "counts": true,
+       "words": 4411,
+       "misleads_per_1k": 11.34,
+       "wrong_text_per_1k": 6.12
+      },
+      "gpu>agy-flash-low": {
+       "n": 12,
+       "books": 12,
+       "unjudged": 0,
+       "accept": "12/12",
+       "accept_wilson": [
+        0.758,
+        1
+       ],
+       "accept_by_book": [
+        1,
+        1
+       ],
+       "wrong_text_pages": "0/12",
+       "wrong_text_wilson": [
+        0,
+        0.242
+       ],
+       "fidelity_mean": 4.33,
+       "counts": true,
+       "words": 3444,
+       "misleads_per_1k": 1.74,
+       "wrong_text_per_1k": 0
+      },
+      "gpu>flash-lite-api": {
+       "n": 9,
+       "books": 9,
+       "unjudged": 0,
+       "accept": "9/9",
+       "accept_wilson": [
+        0.701,
+        1
+       ],
+       "accept_by_book": [
+        1,
+        1
+       ],
+       "wrong_text_pages": "0/9",
+       "wrong_text_wilson": [
+        0,
+        0.299
+       ],
+       "fidelity_mean": 4.44,
+       "counts": true,
+       "words": 2476,
+       "misleads_per_1k": 2.02,
+       "wrong_text_per_1k": 0
+      }
+     },
+     "controls": {
+      "gpu-draft": {
+       "n": 1,
+       "passed": true
+      },
+      "gpu>agy-flash-low": {
+       "n": 1,
+       "passed": true
+      },
+      "gpu>flash-lite-api": {
+       "n": 1,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 2,
+      "accept_flips": "0/2",
+      "flip_rate": 0,
+      "fidelity_abs_diff": 0
+     },
+     "against_baseline": {
+      "gpu-draft -> gpu>agy-flash-low": {
+       "shared_pages": 12,
+       "better": "6/12",
+       "worse": "1/12",
+       "accept_gained": 6,
+       "accept_lost": 0,
+       "accept_sign_test_p": 0.03,
+       "fidelity_diff": 0.58,
+       "within_margin": {
+        "diff_points": 50,
+        "ci95_points": [
+         21.71,
+         78.29
+        ],
+        "p_within": 1,
+        "margin_points": 5,
+        "verdict": "stop-pass"
+       }
+      },
+      "gpu-draft -> gpu>flash-lite-api": {
+       "shared_pages": 9,
+       "better": "4/9",
+       "worse": "0/9",
+       "accept_gained": 5,
+       "accept_lost": 0,
+       "accept_sign_test_p": 0.06,
+       "fidelity_diff": 0.67,
+       "within_margin": {
+        "diff_points": 55.56,
+        "ci95_points": [
+         23.09,
+         88.02
+        ],
+        "p_within": 1,
+        "margin_points": 5,
+        "verdict": "stop-pass"
+       }
+      }
+     }
+    },
+    "jcb-fr": {
+     "routes": {
+      "gpu-draft": {
+       "n": 15,
+       "books": 15,
+       "unjudged": 0,
+       "accept": "11/15",
+       "accept_wilson": [
+        0.48,
+        0.891
+       ],
+       "accept_by_book": [
+        0.467,
+        0.933
+       ],
+       "wrong_text_pages": "1/15",
+       "wrong_text_wilson": [
+        0.012,
+        0.298
+       ],
+       "fidelity_mean": 3.93,
+       "counts": true,
+       "words": 4436,
+       "misleads_per_1k": 4.28,
+       "wrong_text_per_1k": 0.23
+      },
+      "gpu>agy-flash-low": {
+       "n": 11,
+       "books": 11,
+       "unjudged": 0,
+       "accept": "11/11",
+       "accept_wilson": [
+        0.741,
+        1
+       ],
+       "accept_by_book": [
+        1,
+        1
+       ],
+       "wrong_text_pages": "0/11",
+       "wrong_text_wilson": [
+        0,
+        0.259
+       ],
+       "fidelity_mean": 4.27,
+       "counts": true,
+       "words": 3106,
+       "misleads_per_1k": 0.64,
+       "wrong_text_per_1k": 0
+      },
+      "gpu>flash-lite-api": {
+       "n": 12,
+       "books": 12,
+       "unjudged": 0,
+       "accept": "12/12",
+       "accept_wilson": [
+        0.758,
+        1
+       ],
+       "accept_by_book": [
+        1,
+        1
+       ],
+       "wrong_text_pages": "0/12",
+       "wrong_text_wilson": [
+        0,
+        0.242
+       ],
+       "fidelity_mean": 4.25,
+       "counts": true,
+       "words": 3499,
+       "misleads_per_1k": 1.71,
+       "wrong_text_per_1k": 0
+      }
+     },
+     "controls": {
+      "gpu-draft": {
+       "n": 1,
+       "passed": true
+      },
+      "gpu>agy-flash-low": {
+       "n": 1,
+       "passed": true
+      },
+      "gpu>flash-lite-api": {
+       "n": 1,
+       "passed": true
+      }
+     },
+     "noise_floor": {
+      "pairs": 1,
+      "accept_flips": "0/1",
+      "flip_rate": 0,
+      "fidelity_abs_diff": 0
+     },
+     "against_baseline": {
+      "gpu-draft -> gpu>agy-flash-low": {
+       "shared_pages": 11,
+       "better": "3/11",
+       "worse": "0/11",
+       "accept_gained": 2,
+       "accept_lost": 0,
+       "accept_sign_test_p": 0.5,
+       "fidelity_diff": 0.27,
+       "within_margin": {
+        "diff_points": 18.18,
+        "ci95_points": [
+         -4.61,
+         40.97
+        ],
+        "p_within": 0.98,
+        "margin_points": 5,
+        "verdict": "stop-pass"
+       }
+      },
+      "gpu-draft -> gpu>flash-lite-api": {
+       "shared_pages": 12,
+       "better": "4/12",
+       "worse": "0/12",
+       "accept_gained": 3,
+       "accept_lost": 0,
+       "accept_sign_test_p": 0.25,
+       "fidelity_diff": 0.33,
+       "within_margin": {
+        "diff_points": 25,
+        "ci95_points": [
+         0.5,
+         49.5
+        ],
+        "p_within": 0.99,
+        "margin_points": 5,
+        "verdict": "stop-pass"
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "rule": "R1",
+   "ok": true,
+   "detail": "12 arm(s), one page per book each",
+   "waived": false
+  },
+  {
+   "rule": "R2",
+   "ok": true,
+   "detail": "ids opaque, packet fields carry no arm name",
+   "waived": false
+  },
+  {
+   "rule": "R3",
+   "ok": true,
+   "detail": "controls for all 12 arm(s)",
+   "waived": false
+  },
+  {
+   "rule": "R4",
+   "ok": true,
+   "detail": "6 same-arm repeat rows",
+   "waived": false
+  },
+  {
+   "rule": "R5",
+   "ok": true,
+   "detail": "1 page a call",
+   "waived": false
+  }
+ ]
+}

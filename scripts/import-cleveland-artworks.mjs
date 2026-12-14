@@ -23,7 +23,7 @@ import { artworkBirth, insertArtwork, ArtworkSourceError } from './lib/artwork-i
 const SCRIPT = 'scripts/import-cleveland-artworks.mjs';
 
 const CMA_API = 'https://openaccess-api.clevelandart.org/api/artworks';
-const UA = 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org)';
+const UA = 'SourceLibrary/1.0 (+https://sourcelibrary.org)';
 const R2_PREFIX = 'artwork';
 const DISPLAY_MAX = 3840;
 const THUMB_WIDTH = 600;

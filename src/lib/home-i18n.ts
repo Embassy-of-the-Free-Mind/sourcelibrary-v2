@@ -173,7 +173,7 @@ const en: HomeStrings = {
 
   heroTitle: 'A New Renaissance of Ancient Wisdom',
   heroSubtitleLine1: 'Welcome to the world’s largest library',
-  heroSubtitleLine2: 'of AI-translated ancient sources.',
+  heroSubtitleLine2: 'of translated ancient sources.',
   emailPlaceholder: 'Your email address',
   join: 'Join us',
   sending: 'Sending…',
@@ -227,8 +227,8 @@ const en: HomeStrings = {
   collectionsWord: 'collections',
   curatedExhibitions: 'Browse curated exhibitions',
   allCollections: 'All collections',
-  showcaseEyebrow: 'By subject',
-  showcaseSubtitle: 'Books grouped by subject, each group with a short introduction.',
+  showcaseEyebrow: 'Curated exhibitions',
+  showcaseSubtitle: 'Books chosen around one subject, each exhibition with a short introduction.',
   allExhibitions: (n) => `All ${n} exhibitions`,
   featuredCollectionEyebrow: 'Featured Collection',
   exploreCollectionBooks: (n) => `Explore ${n} books`,
@@ -256,7 +256,7 @@ const en: HomeStrings = {
   discoverEmpty: 'Browse the collection to discover translated primary sources.',
 
   blogHeading: 'Articles',
-  blogSubtitle: 'Stories, reading tours and research drawn from the books in the library, each quotation linked to the page it comes from',
+  blogSubtitle: 'Stories and reading tours drawn from the books in the library, each quotation linked to the page it comes from',
   blogAllPosts: 'All articles',
   tagDeepDive: 'Deep dive',
   tagCollection: 'Collection',
@@ -293,7 +293,7 @@ const es: HomeStrings = {
 
   heroTitle: 'Un nuevo Renacimiento de la sabiduría antigua',
   heroSubtitleLine1: 'Bienvenido a la mayor biblioteca del mundo',
-  heroSubtitleLine2: 'de fuentes antiguas traducidas con IA.',
+  heroSubtitleLine2: 'de fuentes antiguas traducidas.',
   emailPlaceholder: 'Tu correo electrónico',
   join: 'Únete',
   sending: 'Enviando…',
@@ -347,7 +347,7 @@ const es: HomeStrings = {
   collectionsWord: 'colecciones',
   curatedExhibitions: 'Explorar exposiciones comisariadas',
   allCollections: 'Todas las colecciones',
-  showcaseEyebrow: 'Por tema',
+  showcaseEyebrow: 'Exposiciones',
   showcaseSubtitle: 'Libros agrupados por tema, cada grupo con una breve introducción.',
   allExhibitions: (n) => `Las ${n} exposiciones`,
   featuredCollectionEyebrow: 'Colección destacada',
@@ -376,7 +376,7 @@ const es: HomeStrings = {
   discoverEmpty: 'Explora la colección para descubrir fuentes primarias traducidas.',
 
   blogHeading: 'Artículos (en inglés)',
-  blogSubtitle: 'Historias, recorridos de lectura e investigación a partir de los libros de la biblioteca, cada cita enlazada a la página de la que procede',
+  blogSubtitle: 'Historias y recorridos de lectura a partir de los libros de la biblioteca, cada cita enlazada a la página de la que procede',
   blogAllPosts: 'Todos los artículos',
   tagDeepDive: 'Análisis',
   tagCollection: 'Colección',
@@ -420,7 +420,7 @@ const la: HomeStrings = {
 
   heroTitle: 'Nova Antiquae Sapientiae Renascentia',
   heroSubtitleLine1: 'Intrate maximam orbis terrarum bibliothecam',
-  heroSubtitleLine2: 'fontium antiquorum intellegentia artificiali conversorum.',
+  heroSubtitleLine2: 'fontium antiquorum conversorum.',
   emailPlaceholder: 'Inscriptio electronica tua',
   join: 'Nomen da',
   sending: 'Mittitur…',
@@ -505,7 +505,7 @@ const la: HomeStrings = {
   // The posts themselves are English, so the heading says so (i18n.md rule 4:
   // what is not in the page's language is labelled, never passed off).
   blogHeading: 'Commentarii (Anglice)',
-  blogSubtitle: 'Historiae, itinera legendi et investigationes ex libris bibliothecae, singulis locis ad paginam suam coniunctis',
+  blogSubtitle: 'Historiae et itinera legendi ex libris bibliothecae, singulis locis ad paginam suam coniunctis',
   blogAllPosts: 'Omnes commentarii',
   tagDeepDive: 'Disquisitio',
   tagCollection: 'Collectio',
@@ -545,7 +545,7 @@ const nl: HomeStrings = {
 
   heroTitle: 'Een nieuwe renaissance van oude wijsheid',
   heroSubtitleLine1: 'Welkom in ’s werelds grootste bibliotheek',
-  heroSubtitleLine2: 'van met AI vertaalde oude bronnen.',
+  heroSubtitleLine2: 'van vertaalde oude bronnen.',
   emailPlaceholder: 'Je e-mailadres',
   join: 'Doe mee',
   sending: 'Bezig met versturen…',
@@ -600,7 +600,7 @@ const nl: HomeStrings = {
   collectionsWord: 'collecties',
   curatedExhibitions: 'Bekijk de samengestelde tentoonstellingen',
   allCollections: 'Alle collecties',
-  showcaseEyebrow: 'Per onderwerp',
+  showcaseEyebrow: 'Tentoonstellingen',
   showcaseSubtitle: 'Boeken per onderwerp gegroepeerd, elke groep met een korte inleiding.',
   allExhibitions: (n) => `Alle ${n} tentoonstellingen`,
   featuredCollectionEyebrow: 'Uitgelichte collectie',
@@ -631,7 +631,7 @@ const nl: HomeStrings = {
   // The posts themselves are English, so the heading says so (i18n.md rule 4:
   // what is not in the page's language is labelled, never passed off).
   blogHeading: 'Artikelen (in het Engels)',
-  blogSubtitle: 'Verhalen, leesrondleidingen en onderzoek uit de boeken van de bibliotheek, elk citaat gekoppeld aan de pagina waar het vandaan komt',
+  blogSubtitle: 'Verhalen en leesrondleidingen uit de boeken van de bibliotheek, elk citaat gekoppeld aan de pagina waar het vandaan komt',
   blogAllPosts: 'Alle artikelen',
   tagDeepDive: 'Verdieping',
   tagCollection: 'Collectie',
@@ -759,7 +759,7 @@ const zh: HomeStrings = {
   // The posts themselves are English, so the heading says so (i18n.md rule 4:
   // what is not in the page's language is labelled, never passed off).
   blogHeading: '文章（英文）',
-  blogSubtitle: '取材于馆藏图书的故事、阅读导览与研究，每段引文都链接到其所在的原页',
+  blogSubtitle: '取材于馆藏图书的故事与阅读导览，每段引文都链接到其所在的原页',
   blogAllPosts: '全部文章',
   tagDeepDive: '深度解读',
   tagCollection: '专题',

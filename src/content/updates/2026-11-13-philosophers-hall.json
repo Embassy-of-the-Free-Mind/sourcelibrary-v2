@@ -7,5 +7,7 @@
   "text": "Fifteen philosophers argue, lecture and write in a pixel-art library. Each is built from a few pages of their own books here, and every line names the page it rests on and opens it. Claude writes every line; none of it is quotation.",
   "href": "/philosophers",
   "linkLabel": "Enter the Hall",
+  "image": "/updates/2026-11-13-philosophers-hall.jpg",
+  "imageAlt": "The Philosophers' Hall: a pixel-art library with Socrates among the shelves and a zodiac mosaic on the floor",
   "pr": 234
 }

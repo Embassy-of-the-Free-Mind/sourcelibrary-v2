@@ -6,11 +6,11 @@ import { withArticleMeta } from '@/lib/article-metadata';
 export const metadata: Metadata = withArticleMeta('iiif', {
   title: 'How IIIF Helped Us Translate the Renaissance - Articles - Source Library',
   description:
-    'IIIF turned thirteen institutional image archives into a single input layer for an AI translation pipeline. We consume IIIF to import rare books, and we serve IIIF so any viewer can read our OCR and translation laid over the original page. A behind-the-scenes look, with diagrams.',
+    'IIIF turned thirteen institutional image archives into a single input layer for a translation pipeline. We consume IIIF to import rare books, and we serve IIIF so any viewer can read our OCR and translation laid over the original page. A behind-the-scenes look, with diagrams.',
   openGraph: {
     title: 'How IIIF Helped Us Translate the Renaissance',
     description:
-      'IIIF as a universal input layer for an AI pipeline: import rare books from thirteen institutions through one importer, then serve them back as IIIF with machine OCR and translation overlaid on the original page.',
+      'IIIF as a universal input layer for an AI pipeline: import rare books from thirteen institutions through one importer, then serve them back as IIIF with OCR and translation overlaid on the original page.',
     images: [
       {
         url: 'https://images.sourcelibrary.org/pages/69bd9e336120d54bd037bf37/0009.jpg',
@@ -543,7 +543,7 @@ export default function IIIFPage() {
           Serving annotations from a machine carries an obligation, and we treat it as a hard
           invariant. AI text is never presented as a faithful human transcription: every annotation
           carries a Web-Annotation <code className="text-sm bg-stone-100 px-1.5 py-0.5 rounded">generator</code>{' '}
-          labeled &ldquo;machine-generated, not human-verified,&rdquo; with the model name attached. And
+          naming what made it, with the model name attached; the transcription is labeled machine-made and not human-verified. And
           we are scrupulous never to leak the AI&rsquo;s <em>editorial</em> notes (the little
           summaries and keyword blocks our pipeline writes <em>about</em> a page) into the
           transcription, because those describe the page rather than quote it. The whole point of a
@@ -595,7 +595,7 @@ export default function IIIFPage() {
             <span className="text-accent-gold-dark mt-1 shrink-0">&bull;</span>
             <span>
               <strong>On the way out,</strong> our manifest credits the digitizing institution first;
-              every AI annotation carries a machine-generated marker with the model&rsquo;s name; canvas
+              every annotation carries a generator with the model&rsquo;s name; canvas
               dimensions are the real digitized pixel sizes (when known) so a region citation lands on the
               words it claims; and we rigorously strip the AI&rsquo;s editorial <em>descriptions</em> of a
               page so they can never be quoted as if they were the text on it.

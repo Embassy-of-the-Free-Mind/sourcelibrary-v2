@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb0b1cf54281d970c572d6",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 14913,
+ "image_bytes": 1151475,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Latin</language>\n<script>printed</script>\n<page-type>text</page-type>\n<header>SIMON GRYNAEVS.</header>\n<page-num>291</page-num>\n<sig>Oo 2</sig>\n\nuit & cum exemplaribus Græcis contulit adie-\ncta præfatiuncula. Scripſit etiam ſomnium ad\nclariſſimum virum Iacobum Sturmium,carmi-\nne Heroico. Extant apud Hæredes eius nondum\nexcuſa commentaria in Epiſtolam Pauli ad Ro-\nmanos: de cœna Domini liber: Opus Epiſtola-\nrum: & alia quædam.\n\n<vocab>Simon Grynaeus, Iacobus Sturmius, commentaria, Epistola ad Romanos, de coena Domini, Opus Epistolarum</vocab>\n<<<END>>>",
+   "input_tokens": 4863,
+   "output_tokens": 229,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00155925,
+   "secs": 4.466,
+   "unwrap_problem": null
+  }
+ ]
+}

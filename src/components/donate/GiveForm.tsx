@@ -1,7 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import OutboundLink from '@/components/analytics/OutboundLink';
+import { trackEvent } from '@/lib/track-event';
+import { currentVisitCampaign } from '@/lib/email-utm';
 import {
   GIVE_PRESETS,
   GIVE_DEFAULT_AMOUNT,
@@ -93,6 +95,7 @@ const COPY: Record<'en' | 'es', Copy> = {
 export default function GiveForm({
   defaultRoute,
   defaultFrequency = 'once',
+  defaultAmount,
   locale = 'en',
   surface = 'give',
   contactEmail = 'team@sourcelibrary.org',
@@ -101,6 +104,9 @@ export default function GiveForm({
   defaultRoute: GiveRoute;
   /** 'monthly' when the visitor arrived by a "give monthly" link (/give?frequency=monthly). */
   defaultFrequency?: GiveFrequency;
+  /** A rung of the ladder to open on, from a link (/give?amount=50). The caller
+   * validates it with giveAmountFromParam; left out, the form opens on the default. */
+  defaultAmount?: number;
   locale?: 'en' | 'es';
   /** Distinguishes the /give mount from the /support mount in analytics. */
   surface?: string;
@@ -114,10 +120,36 @@ export default function GiveForm({
     supportsFrequency(defaultRoute, defaultFrequency) ? defaultRoute : 'us',
   );
   const [frequency, setFrequency] = useState<GiveFrequency>(defaultFrequency);
-  const [amount, setAmount] = useState<number>(GIVE_DEFAULT_AMOUNT[defaultFrequency]);
+  const [amount, setAmount] = useState<number>(
+    defaultAmount ?? GIVE_DEFAULT_AMOUNT[defaultFrequency],
+  );
   // Empty string is a real state here, distinct from 0: it means "the donor is
   // mid-typing", and showing a validation error at that moment is hostile.
   const [customText, setCustomText] = useState('');
+
+  // Each step once per page load (give_step in analytics-event-allowlist.ts): the question
+  // is how far a visitor got, not how often they changed their mind.
+  const sentSteps = useRef(new Set<string>());
+  function sendStep(step: 'button_seen' | 'amount' | 'frequency' | 'route', choice: Record<string, string | number> = {}) {
+    if (sentSteps.current.has(step)) return;
+    sentSteps.current.add(step);
+    trackEvent('give_step', { surface, step, locale, ...choice, ...currentVisitCampaign() });
+  }
+
+  const buttonRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = buttonRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const seen = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      seen.disconnect();
+      sendStep('button_seen');
+    }, { threshold: 0.5 });
+    seen.observe(el);
+    return () => seen.disconnect();
+    // Once per mount: what sendStep reads does not change after it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const presets = GIVE_PRESETS[frequency];
   const symbol = GIVE_CURRENCY[route].symbol;
@@ -132,6 +164,7 @@ export default function GiveForm({
   const canGive = amount >= GIVE_MIN_AMOUNT && amount <= GIVE_MAX_AMOUNT && !customInvalid;
 
   function pickFrequency(next: GiveFrequency) {
+    sendStep('frequency', { frequency: next });
     setFrequency(next);
     // Move the amount onto the new ladder rather than carrying a rung that
     // doesn't exist there — 250/month is not a sensible default for someone who
@@ -144,6 +177,7 @@ export default function GiveForm({
   }
 
   function pickPreset(value: number) {
+    sendStep('amount', { amount: value, frequency });
     setAmount(value);
     setCustomText('');
   }
@@ -224,6 +258,8 @@ export default function GiveForm({
               inputMode="numeric"
               value={customText}
               onChange={(e) => pickCustom(e.target.value.replace(/[^\d]/g, ''))}
+              // On leaving the field: while typing 250 the first digit is not the choice.
+              onBlur={() => { if (customText && canGive) sendStep('amount', { amount, frequency }); }}
               placeholder={t.custom}
               aria-label={t.custom}
               aria-invalid={customInvalid}
@@ -239,6 +275,7 @@ export default function GiveForm({
       {/* The one button. Rendered as a link so it survives a right-click, a
           middle-click, and a broken analytics beacon. */}
       <div className="mt-6">
+        <div ref={buttonRef}>
         {destination ? (
           <OutboundLink
             href={destination.url}
@@ -256,6 +293,7 @@ export default function GiveForm({
             {buttonLabel}
           </span>
         )}
+        </div>
 
         <p className="mt-3 text-xs text-stone-500 leading-relaxed">
           {route === 'us' ? t.taxUs : t.taxIntl}
@@ -272,7 +310,11 @@ export default function GiveForm({
         {!(frequency === 'monthly') && (
           <button
             type="button"
-            onClick={() => setRoute(route === 'us' ? 'international' : 'us')}
+            onClick={() => {
+              const next = route === 'us' ? 'international' : 'us';
+              sendStep('route', { channel: next === 'us' ? 'naf_donorperfect' : 'efm_stripe' });
+              setRoute(next);
+            }}
             className="mt-3 text-xs text-accent-rust hover:text-accent-gold-dark underline underline-offset-2"
           >
             {route === 'us' ? t.switchToIntl : t.switchToUs}

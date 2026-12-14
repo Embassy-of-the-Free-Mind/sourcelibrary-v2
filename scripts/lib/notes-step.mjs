@@ -32,8 +32,23 @@
  * WHICH PAGES: a page whose stored translation was made by a prompt that writes no notes (`promptWritesNoNotes`: its
  * `translation.prompt_name` is in NOTES_FREE_PROMPT_NAMES). Every other page keeps its inline notes, untouched.
  *
- * ROUTE: agy 3.8 Flash low (the model v3 was measured on), on the subscription; $0 paid. A quota reply stops the run;
- * the pages left are picked up by the next run (the selector is idempotent).
+ * ROUTE: by the engine below. agy pages: 3.8 Flash low (the model v3 was measured on); Claude pages: Sonnet at the CLI's
+ * pinned effort (medium, #2151). Both on the subscriptions; $0 paid. A quota reply stops the run; the pages left are
+ * owed and picked up by the next run (the selector is idempotent).
+ *
+ * ENGINES (#2166): the step could only call agy, so while the agy logins were suspended (2026-12) every page Opus
+ * translated with PLAIN went without notes (1,534 pages in three books on 2026-12-10). NOTES_STEP_ENGINES names the
+ * CLIs the step can call: `agy` (above) and `claude` (`claude -p` on the subscription, claude-cli.mjs
+ * claudeGatedTextCall). Same prompt, same parser, same doc; the doc's `model` is the exact id that answered and
+ * `call.engine` the CLI. `auto` gives each page the engine family that translated it (a Claude lane then never needs
+ * an agy login, nor the other way round). The engine is the `engine` option, else NOTES_STEP_ENGINE, else
+ * NOTES_STEP_ENGINE_DEFAULT, which is `auto` since #2245: a page a Claude model translated gets Sonnet's notes in the
+ * same run, and every other page stays on agy. What `auto` was tested against: NO notes, not agy (12 agy notes docs
+ * existed to pair with). On 150 new Claude-translated pages, one per book, a blind Opus judge with the image ranked
+ * Sonnet's notes above none on 92% of pages [87.3%, 96.0%], 0.093 serious notes a page [0.047, 0.147] against v3 on
+ * Flash's 0.129 [0.068, 0.197] (scripts/eval/experiments/2026-12-11-notes-step-auto-2245.md). Undo: NOTES_STEP_ENGINE=agy
+ * in the environment the lane is launched with (read per run, so it applies from the next run; while agy is suspended
+ * it means no notes), or this constant back to 'agy'. Neither removes notes already written.
  *
  * SWAP THE PROMPT: NOTES_STEP_PROMPT / NOTES_STEP_VERSION below (#1433 may bring v5): change the two together; the md5
  * check at load refuses a prompt that is not the one named.
@@ -44,6 +59,7 @@ import { spanAnchor, splitAnnotations } from './annotation-layer.mjs';
 import { ANNOTATIONS_COLLECTION, annotationsInsertOp, layerMarkup, translationTextIsCurrent, getTranslationText, translationLayers } from './translation-text.mjs';
 import { contentHash } from './write-provenance.mjs';
 import { AGY_BULK_MODEL } from './agy-bulk-model.mjs';
+import { engineSkipLine, enginesOrNull } from './engines.mjs';
 
 export const md5 = (s) => crypto.createHash('md5').update(String(s)).digest('hex');
 
@@ -97,6 +113,28 @@ if (md5(NOTES_STEP_PROMPT) !== NOTES_STEP_MD5) throw new Error(`notes-step: NOTE
 export const NOTES_STEP_SOURCE = `notes-step/${NOTES_STEP_VERSION}`;
 /** The engine v3 was measured on (agy, subscription). */
 export const NOTES_STEP_MODEL = AGY_BULK_MODEL;
+/** The CLIs the step can call, each with the model it asks for when the caller names none (header: ENGINES). */
+export const NOTES_STEP_ENGINES = Object.freeze({
+  agy: Object.freeze({ model: AGY_BULK_MODEL }),
+  claude: Object.freeze({ model: 'sonnet' }),
+});
+export const NOTES_STEP_ENGINE_DEFAULT = 'auto';
+/** The engine a run was asked for: a key of NOTES_STEP_ENGINES, or 'auto'. Throws on any other name. */
+export function notesStepEngine(name = process.env.NOTES_STEP_ENGINE || NOTES_STEP_ENGINE_DEFAULT) {
+  if (name === 'auto' || Object.hasOwn(NOTES_STEP_ENGINES, name)) return name;
+  throw new Error(`notes-step: unknown engine "${name}" (one of ${Object.keys(NOTES_STEP_ENGINES).join(', ')}, auto)`);
+}
+/** 'auto' → the engine family that translated the page (`translation.model`); any other engine is itself. */
+export const engineForPage = (page, engine) => (engine !== 'auto' ? engine : /^claude/i.test(String(page?.translation?.model ?? '')) ? 'claude' : 'agy');
+/** The call for one engine: (prompt, { model }) → { answer, problem, cls, usage, calls, model? }. */
+async function engineCall(engine) {
+  if (engine === 'claude') {
+    const { claudeGatedTextCall } = await import('./claude-cli.mjs');
+    return (prompt, o) => claudeGatedTextCall(prompt, { model: o.model, label: 'notes-step' });
+  }
+  const { gatedTextCall } = await import('./agy-cli.mjs');
+  return (prompt, o) => gatedTextCall(prompt, { model: o.model, task: 'translate' });
+}
 /** The CLI lanes' wrapper line, for a JSON answer between markers (as the eval sent it). */
 export const CLI_SUFFIX = '\n\nDo not open, read or write any file and do not use any tool: the text is above. Write the JSON object between two marker lines, <<<BEGIN>>> and <<<END>>>. Output nothing outside the markers: no preamble, no plan, no summary, no offers, no questions.\n';
 
@@ -279,7 +317,7 @@ export function writeOwed(ids, file = NOTES_OWED_FILE) {
 }
 
 // ── the writer ────────────────────────────────────────────────────────────────────────────────────────────────────
-const PAGE_PROJECTION = { _id: 0, id: 1, book_id: 1, page_number: 1, 'ocr.data': 1, 'translation.data': 1, 'translation.text': 1, 'translation.text_from': 1, 'translation.prompt_name': 1, 'translation.prompt_version': 1 };
+const PAGE_PROJECTION = { _id: 0, id: 1, book_id: 1, page_number: 1, 'ocr.data': 1, 'translation.data': 1, 'translation.text': 1, 'translation.text_from': 1, 'translation.prompt_name': 1, 'translation.prompt_version': 1, 'translation.model': 1 };
 
 /** The newest current doc of this source for each page id (data_hash = hash of its stored data). */
 async function currentDocs(db, pages) {
@@ -307,18 +345,21 @@ export function notesStepSkip(page, { hasCurrentDoc = false } = {}) {
  * notes just written for the page before it).
  * @param {import('mongodb').Db} db
  * @param {string[]} pageIds
- * @param {{ runId: string, apply?: boolean, model?: string, call?: Function, log?: Function, books?: Map<string, object> }} opts
- *   call(prompt, { model }) → gatedTextCall's result ({ answer, problem, cls, usage, calls }); injected by tests.
+ * @param {{ runId: string, apply?: boolean, engine?: string, model?: string, call?: Function, log?: Function, books?: Map<string, object> }} opts
+ *   engine: a key of NOTES_STEP_ENGINES or 'auto' (header: ENGINES); model: asked of every page's engine in place of
+ *   that engine's own.
+ *   call(prompt, { model }) → gatedTextCall's result ({ answer, problem, cls, usage, calls }); injected by tests, and
+ *   then used for every page whatever the engine.
  * @returns {Promise<{ noted: number, notes: number, empty: number, skipped: object, failed: object, stopped: string|null, left: string[] }>}
- *   left: page ids still owed a doc (a failed call or reply, text changed during the call, or not reached after a quota
- *   stop); the caller keeps them for its next run.
+ *   left: page ids still owed a doc (a failed call or reply, text changed during the call, or a page of an engine that
+ *   answered quota this run: that engine is not called again, the other engine's pages go on); stopped: the first quota.
+ *   The caller keeps `left` for its next run.
  */
-export async function runNotesStep(db, pageIds, { runId, apply = false, model = NOTES_STEP_MODEL, call, log = console.log, books = new Map() } = {}) {
+export async function runNotesStep(db, pageIds, { runId, apply = false, engine, model, call, log = console.log, books = new Map(), engines = undefined } = {}) {
   if (!runId) throw new Error('runNotesStep: runId is required (one doc per page and run)');
-  if (!call) {
-    const { gatedTextCall } = await import('./agy-cli.mjs');
-    call = (prompt, o) => gatedTextCall(prompt, { model: o.model, task: 'translate' });
-  }
+  const asked = notesStepEngine(engine);
+  const engineCalls = new Map(); // engine → its call, loaded when a page first needs it
+  const callFor = async (e) => call ?? engineCalls.get(e) ?? engineCalls.set(e, await engineCall(e)).get(e);
   const tally = { noted: 0, notes: 0, empty: 0, skipped: {}, failed: {}, stopped: null, left: [] };
   const bump = (o, k) => { o[k] = (o[k] || 0) + 1; };
   const ids = [...new Set(pageIds)];
@@ -327,7 +368,13 @@ export async function runNotesStep(db, pageIds, { runId, apply = false, model = 
   pages.sort((a, b) => String(a.book_id).localeCompare(String(b.book_id)) || a.page_number - b.page_number);
   const have = await currentDocs(db, pages);
   const written = new Map(); // page id → the doc this run wrote (a dry run's too), for the next page's continuity
-  for (const [i, page] of pages.entries()) {
+  // #2182: an engine infrastructure/engines.json marks unavailable is owed its pages, never called (as after a quota
+  // stop); the other engine's pages go on. An injected `call` (tests) reads the file only when `engines` is passed.
+  const table = engines !== undefined ? engines : call ? null : enginesOrNull().table;
+  const offEngines = new Set(Object.keys(NOTES_STEP_ENGINES).filter((e) => engineSkipLine(table, e === 'claude' ? 'meter:climits' : 'meter:agy', 'x')));
+  for (const e of offEngines) log(`  ${engineSkipLine(table, e === 'claude' ? 'meter:climits' : 'meter:agy', 'notes-step').replace(/ Exit 0\.$/, ` Its pages are owed.`)}`);
+  const quotaHit = new Set(); // engines that answered quota this run: their remaining pages are owed, not called
+  for (const page of pages) {
     const why = notesStepSkip(page, { hasCurrentDoc: have.has(page.id) });
     if (why) { bump(tally.skipped, why); continue; }
     if (!books.has(page.book_id)) books.set(page.book_id, await db.collection('books').findOne({ id: page.book_id }, { projection: { _id: 0, id: 1, language: 1, title: 1, display_title: 1, author: 1, year: 1, published: 1 } }));
@@ -339,12 +386,18 @@ export async function runNotesStep(db, pageIds, { runId, apply = false, model = 
     const marks = translationLayers(page.translation.data, { promptVersion: page.translation.prompt_version }).annotations;
     if (marks.length && layerMarkup(text, marks) === null) { bump(tally.skipped, 'page marks do not compose (the reader parses this page live)'); continue; }
     const prompt = notesStepRequest({ ocr: page.ocr.data, translation: text, prevNotes: previousNotesOf(prev, prevDoc), sourceLanguage: book?.language || 'Latin', sourceWork: sourceWorkLine(book) });
-    const r = await call(prompt, { model });
-    if (r.cls === 'quota') { tally.stopped = `quota at ${page.id}`; tally.left.push(...pages.slice(i).map((p) => p.id)); log(`  notes-step: QUOTA at p.${page.page_number} (${page.book_id}); stopping, the rest are picked up by the next run`); break; }
+    const pageEngine = engineForPage(page, asked);
+    // A quota stop is per engine (#2245): a suspended agy must not keep a Claude page behind it from its notes.
+    if (quotaHit.has(pageEngine) || offEngines.has(pageEngine)) { tally.left.push(page.id); continue; }
+    const askedModel = model ?? NOTES_STEP_ENGINES[pageEngine].model;
+    const r = await (await callFor(pageEngine))(prompt, { model: askedModel });
+    if (r.cls === 'quota') { quotaHit.add(pageEngine); tally.stopped ??= `quota at ${page.id}`; tally.left.push(page.id); log(`  notes-step: QUOTA (${pageEngine}) at p.${page.page_number} (${page.book_id}); no more ${pageEngine} calls this run, its pages are picked up by the next run`); continue; }
     if (r.cls || r.problem) { bump(tally.failed, r.cls || `reply: ${r.problem}`); tally.left.push(page.id); log(`  notes-step p.${page.page_number}: ${r.cls || r.problem}`); continue; }
     const parsed = parseNotesStep(r.answer, text, { marks });
     if (!parsed.ok) { bump(tally.failed, parsed.problem); tally.left.push(page.id); log(`  notes-step p.${page.page_number}: ${parsed.problem}`); continue; }
-    const doc = notesStepDoc({ page, run_id: runId, data_hash: contentHash(page.translation.data), parsed, marks, model, call: { usage: r.usage ?? null, calls: r.calls ?? 1, prompt_chars: prompt.length } });
+    // `model`: the exact id that answered when the CLI reports one (claude resolves an alias), else the one asked for.
+    const doc = notesStepDoc({ page, run_id: runId, data_hash: contentHash(page.translation.data), parsed, marks, model: r.model || askedModel,
+      call: { engine: pageEngine, usage: r.usage ?? null, calls: r.calls ?? 1, prompt_chars: prompt.length, ...(r.effort && { effort: r.effort }), ...(r.model && r.model !== askedModel && { model_requested: askedModel }) } });
     if (apply) {
       // Re-read the text the notes were written for: a page rewritten during the call gets no doc for its old text.
       const now = await db.collection('pages').findOne({ id: page.id }, { projection: { 'translation.data': 1 } });

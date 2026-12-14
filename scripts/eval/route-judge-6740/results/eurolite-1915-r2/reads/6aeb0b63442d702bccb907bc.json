@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb0b63442d702bccb907bc",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 18506,
+ "image_bytes": 2437424,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Latin</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>95</page-num>\n<header>ORIENTALIS. CAP. XXXVI.</header>\n\ntiles vtuntur herbis, ligno ſandalorum & vnguentis curatione feliciter cedẽ-\nte pereunt quotannis ex dictis affectibus quamplures Luſitani , partim quod\ndiæta vtantur viliſſima ob ciborum malitiam, & potus tenuitatem, vnde vi-\nres reſtaurare nequeunt, partim quod deſidioſi ſint & luxuriei deditiſſimi,\ncui incommodo accedit occaſio & gentis natura atque conſuetudo eos pelli-\nciens. accedit & quod maxima Soldatorum pars talibus mediis vitam ſuſten-\ntare cogatur, quibus ſane non raro & famæ & vitæ iacturam faciunt, quin imo\n<margin>Luxuria per-\neunt vir.</margin>\nſi viri eſſent adamantini nunquam ſuffecerint in inſatiabilem mulierum explendam libidi-\nnoſam concupiſcentiam: multis ſane exitioſam, vt apparet in Xenodochiis, in qui-\nbus verſantur ex liberalitate regia, vix annus abit, quin quadringẽti quingen-\ntiue ibi recipiantur ægroti, qui exanimes mox inde efferuntur, iique ſolum\nLuſitani, illis albi dicti, nec enim præter eos aliis in iis locus eſt, ſi qui ex Indis\ninfirmantur, illis ſua quoque peculiaria ſunt Xenodochia. Luſitani in ſuis ho-\nſpitiis Xenodochiorum lautiſſime excipiuntur, ægroti vero curantur omni\ncũ ſollicitudine & fide, quam curã tam Ieſuite quam nobiles in ſe ſuſceptã to-\ntos dies in propria perſona obeunt, præbent decumbenti quæcunque neceſſa-\nria, & ſæpe 400. aut 500. ducatorum impenſam propriis ſumptibus in ægro-\ntos faciunt, non tam miſericordia quam arrogantia ducti, quiſque enim meri-\ntis præſtare cupit. vt eo plus gloriæ inde referat. Nulli dedecori eſt in publico\nXenodochio decumbere, ſunt qui motu proprio in ea ſe dedant, tametſi domi\nabunde habent, vnde cum vxoribus & liberis ſuis viuere poſſint.\n\nSane ea Xenodochia Luſitanis ſunt oportuniſſima, & vnicum ferme refu-\ngium, abſque illis fame & inedia ſæpe necarentur, atque in iis confiſi multo\n<margin>Patientes in\nXenodochiis\nbene habent.</margin>\nſunt magis temerarij, ſiquidem correpti quocunque morbo, ſiue morbo galli-\nco, ſiue arthritide, ſiue vulnerati fuerint, adeſt illis præſens & gratuita in Xeno\ndochio curatio, quin ab ipſo Vicerege non raro viſitantur diligenter attendẽ-\nte, vt omnia dextre adminiſtrentur. Si quis aut vulnere aut affectu aliquo clan\ndeſtino laborauerit, nec Xenodochia ingredi vult, illi liberum eſt vt quocun-\nque die bis ad obliganda vulnera eo veniat, quo facto domum repetit, nec quic\nquam ob id chirurgo perſoluens, aut de ſalario ſuo cedens. Mortui cadauer\ndeportatur in cœmeterium à duobus mancipiis, ſine næniis campanarumue\npulſibus; ſubſequitur ſaltem vnus, qui aquam luſtralem ſepulchro inſpergat, at\nſi defunctus bona reliquerit, & eorum partem ſacerdoti per teſtamentũ lega-\nuerit, in eum finem vt pompa ipſi funebris inſtitueretur celebrata miſſa ex-\nequiali, eius funus de more frequentatur, adhibitis pulſibus campanarum &\nnæniis vſitatis.\n\nSed reuertentes ad patientes noſtros, præcipue qui VENEREA lue corri-\npiuntur, ſciendum eum morbum longe frequentiſſimum eſſe, nec clam habe-\nri à quoquam aut infamem, ſiquidem eo corripi non minus humanum est, atque alio\n<margin>Morbus galli-\ncus honeſtus.</margin>\naffectu teneri. Curatio eius fit per radicem chinam. Sunt qui ter quaterue eo\ncorrepti fuerint nulla famæ exiſtimationiſue iactura, quin gloriæ ſibi du-\ncunt, tam ſtrenuæ militiæ argumento conuinci patientes illi de vita non ad-\nmodum periclitantur, vnde ſi optio detur, malunt hac ipſa quam quauis alia\nægritudine teneri.\n\nPeſtis contagium Indiam nunquam inuaſit, Indis plane incognita. Venefi-\n<margin>Peſtis Indiam\nnon inuaſit.</margin>\ncia, incantationes & eiuſmodi maleficia, quæ cum multorum vitæ ſanitatiſq;\nexitio fiunt, ipſis quotidiana.\n\nCalculus renum & veſicæ, arena, herniæq; frequentiſſimæ ſunt, præſertim\n<margin>Calculus, her-\nnia.</margin>\ninter coniugatos propter aquæ potum quotidianum, adhæc quod delitiis lu-\nxuriæque ſint deditiſſimi. viuunt enim in affluentia rerum omnium, totos\n<margin>Delitiæ Luſita-\nnorum.</margin>\ndies ocioſi in pergulis ſolis induſiis ventre aperto aſſidentes, aſtat ſeruus qui\nventum\n\n<image-desc size=\"small\" type=\"decorative\" significance=\"low\">Decorative border on the right side of the page.</image-desc>\n\n<vocab>Lusitani, Xenodochia, morbus gallicus, radix china, calculus, hernia, delitiae</vocab>\n<<<END>>>",
+   "input_tokens": 6083,
+   "output_tokens": 1534,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00382175,
+   "secs": 7.165,
+   "unwrap_problem": null
+  }
+ ]
+}

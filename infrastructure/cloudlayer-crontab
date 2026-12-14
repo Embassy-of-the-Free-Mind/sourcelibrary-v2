@@ -52,7 +52,7 @@
 # clear of the spare lane (:05/:35), the images queue (:10) and the paused 05:20 QA round, and done before the 06:50
 # flow check (production-pairs-audit.yml) reads whether stamped pairs were judged. The spare-pf/STOP pause does not cover it.
 # Installed 2026-12-02 before PR #1573 merged: the grep keeps it inert until the checkout has #1573's code (pairWithdrawn).
-45 5 * * * export PATH=/usr/local/bin:/root/.local/bin:/usr/bin:/bin; cd /data/scratch/sl/sourcelibrary && grep -q pairWithdrawn scripts/lib/production-pairs.mjs && flock -n /tmp/sl-pp-round.lock timeout 3h systemd-run --quiet --scope --slice=sourcelibrary.slice -- nice -n 10 bash -c 'echo "== $(date -u +%FT%TZ) pp-round"; node --env-file=.env.production.local scripts/eval/paired-fifths-check.mjs --pairs-only --apply --max-calls=50 --evidence-dir=/data/scratch/sl/jobs/pp-round' >> /data/scratch/sl/logs/pp-round.log 2>&1  # v3#1570
+45 5 * * * export PATH=/usr/local/bin:/root/.local/bin:/usr/bin:/bin; cd /data/scratch/sl/sourcelibrary && grep -q pairWithdrawn scripts/lib/production-pairs.mjs && flock -n /tmp/sl-pp-round.lock timeout 3h systemd-run --quiet --scope --slice=sourcelibrary.slice -- nice -n 10 bash -c 'echo "== $(date -u +\%FT\%TZ) pp-round"; node --env-file=.env.production.local scripts/eval/paired-fifths-check.mjs --pairs-only --apply --max-calls=50 --evidence-dir=/data/scratch/sl/jobs/pp-round' >> /data/scratch/sl/logs/pp-round.log 2>&1  # v3#1570
 # Pictures queue on agy (#437, Derek 2026-11-18 "get the images done"): live books at pipeline_next images/not_extracted,
 # 40 a run, through image-extract-worker.mjs --engine agy (only pages not yet extracted are sent). Stops at 3,000 agy calls
 # a day (counted from its sweep_log rows), at the pool floor and at the first quota reply. Here, not gex45: gex45 sat at
@@ -71,3 +71,7 @@
 # last pass, as HIDDEN catalogue-only Latin books, one per work not held, through insertBookIfNew(); at most 500 works a
 # pass, 1 request/s per library host. Lock in the script; stop: touch /data/scratch/sl/ustc-import/STOP; a failed step pages.
 40 1 * * * export PATH=/usr/local/bin:/root/.local/bin:/usr/bin:/bin; f=/data/scratch/sl/sourcelibrary/scripts/catalog-coverage/ustc-link-import-daily.sh; [ -f $f ] && timeout 6h systemd-run --quiet --scope --slice=sourcelibrary.slice -- nice -n 10 bash $f >> /data/scratch/sl/logs/ustc-link-import-daily.log 2>&1  # #1868
+# Update log weekly (#593, Derek's yes 2026-12-09): Monday 04:00 UTC, start the headless job that writes the missing
+# /updates entries for the past fortnight and merges them before the 07:00 release (brief: update-log-weekly-brief.md).
+# At most one a week, none while the last one is unfinished. Off: touch /data/scratch/sl/update-log-weekly.off
+0 4 * * 1 export PATH=/usr/local/bin:/root/.local/bin:/root/bin:/usr/bin:/bin; f=/data/scratch/sl/sourcelibrary/scripts/maintenance/update-log-weekly.sh; [ -f $f ] && bash $f >> /data/scratch/sl/logs/update-log-weekly.log 2>&1  # #593

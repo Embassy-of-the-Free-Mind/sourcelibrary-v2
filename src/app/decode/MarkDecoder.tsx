@@ -11,6 +11,22 @@ interface Answer {
   signed_reference?: boolean;
   books: { title: string; url: string }[];
   books_sharing_code: number;
+  /** Present only for signed-in staff (#2208). */
+  passage_match?: PassageMatch;
+}
+
+interface PassageMatch {
+  unavailable?: boolean;
+  ours?: boolean;
+  reason?: string;
+  containment?: number;
+  page_number?: number | null;
+  title?: string;
+  book_url?: string;
+  short_url?: string;
+  doi?: string;
+  doi_url?: string;
+  edition_date?: string;
 }
 
 export default function MarkDecoder() {
@@ -115,6 +131,38 @@ export default function MarkDecoder() {
                 </p>
               )}
             </>
+          )}
+          {answer.passage_match && (
+            <div className="border-t border-border-light pt-3 space-y-1" data-testid="passage-match">
+              <p className="text-primary font-medium">Staff: does the wording match our translations?</p>
+              {answer.passage_match.unavailable ? (
+                <p>The passage matcher is not available right now.</p>
+              ) : answer.passage_match.ours ? (
+                <>
+                  <p>
+                    Yes: {Math.round((answer.passage_match.containment ?? 0) * 100)}% of the passage is on{' '}
+                    {answer.passage_match.book_url ? (
+                      <Link href={answer.passage_match.book_url} className="text-accent-rust hover:underline">
+                        {answer.passage_match.title || 'this book'}
+                      </Link>
+                    ) : (answer.passage_match.title || 'one of our books')}
+                    , page {answer.passage_match.page_number}
+                    {answer.passage_match.short_url && (
+                      <> · <a href={answer.passage_match.short_url} className="text-accent-rust hover:underline">{answer.passage_match.short_url.replace('https://', '')}</a></>
+                    )}
+                  </p>
+                  {answer.passage_match.doi_url && (
+                    <p>
+                      Published edition:{' '}
+                      <a href={answer.passage_match.doi_url} className="text-accent-rust hover:underline">{answer.passage_match.doi}</a>
+                      {answer.passage_match.edition_date && <> · {answer.passage_match.edition_date}</>}
+                    </p>
+                  )}
+                </>
+              ) : (
+                <p>No match ({answer.passage_match.reason}). A paraphrase or a translation into another language is not found.</p>
+              )}
+            </div>
           )}
         </div>
       )}

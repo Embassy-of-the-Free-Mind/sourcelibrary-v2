@@ -5,8 +5,13 @@ import { mintDoi, isZenodoConfigured } from '@/lib/zenodo';
 import { notifyEditionPublished } from '@/lib/indexnow';
 import { logAuditEvent } from '@/lib/audit-logger';
 import { withAuth } from '@/lib/auth-helpers';
-import { generateKdpEpub } from '@/lib/kdp-epub';
+import { generateEditionEpub } from '@/lib/edition-epub';
+import { authorRecords, pageEngines } from '@/lib/deposit-facts';
+import { isEditionLicence } from '@/lib/zenodo-metadata';
+import { pageSourceLanguages } from '@/lib/edition-front-matter';
+import { depositPlan, dryRunReply, missingFrontMatter, translationTextFile } from '@/lib/mint-deposit';
 import { IMPRINT_PAGES, screenBookPages, screenImprint } from '../../../../../../../scripts/lib/modern-intrusion.mjs';
+import { screenWithheldPages, untranslatedPages, UNTRANSLATED_SCREEN_FILTER, UNTRANSLATED_SCREEN_PROJECTION, WITHHELD_SCREEN_FILTER, WITHHELD_SCREEN_PROJECTION } from '../../../../../../../scripts/lib/withheld-screen.mjs';
 
 interface RouteContext {
   params: Promise<{ id: string }>;
@@ -15,17 +20,18 @@ interface RouteContext {
 // POST /api/books/[id]/editions/mint-doi - Mint a DOI for an edition via Zenodo
 export const POST = withAuth(async (request, session, context) => {
   try {
-    // Check Zenodo configuration
-    if (!isZenodoConfigured()) {
+    const { id: bookId } = await context.params;
+    const body = await request.json();
+    const { edition_id, dry_run, file } = body as { edition_id: string; dry_run?: boolean; file?: string };
+    // A dry run builds every file and the record exactly as a mint would, and never reaches Zenodo (v3#2273 B3).
+    const dryRun = dry_run === true;
+
+    if (!dryRun && !isZenodoConfigured()) {
       return NextResponse.json(
         { error: 'Zenodo is not configured. Set ZENODO_ACCESS_TOKEN environment variable.' },
         { status: 503 }
       );
     }
-
-    const { id: bookId } = await context.params;
-    const body = await request.json();
-    const { edition_id } = body as { edition_id: string };
 
     if (!edition_id) {
       return NextResponse.json({ error: 'edition_id is required' }, { status: 400 });
@@ -54,6 +60,24 @@ export const POST = withAuth(async (request, session, context) => {
       return NextResponse.json(
         { error: 'Edition already has a DOI', doi: edition.doi },
         { status: 400 }
+      );
+    }
+
+    // A licence on a deposit cannot be taken back, so an unknown one is never guessed at.
+    if (!isEditionLicence(edition.license)) {
+      return NextResponse.json(
+        { error: `Edition licence ${JSON.stringify(edition.license ?? null)} is not one we know; set it before minting.` },
+        { status: 400 }
+      );
+    }
+
+    // The EPUB would print no introduction or no note on method, and the record would not say how
+    // the text was made. Front matter is written and stored before a mint, never at it (v3#2273 B3).
+    const missing = missingFrontMatter(edition);
+    if (missing.length) {
+      return NextResponse.json(
+        { error: `The edition has no stored ${missing.join(' and no stored ')}; write and store the front matter before minting.`, missing },
+        { status: 409 }
       );
     }
 
@@ -94,11 +118,45 @@ export const POST = withAuth(async (request, session, context) => {
       );
     }
 
-    // Build translation text
-    const translationText = pages
+    // A page withheld for cause has no English, and the builders would leave it out without a word:
+    // a permanent deposit missing pages, or carrying English readers are not shown (v3#2181, item 11).
+    // The whole book, not only the edition's page list: a withheld page is not "translated".
+    const withheldPages = await db.collection('pages')
+      .find({ book_id: bookId, ...WITHHELD_SCREEN_FILTER }, { projection: WITHHELD_SCREEN_PROJECTION })
+      .toArray();
+    const withheld = screenWithheldPages(withheldPages) as { page_number: number; reason: string }[];
+    if (withheld.length) {
+      return NextResponse.json(
+        {
+          error: `English withheld for cause on page(s) ${withheld.map(w => `${w.page_number} (${w.reason})`).join(', ')}; repair and restore them before minting.`,
+          withheld,
+        },
+        { status: 409 }
+      );
+    }
+
+    // A page with a transcription, no English and no marker is not in the edition's page list (built
+    // from translated pages), so it would drop out of the deposit without a word (v3#2264 C).
+    const untranslated = untranslatedPages(await db.collection('pages')
+      .find({ book_id: bookId, ...UNTRANSLATED_SCREEN_FILTER }, { projection: UNTRANSLATED_SCREEN_PROJECTION })
+      .toArray()) as number[];
+    if (untranslated.length) {
+      return NextResponse.json(
+        {
+          error: `Page(s) ${untranslated.join(', ')} have a transcription and no English; translate them, or mark why not, before minting.`,
+          untranslated,
+        },
+        { status: 409 }
+      );
+    }
+
+    const authors = await authorRecords(db, book);
+    // The text file says what it is before its first page: a file saved alone outlives its record.
+    const englishText = pages
       .filter(p => p.translation?.data)
       .map(p => `--- Page ${p.page_number} ---\n\n${p.translation ? p.translation.data : ''}`)
       .join('\n\n\n');
+    const translationText = englishText && translationTextFile(book, edition, englishText, { authors });
 
     if (!translationText) {
       return NextResponse.json(
@@ -116,25 +174,44 @@ export const POST = withAuth(async (request, session, context) => {
         : previousEdition?.zenodo_id ? parseInt(previousEdition.zenodo_id) : undefined;
     }
 
-    // Generate scholarly EPUB directly (avoid fragile self-fetch)
-    let epubBuffer: Buffer | undefined;
+    // From the pages as they stand, not the edition row: a page read again has a new model.
+    const { models, unrecorded, byPerson } = pageEngines(book, pages);
+
+    // The EPUB is part of the deposit. If it cannot be built, stop before anything permanent.
+    let epubBuffer: Buffer;
     try {
-      epubBuffer = await generateKdpEpub(book, pages, db, {
+      epubBuffer = await generateEditionEpub(db, book, pages, {
         introduction: edition.front_matter?.introduction,
         methodology: edition.front_matter?.methodology,
         license: edition.license,
+        models,
+        unrecorded,
       });
       console.log(`Scholarly EPUB generated: ${(epubBuffer.length / 1024 / 1024).toFixed(1)}MB`);
     } catch (e) {
-      console.warn('EPUB generation failed, uploading text only:', e);
+      console.error('EPUB generation failed, not minting:', e);
+      return NextResponse.json(
+        { error: `The EPUB could not be built, so nothing was deposited: ${e instanceof Error ? e.message : String(e)}` },
+        { status: 500 }
+      );
     }
 
-    // Mint DOI via Zenodo
-    const result = await mintDoi(book, edition, translationText, {
-      previousZenodoId,
+    const deposit = {
       epubBuffer,
+      models,
+      unrecorded,
+      byPerson,
+      authors,
+      // The EPUB's title page names the same languages, from the same pages (v3#2273 B1).
+      sourceLanguages: pageSourceLanguages(book, pages),
       epubFilename: `${(book as any).slug || book.id}-scholarly-v${edition.version}.epub`,
-    });
+    };
+
+    // Everything a mint would send, returned; nothing written anywhere.
+    if (dryRun) return dryRunReply(depositPlan(book, edition, translationText, deposit), file);
+
+    // Mint DOI via Zenodo
+    const result = await mintDoi(book, edition, translationText, { ...deposit, previousZenodoId });
 
     // Mark previous published editions as superseded
     for (let i = 0; i < editions.length; i++) {

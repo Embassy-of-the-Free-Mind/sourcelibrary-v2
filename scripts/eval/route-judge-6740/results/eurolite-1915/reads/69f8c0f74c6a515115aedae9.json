@@ -1,0 +1,25 @@
+{
+ "page_id": "69f8c0f74c6a515115aedae9",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16021,
+ "image_bytes": 958608,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>printed</script>\n<page-type>preface</page-type>\n<meta>catchword: a</meta>\n\n# AVANT-PROPOS\n\nL'essai sur les *Sources de l'histoire primitive du Mexique*, etc., qui sert d'introduction à ce volume, nous a été inspiré par le désir d'éclairer le monde scientifique sur les renseignements précieux qu'on peut découvrir, pour la connaissance de l'histoire primitive, dans les monuments américains. Nous dirions que c'est l'amplification ou, si l'on veut, le développement de l'entretien que nous avons eu à la Sorbonne, le 2 mai dernier. Invité inopinément par Son Exc. M. Duruy, Ministre de l'Instruction publique, à parler des *Antiquités du Mexique*, il nous fut impossible dans une séance, en quelque sorte préparatoire et toute semée d'incidents de voyage, de donner à cet entretien les développements que comportait la matière. Mais, s'il est vrai que nous ayons obtenu quelque succès, nous n'en sommes redevable qu'à la nouveauté du sujet que nous traitions et à la bienveillance avec laquelle nos auditeurs l'ont accueilli. Nous les en remercions sincèrement, sans oublier, dans notre gratitude, M. le Ministre de l'Instruction publique, ni M. Mourier Vice-Recteur de l'Académie de Paris, à qui nous devons l'honneur d'avoir été admis à parler en Sorbonne des antiquités de l'Amérique.\n\nCommencée, il y a moins de trois mois, nous ne pensions pas alors donner à cette introduction l'extension qu'elle a actuellement, ni surtout le titre qu'elle porte. Nous avions dans l'esprit l'ensemble des\na\n\n<vocab>Mexique, histoire primitive, Sorbonne, Duruy, Antiquités du Mexique, Mourier, Académie de Paris</vocab>\n<<<END>>>",
+   "input_tokens": 5057,
+   "output_tokens": 443,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00192875,
+   "secs": 4.393,
+   "unwrap_problem": null
+  }
+ ]
+}

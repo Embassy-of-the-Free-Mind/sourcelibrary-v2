@@ -6,6 +6,10 @@
 # copies of the database as it was weeks or months ago. The bucket's lifecycle rule `monthly-13-months` expires
 # monthly/ after 396 days (README, Backups). Timer: sl-monthly-copy.timer (the 1st, 23:00 UTC, after that night's
 # 22:30 dump; it waits while the dump still runs).
+# Each dump and its count manifest then get a COMPLIANCE retention of LOCK_DAYS from the minute that object was
+# copied (v3 #2246): until that date no key, ours or the owner's, can delete the version or shorten the lock. 390
+# days ends 6 days before the lifecycle rule acts, so a lock never keeps a copy longer. The bucket must have Object
+# Lock on (no default retention: nothing else in it is locked); without it this script fails and pages.
 #   [MONTH=YYYY-MM] [CLASS=GLACIER] monthly-copy.sh
 # Never overwrites: a month that already holds a dump is checked and left as it is.
 # Reading a copy back: GLACIER objects must be restored first (aws s3api restore-object, hours); README, Backups.
@@ -15,6 +19,7 @@
 HERE=$(cd "$(dirname "$0")" && pwd)
 . "${SL_BACKUP_LIB:-$HERE/common.sh}"
 CLASS=${CLASS:-GLACIER}
+LOCK_DAYS=390                    # not an override: a COMPLIANCE date can never be shortened. Keep it under the rule's 396
 WAIT_S=${WAIT_S:-10800}          # how long to wait for a dump still running
 MAX_AGE_H=${MAX_AGE_H:-26}       # an older newest dump means last night's failed: copying it would mislabel the month
 t0=$(date +%s)
@@ -25,9 +30,12 @@ stamp() { # stamp <ok> <note>
 fail() { log "FAILED: $*"; stamp false "$*"; page 4 "monthly backup copy failed" "$*"; exit 1; }
 head3() { $S3API head-object --bucket "$S3_BUCKET" --key "$1" --query '[ContentLength,ETag,StorageClass]' --output text 2>/dev/null | tr -d '"'; }
 
-# 1. tonight's dump first
+# 1. tonight's dump first. A Type=oneshot unit reads "activating", not "active", for its whole run, so
+# `systemctl is-active -q` is false while the dump runs: on 2026-12-01 that skipped this wait and the copy took
+# the day-old dump, which belonged to a month already held (v3 #346). Ask for the state by name.
+running() { case "$(systemctl show -p ActiveState --value "$1" 2>/dev/null)" in active|activating|reloading) return 0;; esac; return 1; }
 waited=0
-while systemctl is-active -q sl-backup-fallback.service 2>/dev/null; do
+while running sl-backup-fallback.service; do
   [ "$waited" -ge "$WAIT_S" ] && fail "the fallback dump was still running after $(( WAIT_S / 60 )) min"
   sleep 60; waited=$(( waited + 60 )); done
 
@@ -41,6 +49,11 @@ done
 [ -n "$name" ] || fail "no fallback dump with a manifest in the bucket"
 dumped=$(date -u -d "${name:0:10} ${name:11:2}:${name:13:2}:${name:15:2}" +%s) || fail "cannot read the time in $name"
 [ $(( t0 - dumped )) -le $(( MAX_AGE_H * 3600 )) ] || fail "newest fallback dump $name is $(( (t0 - dumped) / 3600 )) h old ($MAX_AGE_H h allowed): last night's dump failed?"
+# a timer run copies a dump of the month it runs in (the 1st's own dump); anything older is a missed dump, and
+# filing it under the previous month would copy nothing and record "ok" (the 2026-12-01 run). Say so now, on
+# the 1st, instead of leaving it to monthly-copy-missing on the 3rd. MONTH= overrides, for a hand-picked copy.
+[ -n "${MONTH:-}" ] || [ "${name:0:7}" = "$(date -u -d "@$t0" +%Y-%m)" ] || \
+  fail "newest finished dump $name is not from $(date -u -d "@$t0" +%Y-%m): this month's dump has not finished (or failed)"
 month=${MONTH:-${name:0:7}}
 dst=monthly/$month
 log "newest dump $name -> $dst/ ($CLASS)"
@@ -78,7 +91,26 @@ for pair in "fallback/$name.archive.gz:$dst/$name.archive.gz" "manifests/fallbac
   log "ok $tgt: $tsize bytes, ETag $tetag, $tclass"
 done
 
-# 5. the record: here for the alarm (check.sh, monthly-copy-missing) and in the bucket, readable without a restore
+# 5. lock the dump and its count manifest (v3 #2246). The date counts from the object's own LastModified, so a rerun
+# computes the same one. An existing lock is only checked, never extended. Read back, or fail.
+retention() { $S3API get-object-retention --bucket "$S3_BUCKET" --key "$1" --version-id "$2" --query 'Retention.[Mode,RetainUntilDate]' --output text 2>/dev/null; }
+locked_until() { # locked_until <retention line>: the epoch of a COMPLIANCE lock, else nothing
+  local mode at; read -r mode at <<< "$1"; [ "$mode" = COMPLIANCE ] && date -u -d "$at" +%s 2>/dev/null; }
+for tgt in "$dst/$name.archive.gz" "$dst/fallback-$name.json"; do
+  read -r made ver <<< "$($S3API head-object --bucket "$S3_BUCKET" --key "$tgt" --query '[LastModified,VersionId]' --output text 2>/dev/null)"
+  case "${ver:-None}" in None|null) fail "$tgt has no version id: is versioning on?" ;; esac
+  made_s=$(date -u -d "$made" +%s 2>/dev/null) && [ -n "$made" ] || fail "cannot read when $tgt was copied"
+  want=$(( made_s + LOCK_DAYS * 86400 )); until=$(date -u -d "@$want" +%FT%TZ)
+  if [ -z "$(locked_until "$(retention "$tgt" "$ver")")" ]; then
+    $S3API put-object-retention --bucket "$S3_BUCKET" --key "$tgt" --version-id "$ver" \
+      --retention "Mode=COMPLIANCE,RetainUntilDate=$until" || fail "$tgt is copied but could NOT be locked until $until"
+  fi
+  got=$(locked_until "$(retention "$tgt" "$ver")")
+  [ "$got" = "$want" ] || fail "$tgt is copied but its lock reads '${got:+$(date -u -d "@$got" +%FT%TZ)}', not COMPLIANCE until $until"
+  log "locked $tgt until $until"
+done
+
+# 6. the record: here for the alarm (check.sh, monthly-copy-missing) and in the bucket, readable without a restore
 stamp true "$dst holds $name ($copied copied now)"
 $S3 cp --only-show-errors --storage-class ONEZONE_IA "$OUT" "s3://$S3_BUCKET/$dst/copy.json" || page 3 "monthly backup copy" "could not write $dst/copy.json (the copy itself is checked)"
 log "monthly $month: $name, $size bytes, $copied copied, $(( $(date +%s) - t0 )) s"

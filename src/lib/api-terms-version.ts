@@ -8,6 +8,18 @@
  *
  * A change of substance to the #api-terms section needs a new version here, and
  * every key holder is then asked again.
+ *
+ * 2026-12-09 (#2037): the first rule now reads "One person, one account, one key".
+ * The version stayed: a new one, with the deadline already past, would refuse every
+ * free key at once. The Limits rule already ruled out more accounts as a way round
+ * the limits; the new rule is wider (one account, whatever it is used for), and the
+ * holders of older keys have not been asked to agree to that part.
+ *
+ * 2026-12-13 (#2223): four additions, version unchanged for the same reason. Each
+ * either restates a rule already here (small amounts count together; the database
+ * right, reserved in the licence table since #8217), tells the holder what we do
+ * (the mark, the book count), or binds only a key given by hand (a larger
+ * allowance). None asks a free key's holder for anything new.
  */
 export const API_TERMS_VERSION = '2026-11-08';
 
@@ -18,7 +30,7 @@ export const API_TERMS_URL = 'https://sourcelibrary.org/terms#api-terms';
  * signing in is agreeing to it; createUser (src/lib/auth.ts) records this
  * version on the new account so the agreement has a date and a text.
  */
-export const SITE_TERMS_VERSION = '2026-11-08';
+export const SITE_TERMS_VERSION = '2026-12-13';
 
 /**
  * Keys made before these terms (143 of 145 on 2026-11-08 had agreed to nothing)

@@ -10,9 +10,10 @@
  */
 
 import { TranslationEdition, Book } from './types';
-import { resolveHoldingCopy } from './holding-library';
-import { resolveImprintPlace } from './imprint';
-import { citableUstcId } from './ustc-citation';
+import { buildMetadata, type DepositOptions } from './zenodo-metadata';
+import { depositPlan } from './mint-deposit';
+
+type DepositMetadata = ReturnType<typeof buildMetadata>;
 
 const ZENODO_API = process.env.ZENODO_SANDBOX === 'true'
   ? 'https://sandbox.zenodo.org/api'
@@ -80,7 +81,7 @@ function getAccessToken(): string {
  * User-Agent and 403 without it. Identifying ourselves is also simply correct
  * behaviour toward a public repository.
  */
-const ZENODO_USER_AGENT = 'SourceLibrary/1.0 (+https://sourcelibrary.org; team@sourcelibrary.org)';
+const ZENODO_USER_AGENT = 'SourceLibrary/1.0 (+https://sourcelibrary.org)';
 
 function authHeaders(extra?: Record<string, string>): Record<string, string> {
   return { 'Authorization': `Bearer ${getAccessToken()}`, 'User-Agent': ZENODO_USER_AGENT, ...extra };
@@ -111,11 +112,11 @@ async function handleZenodoError(response: Response, context: string): Promise<n
 /**
  * Create a new blank draft record.
  */
-export async function createDraft(book: Book, edition: TranslationEdition): Promise<ZenodoRecord> {
+export async function createDraft(metadata: DepositMetadata): Promise<ZenodoRecord> {
   const body = {
     access: { record: 'public', files: 'public' },
     files: { enabled: true },
-    metadata: buildMetadata(book, edition),
+    metadata,
   };
 
   console.log('Zenodo create draft metadata:', JSON.stringify(body.metadata, null, 2));
@@ -168,12 +169,9 @@ export async function createNewVersion(recordId: number): Promise<ZenodoRecord> 
  */
 export async function updateDraftMetadata(
   draftId: number,
-  book: Book,
-  edition: TranslationEdition
+  metadata: DepositMetadata
 ): Promise<ZenodoRecord> {
-  const body = {
-    metadata: buildMetadata(book, edition),
-  };
+  const body = { metadata };
 
   const response = await fetch(`${ZENODO_API}/records/${draftId}/draft`, {
     method: 'PUT',
@@ -267,239 +265,41 @@ export async function getRecord(recordId: number): Promise<ZenodoRecord> {
   return response.json();
 }
 
-/* ── Language mapping ── */
-
-function mapLanguageToIso639_3(language: string): string | undefined {
-  const map: Record<string, string> = {
-    'Latin': 'lat', 'Greek': 'grc', 'Ancient Greek': 'grc',
-    'German': 'deu', 'French': 'fra', 'Italian': 'ita', 'Spanish': 'spa',
-    'Dutch': 'nld', 'Sanskrit': 'san', 'Hebrew': 'heb', 'Arabic': 'ara',
-    'Chinese': 'zho', 'Persian': 'fas', 'Syriac': 'syc',
-    'Ethiopic': 'gez', "Ge'ez": 'gez', 'Tibetan': 'bod',
-    'Russian': 'rus', 'Welsh': 'cym', 'Tamil': 'tam', 'Sumerian': 'sux',
-    'English': 'eng', 'Coptic': 'cop', 'Akkadian': 'akk',
-  };
-  return map[language];
-}
-
-/* ── Metadata builder ── */
-
-function buildMetadata(book: Book, edition: TranslationEdition) {
-  const licenseMap: Record<string, string> = {
-    'CC0-1.0': 'cc-zero',
-    'CC-BY-4.0': 'cc-by-4.0',
-    'CC-BY-SA-4.0': 'cc-by-sa-4.0',
-    'CC-BY-NC-4.0': 'cc-by-nc-4.0',
-    'CC-BY-NC-SA-4.0': 'cc-by-nc-sa-4.0',
-  };
-
-  // Build InvenioRDM creators — original author first, then contributors
-  const creators: { person_or_org: { name: string; type: 'personal' | 'organizational'; given_name?: string; family_name?: string }; role?: { id: string } }[] = [];
-
-  // Original author as primary creator — Zenodo requires family_name for personal type
-  if (book.author) {
-    const nameParts = book.author.split(' ');
-    const familyName = nameParts.pop() || book.author;
-    const givenName = nameParts.join(' ') || undefined;
-    creators.push({
-      person_or_org: {
-        name: book.author,
-        type: 'personal' as const,
-        family_name: familyName,
-        ...(givenName && { given_name: givenName }),
-      },
-    });
-  }
-
-  // Source Library as translator (organizational)
-  // InvenioRDM only supports: contactperson, datacollector, datacurator, datamanager,
-  // distributor, editor, hostinginstitution, other, producer, projectleader,
-  // projectmanager, projectmember, registrationagency, registrationauthority,
-  // relatedperson, researcher, researchgroup, rightsholder, sponsor, supervisor, workpackageleader
-  creators.push({
-    person_or_org: { name: 'Source Library (Translator)', type: 'organizational' as const },
-    role: { id: 'other' },
-  });
-
-  // Additional contributors. Human → personal (Zenodo requires family_name, so
-  // split the name like the primary author above); AI and org → organizational
-  // (no family_name; only AI gets the "(AI)" disambiguation suffix). Without the
-  // family_name split, ANY personal contributor — and any single-token org name
-  // mis-typed as 'human' — fails Zenodo validation with "family_name cannot be blank".
-  for (const c of edition.contributors) {
-    if (c.name === 'Source Library') continue;
-    if (c.type === 'human') {
-      const parts = c.name.split(' ');
-      const familyName = parts.pop() || c.name;
-      const givenName = parts.join(' ') || undefined;
-      creators.push({
-        person_or_org: {
-          name: c.name,
-          type: 'personal' as const,
-          family_name: familyName,
-          ...(givenName && { given_name: givenName }),
-        },
-        role: { id: 'other' },
-      });
-    } else {
-      const displayName = c.type === 'ai' ? `${c.name} (AI)` : c.name;
-      creators.push({
-        person_or_org: { name: displayName, type: 'organizational' as const },
-        role: { id: 'other' },
-      });
-    }
-  }
-
-  const description = buildDescription(book, edition) +
-    `\n\n<p><strong>Content hash:</strong> <code>${edition.content_hash}</code></p>`;
-
-  // Build related identifiers: version linking + provenance
-  const related_identifiers: { identifier: string; relation_type: { id: string }; scheme: string; resource_type?: { id: string } }[] = [];
-  if (edition.previous_version_doi) {
-    related_identifiers.push({
-      identifier: edition.previous_version_doi,
-      relation_type: { id: 'isnewversionof' },
-      scheme: 'doi',
-    });
-  }
-
-  // Link to Internet Archive source scan (provenance)
-  const iaId = (book as any).ia_identifier || (book as any).ia_id;
-  if (iaId) {
-    related_identifiers.push({
-      identifier: `https://archive.org/details/${iaId}`,
-      relation_type: { id: 'isderivedfrom' },
-      scheme: 'url',
-    });
-  }
-
-  // Copy-level provenance (#4360): the institution's own record of the scanned
-  // copy, and its IIIF manifest — the stable identifier of the digitized
-  // object. Before this, a non-IA book's DOI record carried no provenance link
-  // at all: the edition said only "a European digital library".
-  const imageSource = (book as any).image_source as
-    | { source_url?: string; iiif_manifest?: string }
-    | undefined;
-  for (const url of [imageSource?.source_url, imageSource?.iiif_manifest]) {
-    if (url && /^https?:\/\//.test(url)) {
-      related_identifiers.push({
-        identifier: url,
-        relation_type: { id: 'isderivedfrom' },
-        scheme: 'url',
-      });
-    }
-  }
-
-  // Link to Source Library book page
-  const bookSlug = (book as any).slug || book.id;
-  related_identifiers.push({
-    identifier: `https://sourcelibrary.org/book/${bookSlug}`,
-    relation_type: { id: 'issupplementedby' },
-    scheme: 'url',
-  });
-
-  return {
-    title: edition.citation.title,
-    publisher: 'Source Library',
-    resource_type: { id: 'publication-book' },
-    publication_date: edition.published_at
-      ? new Date(edition.published_at).toISOString().split('T')[0]
-      : new Date().toISOString().split('T')[0],
-    description,
-    rights: [{ id: licenseMap[edition.license] || 'cc-by-4.0' }],
-    creators,
-    version: edition.version,
-    languages: [
-      { id: 'eng' },
-      ...(book.language && book.language !== 'English'
-        ? (() => { const code = mapLanguageToIso639_3(book.language); return code ? [{ id: code }] : []; })()
-        : []),
-    ],
-    subjects: [
-      'translation',
-      'historical text',
-      book.language,
-      ...(book.categories || []),
-    ].filter(Boolean).map(s => ({ subject: s as string })),
-    ...(related_identifiers.length > 0 && { related_identifiers }),
-  };
-}
-
-function buildDescription(book: Book, edition: TranslationEdition): string {
-  const author = book.author || 'Anonymous';
-  const parts = [
-    `<p>English translation of <em>${book.title}</em> by ${author}`,
-    book.published ? ` (${book.published})` : '',
-    '.</p>',
-    '',
-    '<p><strong>Original work:</strong></p>',
-    '<ul>',
-    `<li>Title: ${book.title}</li>`,
-    `<li>Author: ${author}</li>`,
-    `<li>Language: ${book.language}</li>`,
-    book.published ? `<li>Published: ${book.published}</li>` : '',
-    resolveImprintPlace(book) ? `<li>Place: ${resolveImprintPlace(book)!.display}</li>` : '',
-    book.publisher ? `<li>Publisher: ${book.publisher}</li>` : '',
-    // A DOI record is permanent: only a number verified against our title page (#1685, #1804).
-    citableUstcId(book) ? `<li>USTC: ${citableUstcId(book)}</li>` : '',
-    '</ul>',
-    '',
-    // The copy behind the scan (#4360) — the edition lines above hold for any
-    // copy of the printing; this names the one physical object we photographed.
-    ...(() => {
-      const copy = resolveHoldingCopy(book as any);
-      return copy
-        ? [`<p><strong>Source copy:</strong> ${copy.holding_library}${copy.shelfmark ? `, shelfmark ${copy.shelfmark}` : ''}.</p>`, '']
-        : [];
-    })(),
-    `<p><strong>Translation:</strong> ${edition.page_count} pages translated.</p>`,
-    '',
-    '<p>The scholarly EPUB includes the complete English translation with facsimile page images, introduction, methodology notes, glossary, and index.</p>',
-    '',
-    edition.changelog ? `<p><strong>Changes in this version:</strong> ${edition.changelog}</p>` : '',
-    '',
-    '<p>Generated by <a href="https://sourcelibrary.org">Source Library</a>.</p>',
-  ];
-
-  return parts.filter(Boolean).join('\n');
-}
-
 /* ── Full workflow ── */
 
 /**
  * Full workflow: Create deposit, upload files, publish, return DOI.
- * Optionally uploads a scholarly EPUB alongside the .txt translation.
+ *
+ * The scholarly EPUB is required: the caller builds it first, and a book whose EPUB
+ * cannot be built is not minted. The metadata is written from the files handed over
+ * and before any call to Zenodo, so a record that would be wrong (no such licence,
+ * a file we cannot describe) stops here with nothing deposited.
  */
 export async function mintDoi(
   book: Book,
   edition: TranslationEdition,
   translationText: string,
-  options?: { previousZenodoId?: number; epubBuffer?: Buffer; epubFilename?: string }
+  options: Omit<DepositOptions, 'files'> & { epubBuffer: Buffer; epubFilename?: string; previousZenodoId?: number }
 ): Promise<{ doi: string; doi_url: string; zenodo_id: number; zenodo_url: string }> {
-  const { previousZenodoId, epubBuffer, epubFilename } = options || {};
+  const { previousZenodoId, ...deposit } = options;
+  // The same files and record a dry run returns (v3#2273 B3).
+  const { files, metadata } = depositPlan(book, edition, translationText, deposit);
 
   // Create draft (or new version)
   let draft: ZenodoRecord;
   if (previousZenodoId) {
     draft = await createNewVersion(previousZenodoId);
     // Update metadata on the new version draft
-    draft = await updateDraftMetadata(draft.id, book, edition);
+    draft = await updateDraftMetadata(draft.id, metadata);
   } else {
-    draft = await createDraft(book, edition);
+    draft = await createDraft(metadata);
   }
 
   console.log(`Zenodo draft created: ${draft.id}`);
 
-  // Upload translation text file
-  const txtFilename = `${book.id}-translation-v${edition.version}.txt`;
-  await uploadFile(draft.id, txtFilename, translationText);
-  console.log(`Uploaded: ${txtFilename}`);
-
-  // Upload scholarly EPUB if provided
-  if (epubBuffer) {
-    const epubName = epubFilename || `${(book as any).slug || book.id}-scholarly-v${edition.version}.epub`;
-    await uploadFile(draft.id, epubName, epubBuffer);
-    console.log(`Uploaded: ${epubName} (${(epubBuffer.length / 1024 / 1024).toFixed(1)}MB)`);
+  for (const { filename, content } of files) {
+    await uploadFile(draft.id, filename, content);
+    console.log(`Uploaded: ${filename}`);
   }
 
   // Publish (mints DOI)

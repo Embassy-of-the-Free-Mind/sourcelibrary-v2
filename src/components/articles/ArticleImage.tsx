@@ -1,5 +1,5 @@
 import FadeInImage from './FadeInImage';
-import { optimisable } from './image-hosts';
+import { optimisable, masterViaProxy } from './image-hosts';
 import pictureSizes from '@/generated/article-image-sizes.json';
 
 export { optimisable };
@@ -37,14 +37,14 @@ export default function ArticleImage({
   // width and height in a fixed 300x150 box (contain: size), squashing a page scan.
   return (
     <FadeInImage
-      src={src}
+      src={masterViaProxy(src)}
       alt={alt}
       sizes={priority || !known ? sizes : `auto, ${sizes}`}
       priority={priority}
       width={known?.w}
       height={known?.h}
       blur={known?.blur}
-      optimise={optimisable(src)}
+      optimise={optimisable(masterViaProxy(src))}
     />
   );
 }

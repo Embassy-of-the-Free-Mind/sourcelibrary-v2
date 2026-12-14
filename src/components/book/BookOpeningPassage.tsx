@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { BookPassage } from '@/lib/book-opening-passage';
 import { READER_UI_STRINGS } from '@/lib/reader-strings';
-import { datedProvenanceLabel, isUnreviewedMachineTranslation, textProducedAt, translationCorpus } from '@/lib/text-provenance';
+import { translationCorpus } from '@/lib/text-provenance';
 import { languageToBcp47 } from '@/lib/language-code';
 import { isRTLLanguage } from '@/lib/types';
 
@@ -43,14 +43,13 @@ function evidenceNote(passage: BookPassage): { text: string; href?: string; link
   }
 }
 
-/** What the English of this passage is, in the reader's own words for it; null when nothing says. */
+/**
+ * Whose English this passage is, when it is a published scholarly translation; null for ours,
+ * which reads as a translation like any edition's, with no label (Derek 2026-12-09, #2070).
+ */
 function englishLabel(passage: BookPassage): string | null {
   const corpus = translationCorpus(passage.page);
-  if (corpus) return t.corpusTranslation(corpus.name);
-  const tr = passage.page.translation;
-  if (!tr?.model) return null;
-  const label = isUnreviewedMachineTranslation(passage.page) ? t.machineTranslation : t.machineTranslationEdited;
-  return datedProvenanceLabel(label, textProducedAt(passage.page, 'translation'), t);
+  return corpus ? t.corpusTranslation(corpus.name) : null;
 }
 
 export default function BookOpeningPassage({
@@ -79,7 +78,7 @@ export default function BookOpeningPassage({
         From the text
       </h3>
       {shared && (
-        <p data-machine-draft="" className="font-sans text-[11.5px] leading-snug mb-3 md:mb-4" style={{ color: 'var(--accent-gold-dark)' }}>
+        <p data-english-source="" className="font-sans text-[11.5px] leading-snug mb-3 md:mb-4" style={{ color: '#948d80' }}>
           English: {shared}.
         </p>
       )}
@@ -118,7 +117,7 @@ export default function BookOpeningPassage({
                 </span>
               )}
               {own && (
-                <span data-machine-draft="" className="font-sans text-[11.5px] leading-snug" style={{ color: 'var(--accent-gold-dark)' }}>
+                <span data-english-source="" className="font-sans text-[11.5px] leading-snug" style={{ color: '#948d80' }}>
                   English: {own}.
                 </span>
               )}

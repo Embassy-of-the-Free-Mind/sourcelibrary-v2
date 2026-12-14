@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-27",
+  "kind": "fixed",
+  "topic": "reading",
+  "highlight": false,
+  "title": "Book pages warn of serious errors only when warranted",
+  "text": "Books whose AI review found them usable, with weaknesses named, carried an amber line about serious errors. That line now appears only on books the review says need fixing. The others say how many pages a reviewer read against the scans, and link to the review.",
+  "pr": 1260
+}

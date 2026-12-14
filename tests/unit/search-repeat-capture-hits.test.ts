@@ -56,6 +56,10 @@ vi.mock('@/lib/search/diversity-facets', () => ({
 vi.mock('@/lib/tenant-context', () => ({ getTenantContextFromRequest: () => ({}), resolveTenantId: async () => 'bph' }));
 vi.mock('@/lib/book-access', () => ({ isBookReadable: async () => true }));
 vi.mock('@/lib/search-event-log', () => ({ logSearchEvent: () => {} }));
+// Repeat-capture leaf resolution is about which page is served, not the sample
+// wall, so the apex cases here run as a caller who sees the whole book; the
+// anonymous free-sample clamp (#1470) is covered in inbook-search-anon-sample.test.ts.
+vi.mock('@/lib/metered-gate', () => ({ isAnonymousCaller: async () => false }));
 vi.mock('@/lib/semantic-coverage', () => ({ semanticCoverage: async () => ({ status: 'full' }) }));
 
 async function search(q: string) {

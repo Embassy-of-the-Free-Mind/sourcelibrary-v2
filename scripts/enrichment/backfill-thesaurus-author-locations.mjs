@@ -40,7 +40,7 @@ const WRITE_BOOKS = process.argv.includes('--write-books');
 const LIMIT_ARG = process.argv.indexOf('--limit');
 const LIMIT = LIMIT_ARG > -1 ? parseInt(process.argv[LIMIT_ARG + 1]) : 0;
 
-const USER_AGENT = 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org)';
+const USER_AGENT = 'SourceLibrary/1.0 (+https://sourcelibrary.org)';
 
 /** Batch-query Wikidata SPARQL for birth/death places of multiple QIDs. */
 async function fetchAuthorLocations(wikidataIds) {

@@ -18,6 +18,7 @@ import { normalizeAnnotationSpans } from '@/lib/normalize-annotation-spans';
 import { separateTermDefinitions } from '@/lib/term-definitions';
 import { registerPdfFonts, type PdfFontNames } from '@/lib/pdf-fonts';
 import { AI_TRAINING_NOTICE } from '@/lib/license-info';
+import { drawPdfOrnament } from '@/lib/printers-ornament';
 
 export const PDF_MARGINS = { top: 72, bottom: 72, left: 72, right: 72 };
 
@@ -125,8 +126,10 @@ export function stripAnnotationTags(text: string): string {
  *      flattens markdown markup (headers/bold/italic/tables/->centered<-).
  *   2. normalizeTagsForPdf() — legacy brackets → XML, metadata tags dropped,
  *      annotation spans normalized and KEPT (rendered as colored runs).
- *   3. markForExport() — invisible zero-width provenance mark (same as every
- *      other download format).
+ *   3. markForExport() — invisible zero-width provenance mark, as on the other
+ *      downloads. It does NOT survive into the PDF: pdfkit drops zero-width
+ *      characters at layout, so the text layer carries none (measured
+ *      2026-12-11, #1464). Kept so the text is the same as the other formats.
  */
 export function cleanTranslationForPdf(raw: string, bookId: string): string {
   if (!raw) return '';
@@ -451,7 +454,9 @@ export function writePdfTitlePage(
     doc.fontSize(11).text(book.published, { align: 'center' });
   }
 
-  doc.moveDown(2.5);
+  doc.moveDown(1.5);
+  drawPdfOrnament(doc);
+  doc.moveDown(1.5);
   doc.fontSize(11).text(opts.subtitle, { align: 'center' });
   doc.moveDown(0.4);
   doc.fontSize(9).fillColor('#666666').text(`${opts.baseUrl}/book/${book.id}`, { align: 'center' });

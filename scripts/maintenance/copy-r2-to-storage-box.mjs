@@ -82,7 +82,7 @@ import { validateR2Key } from '../lib/r2-key.mjs';
 import { parseUnitLedger } from '../lib/e2-copy-plan.mjs';
 import {
   GROUPS, BOX_NAME as FIRST_BOX, BOX_ROOT, unitsFromE2Ledger, unitsFromFile, skipReason, doneByUnit, foreignBuckets, isBoxName,
-  boxPathFor, dirsOf, parseHashOutput, parseStatOutput, isPlainMd5Etag, checkUnit, unitLedgerEntry, heldBytes,
+  boxPathFor, dirsOf, boxCheckTargets, parseHashOutput, parseStatOutput, isPlainMd5Etag, checkUnit, unitLedgerEntry, heldBytes,
 } from '../lib/storage-box-copy-plan.mjs';
 
 // ── args ─────────────────────────────────────────────────────────────────────
@@ -165,7 +165,6 @@ async function ssh(remoteCmd, opts) {
     await new Promise((res) => setTimeout(res, 2000 * 2 ** attempt));
   }
 }
-const SAFE = /^[A-Za-z0-9._\-/]+$/;
 /** Quote a path for the box's shell; a name it cannot quote safely is left out (it then fails as missing). */
 const quote = (p) => (p.includes("'") ? null : `'${p}'`);
 
@@ -177,8 +176,7 @@ async function boxFacts(keys, root) {
   for (const d of dirsOf(keys)) {
     const files = byDir.get(d);
     const dirPath = boxPathFor(`${d}x`, root).slice(0, -1);
-    const globbable = SAFE.test(dirPath) && files.every((k) => { const f = k.slice(d.length); return SAFE.test(f) && !f.startsWith('.'); });
-    const targets = globbable ? [[`${dirPath}*`]] : chunk(files.map((k) => quote(boxPathFor(k, root))).filter(Boolean), 200);
+    const targets = boxCheckTargets(dirPath, files.map((k) => k.slice(d.length)));
     for (const t of targets) {
       // Exit status is ignored on purpose: a subdirectory in the glob makes md5sum exit 1. What
       // counts is the parsed output, and every expected key must be in it (checkUnit).
@@ -192,7 +190,6 @@ async function boxFacts(keys, root) {
   }
   return { sizes, md5s };
 }
-const chunk = (xs, n) => { const out = []; for (let i = 0; i < xs.length; i += n) out.push(xs.slice(i, i + n)); return out; };
 
 async function boxUsedBytes() {
   const r = await ssh('df -B1');

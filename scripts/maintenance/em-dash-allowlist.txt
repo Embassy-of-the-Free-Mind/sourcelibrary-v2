@@ -25,7 +25,6 @@ src/app/admin/errors/page.tsx 1  # rewritten in a #6215 copy PR; --tighten after
 src/app/admin/feedback/page.tsx 2  # rewritten in a #6215 copy PR; --tighten after it merges
 src/app/admin/holdings/page.tsx 1  # rewritten in a #6215 copy PR; --tighten after it merges
 src/app/admin/introductions/page.tsx 2  # rewritten in a #6215 copy PR; --tighten after it merges
-src/app/admin/kdp/page.tsx 1  # rewritten in a #6215 copy PR; --tighten after it merges
 src/app/admin/marketing/page.tsx 1  # rewritten in a #6215 copy PR; --tighten after it merges
 src/app/admin/members/page.tsx 5  # rewritten in a #6215 copy PR; --tighten after it merges
 src/app/admin/page.tsx 10  # rewritten in a #6215 copy PR; --tighten after it merges
@@ -46,7 +45,6 @@ src/app/api/admin/canon/route.ts 1  # rewritten in a #6215 copy PR; --tighten af
 src/app/api/admin/duplicates/route.ts 1  # rewritten in a #6215 copy PR; --tighten after it merges
 src/app/api/admin/edition-keepers/batch/route.ts 3  # rewritten in a #6215 copy PR; --tighten after it merges
 src/app/api/admin/emergency-stop/route.ts 3  # added on main after the 2026-10-07 baseline; rewrite, then --tighten (#6215)
-src/app/api/admin/kdp/bundle/[id]/route.ts 1  # rewritten in a #6215 copy PR; --tighten after it merges
 src/app/api/admin/metrics-snapshot/route.ts 1  # rewritten in a #6215 copy PR; --tighten after it merges
 src/app/api/admin/seed-collections/route.ts 2  # rewritten in a #6215 copy PR; --tighten after it merges
 src/app/api/admin/storage-stats/route.ts 1  # rewritten in a #6215 copy PR; --tighten after it merges

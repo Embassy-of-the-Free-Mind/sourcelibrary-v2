@@ -4,6 +4,7 @@ import {
   supportsFrequency,
   defaultRouteForCountry,
   formatGiveAmount,
+  giveAmountFromParam,
   GIVE_PRESETS,
   GIVE_DEFAULT_AMOUNT,
   GIVE_MIN_AMOUNT,
@@ -181,6 +182,32 @@ describe('preset ladders', () => {
   });
 });
 
+describe('giveAmountFromParam: the amount a link asks the form to open on', () => {
+  it('honours a rung of the ladder for that frequency', () => {
+    expect(giveAmountFromParam('50', 'once')).toBe(50);
+    expect(giveAmountFromParam('250', 'once')).toBe(250);
+    expect(giveAmountFromParam('25', 'monthly')).toBe(25);
+  });
+
+  it('falls back to the default for anything that is not a rung', () => {
+    // 250 is on the one-time ladder but not the monthly one.
+    expect(giveAmountFromParam('250', 'monthly')).toBe(GIVE_DEFAULT_AMOUNT.monthly);
+    for (const raw of [undefined, '', '0', '49', '5000', '50.0', '-50', ' 50', '5e1', 'fifty', ['50', '100']]) {
+      expect(giveAmountFromParam(raw, 'once')).toBe(GIVE_DEFAULT_AMOUNT.once);
+    }
+  });
+
+  it('never returns an amount the payment link builder would refuse', () => {
+    for (const raw of ['50', '999999', '1', 'x']) {
+      for (const frequency of ['once', 'monthly'] as const) {
+        const amount = giveAmountFromParam(raw, frequency);
+        expect(GIVE_PRESETS[frequency]).toContain(amount);
+        expect(() => giveDestination('us', amount, frequency)).not.toThrow();
+      }
+    }
+  });
+});
+
 describe('formatGiveAmount', () => {
   it('uses the currency the route actually charges in', () => {
     expect(formatGiveAmount('us', 25)).toBe('$25');
@@ -189,5 +216,14 @@ describe('formatGiveAmount', () => {
 
   it('groups thousands', () => {
     expect(formatGiveAmount('us', 1000)).toBe('$1,000');
+  });
+});
+
+describe('thanksChannel', () => {
+  it('names the payment page for the two addresses we hand out, and nothing else', async () => {
+    const { thanksChannel } = await import('@/lib/give-routes');
+    expect(thanksChannel('naf')).toBe('naf_donorperfect');
+    expect(thanksChannel('embassy')).toBe('efm_stripe');
+    for (const v of [undefined, '', 'stripe', ['naf', 'embassy']]) expect(thanksChannel(v)).toBeNull();
   });
 });

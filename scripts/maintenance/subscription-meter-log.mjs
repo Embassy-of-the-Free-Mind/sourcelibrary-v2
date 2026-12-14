@@ -22,6 +22,7 @@ import { execFileSync } from 'node:child_process';
 import { POOL_HOMES, readQuotaStdout, parseQuota, quotaError, weeklyFloor } from '../lib/agy-pools.mjs';
 import { AGY_QUOTA_MODEL } from '../lib/agy-cli.mjs';
 import { rowsFromClimitsLatest, rowsFromQuota, markSameAccountReads } from '../lib/subscription-waste.mjs';
+import { engineUnavailable } from '../lib/engines.mjs';
 
 const arg = (k, d) => (process.argv.find((a) => a.startsWith(`--${k}=`)) || '').split('=').slice(1).join('=') || d;
 const DRY = process.argv.includes('--dry');
@@ -73,6 +74,8 @@ async function main() {
     if (!agyDue(state.agy[pool], now)) continue;
     const rt = new Date().toISOString();
     if (!guard) { agyRows.push(...rowsFromQuota(null, { t: rt, pool, err: '`agy` on PATH is not agy-guard; refusing to read (#1476)' })); continue; }
+    // #2182: no /quota read while infrastructure/engines.json marks agy unavailable; the row says why it is blind
+    if (engineUnavailable('meter:agy')) { agyRows.push(...rowsFromQuota(null, { t: rt, pool, err: 'engine agy is unavailable in infrastructure/engines.json; not read (#2182)' })); continue; }
     // Name the quota model: an old guard fills in a withdrawn one when none is given (v3 #1472, #1485).
     const out = readQuotaStdout(home, { model: AGY_QUOTA_MODEL });
     const q = parseQuota(out);

@@ -15,6 +15,8 @@
  *   e-rara       IIIF v2 manifest, `Impressum` = "Tiguri : apud Christoph. Froschouerum, 1578".
  *   goettingen   IIIF v2 manifest, `Ort` / `Verlag` / `Jahr` as separate pairs.
  *   internet_archive  archive.org/metadata/<id>: `publisher` (often "Place : Printer", or a publisher alone) and `date`.
+ *   heidelberg   IIIF v2 manifest, `Location` / `Date` (no publisher); mostly manuscripts and charters.
+ *   vatican      IIIF v2 manifest, `Shelfmark` / `Date`; manuscripts (MSS_) state no place.
  *
  * WRITE RULES this module encodes (from the #504 brief):
  *   - the place stays as printed ("Cassellae", "Lugduni Batavorum"); nothing is translated here;
@@ -89,16 +91,19 @@ function valuesFor(pairs, ...names) {
 // ── Cleaning ─────────────────────────────────────────────────────────────────────────────────────────────────────
 
 /** "the book names none" markers, tested with brackets stripped (same family as src/lib/imprint.ts NO_VALUE_STATED). */
-const NO_VALUE = /^(n\.?\s*p\.?|s\.?\s*l\.?|z\.?\s*p\.?|s\.?\s*n\.?|s\.?\s*d\.?|o\.?\s*o\.?|o\.?\s*n\.?|sine\s+loco|sine\s+nomine|zonder\s+plaats|ohne\s+ort|no\s+place|place\s+of\s+(publication|manufacture)\s+not\s+identified|publisher\s+not\s+identified|unknown|not\s+identified|n\/a|(erscheinungsort|verlag|drucker|ort)\s+nicht\s+ermittel\w*|lieu\s+non\s+identifi\w*|[ée]diteur\s+non\s+identifi\w*)(\b|$)/i;
+const NO_VALUE = /^(n\.?\s*p\.?|s\.?\s*l\.?|z\.?\s*p\.?|s\.?\s*n\.?|s\.?\s*d\.?|o\.?\s*o\.?|o\.?\s*n\.?|sine\s+loco|sine\s+nomine|zonder\s+plaats|ohne\s+ort|no\s+place|place\s+of\s+(publication|manufacture)\s+not\s+identified|publisher\s+not\s+identified|unknown|not\s+identified|n\/a|((erscheinungsort|verlag|drucker|ort)\s+)?nicht\s+ermitt\w*|lieu\s+non\s+identifi\w*|[ée]diteur\s+non\s+identifi\w*)(\b|$)/i;
 
 /** Names of scanners and aggregators that IA sometimes files as `publisher`. Never an imprint. */
-const NOT_AN_IMPRINT = /digital library|internet archive|archive\.org|hathi ?trust|google|universal library|public\.resource|million books|scanned by|digitized by|digitised by/i;
+// `e-rara (Swiss rare books)` is what an importer wrote into dublin_core.dc_publisher when it had no Impressum.
+const NOT_AN_IMPRINT = /digital library|internet archive|archive\.org|hathi ?trust|google|universal library|public\.resource|million books|university microfilms|scanned by|digitized by|digitised by|\be-rara\b/i;
 
 /**
  * Remove a trailing date clause from a publisher statement: ", 1578", ", MDLX [1560]", ", MIIID [1497] I June]".
  * Only the last comma-clause, and only when it carries a year or a run of roman numerals.
  */
 export function stripTrailingDate(s) {
+  // ", anno 1524, mense Augusto" / ", Anno20": the date clause and everything after it (e-rara colophon imprints).
+  s = s.replace(/,\s*(?:anno|ann?\.)(?=[\s\d]).*$/i, '').trim();
   return s.replace(/,\s*[^,]*(?:\b\d{3,4}\b|\b[MDCLXVI]{4,}\b)[^,]*$/, '').trim();
 }
 
@@ -112,6 +117,8 @@ export function cleanImprintValue(raw, { role = 'publisher' } = {}) {
   if (!s) return { value: null, reason: 'absent' };
   if (NO_VALUE.test(s.replace(/[[\]"'()]/g, '').trim())) return { value: null, reason: 'stated-absent' };
   if (s.includes('?')) return { value: null, reason: 'conjectural' };
+  // "[Bern oder Genf]": the cataloguer names two candidates. Not a place the book states.
+  if (role === 'place' && /\b(?:oder|or|ou|vel)\b/i.test(s)) return { value: null, reason: 'conjectural' };
   if (NOT_AN_IMPRINT.test(s)) return { value: null, reason: 'scanner-not-imprint' };
   // MDZ gives alternate forms as "Antverpiae//Antwerpen//": the first is the form as printed.
   if (s.includes('//')) s = s.split('//').map((x) => x.trim()).find(Boolean) ?? '';
@@ -131,9 +138,18 @@ export function cleanImprintValue(raw, { role = 'publisher' } = {}) {
   if (role === 'place') {
     // "London u.a." = London and others: the first place is the place.
     s = s.replace(/\s+(?:u\.\s?a|etc|e\.a|et al)\.?$/i, '').trim();
+    // "A Paris", "In Venetia", "Zu Basel": the preposition is the imprint's grammar, not the place (Heidelberg).
+    // "(Paris)": the cataloguer's parentheses; "En Mexico": the Spanish preposition (IA dry run, 2026-12-08).
+    s = s.replace(/^\((.+)\)$/, '$1').trim();
+    s = s.replace(/^(?:[Ii]n|[AaÀà]|[Ee]n|[Zz]u|[Zz]ů|[Zz]ue)\s+(?=\p{Lu})/u, '').trim();
+    // "England", "Korea": EEBO and Korean records put the country where the town is unknown; not a place as printed.
+    if (/^(?:England|Great Britain|Scotland|Korea|China|Japan)$/i.test(s)) return { value: null, reason: 'place-is-a-country' };
     // A colophon sentence or "Place Printer und Printer" is not a place (bsb "Impressum ... per Johannem ...",
     // "Venedig Andreas Torresanus und Bartholomaeus de Blavis", IA "La presente carta ... ciudad de Seuilla").
-    if (/\b(?:impress\w*|gedruckt|per|apud|typis|excud\w*|fue|vrbe|urbe|in aedibus)\b/i.test(s)
+    // A digit ("1619"), an "i.e." gloss or a quoted false imprint ("Genève; « Lyon »") is not a place as printed
+    // (e-rara dry run, 2026-12-07).
+    if (/\d|\bi\.\s?e\.|[«»]|\b[MDCLXVI]{4,}\b/.test(s)) return { value: null, reason: 'place-not-a-place-name' };
+    if (/\b(?:impress\w*|impr[iy]nted|printed|gedruckt|getruckt|drukowano|excussum|privileg\w*|per|apud|typis|excud\w*|fue|vrbe|urbe|in aedibus|venundantur|veneunt|venales)\b/i.test(s)
       || s.split(';').some((seg) => seg.trim().split(/\s+/).length > 4)) {
       return { value: null, reason: 'place-not-a-place-name' };
     }
@@ -277,11 +293,70 @@ export function parseIaMetadata(record) {
   const notes = [];
   const list = (v) => (Array.isArray(v) ? v : v == null ? [] : [v]).map((x) => String(x).trim()).filter(Boolean);
   const publisherStmt = firstOf(list(md.publisher), 'publisher', notes);
-  const date = firstOf(list(md.date).length ? list(md.date) : list(md.year), 'date', notes);
+  let date = firstOf(list(md.date).length ? list(md.date) : list(md.year), 'date', notes);
+  // A bare date equal to the upload year is the uploader filling the form ("Carlyle … 1829", date 2023, added 2023).
+  const added = String(md.addeddate ?? md.publicdate ?? '').slice(0, 4);
+  if (date && /^\d{4}$/.test(added) && date.trim() === added) {
+    notes.push(`date not used (equals the upload year): ${date}`);
+    date = null;
+  }
   if (!publisherStmt && !date) return null;
   const { place, publisher, notes: n } = splitImprintStatement(publisherStmt, { bare: 'publisher' });
   // A "Place, Publisher, 1890" statement with no colon stays a publisher: commas are ambiguous ("Smith, Elder").
   return finishImprint({ place, publisher, date, notes: [...notes, ...n] });
+}
+
+/**
+ * Heidelberg (digi.ub.uni-heidelberg.de) manifest: `Location` / `Date`, and `Published` = "Location, Date". No
+ * publisher. Most of what we hold from Heidelberg is manuscripts (Cod. Pal. germ. …) and charters from the
+ * Universitätsarchiv; there `Location` is where the codex was written or the charter issued, so the result carries
+ * `manuscript: true` and planFill keeps the place out. A printed book has a library shelfmark ("UiE 941,3 RES",
+ * "Salem 89,18 RES": Salem prints are printed; Salem codices are "Cod. Sal.").
+ */
+export function parseHeidelbergManifest(manifest) {
+  const pairs = manifestPairs(manifest);
+  const notes = [];
+  const location = firstOf(valuesFor(pairs, 'Location', 'Ort'), 'Location', notes);
+  const date = firstOf(valuesFor(pairs, 'Date', 'Datierung'), 'Date', notes);
+  if (!location && !date) return null;
+  // `Location` sometimes carries the printer too, with no space before the colon: "Eylenburgk: Widemar".
+  const i = location ? location.indexOf(':') : -1;
+  const place = i > 0 ? location.slice(0, i).trim() : location;
+  const publisher = i > 0 ? location.slice(i + 1).trim() || null : null;
+  const r = finishImprint({ place, publisher, date, notes });
+  return isHeidelbergManuscript(manifest, pairs) ? { ...r, manuscript: true } : r;
+}
+
+const HEIDELBERG_MS_SHELFMARK = /\bCod\.|Universitätsarchiv|\bHs\.|Handschrift|Urkunde|\bUrk\./i;
+// Codices hosted for other libraries too: bl_add21160 (British Library), mzstb_hs_i_36 (Mainz Stadtbibliothek).
+const HEIDELBERG_MS_SLUG = /\/diglit\/iiif\/(?:cp[a-z]*\d|cod|uah_|heidhs|bl_|[a-z]+_hs_)/i;
+// A date given as part of a century ("2. Hälfte 13. Jh.") is how a codex is dated, not a printed book.
+const CENTURY_DATE = /\bJh\.|Jahrhundert|century/i;
+export function isHeidelbergManuscript(manifest, pairs = manifestPairs(manifest)) {
+  const id = String(manifest?.['@id'] ?? manifest?.id ?? '');
+  return HEIDELBERG_MS_SLUG.test(id)
+    || valuesFor(pairs, 'Shelfmark', 'Signatur').some((v) => HEIDELBERG_MS_SHELFMARK.test(v))
+    || valuesFor(pairs, 'Date', 'Datierung').some((v) => CENTURY_DATE.test(v));
+}
+
+/**
+ * Vatican (digi.vatlib.it) manifest: `Shelfmark`, `Author`, `Title`, `Date` ("14th century", "1472"); no place or
+ * publisher for manuscripts. Manuscript manifests live under /iiif/MSS_<shelfmark>/; incunabula under /iiif/Inc.…/.
+ */
+export function parseVaticanManifest(manifest) {
+  const pairs = manifestPairs(manifest);
+  const notes = [];
+  const imprint = firstOf(valuesFor(pairs, 'Imprint', 'Published', 'Publication'), 'Imprint', notes);
+  const place = firstOf(valuesFor(pairs, 'Place', 'Place of publication'), 'Place', notes);
+  const publisher = firstOf(valuesFor(pairs, 'Publisher', 'Printer'), 'Publisher', notes);
+  const date = firstOf(valuesFor(pairs, 'Date'), 'Date', notes);
+  if (!imprint && !place && !publisher && !date) return null;
+  const split = imprint ? splitImprintStatement(stripTrailingDate(imprint), { bare: 'place' }) : { place: null, publisher: null, notes: [] };
+  const r = finishImprint({ place: place ?? split.place, publisher: publisher ?? split.publisher, date, notes: [...notes, ...split.notes] });
+  const id = String(manifest?.['@id'] ?? manifest?.id ?? '');
+  const shelfmark = valuesFor(pairs, 'Shelfmark')[0] ?? '';
+  const manuscript = /\/MSS_/i.test(id) || (!/\/iiif\/(?:Inc|Stamp)/i.test(id) && !/^(?:Inc|Stamp)\./i.test(shelfmark));
+  return manuscript ? { ...r, manuscript: true } : r;
 }
 
 export const PARSERS = Object.freeze({
@@ -290,6 +365,8 @@ export const PARSERS = Object.freeze({
   'e-rara': parseEraraManifest,
   goettingen: parseGoettingenManifest,
   internet_archive: parseIaMetadata,
+  heidelberg: parseHeidelbergManifest,
+  vatican: parseVaticanManifest,
 });
 
 /** `field_provenance.<field>.source` for a provider: '<provider>-record' (the #504 brief). */

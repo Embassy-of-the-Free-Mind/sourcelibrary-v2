@@ -107,6 +107,14 @@ export default async function VolumeSetStrip({ bookId, workId, locale = 'en' }: 
           <ul className="mt-2 columns-2 md:columns-3 gap-6">{set.volumes.map((v) => row(v, true))}</ul>
         </details>
       )}
+      {/* The set's own page (#2026). /work has no localized route, so no localePath. */}
+      <Link
+        href={`/work/${encodeURIComponent(self.work_slug || workId)}`}
+        className="inline-block mt-3 text-sm hover:underline underline-offset-2"
+        style={{ color: RUST }}
+      >
+        {t.wholeSet} →
+      </Link>
     </nav>
   );
 }

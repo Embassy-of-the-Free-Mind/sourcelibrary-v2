@@ -1,0 +1,30 @@
+{
+ "page_id": "6aeb077582dc7dd433f55c78",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16512,
+ "image_bytes": 3519449,
+ "calls": [
+  {
+   "error": "Gemini 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+   "usd": 0,
+   "secs": 4.483
+  },
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Latin</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>59</page-num>\n<header>LIBER II.</header>\n<sig>h 3</sig>\n\n<image-desc size=\"medium\" type=\"decorative\" significance=\"low\">Decorative headpiece featuring a central face surrounded by foliage and mythical creatures.</image-desc>\n\nINDVS QVIDAM MORES\nHISPANORVM DEPINGIT. CVR HISPANICVM\niugum Indi acceperint. Nicaraguenſis prouinciæ deſcriptio.\nEius incolarum potus. Saltandi ratio,\nMons flammiuomus.\n\nCAP. XVI.\n\n<image-desc size=\"small\" type=\"decorative\" significance=\"low\">Decorative drop cap 'E' containing a figure of a person holding a staff.</image-desc>GRESSIS è prouincia Fondurenſi,& ea via peragra-\ntis Chiuluteccæ fodinis , ſubit prouincia Nicaraguæ,\nad Auſtralis Oceani oram verſa. Eam regionem cùm\nprimum peregrinabundus obij , apùd vnum è primo-\nribus eius oræ regulis in hoſpitio fui. Gonzallus is vo-\ncabatur,annos iam ſeptuaginta natus, & Hiſpanicam\nlinguam apprimè callens. Is matutino quodam, cùm\nipſi fortè aſſiderem, defixis in meum os oculis , his me verbis affatus eſt :\n<margin>Indorum de Hi-\nſpanis ſententia.</margin>CHRISTIANE,quidnam rei ſunt Chriſtiani ? Flagitant Maizium,\nmel,bombycem, penulam,Indicam mulierem ad concubitum:aurum,\nargentum petunt. Chriſtiani operari nolunt , ludificatores ſunt , aleato-\nres, praui & blaſphemi.Quum ad Miſſam audiendam templum ineunt,\nde abſentibus detrahunt : & alij alijs plagas & vulnera imponunt. Ad\n<margin>Indi ex Hiſ. malis\nexemplis, de om-\nnibus Chriſtianis\niudicant.</margin>extremum eò euaſit , vt concluderet Chriſtianos minimè eſſe bonos.\nQuumque excepiſſem , malos, non autem bonos,ea facere: tum ille, V-\nbinam ſunt illi boni ? inquit. quippe ipſe quidem nondum vllos , niſi\nmalos, cognoui.\n\nTANDEM finito ea de reſermone, ſciſcitari cœpi ex eo quomo-\ndo & quamobrem Chriſtianos in ſuos fines ingredi paſſi eſſent. is mi-\nhi in hanc ſententiam reſpondit: VIR bone (inquit) de co ſic habeto:\nQuum ſparſa de Chriſtianorum ſæuitia, per has prouincias fama, qui ,\nquæcunque adijſſent loca cædibus , incendijs & latrocinijs infeſta face- ,\ncent , ad nos quoque perueniſſet , & eos in fines noſtros irrumpere velle ,\naudiuiſſemus : conuocato omnium amicorum noſtrorum & ſocio-\nrum concilio, ſociatiſque conſilijs omnes vna voce decreuimus , poti-\nus mortem ſtrenuè pugnando oppetere, quàm pati nos à Chriſtianis ſub\niugum\n\n<vocab>Indi, Hispani, Nicaragua, Gonzallus, Christiani, Maizium, mores</vocab>\n<<<END>>>",
+   "input_tokens": 5463,
+   "output_tokens": 895,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00270825,
+   "secs": 6.152,
+   "unwrap_problem": null
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-25",
+  "kind": "fixed",
+  "topic": "reading",
+  "highlight": false,
+  "title": "Search inside a book: no more false matches",
+  "text": "Searching a book for a word it does not print used to list pages that only loosely resembled the word. It now says there are no results, and how many of the book's pages the search could read.",
+  "pr": 1036
+}

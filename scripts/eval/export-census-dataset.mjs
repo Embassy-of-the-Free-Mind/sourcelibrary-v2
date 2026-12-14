@@ -170,7 +170,7 @@ const splitRows = [];
 for (const L of VERN) {
   for (const r of rl(ev(`work-split-786-${L}.jsonl`))) {
     const row = { key: r.key, language: L, audit: '#786', judged: r.judged, k: r.k, m: r.m, same_work_phase11_ids: r.same_work || [],
-      wikidata_qid: r.wikidata_qid ?? null, confidence: r.confidence ?? null, second_read: r.sonnet ? { model: 'claude-sonnet', k: r.sonnet.k, m: r.sonnet.m, same_work_phase11_ids: r.sonnet.same_work || [], wikidata_qid: r.sonnet.wikidata_qid ?? null } : null };
+      wikidata_qid: r.wikidata_qid ?? null, confidence: r.confidence ?? null, second_read: r.sonnet ? { model: 'claude-sonnet', model_source: 'typed by the export', k: r.sonnet.k, m: r.sonnet.m, same_work_phase11_ids: r.sonnet.same_work || [], wikidata_qid: r.sonnet.wikidata_qid ?? null } : null };
     SPLIT.set(r.key, row); splitRows.push(row);
   }
 }

@@ -2,8 +2,9 @@
  * Account tokens for the MCP connector (#1699).
  *
  * PRIOR ART: the signed OAuth code in src/app/oauth/authorize/route.ts (signCode)
- *   and its verifier in src/app/oauth/token/route.ts — they sign with a literal
- *   fallback secret and carry no account, so they cannot identify a reader;
+ *   and its verifier in src/app/oauth/token/route.ts — they carry no account,
+ *   so they cannot identify a reader (and until ops #31 they signed with a
+ *   literal fallback; the key is now oauthCodeKey below);
  *   src/lib/mcp-self-proof.ts — proves this server's own self-calls, not a
  *   person; src/lib/dataset/api-keys.ts — stored keys with a Mongo lookup,
  *   which a connector token must not need (serverless, no store, no revocation
@@ -39,6 +40,22 @@ function derivedKey(label: string): Buffer | null {
   return createHmac('sha256', secret).update(label).digest();
 }
 
+/**
+ * The key that signs the anonymous OAuth code (authorize → token). It used to
+ * be `OAUTH_SECRET || NEXTAUTH_SECRET || '<a literal>'`: on a deployment with
+ * neither name set, a code was signed with a string anyone can read in the
+ * source. That code names nobody and its token gates nothing, so nothing was
+ * reachable through it; the literal is gone all the same.
+ * `OAUTH_SECRET` still wins when set; otherwise the key is derived from
+ * AUTH_SECRET under its own label. Null when no secret is configured: the
+ * routes then refuse instead of signing with something guessable.
+ */
+export function oauthCodeKey(): Buffer | null {
+  const own = process.env.OAUTH_SECRET;
+  return own ? Buffer.from(own) : derivedKey(CODE_SIGN_LABEL);
+}
+
+const CODE_SIGN_LABEL = 'mcp-oauth-code:v1';
 const TOKEN_LABEL = 'mcp-account-token:v1';
 const CODE_UID_LABEL = 'mcp-oauth-code-uid:v2';
 const CODE_ACCT_ENC_LABEL = 'mcp-oauth-code-acct-enc:v1';

@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-12",
+  "kind": "improved",
+  "topic": "reading",
+  "highlight": false,
+  "title": "Ways to help, besides giving",
+  "text": "The contribute page now lists the ways to help the library: checking pages by eye, reporting what looks wrong, correcting a text, writing about a book, citing it, adding a source to Wikipedia, suggesting a book, and building with the library.",
+  "href": "/contribute",
+  "linkLabel": "See the ways to help",
+  "pr": 2311
+}

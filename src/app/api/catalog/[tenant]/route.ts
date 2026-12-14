@@ -10,6 +10,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { supabase, sanitizeFilterValue } from '@/lib/supabase';
 import { getReadDb } from '@/lib/mongodb';
 import { getBookThumbnailUrl } from '@/lib/utils';
+import { absoluteSiteUrl } from '@/lib/fenced-image-url';
 
 export const dynamic = 'force-dynamic';
 
@@ -215,7 +216,7 @@ export async function GET(req: NextRequest, { params }: RouteContext) {
         thumbnail?: string | null;
         thumbnail_blob?: string | null;
       }>) {
-        coverById.set(b.id, getBookThumbnailUrl(b, 'display'));
+        coverById.set(b.id, absoluteSiteUrl(getBookThumbnailUrl(b, 'display')) ?? null);
       }
       works = works.map(w => {
         const row = w as { sl_book_id?: string | null };

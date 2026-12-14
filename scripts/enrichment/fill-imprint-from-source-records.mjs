@@ -10,8 +10,9 @@
  * WHO IT SERVES: a reader on a book page that shows no place or year, although the library we scanned from states
  * both. MDZ's manifest for Papin 1695 says `Published: Cassellae : Jacob Estienne`, `Date: 1695`.
  *
- * WHAT IT WRITES, only where empty, only on live readable books (visible, pages_count > 0, not artwork,
- * translation_state.rung readable|complete):
+ * WHAT IT WRITES, only where empty, on live readable books (visible, pages_count > 0, not artwork,
+ * translation_state.rung readable|complete), or with --scope=live on every live book (the same filter without
+ * the rung; #504 round 2, 2026-12-07):
  *   place_of_publication  when publication_place, place_of_publication, place_published and place are all empty
  *   publisher             when publisher and printer are both empty
  *   year                  when empty
@@ -24,11 +25,18 @@
  * WHERE THE RECORD COMES FROM:
  *   internet_archive   https://archive.org/metadata/<id> (live; cached on disk under --cache)
  *   mdz, bsb           the manifest copy in `iiif_manifests` when it states an imprint, else the live manifest
- *   e-rara             the stored manifest copy only (www.e-rara.ch answers this box 403)
+ *   e-rara             stored copies only (www.e-rara.ch answers this box 403): the manifest in `iiif_manifests`,
+ *                      `catalog_metadata.metadata_pairs`, else `dublin_core.dc_publisher`, which the importer copied
+ *                      from the manifest's Impressum ("Basileae : typis Georgii Deckeri, [ca. 1644]")
  *   goettingen         the stored manifest copy, else the live manifest
+ *   heidelberg         the stored manifest copy, else the live manifest (`Location` / `Date`; manuscripts and
+ *                      charters keep no place: it is where they were written or issued)
+ *   vatican            the stored manifest copy, else the live manifest, slowly (digi.vatlib.it trips on bursts);
+ *                      manuscripts (MSS_) give a year at most
  * Not swept, and why: harvard (its "Place of Origin" is a MARC country, "Korea (South)" for a 1430 print, and
  * the host 403s), bl / bodleian / manchester / etcsl (manuscripts and tablets: no place of publication), gallica
- * (Date only, host 403s), slub_dresden (the stored URL is an HTML viewer, no manifest), erara (no stored copy, 403).
+ * (Date only, host 403s), slub_dresden (the stored URL is an HTML viewer, no manifest), erara (no stored copy: its
+ * dublin_core holds only the DOI; host 403s).
  *
  * NO MODEL CALLS. Free hosts, low concurrency, a User-Agent with no personal details, back-off on 429/5xx, and a
  * host that answers 403 twice is skipped for the rest of the run (those books get no sweep_log row, so a later
@@ -37,6 +45,7 @@
  * Usage (on a box, never through a Vercel route — import-cost-and-egress.md):
  *   node --env-file=.env.production.local scripts/enrichment/fill-imprint-from-source-records.mjs \
  *     --providers=mdz,bsb --limit=200 --out=$JOB_SCRATCH/dry.jsonl            # dry run: reads, writes nothing
+ *   … --scope=live                                                              # every live book, not only readable
  *   … --apply                                                                   # live
  *   … --book-id=<id> --apply
  * Books that already have a row for this sweep are skipped (pass --redo to read them again).
@@ -64,6 +73,8 @@ const PROVIDERS = (arg('providers') ?? 'internet_archive,mdz,bsb,e-rara,goetting
 const LIMIT = arg('limit') ? Number(arg('limit')) : null;
 const BOOK_ID = arg('book-id');
 const CONCURRENCY = Number(arg('concurrency', '2'));
+const SCOPE = arg('scope', 'readable');
+if (!['readable', 'live'].includes(SCOPE)) { console.error(`--scope must be readable or live, not '${SCOPE}'`); process.exit(1); }
 const CACHE = arg('cache', path.join(process.env.JOB_SCRATCH || process.env.TMPDIR || '/tmp', 'source-record-cache'));
 const OUT = arg('out', path.join(process.env.JOB_SCRATCH || process.env.TMPDIR || '/tmp', `${SWEEP}-${APPLY ? 'live' : 'dry'}.jsonl`));
 for (const p of PROVIDERS) if (!PARSERS[p]) { console.error(`no parser for provider '${p}' (have: ${Object.keys(PARSERS).join(', ')})`); process.exit(1); }
@@ -81,6 +92,7 @@ const host403 = new Map();
 const blockedHosts = new Set();
 const lastHit = new Map();
 const MIN_GAP_MS = 350; // per host
+const HOST_GAP_MS = { 'digi.vatlib.it': 1500 }; // tripped on bursts in the 2026-10-29 rights sweep
 
 class HostBlocked extends Error {}
 
@@ -90,7 +102,7 @@ async function fetchJson(url) {
   const host = new URL(url).host;
   for (let attempt = 0; attempt < 5; attempt++) {
     if (blockedHosts.has(host)) throw new HostBlocked(host);
-    const wait = (lastHit.get(host) ?? 0) + MIN_GAP_MS - Date.now();
+    const wait = (lastHit.get(host) ?? 0) + (HOST_GAP_MS[host] ?? MIN_GAP_MS) - Date.now();
     lastHit.set(host, Date.now() + Math.max(0, wait));
     if (wait > 0) await sleep(wait);
     let res;
@@ -143,7 +155,7 @@ async function storedManifest(db, book) {
   const or = [{ book_id: book.id }];
   if (url) or.push({ manifest_url: url });
   const docs = await db.collection('iiif_manifests')
-    .find({ $or: or, raw: { $exists: true, $ne: null } }, { projection: { 'raw.metadata': 1, manifest_url: 1, fetched_at: 1, book_id: 1 } })
+    .find({ $or: or, raw: { $exists: true, $ne: null } }, { projection: { 'raw.metadata': 1, 'raw.@id': 1, 'raw.id': 1, manifest_url: 1, fetched_at: 1, book_id: 1 } })
     .toArray();
   // Prefer the copy of this book's own manifest URL, then any copy keyed to the book.
   docs.sort((a, b) => (b.manifest_url === url) - (a.manifest_url === url));
@@ -161,6 +173,13 @@ async function storedManifest(db, book) {
   return null;
 }
 
+/** e-rara's importer kept the manifest's Impressum as `dublin_core.dc_publisher`: the last stored copy we have. */
+function eraraDublinCore(book) {
+  const v = book.dublin_core?.dc_publisher;
+  if (typeof v !== 'string' || !v.trim()) return null;
+  return { manifest: { metadata: [{ label: 'Impressum', value: v }] }, url: book.dublin_core.dc_source ?? book.image_source?.iiif_manifest ?? null, fetched_at: null, via: 'books.dublin_core' };
+}
+
 /** @returns {Promise<{status:'ok'|'no-record'|'skip', parsed?, url?, via?, record_date?, reason?}>} */
 async function readRecord(db, book, provider) {
   const parse = PARSERS[provider];
@@ -173,13 +192,12 @@ async function readRecord(db, book, provider) {
       if (body.__status || !body.result || !Object.keys(body.result).length) return { status: 'no-record', url, reason: `IA has no metadata for ${id}` };
       return { status: 'ok', parsed: parse(body), url, via: 'live' };
     }
-    const stored = await storedManifest(db, book);
-    if (stored) {
+    const copies = [await storedManifest(db, book), provider === 'e-rara' ? eraraDublinCore(book) : null].filter(Boolean);
+    for (const stored of copies) {
       const parsed = parse(stored.manifest);
-      if (parsed || provider === 'e-rara') {
-        return { status: parsed ? 'ok' : 'no-record', parsed, url: stored.url, via: stored.via ?? 'iiif_manifests', record_date: stored.fetched_at, reason: parsed ? undefined : 'stored record states no imprint' };
-      }
+      if (parsed) return { status: 'ok', parsed, url: stored.url, via: stored.via ?? 'iiif_manifests', record_date: stored.fetched_at };
     }
+    if (provider === 'e-rara' && copies.length) return { status: 'no-record', url: copies[0].url, via: copies[0].via ?? 'iiif_manifests', reason: 'stored record states no imprint' };
     if (provider === 'e-rara') return { status: 'no-record', reason: 'no stored copy and www.e-rara.ch refuses this box' };
     const url = book.image_source?.iiif_manifest;
     if (!url) return { status: 'no-record', reason: 'no manifest URL' };
@@ -202,7 +220,7 @@ const readable = {
   visible: true,
   pages_count: { $gt: 0 },
   content_type: { $ne: 'artwork' },
-  'translation_state.rung': { $in: ['readable', 'complete'] },
+  ...(SCOPE === 'readable' ? { 'translation_state.rung': { $in: ['readable', 'complete'] } } : {}),
 };
 const somethingToFill = {
   $or: [
@@ -218,6 +236,7 @@ const query = BOOK_ID
   : { ...readable, ...somethingToFill, 'image_source.provider': { $in: PROVIDERS } };
 const projection = {
   id: 1, year: 1, published: 1, publisher: 1, printer: 1, ia_identifier: 1, catalog_metadata: 1, 'book_class.class': 1,
+  'dublin_core.dc_publisher': 1, 'dublin_core.dc_source': 1,
   'image_source.provider': 1, 'image_source.iiif_manifest': 1, 'image_source.identifier': 1, 'image_source.source_url': 1,
   ...Object.fromEntries(PLACE_FAMILY.map((f) => [f, 1])),
 };
@@ -231,7 +250,7 @@ if (!REDO) {
   if (before !== cohort.length) console.log(`skipping ${before - cohort.length} book(s) already in sweep_log for ${SWEEP} (--redo to re-read)`);
 }
 if (LIMIT) cohort = cohort.slice(0, LIMIT);
-console.log(`${APPLY ? 'LIVE' : 'DRY RUN'} · ${cohort.length} book(s) · providers ${PROVIDERS.join(',')} · concurrency ${CONCURRENCY}`);
+console.log(`${APPLY ? 'LIVE' : 'DRY RUN'} · scope ${SCOPE} · ${cohort.length} book(s) · providers ${PROVIDERS.join(',')} · concurrency ${CONCURRENCY}`);
 console.log(`report → ${OUT}`);
 
 const out = fs.createWriteStream(OUT, { flags: 'w' });

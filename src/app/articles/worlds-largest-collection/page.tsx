@@ -31,7 +31,7 @@ export const metadata: Metadata = withArticleMeta('worlds-largest-collection', {
 
 // Comparison data — scholarly print series
 const PRINT_SERIES = [
-  { name: 'Source Library', count: 4284, year: '2025–', access: 'Free & open', color: '#9e4a3a', type: 'AI translation' },
+  { name: 'Source Library', count: 4284, year: '2025–', access: 'Free & open', color: '#9e4a3a', type: 'Translation' },
   { name: 'Loeb Classical Library', count: 540, year: '1911–', access: 'Paywall', color: '#7c5db5', type: 'Human scholarly' },
   { name: 'I Tatti Renaissance Library', count: 100, year: '2001–', access: 'Paywall', color: '#c9a86c', type: 'Human scholarly' },
   { name: 'Dumbarton Oaks Medieval Library', count: 75, year: '2010–', access: 'Paywall', color: '#8b9a7d', type: 'Human scholarly' },

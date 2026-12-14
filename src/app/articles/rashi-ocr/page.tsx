@@ -10,11 +10,11 @@ export const metadata: Metadata = withArticleMeta('rashi-ocr', {
   openGraph: {
     title: 'The Rashi Problem: When AI OCR Hallucinates in Hebrew',
     description: 'AI reads Arabic and Sanskrit fine. On Rashi script it hallucinates, and our quality metrics gave it a passing grade.',
-    images: [{ url: 'https://images.sourcelibrary.org/archived/6990630be7b7642c081de08b/8.jpg', width: 1200, height: 1600 }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/6990630be7b7642c081de08b/0008.jpg', width: 1200, height: 1600 }],
   },
   twitter: {
     card: 'summary_large_image',
-    images: [{ url: 'https://images.sourcelibrary.org/archived/6990630be7b7642c081de08b/8.jpg' }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/6990630be7b7642c081de08b/0008.jpg' }],
   },
   alternates: {
     canonical: '/articles/rashi-ocr',
@@ -44,7 +44,7 @@ export default function RashiOcrPage() {
         <ContentHeader feature headerVariant="dark"
           title="The Rashi Problem"
           subtitle="When AI OCR hallucinates in Hebrew, and your quality metrics say it's fine"
-          image="https://images.sourcelibrary.org/archived/6990630be7b7642c081de08b/8.jpg"
+          image="https://images.sourcelibrary.org/pages/6990630be7b7642c081de08b/0008.jpg"
           imageAlt="Page from the Zohar, Cremona 1558 edition, showing dense Rashi script"
         >
           <p className="text-stone-400 text-sm mt-4">24 March 2026 &middot; 10 min read</p>

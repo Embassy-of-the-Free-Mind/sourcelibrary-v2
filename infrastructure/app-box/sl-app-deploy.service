@@ -1,0 +1,18 @@
+# Build and roll out the commit the `release` branch points at, on the app box (#1987). Started by the timer.
+# The same script as the reader boxes (infrastructure/web-box/deploy.sh, installed as sl-app-deploy), pointed at
+# this box's user, folders, units and env file: one deploy procedure, so the app box always builds the commit
+# Vercel builds (a signed-in reader moves between the two).
+[Unit]
+Description=Source Library app box: deploy origin/release if it moved
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/sl-app/deploy.env
+Environment=SL_WEB_REPO=git@github.com:Embassy-of-the-Free-Mind/sourcelibrary-v3.git
+Environment="GIT_SSH_COMMAND=ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes -i /srv/sl-app/.ssh/id_ed25519 -o UserKnownHostsFile=/srv/sl-app/.ssh/known_hosts"
+ExecStart=/usr/local/bin/sl-app-deploy
+TimeoutStartSec=45min
+# The build peaks near 10.7 GB (next-build, measured 2026-11-25). On sl-web-4 it shares the box with the previews
+# (14G slice) and the restore test (4.2 GB), so a runaway build is cut here, not by the kernel elsewhere (#1987).
+MemoryMax=12G
+MemorySwapMax=0

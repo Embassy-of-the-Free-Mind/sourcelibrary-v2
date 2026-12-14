@@ -1,0 +1,25 @@
+{
+ "page_id": "6a9f3fe483c3b522416e76cb",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16321,
+ "image_bytes": 2195539,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Spanish</language>\n<script>printed</script>\n<page-type>text</page-type>\n<header>88 HISTORIA ANTIGUA</header>\n\nestablecidas en su política militar : mas de este embarazo los sacó prontamente Atempanecatl, ofreciéndose á la ejecucion. Llamólo entónces el rey, y llevándolo consigo á su palacio, le dió un penacho de rica pluma, una rodela y una flecha, y un vaso con cierto barniz compuesto de albayalde, de una especie de tierra blanca llamada tizatl, y aceite de chian, con el cual acostumbraban ungirse el cuerpo cuando salian á campaña, para que lo llevase todo al emperador.\n\nPartió luego Atempanecatl, y habiendo logrado pasar sin embarazo las guardias de la frontera con la prevencion que ántes dejó hecha, llegó á presencia del emperador y le dijo : „Muy grande y poderoso señor, cum-\n„ pliendo como criado tuyo tus órdenes volví á Méjico\n„ y dí tu respuesta al senado, el cual se contristó mucho\n„ al oirla, viéndose en la precision de tomar las armas\n„ para defender sus fueros, y me mandó volver á ha-\n„ certe saber como te declara la guerra, y que vendrán\n„ luego sus tropas á destruir tu reino. Mi rey me\n„ manda decirte que aunque siente tomar contra tí las\n„ armas, no puede dejar de amparar á sus vasallos,\n„ ni abandonar la corona que han puesto en sus sienes.\n„ Te envia este penacho, rodela y flecha con que te\n„ armes para salir á campaña, y este barniz con que\n„ te unjas, porque nunca digas que te cogió á traicion\n„ y desprevenido.”—„, Mucho estimo á Itzcohuatl su re-\n„ galo, respondió el emperador, y le tomo en mis ma-\n„ nos, y en tu presencia unto mis carnes con este bar-\n„ niz para salir á campaña, aceptando la guerra : y\n„ ántes que vengan á mis tierras los mejicanos irán á\n„ buscarlos á las suyas mis tecpanecas ; pero no sé si\n„ podrás volver á tu tierra á dar cuenta de esta comi-\n\n<vocab>Atempanecatl, Itzcohuatl, Méjico, tecpanecas, albayalde, tizatl, chian</vocab>\n<<<END>>>",
+   "input_tokens": 5195,
+   "output_tokens": 567,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00214925,
+   "secs": 5.814,
+   "unwrap_problem": null
+  }
+ ]
+}

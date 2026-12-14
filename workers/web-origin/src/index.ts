@@ -59,6 +59,15 @@
  * a dead box stops costing every reader the timeout. Only when every box failed (or is
  * skipped) does the reader get Vercel, counted as a fallback.
  *
+ * The hedged first try (#1554, HEDGE_MS): a GET or HEAD page or API call whose first box has sent
+ * no headers after HEDGE_MS is sent to the next box too, and the first whole, checked answer is the
+ * reader's; the other request is aborted. One hedge per request, on the first box binding tried,
+ * never for /_box files, images, the app box or any other method. A first box that loses the hedge
+ * counts one failure toward its breaker (a hung box still opens it, and the stop sees
+ * `breaker_open`), but it is not listed in blob6: it did not time out, the reader waited HEDGE_MS
+ * for the second box, not FIRST_BOX_TIMEOUT_MS. blob12 says how the hedge ended, blob13 which box it
+ * left (record()). HEDGE_MS unset or 0: no hedge, every try as before.
+ *
  * Edge cache (#884): an anonymous box page is cached by the Worker itself, in the Cache API,
  * under ONE key for both boxes: `https://sourcelibrary.org/_box/page-cache<path>?<query>`.
  * That key is never the key of the Vercel copy (`https://sourcelibrary.org/<path>`), so a
@@ -209,6 +218,12 @@ export interface Env {
    * table, 2026-11-24), the slowest route; a reader page's p95 is under 0.2 s.
    */
   BOX_DEADLINE_MS?: string;
+  /**
+   * The hedged first try (#1554): no headers from the first box after this many ms, and the same GET/HEAD
+   * page or API call goes to the next box too; the first good answer wins, the other is aborted. Unset or 0:
+   * off. Only used when below the first box's header time (FIRST_BOX_TIMEOUT_MS or FAR_FIRST_BOX_TIMEOUT_MS).
+   */
+  HEDGE_MS?: string;
   /** Longest a box page is kept in the edge cache, seconds, whatever the box says. Default 600. */
   EDGE_TTL_MAX_S?: string;
   /**
@@ -277,8 +292,26 @@ export interface Env {
   STORED_COPY_MAX_S?: string;
   /** With a stored copy in hand, how long Vercel gets for its headers after every box failed. Default 8000. */
   STORED_COPY_VERCEL_TIMEOUT_MS?: string;
+  /**
+   * The app box (#1987): sign-in, signed-in readers, admin, keyed and write API calls (isAppRequest()). `0` or
+   * unset (the default): the Worker does nothing new, every such request is answered exactly as before. `staff`:
+   * staff-cookie requests only. `1`–`100`: that share of callers by address bucket. Vercel stays the fallback.
+   */
+  APP_PERCENT?: string;
+  /** The app box(es) as `BINDING=origin` (`APP_APP1=https://app1.sourcelibrary.org`), as BOX_BINDINGS. */
+  APP_BINDINGS?: string;
+  /** The app box's Caddy secret (its SL_APP_SECRET). Never BOX_SECRET: a reader box must not take an app request. */
+  APP_SECRET?: string;
+  /** Time to the app box's response headers. Default 10000 (sign-in sends mail; admin pages are slow). */
+  APP_TIMEOUT_MS?: string;
+  /** Largest request body sent to the app box (kept to replay on Vercel). Default 4718592 (Vercel's own 4.5 MB cap). */
+  APP_MAX_BODY_BYTES?: string;
   /** Workers Analytics Engine dataset: one point per request, for the fallback counters. */
   METRICS?: AnalyticsEngine;
+  /** Reader-pass sightings (recordPassSighting), dataset sl_reader_pass. */
+  PASS_METRICS?: AnalyticsEngine;
+  /** Secret: the reader-pass START key (src/lib/reader-pass.ts readerStartKey), never the pass key. Unset = no clock starts. */
+  READER_START_KEY?: string;
 }
 
 type Fetcher = (input: Request | string | URL, init?: RequestInit) => Promise<Response>;
@@ -1508,19 +1541,20 @@ async function fallbackPage(
   why: string,
   errors: string[],
   t0: number,
+  hedge?: Hedge,
 ): Promise<Response> {
   const family = decision.family ?? '';
   const stored = await findStored(request, env, cache, decision.reason);
   if (!stored) {
     const res = await fetchImpl(request);
-    record(env, 'fallback', why, 'page', Date.now() - t0, res.status, { family, error: errors.join(' '), who: decision.reason });
+    record(env, 'fallback', why, 'page', Date.now() - t0, res.status, { family, error: errors.join(' '), who: decision.reason, hedge });
     return withHeaders(res, 'vercel-fallback');
   }
   const ms_ = Number(env.STORED_COPY_VERCEL_TIMEOUT_MS);
   const v = await vercelWithin(request, fetchImpl, Number.isFinite(ms_) && ms_ > 0 ? ms_ : DEFAULT_STORED_VERCEL_TIMEOUT_MS);
   if (v.res) {
     discard(stored.res);
-    record(env, 'fallback', why, 'page', Date.now() - t0, v.res.status, { family, error: errors.join(' '), who: decision.reason });
+    record(env, 'fallback', why, 'page', Date.now() - t0, v.res.status, { family, error: errors.join(' '), who: decision.reason, hedge });
     return withHeaders(v.res, 'vercel-fallback');
   }
   record(env, 'stored', why, 'page', Date.now() - t0, 200, {
@@ -1530,6 +1564,7 @@ async function fallbackPage(
     error: [...errors, `vercel:${v.why}`].join(' '),
     who: decision.reason,
     colo: coloOf(request),
+    hedge,
   });
   console.log(JSON.stringify({ stored: why, errors: [...errors, `vercel:${v.why}`], path: new URL(request.url).pathname, age: stored.ageS }));
   return storedAnswer(stored);
@@ -1615,6 +1650,9 @@ function withHeaders(res: Response, origin: string, cache: CacheState = ''): Res
  * reads the deployed value instead of a copy kept by hand (908-2), double5 its BOT_PERCENT (#1314).
  * blob7 is `bot` for a crawler sent to a box (#1314), and on a /_box file a bot asked for.
  * blob11 is the page family of a page outside /book (#1538, pageFamily()), '' for /book and assets.
+ * blob12 and blob13, only on a request whose first box try was hedged (#1554; blob11 is then written, '' or the
+ * family): blob12 how the hedge ended (`first` the first box answered after all, `second` the hedge's box did,
+ * `none` both failed), blob13 the first box (`web2`); blob4 stays the box that answered.
  */
 function record(
   env: Env,
@@ -1625,6 +1663,7 @@ function record(
   status: number,
   extra: {
     box?: string; cache?: CacheState; error?: string; weight?: number; who?: string; asked?: string; why?: string; colo?: string; family?: string;
+    hedge?: Hedge;
   } = {},
 ) {
   try {
@@ -1632,8 +1671,9 @@ function record(
       blobs: [
         outcome, reason, kind, extra.box ?? '', extra.cache ?? '', extra.error ?? '', extra.who ?? '', extra.asked ?? '',
         extra.why ?? '', extra.colo ?? '',
-        // blob11 only on a family page, so a /book point keeps its ten blobs (#1538).
-        ...(extra.family ? [extra.family] : []),
+        // blob11 only on a family page, so a /book point keeps its ten blobs (#1538); blob12-13 only on a hedge (#1554).
+        ...(extra.family || extra.hedge ? [extra.family ?? ''] : []),
+        ...(extra.hedge ? [extra.hedge.state, extra.hedge.from] : []),
       ],
       doubles: [ms, status, extra.weight ?? 1, percentOf(env), botPercentOf(env)],
       indexes: [outcome],
@@ -1667,6 +1707,193 @@ export function assetAskedBy(request: Request): 'page' | 'none' {
 export function coloOf(request: Request): string {
   const colo = (request as unknown as { cf?: { colo?: unknown } }).cf?.colo;
   return typeof colo === 'string' && /^[A-Z]{3,4}$/.test(colo) ? colo : '';
+}
+
+/**
+ * The reader pass (src/lib/reader-pass.ts, v3 #1935, #2020): a signed cookie
+ * `<asn>x<id>.<ts>-<mac>` that lets a browser skip the door check on book pages. It is
+ * bound to the reader's network so it cannot be shared (Derek, 2026-12-09). The edge checks
+ * the signature (so the ASN in it cannot be edited) but Cloudflare will not let a rule feed
+ * the request's ASN into that check, so this Worker does the rest:
+ *   - on /api/reader-pass it sets READER_PASS_ASN_HEADER from Cloudflare's own data,
+ *     overwriting whatever the client sent, and passes the call to Vercel untouched;
+ *   - on a page whose pass names another network (readerPassVerdict 'copied') it clears the
+ *     cookie and sends the browser back to the same URL, where the door check meets it as a
+ *     browser without a pass. A reader who changed networks sees one check and earns a new
+ *     pass; a scraper replaying a copied cookie never gets the page.
+ */
+export const READER_PASS_PATH = '/api/reader-pass';
+export const READER_PASS_ASN_HEADER = 'x-sl-reader-asn';
+
+/** The request's ASN as Cloudflare saw it, '' outside Cloudflare. */
+export function asnOf(request: Request): string {
+  const asn = (request as unknown as { cf?: { asn?: unknown } }).cf?.asn;
+  return typeof asn === 'number' && Number.isInteger(asn) && asn > 0 ? String(asn) : '';
+}
+
+export function withReaderNetwork(request: Request): Request {
+  const headers = new Headers(request.headers);
+  headers.delete(READER_PASS_ASN_HEADER);
+  const asn = asnOf(request);
+  if (asn) headers.set(READER_PASS_ASN_HEADER, asn);
+  return new Request(request, { headers });
+}
+
+/**
+ * The cookies named sl_reader, in header order, with the name as sent. Names are
+ * URL-decoded first because Cloudflare decodes them for http.request.cookies: the edge
+ * would honour a genuine pass sent as `sl%5Freader=`, so this Worker must see it too
+ * (independent read, 2026-12-09).
+ */
+function readerPassCookies(cookieHeader: string | null): { name: string; value: string }[] {
+  const found: { name: string; value: string }[] = [];
+  for (const part of (cookieHeader ?? '').split(';')) {
+    const eq = part.indexOf('=');
+    if (eq < 0) continue;
+    const name = part.slice(0, eq).trim();
+    let decoded = name;
+    try {
+      decoded = decodeURIComponent(name);
+    } catch {
+      /* keep it as sent */
+    }
+    if (decoded === 'sl_reader') found.push({ name, value: part.slice(eq + 1).trim() });
+  }
+  return found;
+}
+
+/** The value the edge checks (the first sl_reader), or null when there is none. */
+function readerPassCookie(cookieHeader: string | null): string | null {
+  return readerPassCookies(cookieHeader)[0]?.value ?? null;
+}
+
+/** The network, id and issue time of a well-formed sl_reader cookie, else null. The signature is the edge's job. */
+export function readerPassOf(cookieHeader: string | null): { asn: string; id: string; issued: string } | null {
+  const m = /^([1-9]\d{0,9})x([0-9a-f]{16})\.(\d{10})-[A-Za-z0-9_-]{43}$/.exec(readerPassCookie(cookieHeader) ?? '');
+  return m ? { asn: m[1], id: m[2], issued: m[3] } : null;
+}
+
+/**
+ * '' no pass; 'ok' the pass names this request's network; 'copied' it names another one;
+ * 'malformed' an sl_reader of any other shape, or one sent under an encoded name or twice. The edge accepts ANY validly signed value,
+ * so only the exact shape is let through (an independent read found that a rearranged
+ * old start token would have passed the edge). Without a known request ASN a well-formed
+ * pass is let through: a Cloudflare gap must not lock readers out.
+ */
+export function readerPassVerdict(request: Request): '' | 'ok' | 'copied' | 'malformed' {
+  const cookieHeader = request.headers.get('cookie');
+  const all = readerPassCookies(cookieHeader);
+  if (all.length === 0 || (all.length === 1 && all[0].value === '')) return '';
+  if (all.length > 1 || all[0].name !== 'sl_reader') return 'malformed';
+  const pass = readerPassOf(cookieHeader);
+  if (!pass) return 'malformed';
+  const asn = asnOf(request);
+  return !asn || pass.asn === asn ? 'ok' : 'copied';
+}
+
+/**
+ * The answer to a copied or malformed pass: clear it and send the browser back, where the
+ * door check applies. sl_reader_reset (readable by the page) tells ReaderPass.tsx to start
+ * earning a pass for this network at once instead of after its daily wait.
+ */
+export function refuseCopiedPass(request: Request): Response {
+  const headers = new Headers({ 'Cache-Control': 'private, no-store' });
+  const cookieHeader = request.headers.get('cookie');
+  // Clear every variant: the plain name, any encoded name, and one set for the whole domain.
+  const names = new Set(['sl_reader', ...readerPassCookies(cookieHeader).map((c) => c.name)]);
+  for (const name of names) {
+    headers.append('Set-Cookie', `${name}=; Path=/; Max-Age=0; Secure; HttpOnly; SameSite=Lax`);
+    headers.append('Set-Cookie', `${name}=; Domain=${APEX_HOST}; Path=/; Max-Age=0; Secure; HttpOnly; SameSite=Lax`);
+  }
+  headers.append('Set-Cookie', 'sl_reader_reset=1; Path=/; Max-Age=600; Secure; SameSite=Lax');
+  // Already sent back once and the cookie is still here: it cannot be cleared from this
+  // host, so refuse rather than redirect forever. Never serve the page: the edge let it in.
+  if (/(?:^|;\s*)sl_reader_reset=1/.test(cookieHeader ?? '')) {
+    headers.set('Content-Type', 'text/plain; charset=utf-8');
+    return new Response('Your browser holds a reader cookie this site cannot clear. Delete the sourcelibrary.org cookies and reload.', { status: 403, headers });
+  }
+  headers.set('Location', request.url);
+  return new Response(null, { status: 302, headers });
+}
+
+const BOOK_PAGE_RE = /^\/(?:(?:es|la|nl|zh)\/)?book\//;
+
+/**
+ * The start token (src/lib/reader-pass.ts makeStartToken): `<asn>.<ts>.<mac>`, HMAC-SHA256
+ * base64url (no padding) of `<asn>.<ts>` under READER_START_KEY. That key is derived from the
+ * pass key and cannot make a pass.
+ */
+export async function makeStartToken(startKey: string, nowSec: number, asn: string): Promise<string> {
+  const message = `${asn}.${Math.floor(nowSec)}`;
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(startKey), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = new Uint8Array(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(message)));
+  let bin = '';
+  for (const b of sig) bin += String.fromCharCode(b);
+  return `${message}.${btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')}`;
+}
+
+/**
+ * Whether this answer should start a reader's two-minute clock: a desktop browser's GET for
+ * a book page that came back as HTML. This Worker runs after the door check, so such a
+ * request has passed it (or holds a pass, which is excluded here). A request claiming to
+ * be signed in is excluded too: signed-in readers get a pass by their session, and the
+ * door check lets anyone through who merely names that cookie.
+ */
+export function startsReaderClock(request: Request, response: Response, env: Env): boolean {
+  if (!env.READER_START_KEY || env.READER_START_KEY.length < 32) return false;
+  if (request.method !== 'GET' || response.status !== 200) return false;
+  if (!(response.headers.get('content-type') ?? '').includes('text/html')) return false;
+  const url = new URL(request.url);
+  if (url.hostname !== APEX_HOST || !BOOK_PAGE_RE.test(url.pathname)) return false;
+  const ua = request.headers.get('user-agent') ?? '';
+  if (!ua.startsWith('Mozilla/') || ua.includes('Mobile') || request.headers.has('rsc')) return false;
+  const cookie = request.headers.get('cookie') ?? '';
+  if (/(?:^|;\s*)sl_reader_start=/.test(cookie) || readerPassCookies(cookie).length > 0) return false;
+  // The same substring test the door check uses, so nobody earns a pass on a door it waved through.
+  if (cookie.includes('authjs.session-token')) return false;
+  return asnOf(request) !== '';
+}
+
+/** Adds the start token to an answer that starts the clock; any other answer is returned as is. */
+export async function withReaderStart(request: Request, response: Response, env: Env, nowSec = Date.now() / 1000): Promise<Response> {
+  try {
+    if (!startsReaderClock(request, response, env)) return response;
+    const token = await makeStartToken(env.READER_START_KEY!, nowSec, asnOf(request));
+    const out = new Response(response.body, response);
+    out.headers.append('Set-Cookie', `sl_reader_start=${token}; Path=/; Max-Age=21600; Secure; HttpOnly; SameSite=Lax`);
+    return out;
+  } catch {
+    return response; // never let the pass fail a reader's page
+  }
+}
+
+/**
+ * One point per page request that carries a pass, for scripts/audit/reader-pass-use.mjs:
+ * blob1 the pass id, blob2 the request's ASN, blob3 its country, blob4 the colo, blob5 the
+ * verdict (`ok` | `copied`); index the pass id. Inside its own network a pass is a bearer
+ * token: one pass loading thousands of pages a day is a shared pass; `copied` points are
+ * replays from elsewhere, refused here.
+ */
+export function recordPassSighting(request: Request, env: Env, verdict: string): void {
+  try {
+    if (!env.PASS_METRICS || !verdict) return;
+    // A malformed cookie has no id; it is still recorded (id "-") so refused attempts can be counted.
+    const pass = readerPassOf(request.headers.get('cookie'));
+    const country = (request as unknown as { cf?: { country?: unknown } }).cf?.country;
+    env.PASS_METRICS.writeDataPoint({
+      // id, network, country, colo, verdict, book, the pass's issue time: scripts/audit/reader-pass-use.mjs reads them in this order
+      blobs: [pass?.id ?? '-', asnOf(request), typeof country === 'string' ? country : '', coloOf(request), verdict, bookOf(request.url), pass?.issued ?? ''],
+      indexes: [pass?.id ?? '-'],
+    });
+  } catch {
+    // never let a counter fail a reader's request
+  }
+}
+
+/** The book a page URL names (`/book/<slug>`, also under /es /la /nl /zh), else ''. Only the slug, never the page. */
+export function bookOf(url: string): string {
+  const m = /^\/(?:(?:es|la|nl|zh)\/)?book\/([^/?#]+)/.exec(new URL(url).pathname);
+  return m ? m[1].slice(0, 96) : '';
 }
 
 export class BoxError extends Error {}
@@ -1737,8 +1964,18 @@ async function fetchBox(
   kind: BoxKind,
   first: boolean,
   deadline: number,
+  hooks: TryHooks = {},
 ): Promise<Response> {
-  return fetchChecked((signal) => box.fetcher.fetch(boxRequest(request, env, box.origin), { signal }), env, kind, first, deadline, coloOf(request));
+  return fetchChecked((signal) => box.fetcher.fetch(boxRequest(request, env, box.origin), { signal }), env, kind, first, deadline, coloOf(request), hooks);
+}
+
+/**
+ * For the hedged first try (#1554): `lost` aborts this try from outside (the other box answered first;
+ * it ends as BoxError `hedge_lost`), and `onHeaders` is told when this box's headers are in.
+ */
+interface TryHooks {
+  lost?: AbortSignal;
+  onHeaders?: () => void;
 }
 
 /**
@@ -1777,6 +2014,7 @@ async function fetchChecked(
   first: boolean,
   deadline: number,
   colo = '',
+  hooks: TryHooks = {},
 ): Promise<Response> {
   const left = Math.max(0, deadline - Date.now());
   // An image (#1561) is resized before its headers leave: its own header time on every try.
@@ -1788,11 +2026,24 @@ async function fetchChecked(
   let phase: 'headers' | 'body' = 'headers';
   const headerTimer = setTimeout(() => ctrl.abort(new Error('box_timeout')), headerMs);
   const bodyTimer = kind === 'page' ? setTimeout(() => ctrl.abort(new Error('box_body_timeout')), left) : null;
-  const aborted = onAbort(ctrl.signal, () => (phase === 'headers' ? 'timeout' : 'body_timeout'));
+  let lost = false;
+  const lose = () => {
+    lost = true;
+    ctrl.abort(new Error('hedge_lost'));
+  };
+  if (hooks.lost?.aborted) lose();
+  else hooks.lost?.addEventListener('abort', lose);
+  const why = () => (lost ? 'hedge_lost' : phase === 'headers' ? 'timeout' : 'body_timeout');
+  const aborted = onAbort(ctrl.signal, why);
   aborted.catch(() => {});
   try {
     const res = await Promise.race([send(ctrl.signal), aborted]);
     clearTimeout(headerTimer);
+    if (lost) {
+      discard(res);
+      throw new BoxError('hedge_lost');
+    }
+    hooks.onHeaders?.();
     if (res.status >= 500) {
       discard(res);
       throw new BoxError(`status_${res.status}`);
@@ -1821,10 +2072,11 @@ async function fetchChecked(
     return new Response(text, res);
   } catch (e) {
     if (e instanceof BoxError) throw e;
-    throw new BoxError(ctrl.signal.aborted ? (phase === 'headers' ? 'timeout' : 'body_timeout') : thrownToken(e));
+    throw new BoxError(ctrl.signal.aborted ? why() : thrownToken(e));
   } finally {
     clearTimeout(headerTimer);
     if (bodyTimer) clearTimeout(bodyTimer);
+    hooks.lost?.removeEventListener('abort', lose);
   }
 }
 
@@ -1833,6 +2085,81 @@ interface BoxAnswer {
   box: Box;
   /** Errors of the boxes tried before this one, e.g. ['web2:timeout']. */
   errors: string[];
+  hedge?: Hedge;
+}
+
+/**
+ * How a hedged first try ended (#1554), for record()'s blob12 and blob13: `first` (the first box
+ * answered after all), `second` (the hedge's box did), `none` (both failed); `from` is the first box.
+ */
+export interface Hedge {
+  state: 'first' | 'second' | 'none';
+  from: string;
+}
+
+/** HEDGE_MS as a number, 0 when unset, not a number, or not above 0 (hedging off). */
+export function hedgeMsOf(env: Env): number {
+  const n = Number(env.HEDGE_MS);
+  return Number.isFinite(n) && n > 0 ? n : 0;
+}
+
+/** May this request's first box try be hedged? GET or HEAD only: a hedge sends the request twice. */
+export function hedgeable(request: Request): boolean {
+  return request.method === 'GET' || request.method === 'HEAD';
+}
+
+type Try = { ok: true; res: Response } | { ok: false; why: string };
+const settle = (p: Promise<Response>): Promise<Try> =>
+  p.then(
+    (res) => ({ ok: true as const, res }),
+    (e) => ({ ok: false as const, why: e instanceof BoxError ? e.message : thrownToken(e) }),
+  );
+
+/**
+ * The first box try, hedged (#1554): `first` is asked; when it has sent no headers after `hedgeMs` (and has not
+ * failed or answered), `spare` is asked too, and the first good answer wins while the other is aborted (its
+ * Try is then `hedge_lost`). `hedged: false` means the hedge never fired: `a` is the first box's try, exactly
+ * as an unhedged try would have ended, and the caller goes on as before.
+ */
+async function hedgedFirstTry(
+  request: Request,
+  env: Env,
+  first: Box,
+  spare: Box,
+  isFirst: boolean,
+  deadline: number,
+  hedgeMs: number,
+): Promise<{ hedged: false; a: Try } | { hedged: true; a: Try; b: Try }> {
+  const kind: BoxKind = 'page';
+  const lostA = new AbortController();
+  let headersIn: () => void = () => {};
+  const headers = new Promise<'headers'>((ok) => (headersIn = () => ok('headers')));
+  const a = settle(fetchBox(request, env, first, kind, isFirst, deadline, { lost: lostA.signal, onHeaders: headersIn }));
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const fire = new Promise<'hedge'>((ok) => (timer = setTimeout(() => ok('hedge'), hedgeMs)));
+  const early = await Promise.race([a.then(() => 'a' as const), headers, fire]);
+  clearTimeout(timer);
+  if (early !== 'hedge' || Date.now() >= deadline) return { hedged: false, a: await a };
+  const lostB = new AbortController();
+  const b = settle(fetchBox(request, env, spare, kind, false, deadline, { lost: lostB.signal }));
+  const tagged = [a.then((t) => ({ who: 'a' as const, t })), b.then((t) => ({ who: 'b' as const, t }))];
+  const one = await Promise.race(tagged);
+  if (one.t.ok) {
+    // The winner: abort the other at once, and wait for it to end, so its Try says `hedge_lost`.
+    (one.who === 'a' ? lostB : lostA).abort();
+  }
+  let [ta, tb] = await Promise.all([a, b]);
+  // Both whole before the abort landed: the race's winner stays the winner, the other body is dropped.
+  if (one.t.ok && ta.ok && tb.ok) {
+    if (one.who === 'a') {
+      discard(tb.res);
+      tb = { ok: false, why: 'hedge_lost' };
+    } else {
+      discard(ta.res);
+      ta = { ok: false, why: 'hedge_lost' };
+    }
+  }
+  return { hedged: true, a: ta, b: tb };
 }
 
 /**
@@ -1857,7 +2184,7 @@ async function tryBoxes(
   after: { errors: string[]; tried: number; deadline: number } | null = null,
   percent = percentOf(env),
   answerKind: 'page' | 'image' = 'page',
-): Promise<BoxAnswer | { res: null; errors: string[] }> {
+): Promise<BoxAnswer | { res: null; errors: string[]; hedge?: Hedge }> {
   // `after`: the shared path was tried first and failed (#1111); its error, its try (so the
   // first box gets BOX_TIMEOUT_MS, not the first-try timeout) and its deadline carry on.
   const errors: string[] = after ? after.errors.slice() : [];
@@ -1866,15 +2193,61 @@ async function tryBoxes(
   let notFound: BoxAnswer | null = null;
   let tried = after?.tried ?? 0;
   const deadline = after?.deadline ?? Date.now() + ms(env.BOX_DEADLINE_MS, DEFAULT_DEADLINE_MS);
-  for (const box of order) {
-    // Images keep their own breaker per box (#1561): a slow or failing image must not move a box's page
-    // readers, and an image that succeeds must not clear the failures its pages have run up.
-    const key = answerKind === 'image' ? imageBreakerKey(box.binding) : box.binding;
+  // Images keep their own breaker per box (#1561): a slow or failing image must not move a box's page
+  // readers, and an image that succeeds must not clear the failures its pages have run up.
+  const keyOf = (box: Box) => (answerKind === 'image' ? imageBreakerKey(box.binding) : box.binding);
+  // The hedged first try (#1554): pages and API calls only, GET/HEAD only, on the first box binding tried.
+  const hedgeMs = !retryOn404 && answerKind === 'page' && hedgeable(request) ? hedgeMsOf(env) : 0;
+  let hedgeDone = false;
+  let hedge: Hedge | undefined;
+  const asked = new Set<Box>();
+  for (const [i, box] of order.entries()) {
+    if (asked.has(box)) continue; // the hedge's box: already asked
+    const key = keyOf(box);
     if (breakerOpen(key)) {
       errors.push(`${box.label}:breaker_open`);
       continue;
     }
     if (tried > 0 && Date.now() >= deadline) break;
+    const spare = !hedgeDone && hedgeMs > 0 ? order.slice(i + 1).find((b) => !breakerOpen(keyOf(b))) : undefined;
+    hedgeDone = true;
+    // Only when the hedge comes before this try's own header time: otherwise it would never fire.
+    const isFirst = tried === 0;
+    const headerMs = isFirst ? firstTimeoutMs(env, coloOf(request)) : ms(env.BOX_TIMEOUT_MS, DEFAULT_TIMEOUT_MS);
+    if (spare && hedgeMs < headerMs) {
+      tried++;
+      const h = await hedgedFirstTry(request, env, box, spare, isFirst, deadline, hedgeMs);
+      if (h.hedged) {
+        asked.add(spare);
+        tried++;
+        let won: BoxAnswer | null = null;
+        for (const [bx, t] of [[box, h.a], [spare, h.b]] as const) {
+          if (t.ok) {
+            noteBox(keyOf(bx), true);
+            won = { res: t.res, box: bx, errors, hedge: { state: bx === box ? 'first' : 'second', from: box.label } };
+          } else if (t.why === 'hedge_lost') {
+            // The other box answered first. A first box that lost counts toward its breaker (a hung box must still
+            // open it), but is no error: it did not time out. The hedge's box that lost was only later.
+            if (bx === box) noteBox(keyOf(bx), false);
+          } else {
+            noteBox(keyOf(bx), false);
+            errors.push(`${bx.label}:${t.why}`);
+          }
+        }
+        if (won) return won;
+        hedge = { state: 'none', from: box.label };
+        if ([h.a, h.b].some((t) => !t.ok && PAGE_FAULTS.has(t.why))) break;
+        continue;
+      }
+      if (h.a.ok) {
+        noteBox(key, true);
+        return { res: h.a.res, box, errors };
+      }
+      noteBox(key, false);
+      errors.push(`${box.label}:${h.a.why}`);
+      if (PAGE_FAULTS.has(h.a.why)) break;
+      continue;
+    }
     try {
       const res = await fetchBox(request, env, box, retryOn404 ? 'asset' : answerKind, tried++ === 0, deadline);
       noteBox(key, true);
@@ -1894,7 +2267,7 @@ async function tryBoxes(
     }
   }
   if (notFound) return notFound;
-  return { res: null, errors };
+  return { res: null, errors, hedge };
 }
 
 function firstReason(errors: string[]): string {
@@ -1925,6 +2298,17 @@ export async function handle(
   const t0 = Date.now();
   const url = new URL(request.url);
   const path = url.pathname;
+
+  // The reader pass: tell Vercel the reader's network, then step aside.
+  if (path === READER_PASS_PATH) return fetchImpl(withReaderNetwork(request));
+  // Pages only (the door check guards pages): a pass from another network is refused, and every
+  // pass is counted against the network it came from.
+  if (!isBoxAssetPath(path) && !isAppAssetPath(path) && !isApiPath(path) && path !== IMAGE_PATH) {
+    const verdict = readerPassVerdict(request);
+    // A link prefetch is the browser guessing, not the reader opening a book: not counted.
+    if (verdict && !request.headers.has('next-router-prefetch')) recordPassSighting(request, env, verdict);
+    if ((verdict === 'copied' || verdict === 'malformed') && (request.method === 'GET' || request.method === 'HEAD')) return refuseCopiedPass(request);
+  }
 
   // The box build's assets: only a box page asks for them, so there is nothing on Vercel
   // to fall back to. A failure of every box is counted and answered as a plain 502.
@@ -1982,6 +2366,14 @@ export async function handle(
     }
     record(env, 'fallback', firstReason(got.errors), 'asset', Date.now() - t0, 502, { error: got.errors.join(' '), asked, who });
     return new Response('', { status: 502, headers: { 'X-SL-Origin': 'box-failed' } });
+  }
+
+  // The app box (#1987): its own files and health check, then sign-in, signed-in readers, admin and writes.
+  // At APP_PERCENT 0 (the default) isAppRequest() is never asked: every request takes the path below, as before.
+  if (isAppAssetPath(path)) return handleAppAsset(request, env, fetchImpl, t0);
+  if (appMode(env) !== 'off' && isAppRequest(request)) {
+    const answered = await handleApp(request, env, fetchImpl, bucketOf, t0);
+    if (answered) return answered;
   }
 
   if (path === IMAGE_PATH) return handleImage(request, env, fetchImpl, bucketOf, rand, t0);
@@ -2114,6 +2506,7 @@ export async function handle(
       box: a.box.label,
       error: [...a.errors, `${a.box.label}:404`].join(' '),
       who: decision.reason,
+      hedge: a.hedge,
     });
     return withHeaders(res, 'vercel-fallback');
   }
@@ -2142,13 +2535,14 @@ export async function handle(
       who: decision.reason,
       why: state === 'bypass' ? why : '',
       colo,
+      hedge: a.hedge,
     });
     return withHeaders(res, 'box', state);
   }
 
   const why = firstReason(got.errors);
   console.log(JSON.stringify({ fallback: why, errors: got.errors, path, ms: Date.now() - t0 }));
-  return fallbackPage(request, env, fetchImpl, cache, decision, why, got.errors, t0);
+  return fallbackPage(request, env, fetchImpl, cache, decision, why, got.errors, t0, got.hedge);
 }
 
 /**
@@ -2182,6 +2576,7 @@ async function handleApi(
       box: a.box.label,
       error: [...a.errors, `${a.box.label}:404`].join(' '),
       who: decision.reason,
+      hedge: a.hedge,
     });
     return withHeaders(res, 'vercel-fallback');
   }
@@ -2193,13 +2588,14 @@ async function handleApi(
       error: a.errors.join(' '),
       who: decision.reason,
       colo: coloOf(request),
+      hedge: a.hedge,
     });
     return withHeaders(a.res, 'box', 'bypass');
   }
   const why = firstReason(got.errors);
   console.log(JSON.stringify({ fallback: why, errors: got.errors, path: new URL(request.url).pathname, ms: Date.now() - t0 }));
   const res = await fetchImpl(request);
-  record(env, 'fallback', why, 'api', Date.now() - t0, res.status, { error: got.errors.join(' '), who: decision.reason });
+  record(env, 'fallback', why, 'api', Date.now() - t0, res.status, { error: got.errors.join(' '), who: decision.reason, hedge: got.hedge });
   return withHeaders(res, 'vercel-fallback');
 }
 
@@ -2310,6 +2706,213 @@ async function handleImage(
   return withHeaders(res, 'vercel-fallback');
 }
 
+// ── The app box (#1987) ─────────────────────────────────────────────────────
+//
+// Everything a reader box must never do (it holds no write login and never sees a signed-in reader) goes to a
+// separate app box (infrastructure/app-box): sign-in, a signed-in reader on any page this Worker runs on, admin,
+// keyed and write API calls, MCP. Dark by default: at APP_PERCENT 0 none of this runs but /_app/* (the box's own
+// files and health check, which exist on no other origin). Vercel stays the fallback, and returning every app
+// path to Vercel is APP_PERCENT=0 (#1986 piece 7).
+
+/** The app box's own files (its build's asset prefix, make-env.mjs SL_ASSET_PREFIX) and `/_app/healthz`. */
+export const APP_ASSET_PREFIX = '/_app/';
+export const DEFAULT_APP_TIMEOUT_MS = 10_000;
+/** Vercel refuses a request body over 4.5 MB; a bigger one is never sent to the app box (it could not be replayed). */
+export const DEFAULT_APP_MAX_BODY_BYTES = 4_718_592;
+
+/**
+ * Pages and routes that are the app's whatever the caller carries: sign-in (Auth.js under /api/auth, the sign-in
+ * pages, OAuth for MCP clients), the signed-in reader's own pages, admin and the platform, MCP.
+ */
+const APP_PATH_RE =
+  /^\/(?:api\/auth|api\/mcp|admin|platform|account|login|auth|oauth|welcome|favorites|reading-history|upload)(?:\/|$)/;
+
+export function isAppAssetPath(pathname: string): boolean {
+  return pathname.startsWith(APP_ASSET_PREFIX);
+}
+
+/** APP_PERCENT read as a mode: `off` (0, unset, unparsable), `staff`, or `share` (1–100). */
+export function appMode(env: Env): 'off' | 'staff' | 'share' {
+  const raw = (env.APP_PERCENT ?? '').trim().toLowerCase();
+  if (raw === 'staff') return 'staff';
+  return share(raw) > 0 ? 'share' : 'off';
+}
+
+/** GET, HEAD and OPTIONS change nothing, so a failure may be asked again of Vercel. */
+export function idempotent(method: string): boolean {
+  return method === 'GET' || method === 'HEAD' || method === 'OPTIONS';
+}
+
+/**
+ * Is this a request for the app box (#1987)? Pure. The path (APP_PATH_RE), an Auth.js session cookie on any path,
+ * or an /api call that writes (any method but GET/HEAD/OPTIONS) or carries a key (`Authorization`). Also any other
+ * method that writes on any path (a server action posts to its page). No bot rule: a keyed client is a script.
+ */
+export function isAppRequest(request: Request): boolean {
+  const url = new URL(request.url);
+  if (APP_PATH_RE.test(url.pathname)) return true;
+  if (!idempotent(request.method)) return true;
+  if (isApiPath(url.pathname) && request.headers.has('authorization')) return true;
+  for (const name of parseCookies(request.headers.get('cookie')).keys()) if (SESSION_COOKIE_RE.test(name)) return true;
+  return false;
+}
+
+/** `APP_APP1` → `app1`: the app box's name in the counters. */
+export function appLabel(binding: string): string {
+  return binding.replace(/^APP_/, '').toLowerCase();
+}
+
+/** The app boxes this Worker can reach (APP_BINDINGS whose binding exists on env), as boxes(). */
+export function appBoxes(env: Env): Box[] {
+  const out: Box[] = [];
+  for (const b of parseBoxBindings(env.APP_BINDINGS)) {
+    const fetcher = (env as unknown as Record<string, unknown>)[b.binding] as BoxBinding | undefined;
+    if (!fetcher || typeof fetcher.fetch !== 'function') continue;
+    out.push({ ...b, label: appLabel(b.binding), fetcher });
+  }
+  return out;
+}
+
+/** The breaker key of an app box: apart from any reader box's. */
+export function appBreakerKey(binding: string): string {
+  return `app:${binding}`;
+}
+
+/**
+ * Which origin an app request goes to, and why. Pure. As decideApi(), but no bot or method rule (the app box
+ * is for exactly those callers) and its own secret. `off` sends nobody, staff included.
+ */
+export function decideApp(request: Request, env: Env, bucket: number | null): Decision {
+  const base = { bucket };
+  const vercel = (reason: string): Decision => ({ target: 'vercel', reason, ...base });
+  const mode = appMode(env);
+  if (mode === 'off') return vercel('app_off');
+  if (appBoxes(env).length === 0 || !env.APP_SECRET) return vercel('unconfigured');
+  // Partner hosts keep their own sign-in on Vercel (tenant-lockdown.md); routes are on the apex only anyway.
+  if (new URL(request.url).hostname !== APEX_HOST) return vercel('host');
+  const staff = parseCookies(request.headers.get('cookie')).get(STAFF_COOKIE);
+  if (staff && env.STAFF_TOKEN && timingSafeEqual(staff, env.STAFF_TOKEN)) return { target: 'box', reason: 'staff', ...base };
+  if (mode === 'staff') return vercel('app_staff_only');
+  if (bucket === null) return vercel('no_address');
+  if (bucket < share(env.APP_PERCENT)) return { target: 'box', reason: 'bucket', ...base };
+  return vercel('bucket');
+}
+
+/** The request as the app box receives it: path, query, method and body, its own secret, the client's address. */
+export function appRequest(request: Request, env: Env, origin: string, body: ArrayBuffer | null): Request {
+  const src = new URL(request.url);
+  const url = new URL(src.pathname + src.search, origin);
+  const headers = new Headers(request.headers);
+  headers.set('X-SL-Origin-Secret', env.APP_SECRET ?? '');
+  headers.delete('X-SL-Operator-Pass');
+  const cf = (request as unknown as { cf?: { country?: string } }).cf;
+  headers.set('X-SL-Client-IP', request.headers.get('cf-connecting-ip') ?? '');
+  headers.set('X-SL-Client-Country', cf?.country ?? request.headers.get('cf-ipcountry') ?? '');
+  return new Request(url.toString(), { method: request.method, headers, body, redirect: 'manual' });
+}
+
+/**
+ * Thrown errors after which a request with a body is replayed on Vercel: the box was never reached (the tunnel
+ * is down, or nothing listens behind it), so nothing was written. Any other failure of a write (a timeout, a
+ * connection that broke mid-answer) may have written, and the reader gets a 502 rather than a second write.
+ */
+const NOT_REACHED = new Set(['breaker_open', 'proxy_destination_unavailable', 'proxy_destination_not_found', 'proxy_connection_refused']);
+
+/** One app box try: its answer (headers in APP_TIMEOUT_MS, streamed), or the error token. Never reads the body. */
+async function fetchApp(box: Box, req: Request, env: Env): Promise<{ res: Response; why: '' } | { res: null; why: string }> {
+  const key = appBreakerKey(box.binding);
+  if (breakerOpen(key)) return { res: null, why: 'breaker_open' };
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(new Error('app_timeout')), ms(env.APP_TIMEOUT_MS, DEFAULT_APP_TIMEOUT_MS));
+  const aborted = onAbort(ctrl.signal, () => 'timeout');
+  aborted.catch(() => {});
+  try {
+    const res = await Promise.race([box.fetcher.fetch(req, { signal: ctrl.signal }), aborted]);
+    noteBox(key, true);
+    return { res, why: '' };
+  } catch (e) {
+    noteBox(key, false);
+    return { res: null, why: e instanceof BoxError ? e.message : ctrl.signal.aborted ? 'timeout' : thrownToken(e) };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
+ * An app request (#1987), once isAppRequest() said so and APP_PERCENT is not 0. Returns null when decideApp()
+ * keeps it on Vercel: the caller then handles it exactly as before this existed. Otherwise the app box answers,
+ * streamed (MCP and sign-in redirects pass as they come), never stored at the edge. Its answer must be the app's
+ * (`X-SL-Origin: app`, set by the box's Caddy on proxied answers only). Fallback to Vercel:
+ *   - GET/HEAD/OPTIONS: any failure (thrown, timed out, unproven, 5xx);
+ *   - a write: only when the box was certainly not reached (NOT_REACHED, or an unproven answer under 500, e.g.
+ *     Caddy's 403 for a wrong secret); else 502 `X-SL-Origin: app-failed`, never a second write.
+ * A body without Content-Length, or over APP_MAX_BODY_BYTES, stays on Vercel (it could not be replayed).
+ */
+async function handleApp(request: Request, env: Env, fetchImpl: Fetcher, bucketOf: BucketOf, t0: number): Promise<Response | null> {
+  const decision = decideApp(request, env, await bucketOf(request, env));
+  if (decision.target === 'vercel') return null;
+  const safe = idempotent(request.method);
+  let body: ArrayBuffer | null = null;
+  if (!safe && request.body) {
+    const len = request.headers.get('content-length');
+    if (len === null || !(Number(len) <= ms(env.APP_MAX_BODY_BYTES, DEFAULT_APP_MAX_BODY_BYTES))) return null;
+    body = await request.arrayBuffer();
+  }
+  const colo = coloOf(request);
+  const box = boxOrder(appBoxes(env), decision.bucket, appMode(env) === 'share' ? share(env.APP_PERCENT) : 100)[0];
+  const got = await fetchApp(box, appRequest(request, env, box.origin, body), env);
+  let why = got.why;
+  let replay = safe || NOT_REACHED.has(why);
+  if (got.res) {
+    const res = got.res;
+    const proven = (res.headers.get('x-sl-origin') ?? '').toLowerCase() === 'app';
+    // A proven answer is the app's own, a 4xx or a write's 5xx included: passed on as it streams.
+    if (proven && (res.status < 500 || !safe)) {
+      record(env, 'box', decision.reason, 'app', Date.now() - t0, res.status, { box: box.label, cache: 'bypass', who: decision.reason, colo });
+      return withHeaders(res, 'app');
+    }
+    discard(res);
+    why = `${proven ? 'status' : 'unproven'}_${res.status}`;
+    // Unproven under 500 is Caddy's own answer before Next (403 wrong secret, 413 too big): nothing was written.
+    // An unproven 5xx may be Caddy's after Next took the request, so a write is not replayed.
+    replay = safe || (!proven && res.status < 500);
+  }
+  const error = `${box.label}:${why}`;
+  console.log(JSON.stringify({ app_fallback: why, path: new URL(request.url).pathname, method: request.method, ms: Date.now() - t0 }));
+  if (replay) {
+    const v = await fetchImpl(body === null ? request : new Request(request, { body }));
+    record(env, 'fallback', why, 'app', Date.now() - t0, v.status, { error, who: decision.reason, colo });
+    return withHeaders(v, 'vercel-fallback');
+  }
+  record(env, 'fallback', why, 'app', Date.now() - t0, 502, { error: `${error} no_replay`, who: decision.reason, colo });
+  return new Response('The request reached the app server and did not finish; it was not repeated. Please try again.\n', {
+    status: 502,
+    headers: { 'X-SL-Origin': 'app-failed', 'Cache-Control': 'no-store', 'Content-Type': 'text/plain; charset=utf-8' },
+  });
+}
+
+/**
+ * `/_app/*` (#1987): the app box's own build files and `/_app/healthz`, on the apex only. Exists on no other origin,
+ * so it is sent to the app box whenever the Worker has one, whatever APP_PERCENT is (the uptime probe watches the
+ * box while it is dark). No app box configured: passed on untouched, as before this route existed (Vercel's 404).
+ */
+async function handleAppAsset(request: Request, env: Env, fetchImpl: Fetcher, t0: number): Promise<Response> {
+  const url = new URL(request.url);
+  if (url.hostname !== APEX_HOST) return new Response('', { status: 404 });
+  const box = appBoxes(env)[0];
+  if (!box || !env.APP_SECRET || (request.method !== 'GET' && request.method !== 'HEAD')) return fetchImpl(request);
+  const got = await fetchApp(box, appRequest(request, env, box.origin, null), env);
+  const asked = assetAskedBy(request);
+  if (got.res && (got.res.headers.get('x-sl-origin') ?? '').toLowerCase() === 'app' && got.res.status < 500) {
+    record(env, 'box', 'asset', 'app', Date.now() - t0, got.res.status, { box: box.label, cache: 'bypass', asked });
+    return withHeaders(got.res, 'app');
+  }
+  const why = got.res ? `${(got.res.headers.get('x-sl-origin') ?? '').toLowerCase() === 'app' ? 'status' : 'unproven'}_${got.res.status}` : got.why;
+  if (got.res) discard(got.res);
+  record(env, 'fallback', why, 'app', Date.now() - t0, 502, { error: `${box.label}:${why}`, asked });
+  return new Response('', { status: 502, headers: { 'X-SL-Origin': 'app-failed', 'Cache-Control': 'no-store' } });
+}
+
 /**
  * The Worker's entry: any exception inside handle() is answered by Vercel, never by
  * Cloudflare's error 1101, and is counted (outcome `error`) so the stop can see it (#904 item 4).
@@ -2328,14 +2931,14 @@ export async function failOpen(
     return await run();
   } catch (e) {
     const p = new URL(request.url).pathname;
-    const kind = isBoxAssetPath(p) ? 'asset' : p === IMAGE_PATH ? 'image' : isApiPath(p) ? 'api' : 'page';
+    const kind = isBoxAssetPath(p) ? 'asset' : isAppAssetPath(p) ? 'app' : p === IMAGE_PATH ? 'image' : isApiPath(p) ? 'api' : 'page';
     record(env, 'error', 'exception', kind, Date.now() - t0, 0, { error: String((e as Error)?.message ?? e).slice(0, 120) });
     return fetchImpl(spare ?? request);
   }
 }
 
 export default {
-  fetch(request: Request, env: Env, ctx: Ctx): Promise<Response> {
-    return failOpen(request, env, fetch, ctx);
+  async fetch(request: Request, env: Env, ctx: Ctx): Promise<Response> {
+    return withReaderStart(request, await failOpen(request, env, fetch, ctx), env);
   },
 };

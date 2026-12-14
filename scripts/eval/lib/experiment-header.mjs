@@ -45,7 +45,7 @@ export const MEASURES = ['accuracy', 'agreement', 'stability', 'preference', 'ju
 export const STATUSES = ['adopted', 'rejected', 'undecided', 'superseded', 'informational'];
 // What the result should change, if taken (#6553): the consumer a later reader checks for it.
 export const FEEDS = ['route', 'prompt', 'detector', 'judge', 'reference', 'figure', 'cost', 'guard', 'surface', 'repair', 'none'];
-export const FIELDS = ['stage', 'measure', 'languages', 'scripts', 'canons', 'n_books', 'n_pages', 'verdict', 'status', 'decision', 'feeds', 'landed', 'supersedes', 'superseded_by', 'issue', 'router_evidence', 'defect_rates'];
+export const FIELDS = ['stage', 'measure', 'languages', 'scripts', 'canons', 'n_books', 'n_pages', 'verdict', 'status', 'decision', 'feeds', 'landed', 'supersedes', 'superseded_by', 'issue', 'router_evidence', 'defect_rates', 'models'];
 const REQUIRED = ['stage', 'measure', 'verdict', 'status'];
 const LISTS = ['languages', 'scripts', 'canons'];
 
@@ -106,6 +106,22 @@ export function needsFeeds(name = '') {
 export function needsLanded(h) {
   return h.status === 'adopted' && asList(h.feeds).some((f) => f !== 'none');
 }
+
+/**
+ * From 2026-12-10 (v3#1948, Derek 2026-12-08: "we need to keep the version ... data provenance"): a NEW OCR or
+ * translation entry with a measure names the exact id of every model that wrote or judged text in it, as the provider
+ * returned it (`claude-haiku-5-5`, never `haiku`; `qwen/qwen4-max@alibaba` for an OpenRouter arm and its endpoint).
+ * The 2026-11-30 capacity run (#1380) recorded its arms as "haiku / sonnet / opus / agy"; the versions survived only
+ * in per-page files in a job's scratch folder on one box. An alias is re-pointed when a new version ships, so a
+ * result that names only the alias cannot be compared with a later one.
+ */
+export const MODELS_FROM = '2026-12-10';
+export function needsModels(h, name = '') {
+  const d = String(name).slice(0, 10);
+  return /^\d{4}-\d{2}-\d{2}$/.test(d) && d >= MODELS_FROM && ['ocr', 'translation'].includes(h.stage) && asList(h.measure).some((m) => m && m !== 'none');
+}
+/** A model id that names a version carries a digit: `haiku`, `agy` and `flash-lite` are aliases, not versions. */
+export const isVersionedModelId = (v) => typeof v === 'string' && /^\S+$/.test(v) && /\d/.test(v);
 
 /** `landed:` values that name a PR: "PR #7874" → 7874. The rest are repo paths. */
 export function landedPrs(h) {
@@ -206,6 +222,12 @@ export function validateHeader(h, ctx = {}) {
       if (!j) p.push(`defect_rates ${h.defect_rates} is not a readable JSON file in the repo`);
       else if (!defectRatesShapeOk(j)) p.push(`defect_rates ${h.defect_rates} carries no route with misleads / wrong_text per 1,000 words and fidelity_mean (defect-rate.py's score.json or router-table defect-rates.json shape)`);
     }
+  }
+  if (h.models != null) {
+    const why = 'models must be a list of exact model ids as the provider returned them ([claude-haiku-5-5, "qwen/qwen4-max@alibaba"]), or "none — <why>"';
+    if (typeof h.models === 'string') { if (!/^none\s+[—-]+\s*\S/.test(h.models)) p.push(why); }
+    else if (!Array.isArray(h.models) || !h.models.length) p.push(why);
+    else for (const m of h.models) if (!isVersionedModelId(m)) p.push(`model '${m}' names no version: write the id the provider returned (claude-haiku-5-5, gemini-3.8-flash-low), and for a model with no version number its endpoint or weights revision after an @`);
   }
   for (const f of asList(h.feeds)) if (!FEEDS.includes(f)) p.push(`feeds '${f}' is not one of ${FEEDS.join(' | ')}`);
   if (h.landed != null) {

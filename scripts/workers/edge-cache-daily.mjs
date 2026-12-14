@@ -87,6 +87,14 @@ export const ALARM = { ratio: 0.4, baselineDays: 14, minBaseline: 7, minLogged: 
  * instead of the zone's label (bookReading(), #1051). 2026-11-30 read 26%, 2026-12-01 72%, 2026-12-02 94%.
  */
 export const WORKER_ANSWERED = 0.5;
+/**
+ * The second way a day counts as the Worker's (#1051, 2026-12-08): the Worker's own count of box pages for readers
+ * (row.box.requests) is at least BOX_OVER_ZONE x the zone's 200-HTML book pages. From 5 December the zone stopped
+ * labelling Worker answers `none` (none fell to 41%, 29%, 23%) while the Worker's box pages rose past the zone's
+ * whole book count (1.62x, 1.70x, 1.39x), so the `none` rule read the zone again and paged 7 December at 1.0%
+ * "against a usual 12.0%", a Vercel-era median. The last zone-read days stay zone: 30 Nov 0.59x, 4 Dec 0.43x.
+ */
+export const BOX_OVER_ZONE = 1;
 /** What judgeDay() needs of a stored day. Without `box`, every stored Worker day reads as no reading and the baseline never fills. */
 export const HISTORY_FIELDS = { day: 1, complete: 1, book: 1, box: 1, errors: 1 };
 
@@ -298,11 +306,12 @@ export function bookReading(row) {
   const b = row?.book;
   if (!b || b.share == null) return null;
   const worker_answered = b.requests ? (b.by_status?.none?.requests ?? 0) / b.requests : 0;
-  if (worker_answered < WORKER_ANSWERED) return { source: 'zone', share: b.share, evidence: b.logged, worker_answered };
   const x = row.box;
-  if (!x || !x.shared) return { source: 'worker', share: null, evidence: 0, worker_answered };
+  const box_over_zone = b.requests && x?.requests ? x.requests / b.requests : 0;
+  if (worker_answered < WORKER_ANSWERED && box_over_zone < BOX_OVER_ZONE) return { source: 'zone', share: b.share, evidence: b.logged, worker_answered };
+  if (!x || !x.shared) return { source: 'worker', share: null, evidence: 0, worker_answered, box_over_zone };
   // A row stored before shared_points existed has only the weighted count, which is never under its points.
-  return { source: 'worker', share: x.shared_hit / x.shared, evidence: x.shared_points ?? x.shared, worker_answered };
+  return { source: 'worker', share: x.shared_hit / x.shared, evidence: x.shared_points ?? x.shared, worker_answered, box_over_zone };
 }
 
 /**
@@ -321,7 +330,7 @@ export function judgeDay(row, history, o = ALARM) {
   if (!viaWorker && r.evidence < o.minLogged) return { state: 'thin', day, share: r.share, source: r.source, line: `Edge cache ${day}: ${fmt(r.evidence)} logged book requests, under ${fmt(o.minLogged)}; not judged.` };
   if (viaWorker && r.evidence < o.minPoints) return { state: 'thin', day, share: r.share, source: r.source, line: `Edge cache ${day}: ${fmt(r.evidence)} Worker points on the shared path, under ${fmt(o.minPoints)}; not judged.` };
   const what = viaWorker
-    ? `book pages ${pct(r.share)} from the Worker's shared copy (the Worker answered ${pct(r.worker_answered)} of them, so the zone's own ${pct(row.book.share)} cannot see them)`
+    ? `book pages ${pct(r.share)} from the Worker's shared copy (${r.worker_answered >= WORKER_ANSWERED ? `the Worker answered ${pct(r.worker_answered)} of them` : `the Worker sent ${r.box_over_zone.toFixed(2)}x the zone's book pages to a box`}, so the zone's own ${pct(row.book.share)} cannot see them)`
     : `book pages ${pct(r.share)} from the cache`;
   const before = history
     .filter((h) => h.day < day && h.complete && !h.errors?.zone)

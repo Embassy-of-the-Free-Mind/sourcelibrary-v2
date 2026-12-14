@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb08abf54281d970c51694",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 14687,
+ "image_bytes": 2180602,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<image-desc size=\"large\" type=\"map\" significance=\"high\">A woodcut illustration depicting a star-shaped fort (Fort Caroline) situated near a river, with cannons positioned along the ramparts. A library ownership stamp is visible in the center of the fort.</image-desc>\n\n->SOVRSE DE LA RIVIERE DE MAY<-\n\n<insert>John Carter Brown Library</insert>\n\n->BRAS DE MER<-\n\n->LE PORT DE LENTREE<-\n\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>printed</script>\n<page-type>illustration</page-type>\n<meta>The text \"John Carter Brown Library\" is an ink stamp placed over the illustration.</meta>\n<vocab>Fort Caroline, Riviere de May, Bras de mer, Le port de lentree</vocab>\n<<<END>>>",
+   "input_tokens": 4749,
+   "output_tokens": 195,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00147975,
+   "secs": 5.615,
+   "unwrap_problem": null
+  }
+ ]
+}

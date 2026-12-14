@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse, after } from 'next/server';
 import { createHash } from 'crypto';
 import { getDb } from '@/lib/mongodb';
+import { pageReportState } from '@/lib/page-report-status';
 import { withAdminAuth } from '@/lib/auth-helpers';
 import { guardPublicSubmission } from '@/lib/public-submission-guard';
 import { getClientIp } from '@/lib/rate-limit';
@@ -244,6 +245,26 @@ export const GET = withAdminAuth(async (request: NextRequest) => {
         db.collection('feedback').countDocuments({ addressed: { $ne: true }, channel: 'mcp' }),
       ]).then(([web, mcp]) => ({ web, mcp })),
     ]);
+
+    // Page reports carry what readers are told on that page (v3#2307), which depends on whether the
+    // page's text changed after the report: the admin card shows the same sentence.
+    const reportedPageIds = [...new Set(items.map((i) => i.page_report?.page_id).filter((x): x is string => typeof x === 'string'))];
+    if (reportedPageIds.length) {
+      const pages = await db.collection('pages')
+        .find({ id: { $in: reportedPageIds } }, { projection: { _id: 0, id: 1, 'ocr.updated_at': 1, 'translation.updated_at': 1 } })
+        .maxTimeMS(3000)
+        .toArray()
+        .catch(() => []);
+      const revised = new Map<string, Date>();
+      for (const p of pages) {
+        const t = [p.ocr?.updated_at, p.translation?.updated_at].filter(Boolean).map((d) => new Date(d)).sort((x, y) => +x - +y).at(-1);
+        if (t) revised.set(p.id, t);
+      }
+      for (const i of items) {
+        const pid = i.page_report?.page_id;
+        if (typeof pid === 'string') i.page_status = pageReportState(i as unknown as Parameters<typeof pageReportState>[0], revised.get(pid) ?? null);
+      }
+    }
 
     return NextResponse.json({ feedback: items, total, counts, channel_counts: channelCounts });
   } catch (error) {

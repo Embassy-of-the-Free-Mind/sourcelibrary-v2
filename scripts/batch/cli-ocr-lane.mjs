@@ -264,7 +264,9 @@
  */
 import { VISIBLE_PAGE_MATCH } from '../lib/page-counts.mjs';
 import { FIRST_READ_HOLDS, PREVIEW_STUB_FIRST_READ_HOLD } from '../lib/hold-reasons.mjs';
-import { FINISH_MIN_SHARE, queueRankOrder, readQueueRanks } from '../lib/priority-queue.mjs';
+import { FINISH_MIN_SHARE, queueRankOrder, readQueueRanks, bookCounts } from '../lib/priority-queue.mjs';
+import { isReadable, workFromCounts } from '../lib/priority-score.mjs';
+import { extractVolume } from '../lib/identity-fields.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -285,7 +287,12 @@ import { laneRouteCheck, servedByFirstRead, servedByCorrect, servedByReread, ser
 import { pairChunk } from '../lib/production-pairs.mjs';
 import { bookImageSet, imageSetReadRefusal, imageSetWaitReason, imageSetRepaired, imageSetLaneStep, isSettledVerdict, shiftPronePageMatch, stoppedWriters, gateWriteOffs, IMAGE_SET_RECHECK_DAYS } from '../lib/image-set-gate.mjs';
 import { ntfyPost } from '../lib/ntfy-send.mjs';
-import { fetchPageImage } from '../lib/master-read.mjs';  // e-rara through its one door (v3#466); a master that left R2 from the Storage Box or e2 (#1637)
+import { fetchPageImage } from '../lib/master-read.mjs';
+import { budgetAllowsDispatchScoped } from '../lib/spend-guard.mjs';
+import { enrolBrake } from '../lib/quality-gate.mjs';  // R7 OCR quality brake for the paid corrector (v3 #1962)
+import { isPaused } from '../lib/pause.mjs';
+import { CORRECTOR_MODELS } from '../lib/gemini-batch-corrector.mjs';  // e-rara through its one door (v3#466); a master that left R2 from the Storage Box or e2 (#1637)
+import { skipIfEngineUnavailable } from '../lib/engines.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
@@ -1420,7 +1427,7 @@ async function armcCampaignPages(db, book, tier, ids = null) {
   const unread = new Set((await db.collection('pages').find({ book_id: book.id, id: { $in: [...want] }, ...UNREAD }, { projection: { _id: 0, id: 1 } }).toArray()).map((p) => p.id));
   return pick.filter((p) => want.has(p.id) && unread.has(p.id));
 }
-const ARMC_CAMPAIGN_PROJECTION = { id: 1, title: 1, language: 1, year: 1, pages_count: 1, processing_priority: 1, acquisition_campaign: 1, needs_splitting: 1, 'pipeline_auto.status': 1, 'pipeline_auto.hold': 1, 'pipeline_auto.split_checked': 1 };
+const ARMC_CAMPAIGN_PROJECTION = { id: 1, work_id: 1, title: 1, language: 1, year: 1, pages_count: 1, processing_priority: 1, acquisition_campaign: 1, needs_splitting: 1, 'pipeline_auto.status': 1, 'pipeline_auto.hold': 1, 'pipeline_auto.split_checked': 1 };
 const byCampaignOrder = (tiers) => (a, b) => String(tiers.get(a.id)?.tier).localeCompare(String(tiers.get(b.id)?.tier)) || (b.processing_priority ?? 0) - (a.processing_priority ?? 0) || String(a.id).localeCompare(String(b.id));
 /** The unread pages of a first-read book, in page order (the frame's own page rule), or [] when it may be an unsplit spread. */
 async function armcFirstReadPages(db, book, ids = null) {
@@ -1459,7 +1466,7 @@ export const ARMC_EURO_CELLS = Object.freeze({
 });
 /** The ocr.pipeline stamp a cell writes under. */
 export const armcEuroLane = (cell) => ARMC_EURO_CELLS[cell]?.lane ?? ARMC_EURO_LANE;
-const ARMC_EURO_PROJECTION = { id: 1, title: 1, language: 1, year: 1, published: 1, visible: 1, pages_count: 1, pages_ocr: 1, human_read_count: 1, processing_priority: 1, image_source: 1, needs_splitting: 1, split_completed: 1, pages_state: 1, 'pipeline_auto.status': 1, 'pipeline_auto.hold': 1, 'pipeline_auto.held': 1, 'pipeline_auto.split_checked': 1 };
+const ARMC_EURO_PROJECTION = { id: 1, work_id: 1, title: 1, language: 1, year: 1, published: 1, visible: 1, pages_count: 1, pages_ocr: 1, human_read_count: 1, processing_priority: 1, image_source: 1, needs_splitting: 1, split_completed: 1, pages_state: 1, 'pipeline_auto.status': 1, 'pipeline_auto.hold': 1, 'pipeline_auto.held': 1, 'pipeline_auto.split_checked': 1 };
 const armcEuroBookFilter = (C) => ({ language: { $regex: `^${C.language}` }, year: { $gte: C.years[0], $lte: C.years[1] }, pages_count: { $gt: 0 }, 'pages_state.state': { $nin: ['manifest_only', 'materializing'] },
   'pipeline_auto.held': { $ne: true }, ...NOT_UNSPLIT_SPREAD, $or: [{ 'pipeline_auto.hold': { $exists: false } }, { 'pipeline_auto.hold.reason': { $in: ARMC_EURO_HOLDS } }], $expr: { $lt: [{ $ifNull: ['$pages_ocr', 0] }, '$pages_count'] } });
 /** Why this book is not in the euro cell's book rule (a short key), or null. */
@@ -1492,6 +1499,25 @@ export async function armcEuroPages(db, book, ids = null) {
 // if the corrector tags half or more of a chunk handwritten or mixed, the book is skipped from then on (planned and read
 // no more), as the gpu-correct and first-read lanes skip theirs. Rows carry page_id = the book id, as theirs do.
 export const ARMC_EURO_PROBE = 4;
+
+/**
+ * PAID CORRECTOR (v3 #1962). agy Flash-low, the armc corrector, can no longer be used. `armc --corrector=flash-lite-batch`
+ * (the cron lines) or `--corrector=flash-lite-api` (a hand pilot) sends the same prompt, draft and image to
+ * gemini-3.1-flash-lite on the paid Gemini API (scripts/batch/gpu-draft-api-correct.mjs, its own reader) and never calls agy:
+ * no pool, no quota floor. Instead every chunk asks the `ocr` pause and the spend gate (budgetAllowsDispatchScoped,
+ * label ARMC_PAID_LABEL: the lane-wide envelope that funds it names that label and meters CORRECTOR_ENDPOINT), and stops
+ * when either is shut. The write is apply's, every guard unchanged; the page is stamped ocr.model gemini-3.1-flash-lite,
+ * engine api batch|realtime, and its own ocr.pipeline (armcPaidLane: the agy lane id with agy → flashlite).
+ * Evidence: #1915 round 2, 60 random stored drafts: 42 written, 42/42 accepted by a blind Opus judge, 0 wrong text.
+ * Batch: a run first collects the lane's open jobs (L/armc-batches/<chunk>.json; gpu-draft-api-correct.mjs batch-collect) and applies
+ * and ledgers each finished one, then submits new chunks; a book with an open job is not submitted again until it is
+ * collected. A dead job's pages are not ledgered, so a later run submits them again.
+ */
+export const ARMC_CORRECTORS = Object.freeze(['agy', 'flash-lite-batch', 'flash-lite-api']);
+export const ARMC_PAID_LABEL = 'cli-ocr-lane:armc-flash-lite';
+export const ARMC_PAID_ROUTE = 'gpu>flash-lite-api';
+export const ARMC_PAID_EVIDENCE = '#1915 round 2: 60 random stored drafts, 42 written, 42/42 accepted by a blind Opus judge, 0 wrong text; Derek approved the restart 2026-12-08 (v3 #1962)';
+export const armcPaidLane = (lane) => String(lane).replace('agy', 'flashlite');
 /** Why a book should be skipped after a chunk's ledger rows (a sentence), or null. */
 export function armcHandSkip(rows) {
   const hand = rows.filter((r) => /<script>\s*(handwrit|mixed)/i.test(String(r.why ?? ''))).length;
@@ -1606,9 +1632,70 @@ async function armcMain(mode, arg) {
  * correction. Books most-read first; a book is planned whole (every page in frame), unless --per-book=N (a pilot: N
  * pages spread evenly) with --books-per-lang=M. --skip-books=ID,ID leaves books out (a gate pilot on books not judged before).
  */
+/**
+ * QUEUE ORDER AND ONE SCAN PER WORK (Derek 2026-12-08 on v3 #1962, the euro cells and the JCB campaign): the frame's own
+ * book rules stay the filter; this changes only the order and drops duplicates.
+ *   order   the library priority queue's ranks (priority-queue.mjs readQueueRanks / queueRankOrder, priority-score.mjs
+ *           v2): tier 0 reader requests, then finish, then value per page of work. Books the queue does not rank (the
+ *           JCB books are hidden, so none are) keep `fallback`, behind every ranked one.
+ *   drop    a book whose work_id already has ANOTHER visible edition of the same volume readable in English
+ *           (priority-score.mjs isReadable over translation_state, the queue's readableWork rule), and every scan of a
+ *           work and volume after the first in this order (`keep`: units already taken by a planned book).
+ * VOLUMES ARE NOT DUPLICATES: work_id keys the volumes of a set TOGETHER (Las Casas, Historia de las Indias, Tomos I–V
+ * share one), so the unit is work_id + the title's volume (identity-fields.mjs extractVolume; none = its own unit),
+ * as edition_key keys volumes apart (edition-identity.md). Measured 2026-12-08 on es19: a work_id-only rule dropped
+ * Tomos II and V and a Vol. 1 whose Vol. 2 was readable.
+ * Books with no work_id are never dropped (one scan per work cannot be checked). Pure but for one books query.
+ * Returns { books, readable: [ids], dupes: [ids], requests: n ranked in tier 0, note }.
+ */
+export async function armcQueueOrder(db, books, fallback, { keep = new Map(), ranks } = {}) {
+  const doc = ranks === undefined ? await db.collection('ops_reports').findOne({ _id: 'priority-queue:ranks' }, { projection: { ids: 1, version: 1, generated_at: 1, tier_starts: 1 } }) : ranks;
+  const q = queueRankOrder(doc, fallback);
+  const sorted = [...books].sort(q.order ?? fallback);
+  // tier 0 ends where the next non-empty tier starts (a tier with no books has start -1)
+  const ends = [1, 2].map((t) => Number(doc?.tier_starts?.[t])).filter((n) => n >= 0);
+  const t0end = ends.length ? Math.min(...ends) : (doc?.ids?.length ?? 0);
+  const asked = q.rank && doc?.tier_starts?.[0] === 0 ? new Set(doc.ids.slice(0, t0end)) : new Set();
+  const works = [...new Set(sorted.map((b) => b.work_id).filter(Boolean))];
+  const unit = (b) => `${b.work_id}|v${extractVolume(b.title) ?? ''}`;
+  const readableBy = new Map();
+  for (let i = 0; i < works.length; i += 500) {
+    for (const e of await db.collection('books').find({ work_id: { $in: works.slice(i, i + 500) }, visible: true, pages_count: { $gt: 0 } }, { projection: { _id: 0, id: 1, work_id: 1, title: 1, translation_state: 1 } }).toArray()) {
+      if (isReadable(workFromCounts(bookCounts(e)))) (readableBy.get(unit(e)) ?? readableBy.set(unit(e), new Set()).get(unit(e))).add(e.id);
+    }
+  }
+  const taken = new Map(keep), out = [], readable = [], dupes = [];
+  for (const b of sorted) {
+    const w = b.work_id && unit(b);
+    if (w && [...(readableBy.get(w) ?? [])].some((id) => id !== b.id)) { readable.push(b.id); continue; }
+    if (w && taken.has(w) && taken.get(w) !== b.id) { dupes.push(b.id); continue; }
+    if (w) taken.set(w, b.id);
+    out.push(b);
+  }
+  const requests = out.filter((b) => asked.has(b.id)).length;
+  // the dropped ids are named, so a wrong work_id cluster shows in the log instead of reading as "nothing to do"
+  const ids = (a) => (a.length ? ` [${a.slice(0, 40).join(',')}${a.length > 40 ? ',…' : ''}]` : '');
+  return { books: out, readable, dupes, requests, note: `${q.note}${q.rank ? `; ${out.filter((b) => q.rank.has(b.id)).length} of ${out.length} books ranked, ${requests} asked for by a reader` : ''}; dropped ${readable.length} with another edition readable in English${ids(readable)}, ${dupes.length} second scans of a work and volume${ids(dupes)}` };
+}
+
 async function armcPlan(db, P, arg, LANGS, ledger, SKIP, FRAME = 'correct', CAMPAIGN = null, CELL = null) {
   const planned = new Map(fs.readdirSync(P.plan).filter((f) => f.endsWith('.json')).map((f) => { const pl = readJson(path.join(P.plan, f)); return [pl.bid, pl]; }));
-  const open = [...planned.values()].reduce((n, pl) => n + pl.pages.filter((pg) => !ledger.has(pg.id)).length, 0);
+  // A book armc skipped for good (armcHandSkip: handwritten or mixed) is never read again, so its unledgered pages are not
+  // open work: counted, they held the euro fr19 horizon shut with 528 pages of 30 skipped books (v3 #1962).
+  const handSkipped = CELL ? readLedger(P.booksSkipped) : new Set();
+  // Euro cells and campaigns (v3 #1962): a planned book now dropped by armcQueueOrder (another edition readable in English,
+  // a second scan of a work) is not corrected (armcRun drops it too), so its pages are not open work either.
+  const QO = Boolean(CELL || CAMPAIGN);
+  let plannedKeep = new Map(), plannedDropped = new Set();
+  if (QO && planned.size) {
+    const pb = await db.collection('books').find({ id: { $in: [...planned.keys()] } }, { projection: CELL ? ARMC_EURO_PROJECTION : ARMC_CAMPAIGN_PROJECTION }).toArray();
+    const tiersP = CAMPAIGN ? campaignTiers(arg('tiers') || path.join(path.dirname(P.plan), 'tiers.jsonl')) : null;
+    const r = await armcQueueOrder(db, pb.filter((b) => !handSkipped.has(b.id)), CAMPAIGN ? byCampaignOrder(tiersP) : byReaders);
+    plannedDropped = new Set([...r.readable, ...r.dupes]);
+    for (const b of r.books) if (b.work_id) plannedKeep.set(`${b.work_id}|v${extractVolume(b.title) ?? ''}`, b.id);
+    console.log(`armc-plan: planned books: ${r.note}`);
+  }
+  const open = [...planned.values()].filter((pl) => !handSkipped.has(pl.bid) && !plannedDropped.has(pl.bid)).reduce((n, pl) => n + pl.pages.filter((pg) => !ledger.has(pg.id)).length, 0);
   const since = Date.now() - 48 * 3600_000;
   const recent = fs.existsSync(P.ledger) ? fs.readFileSync(P.ledger, 'utf8').split('\n').filter(Boolean).filter((l) => { try { return Date.parse(JSON.parse(l).at) >= since; } catch { return false; } }).length : 0;
   const AHEAD = Number(arg('ahead') || Math.max(Number(arg('ahead-min') || 600), recent));
@@ -1630,6 +1717,11 @@ async function armcPlan(db, P, arg, LANGS, ledger, SKIP, FRAME = 'correct', CAMP
     : TH ? (await db.collection('books').find(armcTranslateBookFilter(LANGS), { projection: ARMC_TRANSLATE_PROJECTION }).toArray()).filter(armcTranslateBookOk)
     : await db.collection('books').find(armcBookFilter(LANGS), { projection: { id: 1, title: 1, language: 1, year: 1, pages_count: 1, human_read_count: 1, processing_priority: 1 } }).toArray())
     .filter((b) => (!ONLY || ONLY.has(b.id)) && !NOT.has(b.id) && !planned.get(b.id)?.whole && !(PER_BOOK && planned.has(b.id))).sort(CAMPAIGN ? byCampaignOrder(tiers) : FR ? byFirstReadOrder : byReaders);
+  if (QO) {
+    const r = await armcQueueOrder(db, books.filter((b) => !plannedDropped.has(b.id)), CAMPAIGN ? byCampaignOrder(tiers) : byReaders, { keep: plannedKeep });
+    books.length = 0; books.push(...r.books);
+    console.log(`armc-plan: candidates: ${r.note}`);
+  }
   const perLang = {};
   let added = 0;
   for (const b of books) {
@@ -1750,6 +1842,29 @@ async function armcRun(db, P, arg, ledger, tailState, SKIP, FRAME = 'correct', C
   if (!OUT) { console.error('armc needs --out=DIR'); process.exit(2); }
   const tplText = fs.readFileSync(path.join(HERE, '../..', GPU_TEMPLATE.file), 'utf8');
   if (createHash('sha256').update(tplText).digest('hex').slice(0, 16) !== GPU_TEMPLATE.hash) { console.error(`${GPU_TEMPLATE.file} is not template ${GPU_TEMPLATE.hash}: nothing read`); process.exit(1); }
+  // --corrector (v3 #1962, PAID CORRECTOR above): agy (default) or gemini-3.1-flash-lite on the paid API.
+  const CORRECTOR = arg('corrector') || 'agy';
+  if (!ARMC_CORRECTORS.includes(CORRECTOR)) { console.error(`--corrector must be ${ARMC_CORRECTORS.join(' | ')}`); process.exit(2); }
+  const PAID = CORRECTOR !== 'agy', BATCH = CORRECTOR === 'flash-lite-batch';
+  if (PAID && !FIRST) { console.error('--corrector=flash-lite-* corrects first reads only (--frame=euro | campaign | first-read)'); process.exit(2); }
+  const PAID_MODEL = CORRECTOR_MODELS[0];
+  const WRITE_LANE = PAID ? armcPaidLane(LANE_ID) : LANE_ID;
+  const corrBy = PAID ? `${PAID_MODEL} on the paid Gemini ${BATCH ? 'Batch ' : ''}API (thinking off)` : `${CORRECT_MODEL} through agy`;
+  const B = path.join(path.dirname(P.plan), 'armc-batches');
+  // The spend gate and the pause, asked before every chunk a paid corrector submits or applies (spend-controls.md).
+  const paidGate = async () => {
+    const control = await db.collection('system_config').findOne({ _id: 'processing_control' });
+    if (isPaused(control, 'ocr')) return 'the ocr step is paused';
+    // The OCR quality brake (quality-gate.mjs, R7): a NO-GO gate on `ocr` stops this paid lane's enrolment like any other's.
+    const brake = await enrolBrake(db, 'ocr', { control });
+    if (brake.paused) return `ocr enrolment paused (quality gate ${brake.gate_id})`;
+    // The daily dial is set aside here on purpose: this lane runs only inside its own lane-wide envelope, so the
+    // envelope's ceiling binds on a day the dial is open too (v3 #1962 reader: the dial answer comes before envelopes).
+    const g = await budgetAllowsDispatchScoped(db, `${ARMC_PAID_LABEL}:${WRITE_LANE}`, { control: { ...control, daily_budget_usd: null } });
+    if (!g.allowed) return 'spend gate closed (no open lane-wide envelope)';
+    if (g.envelopeIds) return 'only a book-scoped envelope is open: this lane needs its lane-wide envelope';
+    return null;
+  };
   const MAX = Number(arg('max-pages') || 400), CHUNK = Number(arg('book-chunk') || 40), FLOOR5H = Number(arg('floor-5h') ?? 0.25);
   const WEEKLY_END = Number(arg('weekly-end') ?? 0);
   if (!(WEEKLY_END >= 0 && WEEKLY_END < 1)) { console.error('--weekly-end must be in [0, 1)'); process.exit(2); }
@@ -1773,7 +1888,7 @@ async function armcRun(db, P, arg, ledger, tailState, SKIP, FRAME = 'correct', C
     if (!pick && !WAIT) { console.log('armc: no pool has its floor open; nothing read'); fs.appendFileSync(P.runs, JSON.stringify({ at: new Date().toISOString(), apply: APPLY, stop: 'no pool open', taken: 0 }) + '\n'); return; }
     HOME = pick?.home ?? null;
   } else if (HOME && !fs.existsSync(HOME)) { console.error(`--agy-home: ${HOME} does not exist`); process.exit(2); }
-  let POOL = poolName({ home: HOME }), CHILD_ENV = agyEnv(HOME);
+  let POOL = PAID ? `paid:${PAID_MODEL}` : poolName({ home: HOME }), CHILD_ENV = PAID ? process.env : agyEnv(HOME);
   const repick = () => {
     if (!want.auto) return quotaFloor(readQuota(HOME), floorOpts).ok;
     const p = openPool(); if (!p) return false;
@@ -1783,23 +1898,33 @@ async function armcRun(db, P, arg, ledger, tailState, SKIP, FRAME = 'correct', C
   const plans = fs.readdirSync(P.plan).filter((f) => f.endsWith('.json')).map((f) => readJson(path.join(P.plan, f))).filter((pl) => pl && (!ONLY || ONLY.has(pl.bid)));
   const TH = FRAME === 'translate-held';
   const books = new Map((await db.collection('books').find({ id: { $in: plans.map((pl) => pl.bid) } }, { projection: { ...(FR && FIRST_READ_PROJECTION), ...ARMC_TRANSLATE_PROJECTION, ...(CF && ARMC_CAMPAIGN_PROJECTION), ...(EU && ARMC_EURO_PROJECTION) } }).toArray()).map((b) => [b.id, b]));
-  const order = plans.filter((pl) => books.has(pl.bid)).sort((a, b) => (CF ? byCampaignOrder(tiers) : byReaders)(books.get(a.bid), books.get(b.bid)));
+  let order = plans.filter((pl) => books.has(pl.bid)).sort((a, b) => (CF ? byCampaignOrder(tiers) : byReaders)(books.get(a.bid), books.get(b.bid)));
+  if (EU || CF) {
+    // the priority queue's order and one scan per work (armcQueueOrder, v3 #1962): a dropped book's drafts are not corrected
+    // a scan with pages already ledgered keeps its work and volume: a rank shift never abandons it half-done for another scan
+    const started = new Map();
+    for (const pl of order) { const b = books.get(pl.bid); if (b.work_id && pl.pages.some((pg) => ledger.has(pg.id))) { const u = `${b.work_id}|v${extractVolume(b.title) ?? ''}`; if (!started.has(u)) started.set(u, b.id); } }
+    const r = await armcQueueOrder(db, order.map((pl) => books.get(pl.bid)), CF ? byCampaignOrder(tiers) : byReaders, { keep: started });
+    const at = new Map(r.books.map((b, i) => [b.id, i]));
+    order = order.filter((pl) => at.has(pl.bid)).sort((a, b) => at.get(a.bid) - at.get(b.bid));
+    console.log(`armc: ${r.note}`);
+  }
   const job = `cli-ocr-armc-${new Date().toISOString().slice(0, 10)}`;
   fs.mkdirSync(OUT, { recursive: true });
   const TPL = path.join(OUT, `gpu-correct-prompt-${GPU_TEMPLATE.hash}.txt`);
   fs.writeFileSync(TPL, tplText);
-  const ME = { pid: process.pid, pool: POOL, lane: LANE_ID };
+  const ME = { pid: process.pid, pool: POOL, lane: WRITE_LANE };
   const held = new Set();
   process.on('exit', () => { for (const id of held) releaseBookClaim(P.claims, id); });
   console.log(`armc: pool ${POOL}; ${order.length} planned books, up to ${MAX} pages, ${CONCURRENCY} book(s) at a time, ${CHUNK} pages a chunk; template ${GPU_TEMPLATE.hash}`);
   let budget = MAX, stop = null, bi = 0;
-  const tally = { written: 0, unchanged: 0, contain: 0, put_back_all: 0, put_back_unsafe: 0, no_draft: 0, out_of_frame: 0, other: 0, not_read: 0, agy_calls: 0, pages_flagged: 0, put_back: 0, books: 0 };
+  const tally = { written: 0, unchanged: 0, contain: 0, put_back_all: 0, put_back_unsafe: 0, no_draft: 0, out_of_frame: 0, other: 0, not_read: 0, agy_calls: 0, ...(PAID && { api_calls: 0 }), pages_flagged: 0, put_back: 0, books: 0 };
   const ledgerRow = (r) => { fs.appendFileSync(P.ledger, JSON.stringify({ ...r, at: new Date().toISOString() }) + '\n'); ledger.add(r.page_id); };
   const skippedBooks = EU ? readLedger(P.booksSkipped) : new Set();   // rows carry page_id = the book id
   const nextChunk = async () => {
     while (bi < order.length) {
       const pl = order[bi++], b = books.get(pl.bid);
-      if (skippedBooks.has(b.id) || !claimBook(P.claims, b.id, ME)) continue;
+      if (skippedBooks.has(b.id) || openBooks.has(b.id) || !claimBook(P.claims, b.id, ME)) continue;
       held.add(b.id);
       ledgerTail(P.ledger, ledger, tailState);
       const drafted = pl.pages.filter((pg) => !ledger.has(pg.id) && fs.existsSync(path.join(P.drafts, b.id, `${pg.id}.json`)));
@@ -1808,17 +1933,104 @@ async function armcRun(db, P, arg, ledger, tailState, SKIP, FRAME = 'correct', C
     }
     return null;
   };
+  // The apply and the ledger of one corrected chunk (agy, a paid realtime read, or a collected Batch job).
+  // Returns false when the chunk was not applied (dry run, or apply failed): nothing ledgered, the pages are tried again.
+  const finishChunk = async ({ book, plan, take, unsent, send, dir, ids, engineName, tag, env }) => {
+    const imgDir = path.join(P.drafts, book.id, 'img');
+    const t0 = Date.now();
+    let sum = {};
+    if (send.length) {
+      const reason = EU ? `${ARMC_EURO_REASON} (${CELL}): ${engineName ?? 'GPU'} draft (${book.language} print, ${book.year}, a page with no OCR${book.pipeline_auto?.hold ? `; the ${book.pipeline_auto.hold.reason} hold stays` : ''}) corrected by ${corrBy} with the page image, template ${GPU_TEMPLATE.hash}; #7695 put-back against the draft (route ${PAID ? `${ARMC_PAID_ROUTE}: ${ARMC_PAID_EVIDENCE}` : `${ARMC_EURO_CELLS[CELL].route}: ${ARMC_EURO_CELLS[CELL].evidence}`})`
+        : CF ? `#${ARMC_CAMPAIGNS[CAMPAIGN].issue} ${ARMC_CAMPAIGN_REASON} (${CAMPAIGN}, tier ${plan.tier}): ${engineName ?? 'GPU'} draft (${book.language} print, a page with no OCR in a hidden book the campaign holds; the hold stays) corrected by ${corrBy} with the page image, template ${GPU_TEMPLATE.hash}; #7695 put-back against the draft (route ${PAID ? `${ARMC_PAID_ROUTE}: ${ARMC_PAID_EVIDENCE}` : `${ARMC_CAMPAIGNS[CAMPAIGN].langs[plan.lang].route}: ${ARMC_CAMPAIGNS[CAMPAIGN].langs[plan.lang].evidence}`})`
+        : FR ? `${ARMC_FIRST_READ_REASON}: ${engineName ?? 'GPU'} draft (${book.language} print, a page with no OCR in a book published as scans; the hold stays) corrected by ${corrBy} with the page image, template ${GPU_TEMPLATE.hash}; #7695 put-back against the draft (route ${PAID ? `${ARMC_PAID_ROUTE}: ${ARMC_PAID_EVIDENCE}` : 'pero>agy-flash-low: #7701 cheap-routes cell test 18/18 written, 0 wrong text'})`
+        : `${ARMC_REASON}${TH ? ' (translate-held frame, #7263: a book the CLI translation lane waits on)' : ''}: ${engineName ?? 'GPU'} draft (${book.language} print) corrected by ${CORRECT_MODEL} through agy with the page image, template ${GPU_TEMPLATE.hash}, replacing the stored Flash-Lite draft; E3 diff guard put back every flagged number, negation and expansion (route ${ARMC_ENGINES[plan.lang].route}: #7567 E5 misleading la 23→4, it 8→2 against lite→Flash; Derek 2026-10-29)`;
+      const applied = await run([path.join(HERE, 'cli-ocr.mjs'), 'apply', `--out=${dir}`, `--only=${ids}`, `--reason=${reason}`, ...(FIRST ? ['--diff-guard=gpu-draft', '--print-only'] : [`--mark-stale=${ARMC_LANE}`]), ...(APPLY ? ['--apply'] : [])], tag, env);
+      for (const p of send) { try { tally[PAID ? 'api_calls' : 'agy_calls'] += JSON.parse(fs.readFileSync(path.join(dir, `${p.id}.meta.json`), 'utf8')).calls ?? 0; } catch { /* not read */ } }
+      if (!APPLY || applied !== 0) return false;
+      const summaryFile = fs.readdirSync(dir).filter((f) => /^apply-summary-(?!dry|refused).*\.json$/.test(f)).map((f) => path.join(dir, f)).filter((f) => fs.statSync(f).mtimeMs >= t0).sort().pop();
+      sum = summaryFile ? JSON.parse(fs.readFileSync(summaryFile, 'utf8')) : {};
+      for (const cl of sum.contain_claims || []) if (send.some((p) => p.id === cl.page_id)) fs.appendFileSync(P.contain, JSON.stringify({ ...cl, at: new Date().toISOString(), lane: WRITE_LANE }) + '\n');
+      tally.pages_flagged += sum.diff_guard?.pages_flagged ?? 0; tally.put_back += sum.diff_guard?.put_back ?? 0;
+    } else if (!APPLY) return false;
+    const written = new Set(sum.written_page_ids || []);
+    const chunkRows = [];
+    const whyOf = (p) => (unsent[p.id] ? unsent[p.id][1] : written.has(p.id) ? 'written' : sum.skipped_pages?.[p.id] ?? 'not_read');
+    for (const p of take) {
+      const pre = unsent[p.id];
+      const why = whyOf(p);
+      const k = pre ? pre[0] : notRead(why) ? 'not_read' : why === 'written' ? 'written' : /UNCHANGED/.test(why) ? 'unchanged' : /CONTAIN/.test(why) ? 'contain' : /put back by the diff guard/.test(why) ? 'put_back_all' : /put-back cannot be spliced|put-back changed/.test(why) ? 'put_back_unsafe' : 'other';
+      tally[k]++;
+      ledgerRow({ page_id: p.id, book_id: book.id, page_number: p.pn, lang: plan.lang, outcome: k, why, run: sum.run ?? null, ...(PAID && { corrector: PAID_MODEL }) });
+      chunkRows.push({ why });
+    }
+    // ledgered: the images and the read workspaces are not needed again (the draft json stays, a few KB a page). A paid
+    // corrector's NOT READ page keeps its image: it is sent again (NOT READ IS NOT TRIED), and the image must be the draft's.
+    for (const p of take) { fs.rmSync(path.join(dir, `ws-${p.id}`), { recursive: true, force: true }); if (!(PAID && notRead(whyOf(p)))) fs.rmSync(path.join(imgDir, `${p.id}.jpg`), { force: true }); }
+    if (EU) dropBookImagesIfDone(P, plan, ledger);
+    const hand = EU && armcHandSkip(chunkRows);
+    if (hand) { skippedBooks.add(book.id); fs.appendFileSync(P.booksSkipped, JSON.stringify({ page_id: book.id, why: hand, at: new Date().toISOString() }) + '\n'); dropBookImagesIfDone(P, plan, ledger, { skipped: true }); console.log(`${tag}  book skipped from now on: ${hand}`); }
+    return true;
+  };
+  // The book and its pages still in this lane's frame (asked before a read, and again before a collected Batch job is applied).
+  const frameOf = async (book, plan, pageIds) => {
+    const bookOk = EU ? !armcEuroSkip(book, CELL) && plan.cell === CELL
+      : CF ? armcCampaignBookOk(book, CAMPAIGN, tiers.get(book.id)) && plan.campaign === CAMPAIGN
+      : FR ? !firstReadSkip(book, { languages: ARMC_FIRST_READ_LANGS.map((l) => toLanguageCodes(l).codes[0]) })
+      : TH ? armcTranslateBookOk(book)
+      : book.visible && !book.needs_splitting && IDLE_STATUSES.includes(book.pipeline_auto?.status) && !book.pipeline_auto?.hold && !book.pipeline_auto?.held;
+    const inFrame = new Set(bookOk ? (EU ? await armcEuroPages(db, book, pageIds) : CF ? await armcCampaignPages(db, book, tiers.get(book.id), pageIds) : FR ? await armcFirstReadPages(db, book, pageIds) : await armcPages(db, book.id, SKIP, pageIds, { whole: TH })).map((p) => p.id) : []);
+    return { bookOk, inFrame };
+  };
+  // Batch: collect, apply and ledger every open job of this lane before submitting anything new.
+  const openBooks = new Set();
+  if (BATCH) {
+    fs.mkdirSync(B, { recursive: true });
+    for (const f of fs.readdirSync(B).filter((x) => x.endsWith('.json')).sort()) {
+      const c = readJson(path.join(B, f), null);
+      if (!c) continue;
+      if (stop || Date.now() >= DEADLINE) { openBooks.add(c.book_id); continue; }
+      // Collecting spends nothing (the job is billed at submit), so the pause and the quality brake stop it, not the envelope:
+      // a closed envelope must not strand paid results until Google expires them.
+      const ctl = await db.collection('system_config').findOne({ _id: 'processing_control' });
+      if (isPaused(ctl, 'ocr')) { stop ??= 'the ocr step is paused'; openBooks.add(c.book_id); continue; }
+      // a NO-GO quality gate (R7) raised while the job waited stops its pages too: they wait (Google keeps results ~2 days)
+      const brk = await enrolBrake(db, 'ocr', { control: ctl });
+      if (brk.paused) { stop ??= `ocr enrolment paused (quality gate ${brk.gate_id})`; openBooks.add(c.book_id); continue; }
+      const code = await run([path.join(HERE, 'gpu-draft-api-correct.mjs'), 'batch-collect', `--out=${c.dir}`], '', process.env);
+      if (code === 4) { openBooks.add(c.book_id); continue; }
+      if (code === 5) { fs.rmSync(path.join(B, f)); console.log(`  batch for ${c.book_id} died: its ${c.send.length} page(s) are submitted again later`); continue; }
+      if (code !== 0) { openBooks.add(c.book_id); console.log(`  batch-collect exited ${code} for ${c.book_id}: kept for the next run`); continue; }
+      const plan = plans.find((pl) => pl.bid === c.book_id);
+      // the book as it is NOW (a job can wait hours): a book held, withheld or hidden since submit is not written
+      const book = plan && await db.collection('books').findOne({ id: c.book_id }, { projection: { ...(FR && FIRST_READ_PROJECTION), ...ARMC_TRANSLATE_PROJECTION, ...(CF && ARMC_CAMPAIGN_PROJECTION), ...(EU && ARMC_EURO_PROJECTION) } });
+      if (!book || !plan || !claimBook(P.claims, book.id, ME)) { openBooks.add(c.book_id); continue; }
+      held.add(book.id);
+      tally.books++;
+      const { bookOk, inFrame } = await frameOf(book, plan, c.send.map((p) => p.id));
+      const unsent = { ...c.unsent };
+      for (const p of c.send) if (!inFrame.has(p.id)) unsent[p.id] = ['out_of_frame', bookOk ? 'the page left the frame while its Batch job waited (re-read, edited, withheld)' : 'the book left the frame while its Batch job waited (held, busy, hidden)'];
+      const send = c.send.filter((p) => !unsent[p.id]);
+      if (send.length < c.send.length) { fs.writeFileSync(c.ids, JSON.stringify(send.map((p) => p.id))); console.log(`  ${c.book_id}: ${c.send.length - send.length} page(s) left the frame while the job waited: not applied`); }
+      const ok = await finishChunk({ book, plan, take: c.take, unsent, send, dir: c.dir, ids: c.ids, engineName: c.engine, tag: '', env: process.env });
+      releaseBookClaim(P.claims, book.id); held.delete(book.id);
+      if (ok) { fs.rmSync(path.join(B, f)); console.log(`  collected ${c.book_id}: ${JSON.stringify(tally)}`); }
+      else openBooks.add(c.book_id);
+    }
+    // --collect-only: collect and apply the open jobs, submit nothing (a hand check, or a last run before a stop)
+    if (process.argv.includes('--collect-only')) stop ??= 'collect only';
+  }
   const worker = async () => {
     while (!stop) {
       if (budget <= 0) { stop ??= 'page budget spent'; break; }
       if (Date.now() >= DEADLINE) { stop ??= 'deadline'; break; }
-      let q = quotaFloor(readQuota(HOME), floorOpts);
+      let q = PAID ? { ok: true, weekly: 1, line: 0, five_h: 1 } : quotaFloor(readQuota(HOME), floorOpts);
       if (!q.ok && WAIT) {
         console.log(`  pool ${POOL}: ${q.why}; waiting for a floor to open (--wait-quota)`);
         while (!repick() && Date.now() < DEADLINE) await new Promise((r) => setTimeout(r, 300_000));
         q = quotaFloor(readQuota(HOME), floorOpts);
       }
       if (!q.ok) { stop ??= `quota floor: ${q.why}`; break; }
+      if (PAID) { const why = await paidGate(); if (why) { stop ??= why; break; } }
       const c = await nextChunk();
       if (!c) { stop ??= 'queue empty'; break; }
       const { book, plan } = c;
@@ -1831,63 +2043,48 @@ async function armcRun(db, P, arg, ledger, tailState, SKIP, FRAME = 'correct', C
       budget -= take.length;
       tally.books++;
       const tag = CONCURRENCY > 1 ? `[${book.id.slice(-6)}] ` : '';
-      const dir = path.join(OUT, book.id), imgDir = path.join(P.drafts, book.id, 'img');
+      const t0 = Date.now();
+      // a Batch chunk keeps its own folder until it is collected (batch.json, its read files and apply summary)
+      const dir = BATCH ? path.join(OUT, book.id, `chunk-${t0}`) : path.join(OUT, book.id), imgDir = path.join(P.drafts, book.id, 'img');
       fs.mkdirSync(dir, { recursive: true });
-      console.log(`\n${tag}${book.id} ${String(book.title || '').slice(0, 40)} (${book.language}, ${plan.lang}): ${take.length} of ${c.drafted.length} drafted pages; pool ${pool} weekly ${(100 * q.weekly).toFixed(1)}% (line ${(100 * q.line).toFixed(1)}%), 5h ${(100 * q.five_h).toFixed(1)}%`);
+      console.log(`\n${tag}${book.id} ${String(book.title || '').slice(0, 40)} (${book.language}, ${plan.lang}): ${take.length} of ${c.drafted.length} drafted pages; ${PAID ? `corrector ${PAID_MODEL} (${CORRECTOR})` : `pool ${pool} weekly ${(100 * q.weekly).toFixed(1)}% (line ${(100 * q.line).toFixed(1)}%), 5h ${(100 * q.five_h).toFixed(1)}%`}`);
       // The book and the page must still be in frame now: a page re-read, edited or withheld since the plan is not this lane's.
-      const bookOk = EU ? !armcEuroSkip(book, CELL) && plan.cell === CELL
-        : CF ? armcCampaignBookOk(book, CAMPAIGN, tiers.get(book.id)) && plan.campaign === CAMPAIGN
-        : FR ? !firstReadSkip(book, { languages: ARMC_FIRST_READ_LANGS.map((l) => toLanguageCodes(l).codes[0]) })
-        : TH ? armcTranslateBookOk(book)
-        : book.visible && !book.needs_splitting && IDLE_STATUSES.includes(book.pipeline_auto?.status) && !book.pipeline_auto?.hold && !book.pipeline_auto?.held;
-      const inFrame = new Set(bookOk ? (EU ? await armcEuroPages(db, book, take.map((p) => p.id)) : CF ? await armcCampaignPages(db, book, tiers.get(book.id), take.map((p) => p.id)) : FR ? await armcFirstReadPages(db, book, take.map((p) => p.id)) : await armcPages(db, book.id, SKIP, take.map((p) => p.id), { whole: TH })).map((p) => p.id) : []);
+      const { bookOk, inFrame } = await frameOf(book, plan, take.map((p) => p.id));
       const drafts = { _engine: null };
-      const unsent = new Map();
+      const unsent = {};
       for (const p of take) {
         const d = readJson(path.join(P.drafts, book.id, `${p.id}.json`), {});
-        if (!inFrame.has(p.id)) { unsent.set(p.id, ['out_of_frame', bookOk ? 'the page left the frame since the plan (re-read, edited, withheld)' : 'the book left the frame since the plan (held, busy, hidden)']); continue; }
-        if (!d.text || d.text.replace(/[^\p{L}\p{N}]/gu, '').length < 30) { unsent.set(p.id, ['no_draft', d.error || 'GPU draft under 30 word characters']); continue; }
+        if (!inFrame.has(p.id)) { unsent[p.id] = ['out_of_frame', bookOk ? 'the page left the frame since the plan (re-read, edited, withheld)' : 'the book left the frame since the plan (held, busy, hidden)']; continue; }
+        if (!d.text || d.text.replace(/[^\p{L}\p{N}]/gu, '').length < 30) { unsent[p.id] = ['no_draft', d.error || 'GPU draft under 30 word characters']; continue; }
         drafts._engine ??= d.engine;
-        if (d.engine?.name !== drafts._engine?.name) { unsent.set(p.id, ['other', 'draft from another engine than the chunk\'s']); continue; }
+        if (d.engine?.name !== drafts._engine?.name) { unsent[p.id] = ['other', 'draft from another engine than the chunk\'s']; continue; }
         drafts[p.id] = { text: d.text, image_sha256: d.image_sha256 };
       }
       const send = take.filter((p) => drafts[p.id]);
-      const t0 = Date.now();
-      let sum = {};
+      const ids = path.join(dir, `page-ids-${t0}.json`);
       if (send.length) {
-        const draftFile = path.join(dir, `drafts-${t0}.json`), ids = path.join(dir, `page-ids-${t0}.json`);
+        const draftFile = path.join(dir, `drafts-${t0}.json`);
         fs.writeFileSync(draftFile, JSON.stringify(drafts));
         fs.writeFileSync(ids, JSON.stringify(send.map((p) => p.id)));
-        const read = await run([path.join(HERE, 'cli-ocr.mjs'), 'read', `--page-ids-file=${ids}`, `--out=${dir}`, `--model=${CORRECT_MODEL}`, `--correct-prompt=${TPL}`, `--lane=${LANE_ID}`, `--gpu-draft=${draftFile}`, `--image-dir=${imgDir}`, ...(FIRST ? [] : ['--over-stored']), `--job=${job}`, '--stop-on-quota', `--concurrency=${arg('read-concurrency') || 2}`], tag, env);
+        // The paid corrector reads in its own script (gpu-draft-api-correct.mjs): this lane's agy reader names no paid client.
+        const engineArgs = PAID ? [`--engine=${BATCH ? 'gemini-batch' : 'gemini-api'}`, `--model=${PAID_MODEL}`] : [`--model=${CORRECT_MODEL}`, '--stop-on-quota'];
+        const read = await run([path.join(HERE, PAID ? 'gpu-draft-api-correct.mjs' : 'cli-ocr.mjs'), 'read', `--page-ids-file=${ids}`, `--out=${dir}`, ...engineArgs, `--correct-prompt=${TPL}`, `--lane=${WRITE_LANE}`, `--gpu-draft=${draftFile}`, `--image-dir=${imgDir}`, ...(FIRST ? [] : ['--over-stored']), `--job=${job}`, `--concurrency=${arg('read-concurrency') || 2}`], tag, env);
         if (read === 3) { release(); budget += take.length; stop ??= 'quota'; console.log(`${tag}quota reached: stopping; the next run resumes`); break; }
         if (read !== 0) { release(); console.log(`${tag}  reader exited ${read}: chunk skipped this run`); continue; }
-        const reason = EU ? `${ARMC_EURO_REASON} (${CELL}): ${drafts._engine?.name ?? 'GPU'} draft (${book.language} print, ${book.year}, a page with no OCR${book.pipeline_auto?.hold ? `; the ${book.pipeline_auto.hold.reason} hold stays` : ''}) corrected by ${CORRECT_MODEL} through agy with the page image, template ${GPU_TEMPLATE.hash}; #7695 put-back against the draft (route ${ARMC_EURO_CELLS[CELL].route}: ${ARMC_EURO_CELLS[CELL].evidence})`
-          : CF ? `#${ARMC_CAMPAIGNS[CAMPAIGN].issue} ${ARMC_CAMPAIGN_REASON} (${CAMPAIGN}, tier ${plan.tier}): ${drafts._engine?.name ?? 'GPU'} draft (${book.language} print, a page with no OCR in a hidden book the campaign holds; the hold stays) corrected by ${CORRECT_MODEL} through agy with the page image, template ${GPU_TEMPLATE.hash}; #7695 put-back against the draft (route ${ARMC_CAMPAIGNS[CAMPAIGN].langs[plan.lang].route}: ${ARMC_CAMPAIGNS[CAMPAIGN].langs[plan.lang].evidence})`
-          : FR ? `${ARMC_FIRST_READ_REASON}: ${drafts._engine?.name ?? 'GPU'} draft (${book.language} print, a page with no OCR in a book published as scans; the hold stays) corrected by ${CORRECT_MODEL} through agy with the page image, template ${GPU_TEMPLATE.hash}; #7695 put-back against the draft (route pero>agy-flash-low: #7701 cheap-routes cell test 18/18 written, 0 wrong text)`
-          : `${ARMC_REASON}${TH ? ' (translate-held frame, #7263: a book the CLI translation lane waits on)' : ''}: ${drafts._engine?.name ?? 'GPU'} draft (${book.language} print) corrected by ${CORRECT_MODEL} through agy with the page image, template ${GPU_TEMPLATE.hash}, replacing the stored Flash-Lite draft; E3 diff guard put back every flagged number, negation and expansion (route ${ARMC_ENGINES[plan.lang].route}: #7567 E5 misleading la 23→4, it 8→2 against lite→Flash; Derek 2026-10-29)`;
-        const applied = await run([path.join(HERE, 'cli-ocr.mjs'), 'apply', `--out=${dir}`, `--only=${ids}`, `--reason=${reason}`, ...(FIRST ? ['--diff-guard=gpu-draft', '--print-only'] : [`--mark-stale=${ARMC_LANE}`]), ...(APPLY ? ['--apply'] : [])], tag, env);
-        for (const p of send) { try { tally.agy_calls += JSON.parse(fs.readFileSync(path.join(dir, `${p.id}.meta.json`), 'utf8')).calls ?? 0; } catch { /* not read */ } }
-        if (!APPLY || applied !== 0) { release(); continue; }
-        const summaryFile = fs.readdirSync(dir).filter((f) => /^apply-summary-(?!dry|refused).*\.json$/.test(f)).map((f) => path.join(dir, f)).filter((f) => fs.statSync(f).mtimeMs >= t0).sort().pop();
-        sum = summaryFile ? JSON.parse(fs.readFileSync(summaryFile, 'utf8')) : {};
-        for (const cl of sum.contain_claims || []) if (send.some((p) => p.id === cl.page_id)) fs.appendFileSync(P.contain, JSON.stringify({ ...cl, at: new Date().toISOString(), lane: LANE_ID }) + '\n');
-        tally.pages_flagged += sum.diff_guard?.pages_flagged ?? 0; tally.put_back += sum.diff_guard?.put_back ?? 0;
-      } else if (!APPLY) { release(); continue; }
-      const written = new Set(sum.written_page_ids || []);
-      const chunkRows = [];
-      for (const p of take) {
-        const pre = unsent.get(p.id);
-        const why = pre ? pre[1] : written.has(p.id) ? 'written' : sum.skipped_pages?.[p.id] ?? 'not_read';
-        const k = pre ? pre[0] : notRead(why) ? 'not_read' : why === 'written' ? 'written' : /UNCHANGED/.test(why) ? 'unchanged' : /CONTAIN/.test(why) ? 'contain' : /put back by the diff guard/.test(why) ? 'put_back_all' : /put-back cannot be spliced|put-back changed/.test(why) ? 'put_back_unsafe' : 'other';
-        tally[k]++;
-        ledgerRow({ page_id: p.id, book_id: book.id, page_number: p.pn, lang: plan.lang, outcome: k, why, run: sum.run ?? null });
-        chunkRows.push({ why });
+        if (BATCH && fs.existsSync(path.join(dir, 'batch.json'))) {
+          // Submitted: the chunk waits for its job. Pages decided before the read (out of frame, no draft) are ledgered now.
+          const sentIds = new Set(JSON.parse(fs.readFileSync(path.join(dir, 'batch.json'), 'utf8')).keys);
+          const waiting = take.filter((p) => sentIds.has(p.id));
+          for (const p of take) if (unsent[p.id]) { tally[unsent[p.id][0]]++; ledgerRow({ page_id: p.id, book_id: book.id, page_number: p.pn, lang: plan.lang, outcome: unsent[p.id][0], why: unsent[p.id][1], run: null, corrector: PAID_MODEL }); }
+          fs.writeFileSync(path.join(B, `${book.id}-${t0}.json`), JSON.stringify({ book_id: book.id, dir, ids, engine: drafts._engine?.name ?? null, take: waiting, send: send.filter((p) => sentIds.has(p.id)), unsent: {}, submitted_at: new Date().toISOString() }));
+          tally.submitted = (tally.submitted ?? 0) + waiting.length;
+          openBooks.add(book.id);
+          release();
+          console.log(`${tag}  ${waiting.length} page(s) in a Batch job; collected and applied by a later run`);
+          continue;
+        }
       }
-      // ledgered: the images and the read workspaces are not needed again (the draft json stays, a few KB a page)
-      for (const p of take) { fs.rmSync(path.join(dir, `ws-${p.id}`), { recursive: true, force: true }); fs.rmSync(path.join(imgDir, `${p.id}.jpg`), { force: true }); }
-      if (EU) dropBookImagesIfDone(P, plan, ledger);
-      const hand = EU && armcHandSkip(chunkRows);
-      if (hand) { skippedBooks.add(book.id); fs.appendFileSync(P.booksSkipped, JSON.stringify({ page_id: book.id, why: hand, at: new Date().toISOString() }) + '\n'); dropBookImagesIfDone(P, plan, ledger, { skipped: true }); console.log(`${tag}  book skipped from now on: ${hand}`); }
+      if (await finishChunk({ book, plan, take, unsent, send, dir, ids, engineName: drafts._engine?.name, tag, env }) === false) { release(); continue; }
       release();
       console.log(`${tag}  ${JSON.stringify(tally)}`);
     }
@@ -2430,6 +2627,9 @@ async function firstReadMain(mode, arg) {
 async function main() {
   const mode = process.argv[2];
   const arg = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split('=').slice(1).join('=');
+  // #2182 step 2: the modes that read or correct on agy end here, before any pool or quota read, when
+  // infrastructure/engines.json says agy cannot run (exit 0, one line). Counts, plans and the paid corrector go on.
+  if (['correct', 'run', 'latin-first'].includes(mode) || (mode === 'armc' && (arg('corrector') || 'agy') === 'agy')) skipIfEngineUnavailable('agy', `cli-ocr-lane ${mode}`);
   if (mode === 'correct' || mode === 'correct-count') return correctMain(mode, arg);
   if (mode === 'gpu-correct' || mode === 'gpu-count') return gpuMain(mode, arg);
   if (/^armc(-(plan|fetch|collect|count|left|import))?$/.test(mode)) return armcMain(mode, arg);

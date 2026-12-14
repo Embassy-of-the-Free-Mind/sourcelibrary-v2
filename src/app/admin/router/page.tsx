@@ -109,6 +109,7 @@ function RoutesTable({ routes }: { routes: RouteRow[] }) {
               {r.in_use && <span className="ml-1.5 text-emerald-700">in use</span>}
               {r.decided && <span className="ml-1.5 text-accent-rust">router&apos;s pick</span>}
               {r.hard_floor_block && <span className="ml-1.5 text-red-700">hard floor</span>}
+              {r.engine_off && r.engine_off.length > 0 && <span className="ml-1.5 text-red-700">engine off: {r.engine_off.join(', ')}</span>}
             </td>
             <td className="py-1 pr-3 text-right tabular-nums whitespace-nowrap">{r.tested ? `${fmt(r.k)} of ${fmt(r.n)}` : <span className="text-stone-400">untested</span>}</td>
             <td className="py-1 pr-3 tabular-nums whitespace-nowrap">
@@ -159,6 +160,11 @@ function CellTable({ cells, today }: { cells: RouterCell[]; today: string }) {
               <td className={`px-2 py-1.5 whitespace-nowrap ${STATUS_TONE[c.status]}`}>{STATUS_WORDS[c.status]}</td>
               <td className="px-2 py-1.5">
                 <div><span className="font-medium">{c.decision}</span> → {c.route}</div>
+                {c.engine_off && c.engine_off.length > 0 && (
+                  <div className="text-red-700">
+                    Engine off: {c.engine_off.join(', ')} cannot run today (<a className={LINK} href={`${REPO_V3}/blob/main/infrastructure/engines.json`}>engines.json</a>). Its pages wait; no other engine takes them.
+                  </div>
+                )}
                 <div className="text-stone-500">{c.table}{c.decided_set ? `, set ${c.decided_set}` : ''}</div>
                 {c.decision_label !== c.decision && <div className="text-stone-400 line-clamp-2">{c.decision_label}</div>}
               </td>

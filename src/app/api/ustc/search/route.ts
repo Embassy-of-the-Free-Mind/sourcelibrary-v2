@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/mongodb';
+import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
+import { API_LIMITS } from '@/lib/api-limits';
+import { withCuratorAuth } from '@/lib/auth-helpers';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,10 +21,36 @@ interface SearchResult {
   subjectTags?: string[];
 }
 
-export async function GET(request: NextRequest) {
+const MAX_QUERY_CHARS = 100;
+const MAX_QUERY_WORDS = 8;
+
+/** A reader's word, matched as text: no regex syntax reaches MongoDB. */
+function escapeRegex(str: string): string {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * A reader's query as one PostgREST `ilike` value. PostgREST reads `,` `.` `(`
+ * `)` in a bare value as filter syntax, so a query like `x,id.gt.0` used to add
+ * its own conditions to the `or=(…)` list. Inside double quotes they are text.
+ * The characters that would end the quotes or act as extra wildcards are dropped.
+ */
+function ilikeContains(query: string): string {
+  return `"*${query.replace(/[*%"\\]/g, ' ').trim()}*"`;
+}
+
+// Curators only: the one caller is the catalogue lookup in the book edit form, which only a
+// curator can save. A query that matches nothing scans the whole catalogue table until the
+// database's statement timeout, so this is not a route for anonymous callers.
+export const GET = withCuratorAuth(async (request: NextRequest) => {
+  const rl = checkRateLimit({ name: 'ustc-search', limit: API_LIMITS.publicReads.ustcSearchPerMinute, windowSeconds: 60 }, getClientIp(request));
+  if (!rl.allowed) {
+    return NextResponse.json({ results: [], error: 'Too many requests' }, { status: 429, headers: { 'Retry-After': String(rl.retryAfter) } });
+  }
+
   try {
     const { searchParams } = new URL(request.url);
-    const query = searchParams.get('q');
+    const query = searchParams.get('q')?.trim().slice(0, MAX_QUERY_CHARS);
 
     if (!query || query.length < 2) {
       return NextResponse.json({ results: [] });
@@ -33,7 +62,7 @@ export async function GET(request: NextRequest) {
     // 1. Search local external_catalog (EFM + IA books, fast MongoDB)
     try {
       const db = await getDb();
-      const words = query.toLowerCase().split(/\s+/).filter(w => w.length >= 2);
+      const words = query.toLowerCase().split(/\s+/).filter(w => w.length >= 2).slice(0, MAX_QUERY_WORDS).map(escapeRegex);
 
       if (words.length > 0) {
         const wordConditions = words.map(word => ({
@@ -79,7 +108,8 @@ export async function GET(request: NextRequest) {
       if (isNumericId) {
         enrichedUrl.searchParams.set('id', `eq.${query}`);
       } else {
-        enrichedUrl.searchParams.set('or', `(std_title.ilike.*${query}*,english_title.ilike.*${query}*,original_author.ilike.*${query}*)`);
+        const value = ilikeContains(query);
+        enrichedUrl.searchParams.set('or', `(std_title.ilike.${value},english_title.ilike.${value},original_author.ilike.${value})`);
       }
 
       const res = await fetch(enrichedUrl.toString(), { headers });
@@ -129,4 +159,4 @@ export async function GET(request: NextRequest) {
     console.error('Search error:', error);
     return NextResponse.json({ results: [], error: 'Search failed' }, { status: 500 });
   }
-}
+});

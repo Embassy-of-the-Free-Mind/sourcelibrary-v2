@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/mongodb';
 import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
 import { API_TERMS_URL, API_TERMS_VERSION } from '@/lib/api-terms-version';
+import { requestedTierOf } from '@/lib/dataset/key-grant';
 
 /**
  * POST /api/dataset/v1/request-key — Public endpoint to request an API key
@@ -60,7 +61,8 @@ export async function POST(request: NextRequest) {
     email: email.toLowerCase(),
     organization: organization || null,
     use_case,
-    requested_tier: tier || 'full',
+    // What was asked for, for the reviewer to read. Naming no tier asks for the free one (#2223).
+    requested_tier: requestedTierOf(tier),
     terms_version: accept_terms,
     status: 'pending' as const,
     created_at: new Date(),

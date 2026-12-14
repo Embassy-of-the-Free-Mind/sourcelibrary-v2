@@ -17,6 +17,7 @@
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { NextRequest } from 'next/server';
+import { TENANT_SUBDOMAINS } from '@/lib/tenant-subdomains';
 
 function fakeCollection() {
   return new Proxy({}, {
@@ -38,8 +39,6 @@ import { proxy } from '@/proxy';
 import { GET as robots } from '@/app/robots.txt/route';
 import { GET as partnerRobots } from '@/app/robots-partner.txt/route';
 import nextConfig from '../../next.config';
-import { readFileSync } from 'fs';
-import { join } from 'path';
 import { closesSinglePagesTo, isHighlightPageAddress, RESERVED_CRAWLERS, SEARCH_ENGINES_KEPT_ON_PAGES, singlePageFrontPage } from '@/lib/single-page-crawlers';
 import { robotsTxtBody } from '@/lib/robots-txt';
 import { highlightPageEntries, isHighlightPage } from '@/lib/highlight-pages';
@@ -173,6 +172,14 @@ describe('who stays open on single pages', () => {
       'Wikidata link checker/1.0',
     ]) {
       open(await proxy(get(page, ua)));
+    }
+  });
+
+  it("Wikipedia's citation tool, which sends a desktop Chrome name with no client hints (#2247)", async () => {
+    // The two user agents Cloudflare logged from Wikimedia's network on 2026-12-11. The proxy's
+    // browser-name filter must not take either for a forged Chrome, and the single page must open.
+    for (const token of ['Citoid/WMF', 'ZoteroTranslationServer/WMF']) {
+      open(await proxy(get(page, `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 ${token} (mailto:noc@wikimedia.org)`)));
     }
   });
 
@@ -417,9 +424,8 @@ describe('robots.txt says the same as the proxy', () => {
     expect(rule.destination).toBe('/robots-partner.txt');
     // Next anchors a `has` value as ^value$.
     const hostRe = new RegExp(`^${rule.has!.find((h) => h.type === 'host')!.value}$`);
-    const proxySrc = readFileSync(join(__dirname, '../../src/proxy.ts'), 'utf8');
-    const block = proxySrc.slice(proxySrc.indexOf('const TENANT_SUBDOMAINS'), proxySrc.indexOf('};', proxySrc.indexOf('const TENANT_SUBDOMAINS')));
-    const tenantHosts = [...block.matchAll(/^\s*'([a-z0-9.-]+)': '/gm)].map((m) => m[1]);
+    // The proxy's partner hosts live in src/lib/tenant-subdomains.ts since #2217.
+    const tenantHosts = Object.keys(TENANT_SUBDOMAINS);
     expect(tenantHosts.length).toBeGreaterThan(0);
     for (const h of tenantHosts) expect(hostRe.test(h), h).toBe(true);
     for (const h of ['sourcelibrary.org', 'www.sourcelibrary.org', 'kloss.sourcelibrary.org', 'bph.sourcelibrary.org.evil.example']) {

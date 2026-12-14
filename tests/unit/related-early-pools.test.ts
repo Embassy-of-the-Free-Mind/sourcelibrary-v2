@@ -14,7 +14,7 @@ vi.mock('next/cache', () => ({
 type Opts = Record<string, unknown>;
 const asked: Opts[] = [];
 let failing = false;
-const kindOf = (o: Opts) => o.authorPrefix ? 'author' : o.yearMin != null ? 'era' : o.category ? 'category' : o.collection ? 'collection' : 'language';
+const kindOf = (o: Opts) => (o.authorPrefix || o.authorAnyPrefix) ? 'author' : o.yearMin != null ? 'era' : o.category ? 'category' : o.collection ? 'collection' : 'language';
 // Varied candidates, so the order depends on every scoring rule.
 const candidates = (kind: string) => [
   { id: `${kind}-a`, author: 'Michael Maier', categories: ['alchemy', 'emblems'], collections: ['c1'], language: 'Latin', year: 1618, place_published: 'Oppenheim: de Bry', read_count: 5 },

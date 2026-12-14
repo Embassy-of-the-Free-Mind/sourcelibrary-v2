@@ -1,0 +1,25 @@
+{
+ "page_id": "6a9f49e67a87de4db12b4b5a",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16146,
+ "image_bytes": 520491,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Spanish, Nahuatl</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>223</page-num>\n\n->— 223 —<-\n\nEnsoberuecerse, o tener fantasia con el fauor o amparo de otro.\n\nTetech tlanaui, tetech atlamati, tetech cuecuenoti, tetech mopoa, teca moquauitequi, tetech tlananaui.\n\nHazer a otro vellaco, o dar mal consejo.\n\nMixitl, tlapatl, coaxuxuhqui, nanacatl nicteittitinemi, nictequalhtitinemi, iztlactli, tenqualactli, teixco teicpac nicquixtitinemi, nicte-tololhtia, inic aniteuellamachtitinemi, inic nitecuecuenotilia, ynic nitequayuintia, ic nitexocomictia, inic niteixcuepa, nitechicotlachialhtia, nitechicotlacaquitia.\n\nDios señor y criador y gouernador de todo, que ensalça y humilla.\n\nTloque nauaque, tlalticpacque, in teutlale, in atlaua, in tepeua, in tepexiua, in tlachiuale, in teyocuyani, tepiquini, in tecueponalhtini, in tlatzmolinaltiani, in temamalini, in tepitzani, in texuchiycuiloani, in tepantlaçani, in tetlalanaquiani, in tetotomolilhtia, in tetlatçinilhtia, in temaxeloa, in temayaualoa, in tetlalia, in teçaloa ypalhnemoaloni.\n\nPartiose dexando de si memoria por las buenas obras o hazañas que hizo y buen exemplo.\n\nMicuilotiuh, mopopoyauhtiuh, motlilhuitiuh, motlapalotitiuh, mitauhcayotitiuh, moxuchiyotitiuh, monezcayotitiuh, motamachiuhtiuh; quicauhtiuh yn ynecauhcayo, yn yteyo, yn ytoca, motimalotiuh, tetech quicauhtiuh in tlilli, in tlapalli, in chalhchiuitl, in teuxiuitl inic omoteyotita.\n\nPor ventura soi parlero? no soi secretario? An me de abrir para me sacar el secreto?\n\nCuix nixilutl? cuix nimiauatl, niçacametl? cuix nitçayanaloz inic niquixtililoz? cuix yuhqui initoptli nipetlacalli? Cuix nitlapiloz\n\n<vocab>Nahuatl, Spanish, dictionary, colonial linguistics</vocab>\n<<<END>>>",
+   "input_tokens": 5282,
+   "output_tokens": 660,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.0023105,
+   "secs": 3.675,
+   "unwrap_problem": null
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "page_id": "6a19795112de71e649d384db",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 15268,
+ "image_bytes": 103438,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>handwritten</script>\n<page-type>text</page-type>\n<page-num>9</page-num>\n<warning>Handwritten French cursive script</warning>\n\n3°. pour l'imprévu\n---\n->*L'épervier*<-\n---\nL'opération est absolument la même, mais\nau lieu de concerner une personne aimée\nelle a trait à un ennemi.\nOn termine par les 3 tas suivants\n1°. pour le consultant\n2°. pour l'ennemi\n3°. pour l'imprévu\n---\n->*Perles d'Isis*<-\n---\nOn ôte du jeu 4 cartes que l'on recouvre\npar 4 autres en croix.\nOn interprète ces cartes l'une après l'autre\nEx. <image-desc size=\"medium\" type=\"symbol\" significance=\"high\">Eight small cross-shaped symbols arranged in two rows of four and three</image-desc>\n---\n->*La Gitane*<-\nextraite d'un mémoire catalan\n---\n<margin>Traduction</margin> Prends tout le jeu et après l'avoir bien battu\ntu feras 12 tas de 4 cartes chacune\nTu rapporteras (réduiras) au 1er tas toutes\nles qualités qui concernent la vie de\nl'homme, son instruction, son tempérament\nson corps et la durée de sa vie\n\n<vocab>cartomancie, divination, L'épervier, Perles d'Isis, La Gitane</vocab>\n<<<END>>>",
+   "input_tokens": 4925,
+   "output_tokens": 377,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00179675,
+   "secs": 2.255,
+   "unwrap_problem": null
+  }
+ ]
+}

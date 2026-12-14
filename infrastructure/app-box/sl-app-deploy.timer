@@ -1,0 +1,12 @@
+# Poll origin/release every 5 minutes, as the reader boxes do (#1987): the app box builds the same commit as each
+# production release, so a page it serves never references a build Vercel does not serve, or the reverse.
+[Unit]
+Description=Poll origin/release for the app box
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=5min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

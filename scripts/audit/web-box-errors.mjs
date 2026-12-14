@@ -162,8 +162,8 @@ export function pagesFor(box, was, now, sum, ageH) {
   const say = `${sum.s5xx} 5xx of ${sum.req} requests (${(100 * (sum.req ? sum.s5xx / sum.req : 0)).toFixed(1)}%) and ${sum.errors} error lines in next-*.log, last 15 min`;
   if (now.s5xx !== !!was.s5xx) {
     pages.push(now.s5xx
-      ? { title: `${box}: 5xx answers`, priority: 'high', body: `${test}${say}. Line: ${T.s5xx.fire} and ${T.s5xx.share * 100}%. Read on the box: the access log /var/log/caddy/sl-web.log (status >= 500) and journalctl -u caddy; the Worker covers a failing box from Vercel, so readers may not see it yet. If both boxes fire, set PERCENT to 0 (workers/web-origin/README.md). (#1000)` }
-      : { title: `${box}: 5xx answers cleared`, priority: 'default', body: `${test}${say}. (#1000)` });
+      ? { title: `${box}: 5xx answers`, priority: 'high', wake: 'reader-down', body: `${test}${say}. Line: ${T.s5xx.fire} and ${T.s5xx.share * 100}%. Read on the box: the access log /var/log/caddy/sl-web.log (status >= 500) and journalctl -u caddy; the Worker covers a failing box from Vercel, so readers may not see it yet. If both boxes fire, set PERCENT to 0 (workers/web-origin/README.md). (#1000)` }
+      : { title: `${box}: 5xx answers cleared`, priority: 'default', wake: 'reader-down', cleared: true, body: `${test}${say}. (#1000)` });
   }
   if (now.errors !== !!was.errors) {
     pages.push(now.errors
@@ -267,7 +267,8 @@ async function main() {
     if (now.s5xx || now.errors || firing.logship || firing.missing) exit = Math.max(exit, 1);
     if (!dry) {
       for (const p of pages) {
-        await ntfyPost(null, { headers: { Title: p.title, Priority: p.priority, Tags: 'web-box' }, body: p.body }).catch((e) => console.error(`ntfy failed: ${e.message}`));
+        // wake (#1431): only the 5xx page and its all-clear (readers got errors); the rest goes to the quiet topic
+        await ntfyPost(null, { headers: { Title: p.title, Priority: p.priority, Tags: 'web-box' }, body: p.body }, { wake: p.wake, cleared: p.cleared }).catch((e) => console.error(`ntfy failed: ${e.message}`));
       }
       state.boxes[box] = { at: Math.round(nowS), offsets: probe.files, ring, firing };
     }

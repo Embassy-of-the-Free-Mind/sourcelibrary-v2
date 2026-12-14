@@ -17,7 +17,7 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-UA = "SourceLibrary-reocr/0.1 (Tibetan corpus repair; contact: library@sourcelibrary.org)"
+UA = "SourceLibrary-reocr/0.1 (Tibetan corpus repair)"
 RPS_OWN_HOST = 5.0
 ABORT_STREAK = 5
 OCR_TARGET_W = 2400

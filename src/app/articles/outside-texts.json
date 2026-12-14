@@ -1,0 +1,55 @@
+{
+  "baseline": {
+    "beeckman-on-drebbel/WhatWeKnow.tsx": [
+      "https://archive.org/details/bim_early-english-books-1641-1700_new-experiments-physico-_boyle-robert_1660",
+      "https://archive.org/details/bub_gb_r1U_AAAAcAAJ/page/n504/mode/1up",
+      "https://archive.org/details/submarinenavigat0001burg/page/n26/mode/1up",
+      "https://archive.org/details/submarinewarfare00fyfe/page/n190/mode/1up"
+    ],
+    "drebbel/page.tsx": [
+      "https://archive.org/details/bim_early-english-books-1641-1700_new-experiments-physico-_boyle-robert_1660",
+      "https://www.dbnl.org/tekst/beec002jour02_01/"
+    ],
+    "first-thanksgiving-ceres-horn-of-plenty/page.tsx": [
+      "https://archive.org/details/relationoriourna00unse"
+    ],
+    "hieroglyph-ocr/page.tsx": [
+      "https://archive.org/details/egyptianreadingb00budguoft"
+    ],
+    "history-of-classification/page.tsx": [
+      "https://encyclopedie.uchicago.edu/content/syst%C3%A8me-figur%C3%A9-des-connaissances-humaines"
+    ],
+    "rashi-ocr/page.tsx": [
+      "https://www.sefaria.org",
+      "https://www.sefaria.org/Zohar,_Shemot"
+    ],
+    "reading-classical-chinese/page.tsx": [
+      "https://ctext.org"
+    ],
+    "tibetan-ocr/page.tsx": [
+      "https://www.lotsawahouse.org"
+    ],
+    "tibetan-reocr/page.tsx": [
+      "https://84000.co"
+    ],
+    "trees-of-life/page.tsx": [
+      "https://archive.org/details/finnougricsiberi0000unoh/page/n608/mode/1up",
+      "https://archive.org/details/finnougricsiberi0000unoh/page/n776/mode/1up",
+      "https://archive.org/details/secondseriesofma03wilk/page/n107/mode/1up"
+    ],
+    "what-has-reached-english/page.tsx": [
+      "https://84000.co/",
+      "https://etcsl.orinst.ox.ac.uk/",
+      "https://scaife.perseus.org/",
+      "https://www.sefaria.org/"
+    ],
+    "worlds-largest-collection/page.tsx": [
+      "https://ctext.org/",
+      "https://penelope.uchicago.edu/Thayer/E/Roman/home.html",
+      "https://sacred-texts.com/",
+      "https://scaife.perseus.org/",
+      "https://www.gutenberg.org/"
+    ]
+  },
+  "looked": {}
+}

@@ -22,7 +22,7 @@ const [ALL, CACHE] = process.argv.slice(2, 4);
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const BATCH = +arg('--batch', 150);
 if (!ALL || !CACHE) { console.error('usage: wikidata-dates.mjs <all-books.jsonl> <cache.json> [--batch 150]'); process.exit(2); }
-const UA = 'SourceLibrary-work-dating/1.0 (https://sourcelibrary.org; team@sourcelibrary.org)';
+const UA = 'SourceLibrary-work-dating/1.0 (+https://sourcelibrary.org)';
 const QID = /^Q\d+$/;
 
 const cache = fs.existsSync(CACHE) ? JSON.parse(fs.readFileSync(CACHE, 'utf8')) : { authors: {}, works: {}, author_qid: {} };

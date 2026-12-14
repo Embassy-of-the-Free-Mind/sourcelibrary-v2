@@ -580,7 +580,7 @@ export default function PreservedByEnemiesPage() {
 
         <p className="text-sm text-muted leading-relaxed mb-6">
           <strong>About the English.</strong> Except for Legge&rsquo;s Hippolytus and Harvey&rsquo;s notes, which are printed
-          English, the English quoted here is machine translation from the original pages, and no scholar has reviewed it.
+          English, the English quoted here is Source Library&rsquo;s translation from the original pages, and no scholar has reviewed it.
           For the two Nahuatl sermon books, an AI judge compared the translation with the page image on 20 pages (pp. 60&ndash;69
           of each, 13 October 2026) and scored it 4.1 of 5 for fidelity. It flagged about one mistranslated phrase per page and
           one omitted phrase every two pages; that judge comes from the same model family as the translator (

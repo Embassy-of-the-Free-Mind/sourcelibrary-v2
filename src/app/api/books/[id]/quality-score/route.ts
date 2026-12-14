@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/mongodb';
+import { withAdminAuth } from '@/lib/auth-helpers';
 import { scoreBookQuality } from '@/lib/quality-scoring';
 
 export const dynamic = 'force-dynamic';
@@ -38,8 +39,12 @@ export async function GET(request: NextRequest, context: RouteContext) {
 
 /**
  * POST /api/books/[id]/quality-score — Generate/refresh quality score
+ *
+ * Admin only: it runs model work and overwrites the book's stored score, and
+ * nothing in the app calls it. The worker and the backfill scripts call the
+ * library function directly.
  */
-export async function POST(request: NextRequest, context: RouteContext) {
+export const POST = withAdminAuth(async (_request: NextRequest, _session, context: RouteContext) => {
   const { id } = await context.params;
 
   try {
@@ -59,4 +64,4 @@ export async function POST(request: NextRequest, context: RouteContext) {
     console.error('Error scoring book:', error);
     return NextResponse.json({ error: 'Failed to score book' }, { status: 500 });
   }
-}
+});

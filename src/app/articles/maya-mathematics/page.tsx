@@ -15,7 +15,7 @@ import { EclipseTable, VenusTable } from './MayaTables';
 // interactives is pinned by tests/maya-calendar.test.ts.
 
 const DRESDEN_ID = '69dfd990220eedf04e13b0cf';
-const HERO = `https://images.sourcelibrary.org/archived/${DRESDEN_ID}/27.jpg`;
+const HERO = `https://images.sourcelibrary.org/pages/${DRESDEN_ID}/0027.jpg`;
 const HERO_ALT =
   'A Venus page of the Dresden Codex: columns of day signs and bar-and-dot numbers beside three painted panels, the top one a seated god on a blue ground.';
 
@@ -49,7 +49,7 @@ const ID = {
   bowditch: '6abfbf413c453a90d66637dc',
   forstemann: '6a09ff94fa20006dbaba9ecb',
 };
-const img = (id: string, n: number) => `https://images.sourcelibrary.org/archived/${id}/${n}.jpg`;
+const img = (id: string, n: number) => `https://images.sourcelibrary.org/pages/${id}/${String(n).padStart(4, '0')}.jpg`;
 const at = (slug: string, n: number) => `/book/${slug}?page=${n}`;
 
 const BOWDITCH = <>Bowditch, <em>The Numeration, Calendar Systems and Astronomical Knowledge of the Mayas</em> (1910)</>;

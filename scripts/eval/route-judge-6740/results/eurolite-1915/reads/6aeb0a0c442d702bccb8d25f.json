@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb0a0c442d702bccb8d25f",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 15282,
+ "image_bytes": 1041675,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Latin</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>12</page-num>\n<header>IOANNIS COMINI.</header>\n\nFons clarior omnibus,\nO fons lucidulis roribus integer,\nO fons optime fontium,\nIrrorant placido nuncubi tramite\nLymphæ? queis super irrigas\nOplens cuncta rosis sparsus odoribus.\nQuò nam tendit iter liquor?\nQuo depressa siti pectora frigeras.\nQuisnam feruor Apollinis\nCasu præcipiti sub phaëtontidis,\nVel quæ bruma rigens gelu\nInfesto, ut Scythiæ sub regionibus,\nTe subtraxit ab alueo?\nTe campi Elysii, te retinent loca\nTantis digna liquoribus.\nFelices animæ, quæ loca possident,\nTe circum Choreas agunt,\nNecnon præ nimia lætitia fremunt,\nCantantes tibi carmina,\nTexentesque rosis serta decentibus.\nNos uerò ad sinus aridos\nStantes languiduli quærimus abditum,\n\n<vocab>Fons, Apollinis, Elysii, Choreas, carmina</vocab>\n<<<END>>>",
+   "input_tokens": 4989,
+   "output_tokens": 317,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00172275,
+   "secs": 5.798,
+   "unwrap_problem": null
+  }
+ ]
+}

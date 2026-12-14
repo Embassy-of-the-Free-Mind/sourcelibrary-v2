@@ -981,6 +981,14 @@
                 "type": "string",
                 "description": "MLA style citation"
               },
+              "apa": {
+                "type": "string",
+                "description": "APA style citation"
+              },
+              "title": {
+                "type": "string",
+                "description": "The title as it stands in every form, for setting in italics"
+              },
               "url": {
                 "type": "string",
                 "description": "Direct URL to the page"

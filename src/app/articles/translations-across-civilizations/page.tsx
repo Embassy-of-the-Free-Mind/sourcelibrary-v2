@@ -14,7 +14,7 @@ export const metadata: Metadata = withArticleMeta('translations-across-civilizat
       'Three translations of the Corpus Hermeticum, by Ficino (1481), an anonymous English scribe (1650), and AI (2026), reveal what each era sought in the same ancient text.',
     images: [
       {
-        url: 'https://images.sourcelibrary.org/archived/69938e765d28b693146d0f99/19.jpg',
+        url: 'https://images.sourcelibrary.org/pages/69938e765d28b693146d0f99/0019.jpg',
         width: 1200,
         height: 630,
       },
@@ -22,7 +22,7 @@ export const metadata: Metadata = withArticleMeta('translations-across-civilizat
   },
   twitter: {
     card: 'summary_large_image',
-    images: [{ url: 'https://images.sourcelibrary.org/archived/69938e765d28b693146d0f99/19.jpg' }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/69938e765d28b693146d0f99/0019.jpg' }],
   },
   alternates: {
     canonical: '/articles/translations-across-civilizations',
@@ -33,7 +33,7 @@ export default function TranslationsAcrossCivilizationsPage() {
   return (
     <ContentPageLayout
       header={
-        <ContentHeader feature image="https://images.sourcelibrary.org/archived/69938e765d28b693146d0f99/19.jpg" imageAlt={""} headerVariant="dark"
+        <ContentHeader feature image="https://images.sourcelibrary.org/pages/69938e765d28b693146d0f99/0019.jpg" imageAlt={""} headerVariant="dark"
           title="What Ficino Heard"
           subtitle="Three translations of the Poimandres: 1481, 1650, 2026"
         >
@@ -50,7 +50,7 @@ export default function TranslationsAcrossCivilizationsPage() {
           Something new is possible now that has never been possible before.
           Source Library holds thousands of pre-modern texts in their original
           languages (Greek, Latin, Sanskrit, Arabic, Chinese)
-          alongside AI translations generated directly from those originals.
+          alongside Source Library&rsquo;s own translations made directly from those originals.
           For hundreds of these works, we also hold historical human
           translations: the versions that shaped civilizations. Place them
           side by side, and you can see something no single translation
@@ -78,7 +78,7 @@ export default function TranslationsAcrossCivilizationsPage() {
           Neoplatonist, a priest, and a man writing for a patron. Every
           word he chose was an interpretation. Now, for the first time, we can
           place his rendering next to two others: a 1650 English manuscript
-          translation, and a direct AI translation from the 1554 Greek editio
+          translation, and Source Library&rsquo;s direct translation from the 1554 Greek editio
           princeps. The AI has no patron, no theology, no agenda. It is a
           mirror, and what it reflects is what the human translators
           chose to add.

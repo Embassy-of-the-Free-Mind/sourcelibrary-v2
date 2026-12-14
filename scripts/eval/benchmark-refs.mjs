@@ -265,7 +265,7 @@ function corpusWindow(id, probeWords) {
   return { ...w, text: raw.slice(offs[w.from][0], offs[w.to - 1][1]), etext_chars: raw.length };
 }
 // Wikimedia asks for a descriptive User-Agent and answers anonymous bursts with 429; one retry after a pause.
-const WS_HEADERS = { 'User-Agent': 'SourceLibrary-OCR-benchmark/1.0 (https://sourcelibrary.org; team@sourcelibrary.org)' };
+const WS_HEADERS = { 'User-Agent': 'SourceLibrary-OCR-benchmark/1.0 (+https://sourcelibrary.org)' };
 async function wsJson(url) { try { return await getJson(url, WS_HEADERS); } catch (e) { if (!/^429/.test(e.message)) throw e; await sleep(3000); return getJson(url, WS_HEADERS); } }
 async function greekCorpusLookup(probeWords, log) {
   if (!greekIndex) greekIndex = JSON.parse(fs.readFileSync(path.join(GREEK_DIR, 'index.json'), 'utf8'));

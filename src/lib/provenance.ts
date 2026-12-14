@@ -225,9 +225,15 @@ export function verifyExport(
  *
  * The cost of that trade, stated rather than buried: provenance applied only to
  * bulk traffic is provenance we do not have on anything taken politely, one
- * page at a time. Exports — PDF, /text, the corpus snapshot — therefore keep
+ * page at a time. Exports — /text, TXT, the corpus snapshot — therefore keep
  * marking unconditionally. They are the actual extraction vector, and nobody
  * pastes a 600-page PDF into a chat.
+ *
+ * PDF is NOT among them in practice, measured 2026-12-11 (#1464): pdf-export.ts
+ * calls markForExport, but pdfkit's layout drops the zero-width characters, so a
+ * downloaded PDF's text layer carries none (0 found by Poppler and MuPDF in a
+ * page whose input held 2,594). A PDF's provenance is its visible attribution
+ * and the account that downloaded it (PDF downloads need a login).
  */
 const ZERO_WIDTH_MARK = /[​-‏⁠-⁤﻿]/g;
 
@@ -250,7 +256,7 @@ export function stripProvenanceMarks(text: string | null | undefined): string {
  * Its provenance is visible instead: the title page and every page marker link
  * back to the book and its scans.
  *
- * Every other export keeps the mark: PDF, TXT, /text, the dataset, quotes and
+ * Every other export keeps the mark: TXT, /text, the dataset, quotes and
  * the reader. To put the mark back in EPUBs, return markForExport(text, bookId).
  */
 export function markForEpub(text: string, bookId: string): string {

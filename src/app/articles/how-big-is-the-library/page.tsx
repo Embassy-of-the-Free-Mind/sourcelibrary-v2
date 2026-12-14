@@ -9,7 +9,7 @@ export const revalidate = 86400;
 export const metadata: Metadata = withArticleMeta('how-big-is-the-library', {
   title: 'How Big Is the Library? - Articles - Source Library',
   description:
-    "We counted every word Source Library holds: original OCR, AI translation, and enrichment. The answer: roughly 5-7 billion words, about the size of English Wikipedia. Here is how we measured it, junk pages and all.",
+    "We counted every word Source Library holds: original OCR, English translation, and enrichment. The answer: roughly 5-7 billion words, about the size of English Wikipedia. Here is how we measured it, junk pages and all.",
   openGraph: {
     title: 'How Big Is the Library?',
     description:
@@ -91,7 +91,7 @@ export default function HowBigIsTheLibraryPage() {
       <BlogPostSchema
         slug="how-big-is-the-library"
         title="How Big Is the Library?"
-        description="We counted every word Source Library holds: original OCR, AI translation, and enrichment. Roughly 5-7 billion words, about the size of English Wikipedia."
+        description="We counted every word Source Library holds: original OCR, English translation, and enrichment. Roughly 5-7 billion words, about the size of English Wikipedia."
         datePublished="2026-06-01"
         image="https://images.sourcelibrary.org/gallery/a5d0c381-d4ea-42cd-8864-44457e7fda33/69500509f426a210d109c5bd-0.jpg"
       />
@@ -207,7 +207,7 @@ export default function HowBigIsTheLibraryPage() {
             </h2>
             <p className="text-secondary leading-relaxed mb-8 font-body">
               The number is the sum of distinct layers. Roughly half is the original text, scanned
-              and OCR&apos;d page by page. Almost as much again is the AI translation that sits
+              and OCR&apos;d page by page. Almost as much again is the English translation that sits
               beside it, a little larger per page, because Latin and Greek are compact and
               English spells everything out. The enrichment layer (summaries, keywords, the
               museum-style descriptions for every illustration) is real but small.

@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb0a2af54281d970c53dcc",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 15142,
+ "image_bytes": 1239003,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n->Del medeſimo.<-\n<image-desc size=\"small\" type=\"decorative\" significance=\"low\">printer's ornament</image-desc>\n\nMentre di mille, e mille palme d'oro\nIlluſtre, d'Adria à le gradite ſponde\nTiuolgi, i pregi tuoi l'aure ſeconde\nPortan, uolando dal mar indo, al moro.\n\nDi Theti i Numi, e di Parnaſo il choro\nDi ricche gemme quei, queſto di fronde\nSacre d'Apollo in terra, e'n mezo l'onde\nT'ergon trofei, di fama alto lauoro.\n\nFortunato Signor, di cui la gloria\nNel ſen di Eternitade al mondo uiue,\nE mai ſempre uiurà con chiaro grido.\n\nTu, uincendo te ſteſſo, altra uittoria\nPiù degna hor porti a le paterne riue;\nOnde ſona Vinegia ONFRIDO, ONFRIDO.\n\n<image-desc size=\"small\" type=\"decorative\" significance=\"low\">printer's ornament</image-desc>\n\n<scan-quality>good</scan-quality>\n<language>Italian</language>\n<script>printed</script>\n<page-type>text</page-type>\n<vocab>Adria, Theti, Parnaſo, Apollo, Vinegia, ONFRIDO</vocab>\n<<<END>>>",
+   "input_tokens": 4901,
+   "output_tokens": 338,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00173225,
+   "secs": 4.56,
+   "unwrap_problem": null
+  }
+ ]
+}

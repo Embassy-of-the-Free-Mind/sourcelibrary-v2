@@ -1,0 +1,706 @@
+{
+ "note": "Scans of magic books the library did not hold, found on the Internet Archive on 2026-12-13 for the magic shelves (v3 #2323), plus books on the divining rod for a conceptual history of dowsing. Holdings checked by Archive identifier and by title and author against every book record, hidden included. One scan per work or volume. No scan was opened before import; four Columbia manuscripts carry no year because none is established. No collections are assigned: shelves are curated by hand (#1922).",
+ "campaign": "magic-dowsing-ia-2026-12-13",
+ "issue": 2359,
+ "hold_release": "Held at import (#2359): hidden scans for the magic shelves and the dowsing history. Release with --to queued once a reading job is assigned, so OCR runs from scratch.",
+ "sweep": "magic-dowsing-ia-import",
+ "collections": [],
+ "BOOKS": [
+  {
+   "id": "corneliusagrippa01morliala",
+   "title": "The Life of Henry Cornelius Agrippa von Nettesheim (vol. 1)",
+   "author": "Henry Morley",
+   "year": 1856,
+   "lang": "English",
+   "note": "magic shelves gap list 2026-12-13, group: lives"
+  },
+  {
+   "id": "corneliusagrippa02morliala",
+   "title": "The Life of Henry Cornelius Agrippa von Nettesheim (vol. 2)",
+   "author": "Henry Morley",
+   "year": 1856,
+   "lang": "English",
+   "note": "magic shelves gap list 2026-12-13, group: lives"
+  },
+  {
+   "id": "corneilleagrippa01prosuoft",
+   "title": "Corneille Agrippa, sa vie et ses oeuvres (vol. 1)",
+   "author": "Auguste Prost",
+   "year": 1881,
+   "lang": "French",
+   "note": "magic shelves gap list 2026-12-13, group: lives"
+  },
+  {
+   "id": "corneilleagrippa02prosuoft",
+   "title": "Corneille Agrippa, sa vie et ses oeuvres (vol. 2)",
+   "author": "Auguste Prost",
+   "year": 1881,
+   "lang": "French",
+   "note": "magic shelves gap list 2026-12-13, group: lives"
+  },
+  {
+   "id": "b24926772",
+   "title": "Doctor Johann Weyer, ein rheinischer Arzt, der erste Bekämpfer des Hexenwahns",
+   "author": "Carl Binz",
+   "year": 1885,
+   "lang": "German",
+   "note": "magic shelves gap list 2026-12-13, group: lives"
+  },
+  {
+   "id": "11570847bsb",
+   "title": "Faust in der Geschichte und Tradition",
+   "author": "Carl Kiesewetter",
+   "year": 1893,
+   "lang": "German",
+   "note": "magic shelves gap list 2026-12-13, group: lives"
+  },
+  {
+   "id": "virgilionelmedi02compgoog",
+   "title": "Virgilio nel medio evo",
+   "author": "Domenico Comparetti",
+   "year": 1872,
+   "lang": "Italian",
+   "note": "magic shelves gap list 2026-12-13, group: lives"
+  },
+  {
+   "id": "histoiredelamagi00gari",
+   "title": "Histoire de la magie en France",
+   "author": "Jules Garinet",
+   "year": 1818,
+   "lang": "French",
+   "note": "magic shelves gap list 2026-12-13, group: histories"
+  },
+  {
+   "id": "dmonomagieoderg00horsgoog",
+   "title": "Dämonomagie, oder Geschichte des Glaubens an Zauberei und dämonische Wunder (vol. 1)",
+   "author": "Georg Conrad Horst",
+   "year": 1818,
+   "lang": "German",
+   "note": "magic shelves gap list 2026-12-13, group: histories"
+  },
+  {
+   "id": "bub_gb_DM80AAAAMAAJ",
+   "title": "Dämonomagie, oder Geschichte des Glaubens an Zauberei und dämonische Wunder (vol. 2)",
+   "author": "Georg Conrad Horst",
+   "year": 1818,
+   "lang": "German",
+   "note": "magic shelves gap list 2026-12-13, group: histories"
+  },
+  {
+   "id": "dessciencesoccu00salvgoog",
+   "title": "Des sciences occultes, ou Essai sur la magie, les prodiges et les miracles",
+   "author": "Eusèbe Salverte",
+   "year": 1829,
+   "lang": "French",
+   "note": "magic shelves gap list 2026-12-13, group: histories"
+  },
+  {
+   "id": "lasorcire00mich",
+   "title": "La sorcière",
+   "author": "Jules Michelet",
+   "year": 1862,
+   "lang": "French",
+   "note": "magic shelves gap list 2026-12-13, group: histories"
+  },
+  {
+   "id": "b24881417",
+   "title": "Zauberwahn, Inquisition und Hexenprozess im Mittelalter",
+   "author": "Joseph Hansen",
+   "year": 1900,
+   "lang": "German",
+   "note": "magic shelves gap list 2026-12-13, group: histories"
+  },
+  {
+   "id": "bub_gb_KjgbU2BPYw0C",
+   "title": "La magie chez les Chaldéens et les origines accadiennes",
+   "author": "François Lenormant",
+   "year": 1874,
+   "lang": "French",
+   "note": "magic shelves gap list 2026-12-13, group: histories"
+  },
+  {
+   "id": "histoiredumervei01figu",
+   "title": "Histoire du merveilleux dans les temps modernes (vol. 1)",
+   "author": "Louis Figuier",
+   "year": 1873,
+   "lang": "French",
+   "note": "magic shelves gap list 2026-12-13, group: histories"
+  },
+  {
+   "id": "histoiredumervei02figu",
+   "title": "Histoire du merveilleux dans les temps modernes (vol. 2)",
+   "author": "Louis Figuier",
+   "year": 1873,
+   "lang": "French",
+   "note": "magic shelves gap list 2026-12-13, group: histories"
+  },
+  {
+   "id": "histoiredumervei03figu",
+   "title": "Histoire du merveilleux dans les temps modernes (vol. 3)",
+   "author": "Louis Figuier",
+   "year": 1873,
+   "lang": "French",
+   "note": "magic shelves gap list 2026-12-13, group: histories"
+  },
+  {
+   "id": "histoiredumervei04figu",
+   "title": "Histoire du merveilleux dans les temps modernes (vol. 4)",
+   "author": "Louis Figuier",
+   "year": 1873,
+   "lang": "French",
+   "note": "magic shelves gap list 2026-12-13, group: histories"
+  },
+  {
+   "id": "b29350037",
+   "title": "The Darker Superstitions of Scotland",
+   "author": "John Graham Dalyell",
+   "year": 1834,
+   "lang": "English",
+   "note": "magic shelves gap list 2026-12-13, group: histories"
+  },
+  {
+   "id": "witchcraftinnewe00drakrich",
+   "title": "Annals of Witchcraft in New England",
+   "author": "Samuel G. Drake",
+   "year": 1869,
+   "lang": "English",
+   "note": "magic shelves gap list 2026-12-13, group: histories"
+  },
+  {
+   "id": "bub_gb_ktc2iyMdbNcC",
+   "title": "Das altjüdische Zauberwesen",
+   "author": "Ludwig Blau",
+   "year": 1898,
+   "lang": "German",
+   "note": "magic shelves gap list 2026-12-13, group: histories"
+  },
+  {
+   "id": "histoirecritiqu00brungoog",
+   "title": "Histoire critique des pratiques superstitieuses (vol. 1)",
+   "author": "Pierre Le Brun",
+   "year": 1750,
+   "lang": "French",
+   "note": "magic shelves gap list 2026-12-13, group: sceptics"
+  },
+  {
+   "id": "histoirecritiqu01brungoog",
+   "title": "Histoire critique des pratiques superstitieuses (vol. 2)",
+   "author": "Pierre Le Brun",
+   "year": 1750,
+   "lang": "French",
+   "note": "magic shelves gap list 2026-12-13, group: sceptics"
+  },
+  {
+   "id": "histoirecritiqu02brungoog",
+   "title": "Histoire critique des pratiques superstitieuses (vol. 3)",
+   "author": "Pierre Le Brun",
+   "year": 1750,
+   "lang": "French",
+   "note": "magic shelves gap list 2026-12-13, group: sceptics"
+  },
+  {
+   "id": "histoirecritiqu03brungoog",
+   "title": "Histoire critique des pratiques superstitieuses (vol. 4)",
+   "author": "Pierre Le Brun",
+   "year": 1750,
+   "lang": "French",
+   "note": "magic shelves gap list 2026-12-13, group: sceptics"
+  },
+  {
+   "id": "delcongressonott00tart",
+   "title": "Del congresso notturno delle lammie",
+   "author": "Girolamo Tartarotti",
+   "year": 1749,
+   "lang": "Italian",
+   "note": "magic shelves gap list 2026-12-13, group: sceptics"
+  },
+  {
+   "id": "artemagicadilegu00maff",
+   "title": "Arte magica dileguata",
+   "author": "Scipione Maffei",
+   "year": 1749,
+   "lang": "Italian",
+   "note": "magic shelves gap list 2026-12-13, group: sceptics"
+  },
+  {
+   "id": "b30414696",
+   "title": "Arte magica annichilata",
+   "author": "Scipione Maffei",
+   "year": 1754,
+   "lang": "Italian",
+   "note": "magic shelves gap list 2026-12-13, group: sceptics"
+  },
+  {
+   "id": "invectivescontre00tinc",
+   "title": "Invectives contre la secte de vauderie",
+   "author": "Johannes Tinctor",
+   "year": 1465,
+   "lang": "French",
+   "note": "magic shelves gap list 2026-12-13, group: witches"
+  },
+  {
+   "id": "BIUSante_39589",
+   "title": "Discours exécrable des sorciers",
+   "author": "Henri Boguet",
+   "year": 1603,
+   "lang": "French",
+   "note": "magic shelves gap list 2026-12-13, group: witches"
+  },
+  {
+   "id": "hin-wel-all-00002456-001",
+   "title": "Daemonis mimica in magiae progressu",
+   "author": "Henricus de Monteacuto",
+   "year": 1612,
+   "lang": "Latin",
+   "note": "magic shelves gap list 2026-12-13, group: witches"
+  },
+  {
+   "id": "politicalhistory1726defo",
+   "title": "The Political History of the Devil",
+   "author": "Daniel Defoe",
+   "year": 1726,
+   "lang": "English",
+   "note": "magic shelves gap list 2026-12-13, group: witches"
+  },
+  {
+   "id": "b30538117",
+   "title": "A System of Magick; or, a History of the Black Art",
+   "author": "Daniel Defoe",
+   "year": 1727,
+   "lang": "English",
+   "note": "magic shelves gap list 2026-12-13, group: witches"
+  },
+  {
+   "id": "b30508162",
+   "title": "A Full and Impartial Account of the Discovery of Sorcery and Witchcraft Practis'd by Jane Wenham",
+   "author": "Francis Bragge",
+   "year": 1712,
+   "lang": "English",
+   "note": "magic shelves gap list 2026-12-13, group: witches"
+  },
+  {
+   "id": "b30504776",
+   "title": "The Case of the Hertfordshire Witchcraft Consider'd",
+   "author": "Anonymous",
+   "year": 1712,
+   "lang": "English",
+   "note": "magic shelves gap list 2026-12-13, group: witches"
+  },
+  {
+   "id": "b30373839",
+   "title": "A Full Confutation of Witchcraft",
+   "author": "Anonymous",
+   "year": 1712,
+   "lang": "English",
+   "note": "magic shelves gap list 2026-12-13, group: witches"
+  },
+  {
+   "id": "b30545158",
+   "title": "Witchcraft Farther Display'd",
+   "author": "Francis Bragge",
+   "year": 1712,
+   "lang": "English",
+   "note": "magic shelves gap list 2026-12-13, group: witches"
+  },
+  {
+   "id": "b31973607",
+   "title": "The Impossibility of Witchcraft",
+   "author": "Anonymous",
+   "year": 1712,
+   "lang": "English",
+   "note": "magic shelves gap list 2026-12-13, group: witches"
+  },
+  {
+   "id": "desmarquesdesso00fontgoog",
+   "title": "Des marques des sorciers et de la réelle possession que le diable prend sur le corps des hommes",
+   "author": "Jacques Fontaine",
+   "year": 1611,
+   "lang": "French",
+   "note": "magic shelves gap list 2026-12-13, group: witches"
+  },
+  {
+   "id": "b33349903",
+   "title": "Histoire véritable de la guérison admirable advenue à Laon",
+   "author": "Jean Boulaese",
+   "year": 1578,
+   "lang": "French",
+   "note": "magic shelves gap list 2026-12-13, group: possessed"
+  },
+  {
+   "id": "essayondemoniacs1775farm",
+   "title": "An Essay on the Demoniacs of the New Testament",
+   "author": "Hugh Farmer",
+   "year": 1775,
+   "lang": "English",
+   "note": "magic shelves gap list 2026-12-13, group: possessed"
+  },
+  {
+   "id": "josephibenvenut00conggoog",
+   "title": "De daemoniacis dissertatio",
+   "author": "Giuseppe Benvenuti",
+   "year": 1775,
+   "lang": "Latin",
+   "note": "magic shelves gap list 2026-12-13, group: possessed"
+  },
+  {
+   "id": "demonpossessiona00nevi",
+   "title": "Demon Possession and Allied Themes",
+   "author": "John L. Nevius",
+   "year": 1894,
+   "lang": "English",
+   "note": "magic shelves gap list 2026-12-13, group: possessed"
+  },
+  {
+   "id": "laphysiqueoccult00vall",
+   "title": "La physique occulte, ou Traité de la baguette divinatoire",
+   "author": "Pierre Le Lorrain de Vallemont",
+   "year": 1693,
+   "lang": "French",
+   "note": "magic shelves gap list 2026-12-13, group: divining"
+  },
+  {
+   "id": "ilserragliodegli00garz",
+   "title": "Il serraglio de gli stupori del mondo",
+   "author": "Tomaso Garzoni",
+   "year": 1613,
+   "lang": "Italian",
+   "note": "magic shelves gap list 2026-12-13, group: natural"
+  },
+  {
+   "id": "calendariumnatur00meri",
+   "title": "Calendarium naturale magicum perpetuum",
+   "author": "Matthäus Merian",
+   "year": 1619,
+   "lang": "Latin",
+   "note": "magic shelves gap list 2026-12-13, group: natural"
+  },
+  {
+   "id": "mdecineocculteou00dopp",
+   "title": "Médecine occulte, ou Traité de magie naturelle et médicinale",
+   "author": "François Amédée Doppet",
+   "year": 1791,
+   "lang": "French",
+   "note": "magic shelves gap list 2026-12-13, group: natural"
+  },
+  {
+   "id": "101527762.nlm.nih.gov",
+   "title": "Der lange verborgene Freund",
+   "author": "Johann Georg Hohman",
+   "year": 1828,
+   "lang": "German",
+   "note": "magic shelves gap list 2026-12-13, group: natural"
+  },
+  {
+   "id": "evileyeaccountof00elwo",
+   "title": "The Evil Eye: An Account of This Ancient and Widespread Superstition",
+   "author": "Frederick Thomas Elworthy",
+   "year": 1895,
+   "lang": "English",
+   "note": "magic shelves gap list 2026-12-13, group: amulets"
+  },
+  {
+   "id": "palaeographiacri03kopp",
+   "title": "Palaeographia critica (vol. 3)",
+   "author": "Ulrich Friedrich Kopp",
+   "year": 1817,
+   "lang": "Latin",
+   "note": "magic shelves gap list 2026-12-13, group: amulets"
+  },
+  {
+   "id": "ldpd_11562562_000",
+   "title": "Ḳemiʻot ve-segulot (amulets and remedies), Columbia University Hebrew manuscript",
+   "author": "Anonymous",
+   "year": null,
+   "lang": "Hebrew",
+   "note": "magic shelves gap list 2026-12-13, group: amulets; manuscript, date not established"
+  },
+  {
+   "id": "ldpd_11728201_000",
+   "title": "Sefer Refu'os u-Segulos, Columbia University Yiddish manuscript",
+   "author": "Anonymous",
+   "year": null,
+   "lang": "Yiddish",
+   "note": "magic shelves gap list 2026-12-13, group: amulets; manuscript, date not established"
+  },
+  {
+   "id": "ldpd_15372422_000",
+   "title": "Segulot ve-ḥidot, Columbia University Hebrew manuscript",
+   "author": "Anonymous",
+   "year": null,
+   "lang": "Hebrew",
+   "note": "magic shelves gap list 2026-12-13, group: amulets; manuscript, date not established"
+  },
+  {
+   "id": "ldpd_11566583_000",
+   "title": "Amulet for Tamar bat Yontilah, Columbia University Hebrew manuscript",
+   "author": "Anonymous",
+   "year": null,
+   "lang": "Hebrew",
+   "note": "magic shelves gap list 2026-12-13, group: amulets; manuscript, date not established"
+  },
+  {
+   "id": "ldpd_13892499_000",
+   "title": "On charms and talismans, Columbia University Arabic manuscript",
+   "author": "Anonymous",
+   "year": 1813,
+   "lang": "Arabic",
+   "note": "magic shelves gap list 2026-12-13, group: amulets"
+  },
+  {
+   "id": "mscodex1963",
+   "title": "Ḥall al-ṭilsam wa-kashf al-sirr al-mubham (UPenn Ms. Codex 1963)",
+   "author": "Anonymous",
+   "year": 1772,
+   "lang": "Arabic",
+   "note": "magic shelves gap list 2026-12-13, group: amulets"
+  },
+  {
+   "id": "McGillLibrary-rbsc_isl_shumus_BF1608A7I131874-16700",
+   "title": "Shumūs al-anwār wa-kunūz al-asrār",
+   "author": "Ibn al-Ḥājj al-Tilimsānī",
+   "year": 1874,
+   "lang": "Arabic",
+   "note": "magic shelves gap list 2026-12-13, group: amulets; lithograph, Cairo, 1291 AH"
+  },
+  {
+   "id": "McGillLibrary-rbsc_ms-bw-ivanow-0129-17876",
+   "title": "Ṭilism-i ʻijāz (McGill Persian manuscript)",
+   "author": "Kishan Singh Bisāṭ (translator)",
+   "year": 1804,
+   "lang": "Persian",
+   "note": "magic shelves gap list 2026-12-13, group: amulets; Persian translation of an Indian work on amulets (Kūtak), McGill Ivanow 129, 1219 AH"
+  },
+  {
+   "id": "TheDiviningRod",
+   "title": "The Divining Rod: A History of Water Witching, with a Bibliography",
+   "author": "Arthur J. Ellis",
+   "year": 1917,
+   "lang": "English",
+   "note": "dowsing list 2026-12-13; US Geological Survey Water-Supply Paper 416"
+  },
+  {
+   "id": "diviningrodvirgu00lati",
+   "title": "The Divining Rod: Virgula Divina, Baculus Divinatorius (Water-Witching)",
+   "author": "Charles Latimer",
+   "year": 1876,
+   "lang": "English",
+   "note": "dowsing list 2026-12-13"
+  },
+  {
+   "id": "b24884492",
+   "title": "The Divining Rod: Its History, Truthfulness, and Practical Utility",
+   "author": "John Mullins and Sons",
+   "year": 1894,
+   "lang": "English",
+   "note": "dowsing list 2026-12-13"
+  },
+  {
+   "id": "diviningrodartic00stei",
+   "title": "The Divining Rod: An Article from the Mercersburg Review for July 1861",
+   "author": "Lewis Henry Steiner",
+   "year": 1861,
+   "lang": "English",
+   "note": "dowsing list 2026-12-13"
+  },
+  {
+   "id": "diviningrodexper0000will",
+   "title": "The Divining-Rod: An Experimental and Psychological Investigation",
+   "author": "William Barrett and Theodore Besterman",
+   "year": 1926,
+   "lang": "English",
+   "note": "dowsing list 2026-12-13; US public domain (1926 imprint); Besterman died 1976, so in copyright in the UK and EU until 2046: check before publishing"
+  },
+  {
+   "id": "delabaguettedivi00chev",
+   "title": "De la baguette divinatoire, du pendule dit explorateur et des tables tournantes",
+   "author": "Michel Eugène Chevreul",
+   "year": 1854,
+   "lang": "French",
+   "note": "dowsing list 2026-12-13"
+  },
+  {
+   "id": "BIUSante_38898",
+   "title": "Mémoire physique et médicinal, montrant des rapports évidens entre les phénomènes de la baguette divinatoire, du magnétisme et de l'électricité",
+   "author": "Pierre Thouvenel",
+   "year": 1781,
+   "lang": "French",
+   "note": "dowsing list 2026-12-13; German translation of 1782 is held hidden"
+  },
+  {
+   "id": "BIUSante_38899",
+   "title": "Second mémoire physique et médicinal, montrant des rapports évidens entre les phénomènes de la baguette divinatoire, du magnétisme et de l'électricité",
+   "author": "Pierre Thouvenel",
+   "year": 1784,
+   "lang": "French",
+   "note": "dowsing list 2026-12-13"
+  },
+  {
+   "id": "histoiredelhydr00mortgoog",
+   "title": "Histoire de l'hydroscopie et de la baguette divinatoire",
+   "author": "Gabriel de Mortillet",
+   "year": 1849,
+   "lang": "French",
+   "note": "dowsing list 2026-12-13"
+  },
+  {
+   "id": "bub_gb_8qQ5T_wHzDYC",
+   "title": "La verge de Jacob, ou l'art de trouver les trésors, les sources, les limites, les métaux, les mines, les minéraux",
+   "author": "Jean Nicolas",
+   "year": 1693,
+   "lang": "French",
+   "note": "dowsing list 2026-12-13"
+  },
+  {
+   "id": "laphilosophiedes00mene_0",
+   "title": "La philosophie des images énigmatiques",
+   "author": "Claude-François Menestrier",
+   "year": 1694,
+   "lang": "French",
+   "note": "dowsing list 2026-12-13; includes his treatment of the baguette after the Aymar case"
+  },
+  {
+   "id": "b28758869",
+   "title": "La magie blanche dévoilée",
+   "author": "Henri Decremps",
+   "year": 1784,
+   "lang": "French",
+   "note": "dowsing list 2026-12-13; the Supplément of 1785 is held"
+  },
+  {
+   "id": "bub_gb_gCkRAQAAIAAJ",
+   "title": "Della raddomanzia ossia elettrometria animale: ricerche fisiche e storiche",
+   "author": "Carlo Amoretti",
+   "year": 1808,
+   "lang": "Italian",
+   "note": "dowsing list 2026-12-13; German translation of 1809 is held hidden"
+  },
+  {
+   "id": "elementidielett00amorgoog",
+   "title": "Elementi di elettrometria animale",
+   "author": "Carlo Amoretti",
+   "year": 1816,
+   "lang": "Italian",
+   "note": "dowsing list 2026-12-13"
+  },
+  {
+   "id": "bub_gb_VSIMtvz0An4C",
+   "title": "Pensieri e sperimenti sulla bacchetta divinatoria",
+   "author": "Luigi Sementini",
+   "year": 1810,
+   "lang": "Italian",
+   "note": "dowsing list 2026-12-13"
+  },
+  {
+   "id": "diewnschelrute00webegoog",
+   "title": "Die Wünschelrute",
+   "author": "Leonhard Weber",
+   "year": 1905,
+   "lang": "German",
+   "note": "dowsing list 2026-12-13"
+  },
+  {
+   "id": "ernstesundheite00kngoog",
+   "title": "Ernstes und Heiteres aus dem Zauberreiche der Wünschelrute",
+   "author": "Friedrich König",
+   "year": 1907,
+   "lang": "German",
+   "note": "dowsing list 2026-12-13"
+  },
+  {
+   "id": "leitfadenderrut00benegoog",
+   "title": "Leitfaden der Rutenlehre (Wünschelrute)",
+   "author": "Moriz Benedikt",
+   "year": 1916,
+   "lang": "German",
+   "note": "dowsing list 2026-12-13"
+  },
+  {
+   "id": "meinewunschelrut00grae",
+   "title": "Meine Wünschelrutentätigkeit: Beobachtungen in Theorie und Praxis",
+   "author": "Otto Edler von Graeve",
+   "year": 1913,
+   "lang": "German",
+   "note": "dowsing list 2026-12-13"
+  },
+  {
+   "id": "diewahrsagungau00kraugoog",
+   "title": "Die Wahrsagung aus den Bewegungen lebloser Körper unter dem Einflusse der menschlichen Hand",
+   "author": "Ernst Krause (Carus Sterne)",
+   "year": 1862,
+   "lang": "German",
+   "note": "dowsing list 2026-12-13"
+  },
+  {
+   "id": "bub_gb_DuwTAAAAQAAJ",
+   "title": "L'art de découvrir les sources",
+   "author": "Jean-Baptiste Paramelle",
+   "year": 1856,
+   "lang": "French",
+   "note": "dowsing list 2026-12-13; finding water by the lie of the land, written against the rod"
+  },
+  {
+   "id": "recherchessurqu00trisgoog",
+   "title": "Recherches sur quelques effluves terrestres",
+   "author": "Jules de Tristan",
+   "year": 1826,
+   "lang": "French",
+   "note": "dowsing list 2026-12-13"
+  },
+  {
+   "id": "lesanciensminra01gobegoog",
+   "title": "Les anciens minéralogistes du royaume de France (vol. 1)",
+   "author": "Nicolas Gobet",
+   "year": 1779,
+   "lang": "French",
+   "note": "dowsing list 2026-12-13; reprints the Baroness de Beausoleil; which volume holds the Restitution de Pluton is to be confirmed from the contents page"
+  },
+  {
+   "id": "curiousmythsofmi00bariuoft",
+   "title": "Curious Myths of the Middle Ages",
+   "author": "Sabine Baring-Gould",
+   "year": 1876,
+   "lang": "English",
+   "note": "dowsing list 2026-12-13; new edition holding both series; chapter on the divining rod"
+  },
+  {
+   "id": "cu31924029075427",
+   "title": "Custom and Myth",
+   "author": "Andrew Lang",
+   "year": 1884,
+   "lang": "English",
+   "note": "dowsing list 2026-12-13; essay on the divining rod"
+  },
+  {
+   "id": "factfableinpsych00jast",
+   "title": "Fact and Fable in Psychology",
+   "author": "Joseph Jastrow",
+   "year": 1900,
+   "lang": "English",
+   "note": "dowsing list 2026-12-13; involuntary movements"
+  },
+  {
+   "id": "b31925856",
+   "title": "Lettera al Signor Abate Fortis sugli sperimenti di Pennet",
+   "author": "Lazzaro Spallanzani",
+   "year": 1791,
+   "lang": "Italian",
+   "note": "dowsing list 2026-12-13"
+  },
+  {
+   "id": "bub_gb_sTY9dfvzLR8C",
+   "title": "Lettera idroelettrica",
+   "author": "Paolo Spadoni",
+   "year": 1793,
+   "lang": "Italian",
+   "note": "dowsing list 2026-12-13"
+  },
+  {
+   "id": "b33289207_0001",
+   "title": "Lives of the Necromancers",
+   "author": "William Godwin",
+   "year": 1834,
+   "lang": "English",
+   "note": "magic shelves gap list 2026-12-13, group: lives"
+  }
+ ]
+}

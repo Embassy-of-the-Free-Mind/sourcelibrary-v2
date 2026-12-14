@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-20",
+  "kind": "improved",
+  "topic": "explore",
+  "highlight": false,
+  "title": "Book Map: one landscape with named regions",
+  "text": "The Book Map is now one continuous landscape instead of scattered islands. Its regions carry names drawn from the books in them, smaller areas are named as you zoom in, and a book's panel says where it sits. The map is rebuilt every week as more books become readable.",
+  "href": "/explore/book-map",
+  "linkLabel": "Open the Book Map",
+  "pr": 602
+}

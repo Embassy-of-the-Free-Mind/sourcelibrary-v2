@@ -1,0 +1,106 @@
+{
+  "_doc": "Which engines the pipeline can run TODAY (#2182 step 2). One row per engine as the pipeline reaches it. Read by scripts/lib/engines.mjs (no imports): situation and the daily mail print the unavailable rows; route-stages.mjs, lookup.py and the router board mark a route unavailable when any of its steps is; lanes and production-pairs challengers whose engine is unavailable end before any model call, probe or quota read, and exit 0. Turning an engine off or on is an edit of `status` here (a tier:hold PR, scripts/maintenance/pr-tier-rules.json); tests/unit/engines.test.ts states agy's status too, on purpose, so the PR that turns agy back on edits both. The lane and challenger skips land in the PR after the one that added this file (#2287); until then the box flags and agy-guard.sh are the only stop. UNAVAILABLE NEVER FALLS THROUGH: no router reads this file, so a routing row whose engine is unavailable still takes its books and they wait or stay held; nothing moves to the next row or to the paid default (tests/unit/engines.test.ts pins it). The per-box flags (/root/agy-quota/tos/<account>.suspended, agy-guard.sh, agyTosSuspended()) stay the enforcement at call time, per login: this file is the repo's statement about the engine, a flag is one box's statement about one login. An unavailable row needs `issue` and `review_by`; tests/unit/engines.test.ts fails without them, and on any engine a routing row, router cell, lane or challenger names that matches no row here.",
+  "_fields": "id: the engine as the pipeline reaches it. status: available | unavailable. since: the day the status began (YYYY-MM-DD). why: one or two plain sentences. issue: the issue that owns the status (a number is v3; 'v2#N' for the old tracker). review_by: the day an unavailable row is looked at again. engine_ids: regexes (JavaScript and Python both read them) over the engine ids the routing tables and lanes use and over the model a page is stamped with. route_steps: regexes over one step of a router route string ('lite>agy-flash-low' has the steps 'lite' and 'agy-flash-low'; '@N', '+diff', '-written', '-read' and ' (off menu)' are stripped first). meters: the lanes.mjs quota meters that draw on this engine. box_flags: where a box marks one login of this engine unusable (the disagreement check in situation reads it through the box reports). last_wrote: the newest day this engine wrote a fresh page read, measured 2026-12-11 with scripts/lib/what-ran.mjs over 2026-12-01..12-11 (null: no page in that window).",
+  "as_of": "2026-12-11",
+  "issue": 2182,
+  "engines": [
+    {
+      "id": "agy",
+      "label": "Gemini through the agy CLI on the Google Antigravity logins (the agy bulk model, Gemini 4 Hydrogen low)",
+      "status": "unavailable",
+      "since": "2026-12-05",
+      "why": "Google suspended the agy logins for violating the Antigravity terms (the appeal form, 2026-12-08: a third-party harness used as an inference backend, and entitlements pooled across logins). The four logins share one card, so they count as one. Restarting the lanes as before would be a repeated violation, which the form says is permanent. Turning agy back on is Derek's edit (#182).",
+      "issue": 182,
+      "review_by": "2026-12-18",
+      "engine_ids": ["\\+agy-cli$", "\\+antigravity-cli$", "^gemini-4-hydrogen-", "^gemini-3\\.8-flash", "^gemini-4-argon-"],
+      "route_steps": ["^agy"],
+      "meters": ["agy"],
+      "box_flags": "/root/agy-quota/tos/<account>.suspended",
+      "last_wrote": { "translation": "2026-12-05", "ocr": "2026-12-05" }
+    },
+    {
+      "id": "claude-cli",
+      "label": "Claude on the subscription CLI (claude -p): Opus, Sonnet, Haiku, Fable",
+      "status": "available",
+      "since": "2026-10-23",
+      "why": "Runs on the Claude subscription logins, paced by each login's weekly meter (climits). Reader requests, finishing books and the Opus routes run here.",
+      "issue": 2182,
+      "engine_ids": ["^claude-(opus|sonnet|haiku|fable)-"],
+      "route_steps": ["^(opus|sonnet|haiku|fable)"],
+      "meters": ["climits"],
+      "last_wrote": { "translation": "2026-12-11", "ocr": "2026-12-11" }
+    },
+    {
+      "id": "gemini-api-flash-lite",
+      "label": "Gemini 3.1 Flash-Lite on the paid Gemini API and Batch (behind the spend dial)",
+      "status": "available",
+      "since": "2026-10-08",
+      "why": "The one model allowed on the paid Gemini API (Derek, 2026-10-08; ocr-lite-gate.mjs paidApiModelAllowed). It is the translation table's default, used only by the reader-request path that cannot wait. What it may spend is the spend dial's business, not this file's.",
+      "issue": "v2#7075",
+      "engine_ids": ["^gemini-3\\.1-flash-lite"],
+      "route_steps": ["^flash-lite$"],
+      "meters": [],
+      "last_wrote": { "translation": "2026-12-10", "ocr": "2026-12-10" }
+    },
+    {
+      "id": "gemini-api-flash",
+      "label": "Gemini 3 Flash on the paid Gemini API and Batch",
+      "status": "unavailable",
+      "since": "2026-10-08",
+      "why": "Only Flash-Lite may run on the paid Gemini API (Derek, 2026-10-08); every paid door refuses this model (translateModelRefusal, assertApiOcrModel). Pages it wrote before then stay stored and are served.",
+      "issue": "v2#7075",
+      "review_by": "2027-01-31",
+      "engine_ids": ["^gemini-3-flash"],
+      "route_steps": ["^flash3$"],
+      "meters": [],
+      "last_wrote": { "translation": null, "ocr": null }
+    },
+    {
+      "id": "stored",
+      "label": "A read or translation we already store (a route's draft, or a kept read): no engine runs",
+      "status": "available",
+      "since": "2026-10-01",
+      "why": "Serving or correcting text already in the store calls no engine.",
+      "issue": 2182,
+      "engine_ids": [],
+      "route_steps": ["^(lite|3flash|none)$"],
+      "meters": []
+    },
+    {
+      "id": "paddle",
+      "label": "PaddleOCR-VL on the gex45 GPU (Chinese, Japanese and Korean print; Chinese manuscript drafts)",
+      "status": "available",
+      "since": "2026-10-06",
+      "why": "Owned GPU on gex45. It wrote most OCR volume from 2026-12-08 on.",
+      "issue": 2182,
+      "engine_ids": ["^PaddleOCR"],
+      "route_steps": ["^paddle"],
+      "meters": [],
+      "last_wrote": { "ocr": "2026-12-11" }
+    },
+    {
+      "id": "gpu-print",
+      "label": "European print readers on the gex45 GPU: LightOnOCR, PERO, GLM, Surya 2 (the 'gpu' and 'gpu2' drafts of v2#7263)",
+      "status": "available",
+      "since": "2026-11-01",
+      "why": "Owned GPU on gex45. No engine-wide stop is known; a route may still be under a standing stop of its own (situation lists those).",
+      "issue": 2182,
+      "engine_ids": ["^lightonai/", "^LightOnOCR", "^pero", "^glm", "^surya"],
+      "route_steps": ["^(gpu|gpu2|gpu-glm|lighton|pero|glm|surya)$"],
+      "meters": [],
+      "last_wrote": { "ocr": "2026-12-01" }
+    },
+    {
+      "id": "yigdzin",
+      "label": "Yigdzin (BDRC's Tibetan reader), the draft of the Tibetan cells",
+      "status": "available",
+      "since": "2026-10-27",
+      "why": "Runs on our own hardware. No stop is known; it wrote no page 2026-12-01..12-11.",
+      "issue": 2182,
+      "engine_ids": ["^yigdzin"],
+      "route_steps": ["^yigdzin$"],
+      "meters": [],
+      "last_wrote": { "ocr": null }
+    }
+  ]
+}

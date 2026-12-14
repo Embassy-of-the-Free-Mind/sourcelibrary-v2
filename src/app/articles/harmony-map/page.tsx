@@ -13,7 +13,7 @@ import SourceQuote from '@/components/articles/SourceQuote';
 const TITLE = 'Eleven Ideas About Harmony';
 const DESCRIPTION =
   'Eleven ideas about harmony, from diversity in wholeness to alignment between people and AI, each with its sources: Philolaus, Plato, Aristotle, Iamblichus, Huygens, Rameau and modern studies of consonance, synchrony and learning machines.';
-const HERO = 'https://images.sourcelibrary.org/archived/69904dd67d19f3f2aac1d49d/99.jpg';
+const HERO = 'https://images.sourcelibrary.org/pages/69904dd67d19f3f2aac1d49d/0099.jpg';
 const HERO_ALT =
   "Robert Fludd's world monochord (1617): a hand from a cloud turns the tuning peg of a single string that runs from the earth up through the elements and planets to the stars, with the musical ratios marked on arcs beside it.";
 
@@ -72,7 +72,7 @@ const SLUG = {
   iamblichus1598: 'greek-de-vita-pythagorae-jamblichus',
 };
 
-const IMG = (bookId: string, page: number) => `https://images.sourcelibrary.org/archived/${bookId}/${page}.jpg`;
+const IMG = (bookId: string, page: number) => `https://images.sourcelibrary.org/pages/${bookId}/${String(page).padStart(4, '0')}.jpg`;
 
 // Shortlinks to the quoted pages (sourcelibrary.org/q/<code>).
 const Q = {

@@ -25,6 +25,7 @@
  */
 import type { Db } from 'mongodb';
 import { supabaseAdmin } from './supabase';
+import { bookRecordUrl } from './source-record-url';
 
 export interface HistoryEvent {
   type:
@@ -426,7 +427,7 @@ export async function assembleBookHistory(
   // Import event
   if (book.created_at) {
     const provider = book.image_source?.provider_name || book.image_source?.provider;
-    const sourceUrl = book.image_source?.source_url || book.dublin_core?.dc_source;
+    const sourceUrl = bookRecordUrl(book);
     events.push({
       type: 'imported',
       timestamp: new Date(book.created_at).toISOString(),

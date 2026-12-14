@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb0c7df54281d970c5b246",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16138,
+ "image_bytes": 1869962,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>printed</script>\n<page-type>text</page-type>\n\n->SECOND LIVRE<-\n\n<margin>Deffence à tous Roys d'y aller ou enuoyer.</margin> Et d'autre part nous deffendons sur peine d'excommunication à toutes personnes de quelque dignité que ce soit, fusse Imperiale & Royalle, de quelque estat, degré, ordre, ou condition qu'elles soiét, d'aller ou enuoyer sans auoir permission de vous, de vos heritiers & successeurs susdits, à aucunes de ces isles & terres fermes qui sont ia descouuertes, & sôt encor à descouurir vers l'Occidét & le Midy, suiuant ladite ligne que nous entedôs passer du Pol Arctique au Pol Antarctiq. ou du Capverd vers Occidét & Midy, nonobstât toutes autres côstitutiôs & ordonnances Apostoliques à ce côtraires: ayans bonne côfiance que celuy qui est distributeur des Empires & seigneuries, conduira vos actions, si vous poursuiuez vne si saincte & louable entreprise : & vos labeurs & trauaux aurôt en brief vne fin tresheureuse, qui apportera vne grande gloire & vne felicité nôpareille à tout le peuple Chrestien. Mais parce qu'il seroit difficile que ces presentes fussent portées ausdits lieux, où il seroit besoin: nous voulôs que pareille foy soit adioustée côme à ces prefêtes aux coppies qui serôt signées par main de Notaire public sur ce appellé, & seellées du feel de quelque personne côstituée en dignité Ecclesiastique, ou de quelque Cour d'Eglise. Qu'aucun dôc ne soit si temeraire d'éfraindre & venir au côtraire de ce qui est porté <margin>Commination du Pape sur les contreuenans.</margin> par cetuy nostre mandemêt, exhortatiô, requeste donatiô, côcession, assignatiô, constitutiô, decret\n\n<vocab>excommunication, Imperiale, Royalle, Occidét, Midy, Pol Arctique, Pol Antarctiq, Capverd, Apostoliques, Empires, Chrestien, Notaire public, Ecclesiastique, Commination</vocab>\n<<<END>>>",
+   "input_tokens": 5161,
+   "output_tokens": 549,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00211375,
+   "secs": 6.924,
+   "unwrap_problem": null
+  }
+ ]
+}

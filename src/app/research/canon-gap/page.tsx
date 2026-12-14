@@ -5,7 +5,6 @@ import gapMap from '../../../../scripts/catalog-coverage/results/canon-gap-map-2
 import gapStatusData from '../../../../scripts/catalog-coverage/results/canon-gap-status-2026-10.json';
 import { plainEngineData } from '@/lib/plain-engine-words';
 import folio from '../../../../scripts/catalog-coverage/results/canon-gap-folio-2026-10.json';
-import { READER_UI_STRINGS } from '@/lib/reader-strings';
 import { IMPROVEMENTS } from './improvements';
 import FolioPipeline, { type CritiqueGate, type FolioSnapshot } from './FolioPipeline';
 import { LanguageFunnel } from './LanguageFunnel';
@@ -449,7 +448,6 @@ export default function CanonGapPage() {
               countedAt: TENGYUR.counted_at,
             }}
             gates={GATES}
-            draftLabel={READER_UI_STRINGS.en.info.machineDraftNotice}
           />
         </Section>
 

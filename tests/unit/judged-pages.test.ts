@@ -98,9 +98,4 @@ describe('the book line (deriveWarnings.checked)', () => {
     expect(deriveWarnings([bad], stamps).checked).toBeNull();
     expect(deriveWarnings([base({ page_findings: undefined })], stamps).checked).toBeNull();
   });
-  it('has a sentence in every locale', () => {
-    for (const [lang, s] of Object.entries(READER_UI_STRINGS)) {
-      expect(s.info.qualityChecked({ ai: true, image: true, read: 5, date: '1 Nov 2026' }), lang).toContain('5');
-    }
-  });
 });

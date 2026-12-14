@@ -8,7 +8,6 @@
  * view models (`git grep -n "pipeline story\|BookTimeline"`): BookTimeline
  * renders a book's admin event log, not one page's public journey.
  */
-import { READER_UI_STRINGS } from '@/lib/reader-strings';
 
 export interface JourneyImage {
   url: string;
@@ -112,8 +111,6 @@ export interface JourneyData {
   /** How the transcription was made, in a few words ("a machine", "the Internet Archive's own OCR"); no model name is published here. */
   readBy: string;
   readByModel: boolean;
-  /** The translation is a model's and no person has reviewed it (reader's own rule). */
-  machineDraft: boolean;
   /** Images */
   cover?: JourneyImage;
   scan: JourneyImage;
@@ -195,7 +192,7 @@ export function connectSentences(d: JourneyData): { search?: string; index?: str
 }
 
 /** Captions for the Check chapter, shared by the film's screens and the prose. */
-export function checkSentences(d: JourneyData): { checks?: string; revisions: string; queue: string; label: string } {
+export function checkSentences(d: JourneyData): { checks?: string; revisions: string; queue: string } {
   const r = d.revisions;
   const field = r.latest?.field === 'ocr' ? 'transcription' : 'English';
   return {
@@ -204,9 +201,6 @@ export function checkSentences(d: JourneyData): { checks?: string; revisions: st
       ? `This page has been corrected ${r.count === 1 ? 'once' : `${r.count} times`}${r.latest?.at ? `${r.count === 1 ? ',' : ', most recently'} on ${DAY(r.latest.at)}, when its ${field} was changed` : ''}.${d.config.revisionNote ? ` ${d.config.revisionNote}` : ''} The earlier version is kept beside the new one, with the reason.`
       : 'A correction is saved as a revision of the page, with its reason; the earlier version is never overwritten.',
     queue: 'Readers who know the language can check pages in a review queue, and any reader can report a problem on any page.',
-    label: d.machineDraft
-      ? `The English is an AI translation, labelled on the page “${READER_UI_STRINGS.en.info.machineDraftNotice}”`
-      : 'A person has edited this page’s English since the first AI translation.',
   };
 }
 
@@ -270,7 +264,6 @@ export function buildJourneyCopy(d: JourneyData): { steps: JourneyStep[]; parts:
       ks.checks || '',
       ks.revisions,
       ks.queue,
-      ks.label,
     ].filter(Boolean).join(' '),
   });
 

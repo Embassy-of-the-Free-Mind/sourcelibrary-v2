@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
+import { getPageImageUrl } from '@/lib/page-image-url';
+import { fenceSafeImageUrl } from '@/lib/fenced-image-url';
 
 export interface OverviewPage {
   id: string;
@@ -38,9 +40,8 @@ export function getThumbUrl(page: OverviewPage): string | null {
   }
   if (page.thumbnail_blob) return page.thumbnail_blob;
   if (page.thumbnail) return page.thumbnail;
-  if (page.archived_photo) return page.archived_photo;
-  if (page.photo) return page.photo;
-  return null;
+  // A master (archived/, books/, uploads/) is refused to browsers (#1464): the marked copy instead.
+  return getPageImageUrl(page, 'thumb') ?? (fenceSafeImageUrl(page.archived_photo || page.photo || '', 400) || null);
 }
 
 // display_photo (the reader's display copy, a few hundred KB) comes first —
@@ -51,11 +52,9 @@ export function getHiresUrl(page: OverviewPage): string | null {
     return page.cropped_photo || page.photo || null;
   }
   if (page.display_photo) return page.display_photo;
-  if (page.archived_photo) return page.archived_photo;
   if (page.cropped_photo) return page.cropped_photo;
-  if (page.photo_original) return page.photo_original;
-  if (page.photo) return page.photo;
-  return null;
+  return getPageImageUrl(page, 'display')
+    ?? (fenceSafeImageUrl(page.archived_photo || page.photo_original || page.photo || '', 1200) || null);
 }
 
 // Layout constants — world-space sizes (large so hi-res images render crisply when zoomed)

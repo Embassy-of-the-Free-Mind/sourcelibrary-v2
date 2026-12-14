@@ -16,6 +16,7 @@ import { HarmCategory, HarmBlockThreshold } from '@google/generative-ai';
 import { logGeminiCall, type GeminiTrigger } from './gemini-logger';
 import { getGeminiClient } from './gemini-client';
 import { outputTokensFrom } from '@/lib/gemini-logger';
+import { modelVersionFields } from '@/lib/model-version';
 
 const MODEL = 'gemini-3-flash-preview';
 
@@ -45,6 +46,8 @@ export interface QualityAssessment {
   mechanical_total: number;
   final_score: number;
   model: string;
+  model_version?: string;
+  model_version_source?: string;
   scored_at: Date;
 }
 
@@ -199,10 +202,12 @@ export async function scoreBookQuality(
   let usage = { input_tokens: 0, output_tokens: 0 };
 
   let aiScores: AiAssessment;
+  let version: unknown;
 
   try {
     const result = await model.generateContent(prompt);
     const response = result.response;
+    version = response;
     const candidates = response.candidates || [];
     const allParts = candidates[0]?.content?.parts || [];
     const fullText = allParts.map(p => p.text || '').join('');
@@ -276,6 +281,7 @@ export async function scoreBookQuality(
     mechanical_total: mechanicalTotal,
     final_score: finalScore,
     model: MODEL,
+    ...modelVersionFields(MODEL, version),
     scored_at: new Date(),
   };
 

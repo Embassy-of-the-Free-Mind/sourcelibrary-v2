@@ -1,0 +1,43 @@
+requests in 90 days: 118 books: 83
+  Latin	59 requests	32 books
+  German	15 requests	13 books
+  Chinese	14 requests	11 books
+  Arabic	8 requests	7 books
+  French	4 requests	3 books
+  Persian	4 requests	3 books
+  Greek	3 requests	3 books
+  Italian	3 requests	3 books
+  Sanskrit	2 requests	2 books
+  Russian	1 requests	1 books
+  Polish	1 requests	1 books
+  Dutch	1 requests	1 books
+  Classical Chinese	1 requests	1 books
+  Ge'ez	1 requests	1 books
+  Hindi	1 requests	1 books
+
+visible live books by language: books, pages, with OCR, with English, OCR-but-no-English
+  Chinese	13161	1996739	1781452	390348	1391104
+  English	5407	1733056	1399358	679332	720026
+  German	8849	2266612	1266827	769728	497099
+  Latin	32004	7839290	2419890	2169032	250858
+  Tibetan	1785	676583	599419	445643	153776
+  French	2036	800275	422850	327149	95701
+  Greek	1473	672014	473642	429916	43726
+  Syriac	147	67382	44935	9352	35583
+  Hebrew	916	315996	66057	35855	30202
+  Russian	320	135156	115484	100443	15041
+  Italian	1041	337781	171200	158347	12853
+  Spanish	365	136491	38924	26930	11994
+  Persian	192	74500	22258	11710	10548
+  Dutch	634	158671	137077	129210	7867
+  Sanskrit	510	127514	87973	83446	4527
+  Arabic	422	119034	60538	56299	4239
+  Korean	354	74903	62523	58403	4120
+  Classical Chinese	90	11130	10884	7435	3449
+  Ge'ez	22	12626	12473	9083	3390
+  Pali	52	18725	15879	12867	3012
+  Japanese	351	45519	21283	18523	2760
+  Hebrew and Judeo-Arabic	17	2802	2526	4	2522
+  Hebrew and Aramaic	12	2514	2389	588	1801
+  Middle English	28	8721	8111	6534	1577
+  Armenian	68	31126	28004	26678	1326

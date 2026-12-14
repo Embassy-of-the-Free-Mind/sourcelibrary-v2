@@ -28,6 +28,7 @@
  *   - untriaged decisions: rows with no mark on every box (main's file + `box.sh others decisions`) (#8551)
  *   - anything stuck: LIVE jobs with a stale heartbeat, DIED jobs, waiter scripts still running
  *   - tier:hold PRs waiting on Derek
+ *   - critical activity: N/N fresh, the stale ones named (scripts/audit/critical-activity-watch.mjs, v3 #1934)
  *   - yesterday's edge-cache share, one line (scripts/workers/edge-cache-daily.mjs, v3 #1051)
  *   - feedback: open rows nobody routed, drafted or closed after 48 h, and reply drafts waiting
  *     (scripts/audit/feedback-untriaged.mjs, v3 #1286)
@@ -45,7 +46,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { ntfyFetch, ntfyUrl } from '../lib/ntfy-send.mjs';
+import { ntfyFetch, ntfyPollEach, ntfyQuietUrl, ntfyUrl } from '../lib/ntfy-send.mjs';
 
 export const MAX_BODY_LINES = 15;
 const TOPIC = process.env.NTFY_DIGEST_TOPIC || ntfyUrl();
@@ -59,7 +60,7 @@ export const V3_FROM = '2026-11-12';
 const JOB_SH = '/root/bin/claude-job.sh';
 const DECISIONS = '/root/claude-jobs/decisions.txt';
 const HB_STALE_MIN = 15;
-const SUPABASE_URL = process.env.SUPABASE_URL || 'https://ykhxaecbbxaaqlujuzde.supabase.co';
+const SUPABASE_URL = process.env.SUPABASE_URL || 'https://pg-api.sourcelibrary.org';
 
 // ───────────────────────────────────────────── pure helpers (unit-tested)
 
@@ -84,15 +85,26 @@ export const issueUrl = (s, day = null) => {
 /** A job notice that is not "landed": group 1 the outcome, group 2 "<job> (<box>)". The brief reads it too (#1431). */
 export const NOT_LANDED_TITLE = /^Job (finished but did NOT land|GAVE UP|DIED twice, not resumed|done, report not found): (.+)$/;
 
-/** Bucket the topic's history (ntfy JSON lines) into job outcomes and decision pages. */
-export function classifyNtfy(jsonl) {
-  const out = { landed: [], notLanded: [], decisions: [], since: null, total: 0 };
+/**
+ * Bucket the topics' history (ntfy JSON lines) into job outcomes and decision pages. `quietTopic` (the quiet topic's
+ * name, #1431): its messages at default or louder are the alarms that would have buzzed before the split; they are
+ * counted by title in `quiet`, so the digest lists what the phone no longer says.
+ */
+export function classifyNtfy(jsonl, quietTopic = null) {
+  const out = { landed: [], notLanded: [], decisions: [], since: null, total: 0, quiet: { n: 0, high: 0, titles: {}, top: {} } };
   for (const line of String(jsonl || '').split('\n')) {
     let m; try { m = JSON.parse(line); } catch { continue; }
     if (m.event !== 'message') continue;
     out.total++;
     if (out.since == null || m.time < out.since) out.since = m.time;
     const t = m.title || '';
+    if (quietTopic && m.topic === quietTopic && (m.priority ?? 3) >= 3) {
+      out.quiet.n++;
+      if ((m.priority ?? 3) >= 4) out.quiet.high++;
+      const k = t || '(no title)';
+      out.quiet.titles[k] = (out.quiet.titles[k] || 0) + 1;
+      out.quiet.top[k] = Math.max(out.quiet.top[k] || 0, m.priority ?? 3);
+    }
     let x;
     if ((x = t.match(/^Job done \+ landed: (.+)$/))) out.landed.push(x[1]);
     else if ((x = t.match(NOT_LANDED_TITLE))) out.notLanded.push(x[2]);
@@ -168,12 +180,28 @@ export function formatDigest(d) {
   const L = [];
   const un = (label, e) => `${label}: unreadable (${clip(e, 80)})`;
 
+  // Critical activity (v3 #1934): every backup and critical job judged by its product, first so silence means something.
+  if (d.critical?.error) L.push(un('critical activity', d.critical.error));
+  else if (d.critical) L.push(clip(d.critical.line, 300));
+
   const n = d.ntfy;
   if (n?.error) L.push(un('Jobs overnight', n.error));
   else {
     const from = n.since ? new Date(n.since * 1000).toISOString().slice(11, 16) + 'Z' : '?';
     L.push(`Jobs since ${from}: ${n.landed.length} landed${n.landed.length ? ` (${list(n.landed)})` : ''}`);
+    if (n.pollError) L.push(un('  ntfy (part)', n.pollError));
     if (n.notLanded.length) L.push(`  did NOT land / gave up: ${n.notLanded.length} (${list(n.notLanded)})`);
+    // the alarms that no longer make a sound (#1431): one line, the loudest titles first
+    if (n.quiet?.n) {
+      // Loudest first, then most frequent. Every high (priority 4-5) title is named, however rare: a one-off urgent
+      // alarm must not shrink to a "+1" (#1431 review). The rest are capped at four.
+      const pri = n.quiet.top || {};
+      const fmt = ([t, c]) => `${clip(t, 60)}${c > 1 ? ` ×${c}` : ''}${(pri[t] ?? 3) >= 5 ? ' (urgent)' : ''}`;
+      const rows = Object.entries(n.quiet.titles).sort((a, b) => (pri[b[0]] ?? 3) - (pri[a[0]] ?? 3) || b[1] - a[1]);
+      const high = rows.filter(([t]) => (pri[t] ?? 3) >= 4).map(fmt);
+      const rest = rows.filter(([t]) => (pri[t] ?? 3) < 4).map(fmt);
+      L.push(`Quiet alarms (no sound, #1431): ${n.quiet.n}, ${n.quiet.high} high: ${[...high, list(rest, high.length ? 3 : 4)].filter(Boolean).join(', ')}`);
+    }
   }
 
   const s = d.spend;
@@ -240,9 +268,20 @@ const sh = (cmd, args) => execFileSync(cmd, args, { encoding: 'utf8', stdio: ['i
 const settle = async (fn) => { try { return await fn(); } catch (e) { return { error: e.message || String(e) }; } };
 
 async function readNtfy() {
-  const res = await ntfyFetch(`${TOPIC}/json?poll=1&since=24h`, { signal: AbortSignal.timeout(20000) });
-  if (!res.ok) throw new Error(`ntfy HTTP ${res.status}`);
-  return classifyNtfy(await res.text());
+  // both topics (#1431): job notices and every alarm that may not wake the phone are on the quiet one
+  if (process.env.NTFY_DIGEST_TOPIC) {
+    const res = await ntfyFetch(`${TOPIC}/json?poll=1&since=24h`, { signal: AbortSignal.timeout(20000) });
+    if (!res.ok) throw new Error(`ntfy HTTP ${res.status}`);
+    return classifyNtfy(await res.text());
+  }
+  // one topic unreadable keeps the other and says which is missing; both unreadable is the section's error
+  const each = await ntfyPollEach('/json?poll=1&since=24h', { signal: AbortSignal.timeout(20000) });
+  const ok = each.filter((r) => !r.error);
+  if (!ok.length) throw each[0].error;
+  const n = classifyNtfy(ok.map((r) => r.text.trim()).filter(Boolean).join('\n'), ntfyQuietUrl().split('/').pop() || null);
+  const bad = each.filter((r) => r.error);
+  if (bad.length) n.pollError = bad.map((r) => `${r.which} topic: ${r.error.message || r.error}`).join('; ');
+  return n;
 }
 
 /** Yesterday's metered Gemini spend, BOTH stores (they are disjoint per row — sum, never pick). */
@@ -308,6 +347,13 @@ export async function readEdgeCache(db) {
   return { line: digestLine(row) };
 }
 
+/** main's critical-activity watcher row (scripts/audit/critical-activity-watch.mjs), as its one digest line. */
+export async function readCritical(db) {
+  if (!db) throw new Error('no db');
+  const { digestLine } = await import('../audit/critical-activity-watch.mjs');
+  return { line: digestLine(await db.collection('ops_reports').findOne({ _id: 'critical-activity:main' })) };
+}
+
 /** Stops the pipeline-now reports flag (unregistered / unowned / past review / stale), stop-files and gates before holds. */
 export async function readStops(db) {
   if (!db) throw new Error('no db');
@@ -361,6 +407,7 @@ async function main() {
     holds: await settle(readHolds),
     stops: await settle(() => readStops(db)),
     edgeCache: await settle(() => readEdgeCache(db)),
+    critical: await settle(() => readCritical(db)),
     feedback: await settle(() => readFeedback(db)),
   };
   if (client) await client.close().catch(() => {});
@@ -376,7 +423,7 @@ async function main() {
       method: 'POST',
       headers: { Title: title, Priority: 'min', Tags: 'sunrise' },
       body, signal: AbortSignal.timeout(20000),
-    });
+    }, { wake: 'summary' }); // stays on the alarm topic, silent (#1431)
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     console.log('[morning-digest] sent');
   } catch (e) {

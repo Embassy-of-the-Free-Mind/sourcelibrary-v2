@@ -1,0 +1,1235 @@
+{
+ "_about": "The progress sourcebook (/progress, #2113). One entry per passage. `english` is the library's English as served on the linked page (or the printed English where the leaf is English), with only line-end hyphens joined and whitespace collapsed; `original` is the transcription span, same treatment. Every entry was read against its page image before it went in: record who and when in `checked`. Each passage carries `claim` (its heading: what it says, in one line), an optional `lead` (the sentence of narration before it) and `order` (its place in its section); each question carries an `intro`. Append passages here; check them with scripts/audit/progress-sourcebook-quotes.mjs.",
+ "intro": [
+  "Hesiod, around 700 BCE, put the best age in the past. The belief that the future would be better was not a single idea. Between the later sixteenth century and about 1800 it was put together from separate claims: that later ages know more than earlier ones, that a few inventions had already changed the world, that invention can be organised and rewarded, and that growing knowledge makes people better off without a fixed limit. Most were argued in print, and each had opponents.",
+  "This page gives thirty-five passages in which those claims were made or contested, from Hesiod to Malthus. Many are passages that books on the idea of progress quote at second hand. Each is in English beside the page it comes from, and each has a link that can be cited. The page asks five questions, in order."
+ ],
+ "questions": [
+  {
+   "id": "knowledge",
+   "q": 1,
+   "title": "Do later ages know more than earlier ones?",
+   "intro": "The oldest answer is no: the best age came first, and the present one, of iron, is the worst. A few ancient writers expected knowledge to grow, and twelfth-century scholars had an image for its growth that kept the ancients as the giants. In the seventeenth century Bacon, Pascal and Fontenelle argued that knowledge accumulates, so that the latest age is the one that has learned most."
+  },
+  {
+   "id": "inventions",
+   "q": 2,
+   "title": "What did printing, gunpowder and the compass prove?",
+   "intro": "The case for the moderns rested on a short list of inventions that the ancients had not had. Jean Bodin and Louis Le Roy put printing at its head in the 1560s and 1570s. Bacon took over the list of three, and wrote that nothing seemed to have changed human affairs more. In the English quarrel over ancient and modern learning, William Temple played the list down and William Wotton defended it."
+  },
+  {
+   "id": "china",
+   "q": 3,
+   "title": "China had these inventions first. Why, Europeans asked, had it not gone further?",
+   "intro": "Printing and gunpowder were Chinese before they were European, and European writers knew it: Montaigne said so in 1588, a generation before Bacon. Europeans then asked why a country that had invented so much had not, as they saw it, gone on inventing. Leibniz weighed China against Europe; Hume, Smith and Herder each gave an answer."
+  },
+  {
+   "id": "inventors",
+   "q": 4,
+   "title": "How should invention be organised and paid for?",
+   "intro": "If inventions matter this much, the next question is what the inventor gets. Aristotle distrusted public honours for discoverers. In 1624 England banned monopolies but exempted a term of years for the inventor of a new manufacture. Bacon imagined a college for discovery, and Thomas Sprat, the Royal Society’s historian, counted on the wish for credit. In the eighteenth century Mandeville found the source of ingenuity in vice, Smith in the division of labour. Franklin, offered a patent, declined it."
+  },
+  {
+   "id": "limits",
+   "q": 5,
+   "title": "Does more knowledge make people better off, and is there a limit?",
+   "intro": "The last claim is that growing knowledge improves human life and will go on doing so. Descartes wrote of mastering nature in 1637. In 1750 Turgot described history as the advance of the whole human race, and Rousseau argued that the sciences and arts had corrupted morals. Priestley, Franklin, Kant and Condorcet carried the claim further. Malthus, answering Condorcet, said the limit had already been reached."
+  }
+ ],
+ "passages": [
+  {
+   "q": 1,
+   "author": "Hesiod",
+   "work": "Works and Days",
+   "year": "c. 700 BCE",
+   "sort": -700,
+   "edition": "Opera et dies, 1667",
+   "against": true,
+   "context": "The myth of the ages: after the golden race the gods make a worse one of silver.",
+   "english": "Then, a second race, much inferior, afterwards\nThe inhabitants of the Olympian halls made of silver,\nIn no way like the golden race in nature or in mind.",
+   "verse": true,
+   "original": "Δεύτερον αὖτε γένος πολὺ χειρότερον μετόπισθεν\nἈργύρεον ποίησαν ὀλύμπια δώματ’ ἔχοντες,\nΧρυσέῳ οὔτε φυὴν ἐναλίγκιον οὔτε νόημα.",
+   "book_id": "69b30116e5d6d64d8e19a7ba",
+   "reader": "/book/opera-et-dies-et-theogonia-elzevir-pocket-hesiod?page=44",
+   "page": 44,
+   "printed": "10",
+   "short": "/q/BhK9TAE5IniKGJUXbCu",
+   "img": {
+    "photo": "https://archive.org/download/bub_gb_2dydxFBmLc4C/page/n43/full/pct:50/0/default.jpg",
+    "archived_photo": "https://images.sourcelibrary.org/pages/69b30116e5d6d64d8e19a7ba/0044.jpg",
+    "display_photo": "https://images.sourcelibrary.org/pages/69b30116e5d6d64d8e19a7ba/0044.jpg",
+    "image_thumb": "https://images.sourcelibrary.org/pages/69b30116e5d6d64d8e19a7ba/0044-thumb.jpg"
+   },
+   "checked": {
+    "by_eye": true,
+    "date": "2026-12-10",
+    "by": "Claude Opus"
+   },
+   "order": 1,
+   "claim": "The second race, of silver, was much worse than the golden one."
+  },
+  {
+   "q": 1,
+   "author": "Seneca",
+   "work": "Natural Questions VII",
+   "year": "c. 62",
+   "sort": 62,
+   "edition": "Naturalium quaestionum libri VII, 1522",
+   "against": false,
+   "context": "Book VII, chapter 25.",
+   "english": "A time will come when the day will bring into the light those things which are now hidden, and the diligence of a longer age. One lifetime is not enough for the inquiry into such great things, even if it were to devote itself entirely to the sky.",
+   "original": "Veniet tempus, quo ista, quæ nunc latent, in lucem dies extrahat, et longioris ævi diligentia. Ad inquisitionem tantorum ætas una non sufficit, ut tota cælo vacet.",
+   "book_id": "6a084fd615c643eb1af46041",
+   "reader": "/book/l-annei-senecae-naturalium-quaestionum-libri-vii-matthi-fort?page=147",
+   "page": 147,
+   "printed": null,
+   "short": "/q/BjbvX4XNznT5M1SLE1b",
+   "img": {
+    "photo": "https://archive.org/download/lanneisenecaenat00sene/page/n146/full/full/0/default.jpg",
+    "archived_photo": "https://images.sourcelibrary.org/pages/6a084fd615c643eb1af46041/0147.jpg",
+    "display_photo": "https://images.sourcelibrary.org/pages/6a084fd615c643eb1af46041/0147.jpg"
+   },
+   "checked": {
+    "by_eye": true,
+    "date": "2026-12-10",
+    "by": "Claude Opus"
+   },
+   "order": 2,
+   "claim": "Later ages will bring to light what is hidden now.",
+   "lead": "A few ancient writers expected knowledge to grow. Seneca, writing on comets:"
+  },
+  {
+   "q": 1,
+   "author": "John of Salisbury",
+   "work": "Metalogicon III.4",
+   "year": "1159",
+   "sort": 1159,
+   "edition": "Metalogicus, Paris 1610",
+   "against": false,
+   "context": "John of Salisbury reports a saying of Bernard of Chartres, who had taught a generation earlier.",
+   "english": "Bernard of Chartres used to say that we are like dwarfs sitting on the shoulders of giants, so that we may see more and further than they, not because of the sharpness of our own sight or the height of our bodies, but because we are lifted up and raised high by the stature of the giants.",
+   "original": "Dicebat Bernardus Carnotensis, nos esse quasi nanos, gigantum humeris insidentes, vt possimus plura eis & remotiora videre, non vtique proprij visus acumine, aut eminentia corporis, sed quia in altum subuehimur & extollimur magnitudine giganteâ",
+   "book_id": "6b19752051fbef08f2d497ca",
+   "reader": "/book/john-of-salisbury-metalogicon-paris-1610-salisbury?page=181",
+   "page": 181,
+   "printed": "148",
+   "short": "/q/BqvsMDggybKyD77IEPl",
+   "img": {
+    "photo": "https://archive.org/download/bub_gb_KkIwRZGFjpYC/page/n180/full/full/0/default.jpg",
+    "archived_photo": "https://images.sourcelibrary.org/pages/6b19752051fbef08f2d497ca/0181.jpg",
+    "display_photo": "https://images.sourcelibrary.org/pages/6b19752051fbef08f2d497ca/0181.jpg"
+   },
+   "checked": {
+    "by_eye": true,
+    "date": "2026-12-10",
+    "by": "Claude Opus"
+   },
+   "order": 3,
+   "claim": "We are dwarfs on the shoulders of giants, and so see further than they.",
+   "lead": "Twelfth-century scholars had an image for this growth in which the ancients remain the giants."
+  },
+  {
+   "q": 1,
+   "author": "Francis Bacon",
+   "work": "Novum Organum I.84",
+   "year": "1620",
+   "sort": 1620,
+   "edition": "Instauratio magna, London 1620",
+   "against": false,
+   "context": "Aphorism 84 of Book I, on the reverence for antiquity and for authors that has kept men from advancing in the sciences.",
+   "english": "As for Authors, it is a sign of the greatest pusillanimity to attribute infinite things to Authors, but to deny to the Author of authors, and indeed of all authority—that is, to Time—its due right. For Truth is rightly called the daughter of Time, not of Authority.",
+   "original": "Authores verò quod attinet, summæ pusillanimitatis est, Authoribus infinita tribuere, Authori autèm authorum, atque adeò omnis authoritatis, Tempori, ius suum denegare. Rectè enim Veritas, Temporis filia dicitur, non Authoritatis.",
+   "book_id": "69ac7ee520878c5c9ba51e75",
+   "reader": "/book/instauratio-magna-bacon?page=115",
+   "page": 115,
+   "printed": "99",
+   "short": "/q/Bh9KpR6zRu1nkCxF4NP",
+   "img": {
+    "photo": "https://archive.org/download/instauratiomagna00baco/page/n114/full/pct:50/0/default.jpg",
+    "archived_photo": "https://images.sourcelibrary.org/pages/69ac7ee520878c5c9ba51e75/0115.jpg",
+    "display_photo": "https://images.sourcelibrary.org/pages/69ac7ee520878c5c9ba51e75/0115.jpg",
+    "image_thumb": "https://images.sourcelibrary.org/pages/69ac7ee520878c5c9ba51e75/0115-thumb.jpg"
+   },
+   "checked": {
+    "by_eye": true,
+    "date": "2026-12-11",
+    "by": "Claude Opus"
+   },
+   "order": 4,
+   "claim": "Truth is rightly called the daughter of time, not of authority.",
+   "lead": "Francis Bacon wrote that reverence for the ancient authors had held the sciences back, and that the credit given to them belonged to time."
+  },
+  {
+   "q": 1,
+   "author": "Blaise Pascal",
+   "work": "Preface to the Treatise on the Vacuum",
+   "year": "written 1647–1651",
+   "sort": 1651,
+   "edition": "Œuvres, ed. Brunschvicg and Boutroux, vol. II, Paris 1908",
+   "against": false,
+   "context": "Pascal has been comparing men with animals: an animal learns nothing its kind did not know before, while a man keeps what earlier men learned and adds to it.",
+   "english": "Hence it comes that, by a particular prerogative, not only does each man advance from day to day in the sciences, but all men together make continual progress in them as the universe grows old, because the same thing happens in the succession of men as in the different ages of a single individual. So that the whole succession of men, during the course of so many centuries, must be considered as one same man who subsists always and who learns continually",
+   "original": "De là vient que, par une prerogative particuliere, non seulement chacun des hommes s'advance de jour en jour dans les sciences, mais que tous les hommes ensemble y font un continuel progrez à mesure que l'univers vieillit, parce que la mesme chose arrive dans la succession des hommes que dans les aages differents d'un particulier. De sorte que toute la suite des hommes, pendant le cours de tant de siecles, doit estre considerée comme un mesme homme qui subsiste tousjours et qui apprend continuellement",
+   "book_id": "6b1b4542fa2860da90fabad0",
+   "reader": "/book/uvres-de-blaise-pascal-publiees-suivant-lordre-chronologique-t-ii-vol?page=151",
+   "page": 151,
+   "printed": "139",
+   "short": "/q/BqytAfvVy07A85QB23j",
+   "img": {
+    "photo": "https://archive.org/download/oeuvrespublies02pasc/page/n150/full/full/0/default.jpg"
+   },
+   "checked": {
+    "by_eye": true,
+    "date": "2026-12-11",
+    "by": "Claude Opus"
+   },
+   "order": 5,
+   "claim": "All men together make continual progress, like one man who lives on and keeps learning.",
+   "lead": "Pascal applied the same reasoning to mankind as a whole, in a preface for a treatise on the vacuum, written between 1647 and 1651. It stayed in manuscript until 1779."
+  },
+  {
+   "q": 1,
+   "author": "Joseph Glanvill",
+   "work": "Plus Ultra",
+   "year": "1668",
+   "sort": 1668,
+   "edition": "London 1668",
+   "against": false,
+   "context": "Glanvill is answering a clergyman who maintained that Aristotle had more advantages for knowledge than the Royal Society.",
+   "english": "And methinks the very mention of Ages, and Ariſtotle, by way of compariſon in this caſe, hath ſo much of abſurdity in it, that I am almoſt aſhamed to proceed further in the proof of ſuch a Propoſition as this, viz. That the Advantages of Mankind in the Succeſſion of two thouſand years, are more than thoſe of a ſingle Perſon who lived but ſixty three.",
+   "english_original": true,
+   "book_id": "69aec1eb1fc60a4bf5bbe928",
+   "reader": "/book/plus-ultra-glanvill?page=120",
+   "page": 120,
+   "printed": "76",
+   "short": "/q/BhD5sud0GLnbzrTL3fs",
+   "img": {
+    "photo": "https://archive.org/download/b30325080/page/n119/full/pct:50/0/default.jpg",
+    "archived_photo": "https://images.sourcelibrary.org/pages/69aec1eb1fc60a4bf5bbe928/0120.jpg",
+    "display_photo": "https://images.sourcelibrary.org/pages/69aec1eb1fc60a4bf5bbe928/0120.jpg",
+    "image_thumb": "https://images.sourcelibrary.org/pages/69aec1eb1fc60a4bf5bbe928/0120-thumb.jpg"
+   },
+   "checked": {
+    "by_eye": true,
+    "date": "2026-12-11",
+    "by": "Claude Opus"
+   },
+   "order": 6,
+   "claim": "Mankind over two thousand years has more advantages than one man who lived sixty-three.",
+   "lead": "In England the argument was used to defend the Royal Society, then eight years old."
+  },
+  {
+   "q": 1,
+   "author": "Bernard de Fontenelle",
+   "work": "Digression on the Ancients and the Moderns",
+   "year": "1688",
+   "sort": 1688,
+   "edition": "Poësies pastorales, 1716",
+   "against": false,
+   "context": "Fontenelle has compared mankind through the centuries to a single man, who is now in his maturity.",
+   "english": "this man will have no old age; he will always be equally capable of the things to which his youth was suited, and he will always be more and more capable of those that befit the age of virility; that is to say, to drop the allegory, that men will never degenerate,",
+   "original": "cet homme là n'aura point de vieillesse; il sera toûjours également capable des choses auxquelles sa jeunesse étoit propre, & il le sera toûjours de plus en plus de celles qui conviennent à l'âge de virilité; c'est-à-dire, pour quitter l'allegorie, que les hommes ne dégénéreront jamais,",
+   "book_id": "6adeb404a765b2fd7a095a90",
+   "reader": "/book/poesies-pastorales-avec-un-traite-sur-la-nature-de-leglogue-amp-une-di?page=168",
+   "page": 168,
+   "printed": "148",
+   "short": "/q/BpMEKl4ZvC14ZjX8S1A",
+   "img": {
+    "photo": "https://www.e-rara.ch/i3f/v21/14568927/full/full/0/default.jpg"
+   },
+   "checked": {
+    "by_eye": true,
+    "date": "2026-12-10",
+    "by": "Claude Opus"
+   },
+   "order": 7,
+   "claim": "Mankind will have no old age, and men will never degenerate.",
+   "lead": "In the French quarrel of the ancients and the moderns, Fontenelle took the comparison with one man a step further: this man does not grow old."
+  },
+  {
+   "q": 2,
+   "author": "Jean Bodin",
+   "work": "Method for the Easy Understanding of History, VII",
+   "year": "1566",
+   "sort": 1566,
+   "edition": "Methodus ad facilem historiarum cognitionem, 1595",
+   "against": false,
+   "context": "Chapter VII, against the belief in a golden age. Bodin has listed modern voyages, geography and engines of war before he comes to printing.",
+   "english": "Printing alone can easily compete with all the inventions of all the ancients. Therefore, those who say everything was encompassed by the ancients err no less than those who dislodge them from their long-held possession of many arts. Nature holds innumerable treasures of the sciences, which cannot be exhausted in any age.",
+   "original": "vna typographia cum omnibus omnium veterum inuentis certare facilè potest Itaque non minus peccant qui à veteribus aiunt omnia comprehensa, quam qui illos de veteri multarum artium possessione deturbant. habet natura scientiarum thesauros innumerabiles, qui nullis ætatibus exhauriri possunt.",
+   "book_id": "69b66a67b3f4fc0441577dd0",
+   "reader": "/book/joannis-bodini-methodus-ad-facilem-historiarum-cognitionem-bodin?page=279",
+   "page": 279,
+   "printed": "274",
+   "short": "/q/BhPoyfv7DOmmG0QayVb",
+   "img": {
+    "photo": "https://www.e-rara.ch/i3f/v21/3766601/full/1000,/0/default.jpg",
+    "archived_photo": "https://images.sourcelibrary.org/pages/69b66a67b3f4fc0441577dd0/0279.jpg",
+    "display_photo": "https://images.sourcelibrary.org/pages/69b66a67b3f4fc0441577dd0/0279.jpg"
+   },
+   "checked": {
+    "by_eye": true,
+    "date": "2026-12-11",
+    "by": "Claude Opus"
+   },
+   "order": 1,
+   "claim": "Printing alone can match all the inventions of the ancients."
+  },
+  {
+   "q": 2,
+   "author": "Louis Le Roy",
+   "work": "On the Vicissitude or Variety of Things",
+   "year": "1575",
+   "sort": 1575,
+   "edition": "Italian translation by Ercole Cato, Venice 1592",
+   "against": false,
+   "context": "The chapter is headed “Of the modern inventions of the printing press, the compass, the lodestone, and artillery”. Lower on the same page Le Roy reports the belief that printing came to Germany from China, through Tartary and Muscovy.",
+   "english": "Beyond the almost complete restitution of the ancient sciences, the invention of many beautiful new things, which serve not only for necessity but also for the pleasures and ornaments of life, has been reserved for this age of ours. Among which the printing press deserves to be placed first",
+   "original": "Oltra la ristitutione quasi compiuta delle scienze antiche, l'inuentione di molte belle cose nuoue, che non solamente alla necessità, ma anco a' piaceri, & ornamenti della uita seruono, è stata à questa età nostra riseruata. Tra le quali la stamperia merita d'essere la prima posta",
+   "book_id": "6a0974f4f14f9929966832ba",
+   "reader": "/book/della-vicissitudine-o-mutabile-varieta-delle-cose-nell-vniue-manuzio?page=308",
+   "page": 308,
+   "printed": "274",
+   "short": "/q/BjdpVrssWjJAZlfEAGi",
+   "img": {
+    "photo": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10160146_00308/full/full/0/default.jpg",
+    "archived_photo": "https://images.sourcelibrary.org/pages/6a0974f4f14f9929966832ba/0308.jpg",
+    "display_photo": "https://images.sourcelibrary.org/pages/6a0974f4f14f9929966832ba/0308.jpg"
+   },
+   "checked": {
+    "by_eye": true,
+    "date": "2026-12-11",
+    "by": "Claude Opus"
+   },
+   "order": 2,
+   "claim": "Many new inventions were reserved for our age, and printing deserves first place among them.",
+   "lead": "Nine years later Louis Le Roy, professor of Greek at Paris, gave the new inventions a chapter of their own. The library has the Italian translation of 1592."
+  },
+  {
+   "q": 2,
+   "author": "Francis Bacon",
+   "work": "Novum Organum I.129",
+   "year": "1620",
+   "sort": 1620,
+   "edition": "Instauratio magna, London 1620",
+   "against": false,
+   "context": "Aphorism 129 of Book I. The Latin is acus nautica, the mariner’s needle, that is, the compass; the English here has “Magnetic Needle”.",
+   "english": "Again, it is useful to note the power, virtue, and consequences of invented things: which appear nowhere more clearly than in those three things which were unknown to the Ancients, and whose beginnings, though recent, are obscure and inglorious: namely, the art of Printing, Gunpowder, and the Magnetic Needle.",
+   "original": "Rurſùs, vim & virtutem & conſequentias Rerum inuentarum notare iuuat: quæ non in alijs manifeſtiùs occurrunt, quàm in illis tribus, quæ Antiquis incognitæ; & quarum primordia, licèt recentia, obſcura & ingloria ſunt: Artis nimirùm Jmprimendi, Pulueris Tormentarij, & Acûs Nauticæ.",
+   "book_id": "69ac7ee520878c5c9ba51e75",
+   "reader": "/book/instauratio-magna-bacon?page=163",
+   "page": 163,
+   "printed": "147",
+   "short": "/q/Bh9KpR6zRu1nkCxF4OB",
+   "img": {
+    "photo": "https://archive.org/download/instauratiomagna00baco/page/n162/full/pct:50/0/default.jpg",
+    "archived_photo": "https://images.sourcelibrary.org/pages/69ac7ee520878c5c9ba51e75/0163.jpg",
+    "display_photo": "https://images.sourcelibrary.org/pages/69ac7ee520878c5c9ba51e75/0163.jpg",
+    "image_thumb": "https://images.sourcelibrary.org/pages/69ac7ee520878c5c9ba51e75/0163-thumb.jpg"
+   },
+   "checked": {
+    "by_eye": true,
+    "date": "2026-12-11",
+    "by": "Claude Opus"
+   },
+   "order": 3,
+   "claim": "Three inventions were unknown to the ancients: printing, gunpowder and the mariner’s needle.",
+   "lead": "Bacon named the three."
+  },
+  {
+   "q": 2,
+   "author": "Francis Bacon",
+   "work": "Novum Organum I.129",
+   "year": "1620",
+   "sort": 1620.1,
+   "edition": "Instauratio magna, London 1620",
+   "against": false,
+   "context": "The sentence begins on the page before: “For these three have changed the face and state of things throughout the world”.",
+   "english": "have changed: the first in the literary realm; the second in warfare; the third in navigation: from which numberless changes of things have followed; so that no empire, no sect, no star seems to have exercised a greater efficacy and, as it were, influence upon human affairs than these mechanical ones.",
+   "original": "mutauerunt: primum, in Re Literariâ; ſecundum, in Re Bellicâ: tertium, in Nauigationibus: Vnde innumeræ rerum mutationes ſequutæ ſunt; vt non Jmperium aliquod, non Secta, non Stella maiorem efficaciam & quaſi influxum ſuper res humanas exercuiſſe videatur, quàm iſta Mechanica exercuerunt.",
+   "book_id": "69ac7ee520878c5c9ba51e75",
+   "reader": "/book/instauratio-magna-bacon?page=164",
+   "page": 164,
+   "printed": "148",
+   "short": "/q/Bh9KpR6zRu1nkCxF4OC",
+   "img": {
+    "photo": "https://archive.org/download/instauratiomagna00baco/page/n163/full/pct:50/0/default.jpg",
+    "archived_photo": "https://images.sourcelibrary.org/pages/69ac7ee520878c5c9ba51e75/0164.jpg",
+    "display_photo": "https://images.sourcelibrary.org/pages/69ac7ee520878c5c9ba51e75/0164.jpg",
+    "image_thumb": "https://images.sourcelibrary.org/pages/69ac7ee520878c5c9ba51e75/0164-thumb.jpg"
+   },
+   "checked": {
+    "by_eye": true,
+    "date": "2026-12-11",
+    "by": "Claude Opus"
+   },
+   "order": 4,
+   "claim": "No empire, sect or star seems to have had more effect on human affairs than these mechanical inventions.",
+   "lead": "His next sentence begins “For these three have changed the face and state of things throughout the world”, and runs on to the next page."
+  },
+  {
+   "q": 2,
+   "author": "William Temple",
+   "work": "An Essay upon the Ancient and Modern Learning",
+   "year": "1690",
+   "sort": 1690,
+   "edition": "Miscellanea, the second part, London 1690",
+   "against": true,
+   "context": "Temple is arguing that the ancients were not surpassed. He has just praised the engines of Archimedes.",
+   "english": "The greateſt Invention that I know of in later Ages, has been that of the Load-Stone, and conſequently, the greateſt Improvement has been made in the Art of Navigation; yet there muſt be allowed, to have been ſomething ſtupendious in the Numbers, and in the Built of their Ships, and Gallies of old; and the Skill of Pilots, from the Obſervation of the Stars in the more ſerene Climates, may be judged, by the Navigations ſo celebrated in Story, of the Tyrians and Carthaginians, not to mention other Nations.",
+   "english_original": true,
+   "book_id": "6b19754951fbef08f2d4a484",
+   "reader": "/book/william-temple-miscellanea-the-second-part-1690-incl-an-temple?page=50",
+   "page": 50,
+   "printed": "48",
+   "short": "/q/BqvsQDTwmO32LPEIAlu",
+   "img": {
+    "photo": "https://archive.org/download/bim_early-english-books-1641-1700_miscellanea-_temple-sir-william_1690_0/page/n49/full/full/0/default.jpg",
+    "display_photo": "https://images.sourcelibrary.org/pages/6b19754951fbef08f2d4a484/0050.jpg",
+    "image_thumb": "https://images.sourcelibrary.org/pages/6b19754951fbef08f2d4a484/0050-thumb.jpg"
+   },
+   "checked": {
+    "by_eye": true,
+    "date": "2026-12-11",
+    "by": "Claude Opus"
+   },
+   "order": 5,
+   "claim": "The lodestone is the greatest invention of later ages, yet the ships and pilots of the ancients were remarkable too.",
+   "lead": "When the quarrel reached England, William Temple took the side of the ancients. He allowed the moderns the lodestone, and set ancient seamanship beside it."
+  },
+  {
+   "q": 2,
+   "author": "William Wotton",
+   "work": "Reflections upon Ancient and Modern Learning",
+   "year": "1694",
+   "sort": 1694,
+   "edition": "London 1694",
+   "against": false,
+   "context": "Temple had asked “whether Printing has multiplied Books, or only the Copies of them”. Wotton quotes the question just above this passage.",
+   "english": "But he may eaſily ſolve his own Doubt, if he does but reflect upon the Benefit to Learning which ariſes from the multiplying Copies of good Books: For though it ſhould be allowed, that there were anciently as many Books as there are now, which is ſcarce credible, yet ſtill the Moderns have hereby a vaſt Advantage, becauſe, (1.) Books are hereby much cheaper, and ſo come into more Hands. (2.) They are much more eaſily read; and ſo there is no Time loſt in poring upon bad Hands, which waſtes Time, wearies the Reader, and ſpoils Mens Eyes.",
+   "english_original": true,
+   "book_id": "6b1a9ba25362ed6bbca11812",
+   "reader": "/book/william-wotton-reflections-upon-ancient-and-modern-learning-wotton?page=211",
+   "page": 211,
+   "printed": "171",
+   "short": "/q/BqxmtdSukXCcy6YIaUl",
+   "img": {
+    "photo": "https://archive.org/download/b3032449x/page/n210/full/full/0/default.jpg",
+    "display_photo": "https://images.sourcelibrary.org/pages/6b1a9ba25362ed6bbca11812/0211.jpg",
+    "image_thumb": "https://images.sourcelibrary.org/pages/6b1a9ba25362ed6bbca11812/0211-thumb.jpg"
+   },
+   "checked": {
+    "by_eye": true,
+    "date": "2026-12-11",
+    "by": "Claude Opus"
+   },
+   "order": 6,
+   "claim": "Printing makes books cheaper, so they reach more hands, and easier to read.",
+   "lead": "William Wotton replied four years later. Temple had doubted whether printing had multiplied books or only copies of them."
+  },
+  {
+   "q": 3,
+   "author": "Shen Kuo",
+   "work": "Dream Pool Essays 18",
+   "year": "c. 1088",
+   "sort": 1088,
+   "edition": "Siku quanshu manuscript copy",
+   "against": false,
+   "context": "The earliest account of movable type. The Qingli reign period ran from 1041 to 1048.",
+   "english": "During the Qingli reign period, a commoner named Bi Sheng invented movable type. His method was to carve characters out of sticky clay, as thin as the edge of a coin, with each character forming a separate seal, baked in fire to make it hard.",
+   "original": "慶厯中有布衣畢昇又為活板其法 用膠泥刻字薄如錢唇每字為一印火燒令堅",
+   "book_id": "6992cbe7018b80967354c4ae",
+   "reader": "/book/mengxi-bitan-dream-pool-essays-vols-12-18-kuo?page=118",
+   "page": 118,
+   "printed": null,
+   "short": "/q/BgScnHaGQVJPZSgzqPW",
+   "img": {
+    "photo": "https://archive.org/download/06061736.cn/page/n117/full/pct:50/0/default.jpg",
+    "archived_photo": "https://images.sourcelibrary.org/pages/6992cbe7018b80967354c4ae/0118.jpg",
+    "display_photo": "https://images.sourcelibrary.org/pages/6992cbe7018b80967354c4ae/0118.jpg",
+    "image_thumb": "https://images.sourcelibrary.org/pages/6992cbe7018b80967354c4ae/0118-thumb.jpg"
+   },
+   "checked": {
+    "by_eye": true,
+    "date": "2026-12-10",
+    "by": "Claude Opus"
+   },
+   "order": 1,
+   "claim": "A commoner named Bi Sheng made movable type from baked clay."
+  },
+  {
+   "q": 3,
+   "author": "Michel de Montaigne",
+   "work": "Essays III.6, Of Coaches",
+   "year": "1588",
+   "sort": 1588,
+   "edition": "Les Essais, Paris 1598",
+   "against": false,
+   "context": "From the essay Of Coaches, on how little of the world, and of its past, we know.",
+   "english": "We cry out at the miracle of the invention of our artillery, of our printing: other men, at the other end of the world in China, enjoyed it a thousand years beforehand. If we saw as much of the world as we do not see, we would perceive, as is to be believed, a perpetual multiplication and vicissitude of forms.",
+   "original": "Nous nous escrions, du miracle de l'inuention de nostre artillerie, de nostre impression: d'autres hommes, vn autre bout du monde à la Chine, en iouyssoit mille ans auparauant. Si nous voyons autant du monde, comme nous n'en voyons pas, nous apperceurions, comme il est à croire, vne perpetuelle multiplication & vicissitude de formes.",
+   "book_id": "69aea42bf7e8488296c57291",
+   "reader": "/book/les-essais-de-michel-seigneur-de-montaigne-montaigne?page=954",
+   "page": 954,
+   "printed": "938",
+   "short": "/q/BhCtuaP5daKpqLeJsba",
+   "img": {
+    "archived_photo": "https://images.sourcelibrary.org/pages/69aea42bf7e8488296c57291/0954.jpg",
+    "photo": "https://archive.org/download/bub_gb_nz6FQbYOBLYC/page/n953/full/pct:50/0/default.jpg",
+    "display_photo": "https://images.sourcelibrary.org/pages/69aea42bf7e8488296c57291/0954.jpg",
+    "image_thumb": "https://images.sourcelibrary.org/pages/69aea42bf7e8488296c57291/0954-thumb.jpg"
+   },
+   "checked": {
+    "by_eye": true,
+    "date": "2026-12-10",
+    "by": "Claude Opus"
+   },
+   "order": 2,
+   "claim": "Our artillery and our printing, China had a thousand years earlier.",
+   "lead": "Europeans learned in the sixteenth century that China had printed books long before Gutenberg. Montaigne used the fact against European pride."
+  },
+  {
+   "q": 3,
+   "author": "Gottfried Wilhelm Leibniz",
+   "work": "Novissima Sinica, preface",
+   "year": "1697",
+   "sort": 1697,
+   "edition": "second edition, 1699",
+   "against": false,
+   "context": "From the preface to a collection of Jesuit reports from China.",
+   "english": "in the arts required for the practical conduct of life and in empirical knowledge of natural things, we are perhaps, on balance, evenly matched; and each side possesses things that it could share with the other to great advantage. Yet in depth of contemplation and in theoretical disciplines, we prevail.",
+   "original": "artibus quarum indiget usus vitae, et rerum naturalium experimentis, fortasse compensatione facta pares sumus, habetque utraque pars, quae alteri cum fructu communicare possit: sed meditationum profunditate et theoreticis disciplinis nos vincimus.",
+   "book_id": "6aa1d51677169abff162233a",
+   "reader": "/book/novissima-sinica-historiam-nostri-temporis-illustratura-in-quibus-de-c?page=8",
+   "page": 8,
+   "printed": "5",
+   "short": "/q/Bnj4EAbJDEruOefw116",
+   "img": {
+    "photo": "https://archive.org/download/bub_gb_l335fd0Ku6UC/page/n7/full/full/0/default.jpg",
+    "archived_photo": "https://images.sourcelibrary.org/pages/6aa1d51677169abff162233a/0008.jpg",
+    "display_photo": "https://images.sourcelibrary.org/pages/6aa1d51677169abff162233a/0008.jpg"
+   },
+   "checked": {
+    "by_eye": true,
+    "date": "2026-12-10",
+    "by": "Claude Opus"
+   },
+   "order": 3,
+   "claim": "In the practical arts China and Europe are perhaps about even; in theory Europe is ahead.",
+   "lead": "A century later Leibniz weighed the two against each other."
+  },
+  {
+   "q": 3,
+   "author": "David Hume",
+   "work": "Of the Rise and Progress of the Arts and Sciences",
+   "year": "1742",
+   "sort": 1742,
+   "edition": "Essays, ed. Green and Grose, 1898",
+   "against": false,
+   "context": "Hume has just described China as one empire with one language and one law, where the authority of a teacher such as Confucius spread without resistance.",
+   "english": "And posterity was not bold enough to dispute what had been universally received by their ancestors. This seems to be one natural reason, why the sciences have made so slow a progress in that mighty empire",
+   "english_original": true,
+   "book_id": "6a4a3e2bf0f4a3b75e90937a",
+   "reader": "/book/essays-moral-political-and-literary-david-hume?page=191",
+   "page": 191,
+   "printed": "183",
+   "short": "/q/BlNV2N4zikrKC3wLKr1",
+   "img": {
+    "photo": "https://archive.org/download/essaysmoral01humeuoft/page/n190/full/full/0/default.jpg",
+    "archived_photo": "https://images.sourcelibrary.org/pages/6a4a3e2bf0f4a3b75e90937a/0191.jpg",
+    "display_photo": "https://images.sourcelibrary.org/pages/6a4a3e2bf0f4a3b75e90937a/0191.jpg"
+   },
+   "checked": {
+    "by_eye": true,
+    "date": "2026-12-10",
+    "by": "Claude Opus"
+   },
+   "order": 4,
+   "claim": "In China, posterity did not dare dispute its ancestors, so the sciences advanced slowly.",
+   "lead": "Hume asked why the sciences had moved slowly in China, and found the cause in its unity."
+  },
+  {
+   "q": 3,
+   "author": "Adam Smith",
+   "work": "The Wealth of Nations I.8",
+   "year": "1776",
+   "sort": 1776.1,
+   "edition": "London 1776, vol. I",
+   "against": false,
+   "context": "Book I, chapter 8, on wages, which Smith says are high where wealth is growing and low where it stands still.",
+   "english": "China has been long one of the richeſt, that is, one of the moſt fertile, beſt cultivated, moſt induſtrious and moſt populous countries in the world. It ſeems, however, to have been long ſtationary. Marco Polo, who viſited it more than five hundred years ago, deſcribes its cultivation, induſtry and populouſneſs almoſt in the ſame terms in which they are deſcribed by travellers in the preſent times. It had perhaps even long before his time acquired that full complement of riches which the nature of its laws and inſtitutions permits it to acquire.",
+   "english_original": true,
+   "book_id": "69568c77be7c607c5f03d5a2",
+   "reader": "/book/an-inquiry-into-the-nature-and-causes-of-the-wealth-of-smith?page=103",
+   "page": 103,
+   "printed": "87",
+   "short": "/q/BeqUsthqiJD0AHRqTtn",
+   "img": {
+    "photo": "https://archive.org/download/inquiryintonatur01smit_0/page/n102/full/pct:50/0/default.jpg",
+    "archived_photo": "https://images.sourcelibrary.org/pages/69568c77be7c607c5f03d5a2/0103.jpg",
+    "display_photo": "https://images.sourcelibrary.org/pages/69568c77be7c607c5f03d5a2/0103.jpg",
+    "image_thumb": "https://images.sourcelibrary.org/pages/69568c77be7c607c5f03d5a2/0103-thumb.jpg"
+   },
+   "checked": {
+    "by_eye": true,
+    "date": "2026-12-11",
+    "by": "Claude Opus"
+   },
+   "order": 5,
+   "claim": "China has long been one of the richest countries, and has long been stationary.",
+   "lead": "Adam Smith wrote of China’s wealth, not its sciences, and put the cause in its laws and institutions."
+  },
+  {
+   "q": 3,
+   "author": "Johann Gottfried Herder",
+   "work": "Ideas for the Philosophy of History XI",
+   "year": "1787",
+   "sort": 1787,
+   "edition": "Ideen, part 3, 1792",
+   "against": false,
+   "context": "Book XI. Herder has described China as a nation bound by duty to its ancestors.",
+   "english": "Can one wonder that a nation of this kind has invented little in the sciences by European standards? Indeed, that it has maintained itself in the same place for thousands of years?",
+   "original": "Kann man sich wundern, daß eine Nation dieser Art nach Europäischem Maasstabe in Wissenschaften wenig erfunden? ja daß sie Jahrtausende hindurch sich auf derselben Stelle erhalten habe?",
+   "book_id": "69aec1adfcf8bc92f9eff471",
+   "reader": "/book/ideen-zur-philosophie-der-geschichte-der-menschheit-dritter-herder?page=30",
+   "page": 30,
+   "printed": "19",
+   "short": "/q/BhD5mx8XMnggiinNWW6",
+   "img": {
+    "archived_photo": "https://images.sourcelibrary.org/pages/69aec1adfcf8bc92f9eff471/0030.jpg",
+    "display_photo": "https://images.sourcelibrary.org/pages/69aec1adfcf8bc92f9eff471/0030.jpg",
+    "photo": "https://archive.org/download/ideenzurphilosop03herd_0/page/n29/full/pct:50/0/default.jpg"
+   },
+   "checked": {
+    "by_eye": true,
+    "date": "2026-12-10",
+    "by": "Claude Opus"
+   },
+   "order": 6,
+   "claim": "By European standards China has invented little in the sciences, and has stood in the same place for thousands of years.",
+   "lead": "Herder, eleven years after Smith, returned to the sciences."
+  },
+  {
+   "q": 4,
+   "author": "Aristotle",
+   "work": "Politics II.8",
+   "year": "c. 335 BCE",
+   "sort": -335.1,
+   "edition": "Greek text, ed. Congreve, London 1855",
+   "against": false,
+   "context": "Aristotle on Hippodamus of Miletus, who proposed honours for anyone who discovers something useful to the city.",
+   "english": "As for the honor to be given to those who discover something beneficial to the city, it is not safe to legislate this; it is pleasant to hear, but it creates vexatious accusations and might even trigger changes in the government.",
+   "original": "Περὶ δὲ τοῦ τοῖς εὑρίσκουσί τι τῇ πόλει συμφέρον ὡς δεῖ γίνεσθαί τινα τιμήν, οὐκ ἔστιν ἀσφαλὲς τὸ νομοθετεῖν, ἀλλ’ εὐόφθαλμον ἀκοῦσαι μόνον· ἔχει γὰρ συκοφαντίας καὶ κινήσεις, ἂν τύχῃ, πολιτείας.",
+   "book_id": "6956954d8c9559f6c2db0d05",
+   "reader": "/book/the-politics-of-aristotle-with-english-notes-by-richard-aristotle?page=109",
+   "page": 109,
+   "printed": "77",
+   "short": "/q/BeqYRNWorIl2AuPyYqT",
+   "img": {
+    "photo": "https://archive.org/download/aristoteloustapo00arisuoft/page/n108/full/pct:50/0/default.jpg",
+    "archived_photo": "https://images.sourcelibrary.org/pages/6956954d8c9559f6c2db0d05/0109.jpg",
+    "display_photo": "https://images.sourcelibrary.org/pages/6956954d8c9559f6c2db0d05/0109.jpg",
+    "image_thumb": "https://images.sourcelibrary.org/pages/6956954d8c9559f6c2db0d05/0109-thumb.jpg"
+   },
+   "checked": {
+    "by_eye": true,
+    "date": "2026-12-10",
+    "by": "Claude Opus"
+   },
+   "order": 1,
+   "claim": "It is not safe to legislate honours for those who discover something useful."
+  },
+  {
+   "q": 4,
+   "author": "Parliament of England",
+   "work": "Statute of Monopolies, section VI",
+   "year": "1624",
+   "sort": 1624,
+   "edition": "Statutes of the Realm, vol. IV part 2",
+   "against": false,
+   "context": "The act declares monopolies void. This section exempts patents for new inventions, provided they do not raise prices or hurt trade.",
+   "english": "Provided alsoe and be it declared and enacted, That any Declaracion before mencioned shall not extend to any letters Patentes and Grauntes of Privilege for the tearme of fowerteene yeares or under, hereafter to be made of the sole working or makinge of any manner of new Manufactures within this Realme, to the true and first Inventor and Inventors of such Manufactures, which others at the tyme of makinge such letters Patentes and Grauntes shall not use, soe as alsoe they be not contrary to the Lawe nor mischievous to the State, by raisinge prices of Commodities at home, or hurt of Trade, or generallie inconvenient",
+   "english_original": true,
+   "book_id": "6b19753a51fbef08f2d49ebe",
+   "reader": "/book/the-statutes-of-the-realm-vol-4-part-2-1819-incl-statute-of-britain?page=486",
+   "page": 486,
+   "printed": "1213",
+   "short": "/q/BqvsOkpFC1grl6U7aPW",
+   "img": {
+    "photo": "https://archive.org/download/statutesrealm01etcgoog/page/n485/full/full/0/default.jpg",
+    "display_photo": "https://images.sourcelibrary.org/pages/6b19753a51fbef08f2d49ebe/0486.jpg",
+    "image_thumb": "https://images.sourcelibrary.org/pages/6b19753a51fbef08f2d49ebe/0486-thumb.jpg"
+   },
+   "checked": {
+    "by_eye": true,
+    "date": "2026-12-11",
+    "by": "Claude Opus"
+   },
+   "order": 2,
+   "claim": "The ban on monopolies does not extend to patents of fourteen years or less for the true and first inventor of a new manufacture.",
+   "lead": "In 1624 Parliament declared monopolies void and made an exception for inventors."
+  },
+  {
+   "q": 4,
+   "author": "Francis Bacon",
+   "work": "New Atlantis (Salomon's House)",
+   "year": "1627",
+   "sort": 1627,
+   "edition": "with Sylva Sylvarum, London 1631",
+   "against": false,
+   "context": "One of the Fathers of Salomon’s House describes its galleries and its customs.",
+   "english": "For vpon euery Inuention of Valew, wee erect a Statua to the Inuentour, and giue him a Liberall and Honourable Reward.",
+   "english_original": true,
+   "book_id": "695294acb184004c526a21c1",
+   "reader": "/book/sylva-sylvarum-1631-english-edition-bacon?page=333",
+   "page": 333,
+   "printed": "45",
+   "short": "/q/Beju1sBO2gUb4OP5ZvB",
+   "img": {
+    "photo": "https://archive.org/download/baconsylvasylvarum/page/n332/full/pct:50/0/default.jpg",
+    "archived_photo": "https://images.sourcelibrary.org/pages/695294acb184004c526a21c1/0333.jpg",
+    "display_photo": "https://images.sourcelibrary.org/pages/695294acb184004c526a21c1/0333.jpg",
+    "image_thumb": "https://images.sourcelibrary.org/pages/695294acb184004c526a21c1/0333-thumb.jpg"
+   },
+   "checked": {
+    "by_eye": true,
+    "date": "2026-12-10",
+    "by": "Claude Opus"
+   },
+   "order": 3,
+   "claim": "For every invention of value, a statue to the inventor and a reward.",
+   "lead": "Three years later Bacon’s New Atlantis described Salomon’s House, a college devoted to discovery."
+  },
+  {
+   "q": 4,
+   "author": "Thomas Sprat",
+   "work": "The History of the Royal Society",
+   "year": "1667",
+   "sort": 1667,
+   "edition": "London 1667",
+   "against": false,
+   "context": "Answering the fear that inventors will keep their secrets: the wish to be named author brings them out.",
+   "english": "If neither chance, nor friendſhip, nor Treachery of ſervants, have brought ſuch things out; yet we ſee oſtentation alone, to be every day powerful enough to do it. This deſire of glory, and to be counted Authors; prevails on all, even on many of the dark and reſerv'd Chymiſts themſelves",
+   "english_original": true,
+   "book_id": "69aec1eeca7400b16b4f7649",
+   "reader": "/book/the-history-of-the-royal-society-of-london-sprat?page=102",
+   "page": 102,
+   "printed": "74",
+   "short": "/q/BhD5tGmyJ8x17csPVO2",
+   "img": {
+    "photo": "https://archive.org/download/b3032760x/page/n101/full/pct:50/0/default.jpg",
+    "archived_photo": "https://images.sourcelibrary.org/pages/69aec1eeca7400b16b4f7649/0102.jpg",
+    "display_photo": "https://images.sourcelibrary.org/pages/69aec1eeca7400b16b4f7649/0102.jpg",
+    "image_thumb": "https://images.sourcelibrary.org/pages/69aec1eeca7400b16b4f7649/0102-thumb.jpg"
+   },
+   "checked": {
+    "by_eye": true,
+    "date": "2026-12-10",
+    "by": "Claude Opus"
+   },
+   "order": 4,
+   "claim": "The desire to be counted an author brings secrets out.",
+   "lead": "Thomas Sprat, the Royal Society’s first historian, counted on the wish for credit."
+  },
+  {
+   "q": 4,
+   "author": "Bernard Mandeville",
+   "work": "The Fable of the Bees (The Grumbling Hive)",
+   "year": "1705",
+   "sort": 1705,
+   "edition": "London 1724",
+   "against": false,
+   "context": "From The Grumbling Hive, the verse fable first printed in 1705. The stanzas before this one describe avarice, luxury, pride and fickle fashion keeping the hive at work. The letters in brackets key the lines to the prose remarks Mandeville added from 1714.",
+   "english": "THUS Vice nurs'd Ingenuity,\nWhich joyn'd with Time and Industry,\nHad carry'd Life's Conveniencies,\n(O.) It's real Pleasures, Comforts, Ease,\n(P.) To such a Height, the very Poor\nLiv'd better than the Rich before,\nAnd nothing could be added more.",
+   "verse": true,
+   "english_original": true,
+   "book_id": "6991dc5879a19ded6bdb433a",
+   "reader": "/book/the-fable-of-the-bees-or-private-vices-publick-benefits-mandeville-2?page=27",
+   "page": 27,
+   "printed": "11",
+   "short": "/q/BgR4NAL9FZqJEjamGJX",
+   "img": {
+    "photo": "https://archive.org/download/bim_eighteenth-century_the-fable-of-the-bees-o_mandeville-bernard_1724/page/n26/full/pct:50/0/default.jpg",
+    "archived_photo": "https://images.sourcelibrary.org/pages/6991dc5879a19ded6bdb433a/0027.jpg",
+    "display_photo": "https://images.sourcelibrary.org/pages/6991dc5879a19ded6bdb433a/0027.jpg",
+    "image_thumb": "https://images.sourcelibrary.org/pages/6991dc5879a19ded6bdb433a/0027-thumb.jpg"
+   },
+   "checked": {
+    "by_eye": true,
+    "date": "2026-12-11",
+    "by": "Claude Opus"
+   },
+   "order": 5,
+   "claim": "Vice nursed ingenuity, until the very poor lived better than the rich had before.",
+   "lead": "In Bernard Mandeville’s fable of a beehive, what drives ingenuity is vice."
+  },
+  {
+   "q": 4,
+   "author": "Adam Smith",
+   "work": "The Wealth of Nations I.1",
+   "year": "1776",
+   "sort": 1776,
+   "edition": "London 1776, vol. I",
+   "against": false,
+   "context": "Book I, chapter 1, on the division of labour. Smith has just said that many machines were first invented by common workmen to ease their own work.",
+   "english": "All the improvements in machinery, however, have by no means been the inventions of thoſe who had occaſion to uſe the machines. Many improvements have been made by the ingenuity of the makers of the machines, when to make them became the buſineſs of a peculiar trade; and ſome by that of thoſe who are called philoſophers or men of ſpeculation, whoſe trade it is, not to do any thing, but to obſerve every thing; and who, upon that account, are often capable of combining together the powers of the moſt diſtant and diſſimilar objects.",
+   "english_original": true,
+   "book_id": "69568c77be7c607c5f03d5a2",
+   "reader": "/book/an-inquiry-into-the-nature-and-causes-of-the-wealth-of-smith?page=28",
+   "page": 28,
+   "printed": "12",
+   "short": "/q/BeqUsthqiJD0AHRqTsa",
+   "img": {
+    "photo": "https://archive.org/download/inquiryintonatur01smit_0/page/n27/full/pct:50/0/default.jpg",
+    "archived_photo": "https://images.sourcelibrary.org/pages/69568c77be7c607c5f03d5a2/0028.jpg",
+    "display_photo": "https://images.sourcelibrary.org/pages/69568c77be7c607c5f03d5a2/0028.jpg",
+    "image_thumb": "https://images.sourcelibrary.org/pages/69568c77be7c607c5f03d5a2/0028-thumb.jpg"
+   },
+   "checked": {
+    "by_eye": true,
+    "date": "2026-12-11",
+    "by": "Claude Opus"
+   },
+   "order": 6,
+   "claim": "Machines are improved by those who make them, and by philosophers whose trade is to observe everything.",
+   "lead": "Adam Smith traced invention to the division of labour, which in time makes inventing itself a trade."
+  },
+  {
+   "q": 4,
+   "author": "Benjamin Franklin",
+   "work": "Autobiography",
+   "year": "written 1788",
+   "sort": 1788,
+   "edition": "Writings, ed. Smyth, vol. 1, New York 1905",
+   "against": false,
+   "context": "Franklin invented the stove in 1742 and wrote this part of the memoir in 1788. On the same page he says a London ironmonger later patented it.",
+   "english": "Gov'r. Thomas was so pleas'd with the construction of this stove, as described in it, that he offered to give me a patent for the sole vending of them for a term of years; but I declin'd it from a principle which has ever weighed with me on such occasions, viz., That, as we enjoy great advantages from the inventions of others, we should be glad of an opportunity to serve others by any invention of ours; and this we should do freely and generously.",
+   "english_original": true,
+   "book_id": "6a4a19d2fd99a02b936fbaaf",
+   "reader": "/book/the-writings-of-benjamin-franklin-smyth-ed-vol-1-benjamin-franklin?page=406",
+   "page": 406,
+   "printed": "370",
+   "short": "/q/BlNGPK84PwR1BFCwtE6",
+   "img": {
+    "photo": "https://archive.org/download/writingsofbenjam01franuoft/page/n405/full/full/0/default.jpg",
+    "archived_photo": "https://images.sourcelibrary.org/pages/6a4a19d2fd99a02b936fbaaf/0406.jpg",
+    "display_photo": "https://images.sourcelibrary.org/pages/6a4a19d2fd99a02b936fbaaf/0406.jpg"
+   },
+   "checked": {
+    "by_eye": true,
+    "date": "2026-12-11",
+    "by": "Claude Opus"
+   },
+   "order": 7,
+   "claim": "We profit from the inventions of others, and should give our own freely.",
+   "lead": "Franklin, offered a patent on his stove by the governor of Pennsylvania, declined it."
+  },
+  {
+   "q": 5,
+   "author": "René Descartes",
+   "work": "Discourse on the Method, VI",
+   "year": "1637",
+   "sort": 1637,
+   "edition": "Leiden 1637",
+   "against": false,
+   "context": "Part VI, where Descartes explains why he decided to publish his physics.",
+   "english": "For they made me see that it is possible to arrive at knowledge that is very useful to life, and that, in place of that speculative philosophy taught in the schools, one can find a practical one, through which, knowing the force and actions of fire, water, air, stars, the heavens, and all other bodies that surround us as distinctly as we know the various trades of our artisans, we could employ them in the same way for all the uses for which they are appropriate, and thus render ourselves as masters and possessors of Nature.",
+   "original": "Car elles m'ont fait voir qu'il eſt poſſible de paruenir a des connoiſſances qui ſoient fort vtiles a la vie; Et qu'au lieu de cete Philoſophie ſpeculatiue qu'on enſeigne dans les eſcholes, on en peut trouuer vne pratique, par laquelle connoiſſant la force & les actions du feu, de l'eau, de l'air, des aſtres, des cieux, & de tous les autres cors qui nous enuironnent, auſſy diſtinctement que nous connoiſſons les diuers métiers de nos artiſans, nous les pourrions employer en meſme façon a tous les vſages auſquels ils ſont propres, & ainſi nous rendre comme maiſtres & poſſeſſeurs de la Nature.",
+   "book_id": "69b21c75429e087c6f8649eb",
+   "reader": "/book/discours-de-la-methode-descartes?page=66",
+   "page": 66,
+   "printed": "62",
+   "short": "/q/BhIfRgkkd7WhVomjJYY",
+   "img": {
+    "photo": "https://archive.org/download/discoursdelamet00desca/page/n65/full/pct:50/0/default.jpg",
+    "archived_photo": "https://images.sourcelibrary.org/pages/69b21c75429e087c6f8649eb/0066.jpg",
+    "display_photo": "https://images.sourcelibrary.org/pages/69b21c75429e087c6f8649eb/0066.jpg",
+    "image_thumb": "https://images.sourcelibrary.org/pages/69b21c75429e087c6f8649eb/0066-thumb.jpg"
+   },
+   "checked": {
+    "by_eye": true,
+    "date": "2026-12-11",
+    "by": "Claude Opus"
+   },
+   "order": 1,
+   "claim": "A practical philosophy could make us like masters and possessors of nature."
+  },
+  {
+   "q": 5,
+   "author": "Anne-Robert-Jacques Turgot",
+   "work": "Philosophical Picture of the Successive Advances of the Human Mind",
+   "year": "1750",
+   "sort": 1750,
+   "edition": "Œuvres, vol. II, Paris 1808",
+   "against": false,
+   "context": "From a discourse given at the Sorbonne on 11 December 1750, first printed in 1808.",
+   "english": "have formed from all particular knowledge a common treasure, which one generation transmits to the next, just as an inheritance always increased by the discoveries of each century; and the human race, considered from its origin, appears to the eyes of a philosopher as an immense whole, which itself has, like every individual, its childhood and its progress.",
+   "book_id": "6b19753f51fbef08f2d4a103",
+   "reader": "/book/oeuvres-de-turgot-tome-ii-dupont-ed-1808-turgot?page=65",
+   "page": 65,
+   "printed": "53",
+   "short": "/q/BqvsPF2oO98vHs4ZP73",
+   "img": {
+    "photo": "https://archive.org/download/uvresdemrturgot05turggoog/page/n64/full/full/0/default.jpg",
+    "archived_photo": "https://images.sourcelibrary.org/pages/6b19753f51fbef08f2d4a103/0065.jpg",
+    "display_photo": "https://images.sourcelibrary.org/pages/6b19753f51fbef08f2d4a103/0065.jpg"
+   },
+   "checked": {
+    "by_eye": true,
+    "date": "2026-12-10",
+    "by": "Claude Opus"
+   },
+   "order": 2,
+   "claim": "Knowledge is a common treasure, an inheritance that each century increases.",
+   "lead": "By 1750 the claim covered the whole of history. Turgot, aged twenty-three:"
+  },
+  {
+   "q": 5,
+   "author": "Jean-Jacques Rousseau",
+   "work": "Discourse on the Sciences and Arts",
+   "year": "1750",
+   "sort": 1750,
+   "edition": "first edition, 1750",
+   "against": true,
+   "context": "From Part I of the prize essay.",
+   "english": "Where there is no effect, there is no cause to seek; but here the effect is certain, the depravity real, and our souls have become corrupted as our Sciences and our Arts have advanced toward perfection.",
+   "book_id": "6ae0954f16de29adc66efab3",
+   "reader": "/book/discours-sur-question-si-le-retablissement-des-sciences-et-des-arts-co?page=21",
+   "page": 21,
+   "printed": "13",
+   "short": "/q/BpPM3KCFAmPPzqBI7Er",
+   "img": {
+    "photo": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10860065_00021/full/full/0/default.jpg"
+   },
+   "checked": {
+    "by_eye": true,
+    "date": "2026-12-10",
+    "by": "Claude Opus"
+   },
+   "order": 3,
+   "claim": "Our souls were corrupted as the sciences and arts advanced.",
+   "lead": "In the same year Rousseau won the Dijon academy’s prize by arguing the opposite."
+  },
+  {
+   "q": 5,
+   "author": "Joseph Priestley",
+   "work": "An Essay on the First Principles of Government",
+   "year": "1768",
+   "sort": 1768,
+   "edition": "second edition, London 1771",
+   "against": false,
+   "context": "From the opening section. Priestley has just said that an art or science grown too large for easy comprehension will be subdivided.",
+   "english": "Thus all knowledge will be ſubdivided and extended; and knowledge, as Lord Bacon obſerves, being power, the human powers will, in fact, be enlarged; nature, including both its materials, and its laws, will be more at our command; men will make their ſituation in this world abundantly more eaſy and comfortable; they will probably prolong their exiſtence in it, and will grow daily more happy, each in himſelf, and more able (and, I believe, more diſpoſed) to communicate happineſs to others.",
+   "english_original": true,
+   "book_id": "6a4a3f10f0f4a3b75e91055b",
+   "reader": "/book/an-essay-on-the-first-principles-of-government-joseph-priestley?page=27",
+   "page": 27,
+   "printed": "4",
+   "short": "/q/BlNVOh6OTSaKbDeAnxz",
+   "img": {
+    "photo": "https://archive.org/download/essayonfirstprin00prie/page/n26/full/full/0/default.jpg",
+    "archived_photo": "https://images.sourcelibrary.org/pages/6a4a3f10f0f4a3b75e91055b/0027.jpg",
+    "display_photo": "https://images.sourcelibrary.org/pages/6a4a3f10f0f4a3b75e91055b/0027.jpg"
+   },
+   "checked": {
+    "by_eye": true,
+    "date": "2026-12-11",
+    "by": "Claude Opus"
+   },
+   "order": 4,
+   "claim": "As knowledge grows, human powers will be enlarged, and men will grow daily more happy.",
+   "lead": "Joseph Priestley, chemist and dissenting minister, joined Bacon’s saying that knowledge is power to a forecast."
+  },
+  {
+   "q": 5,
+   "author": "Joseph Priestley",
+   "work": "An Essay on the First Principles of Government",
+   "year": "1768",
+   "sort": 1768.1,
+   "edition": "second edition, London 1771",
+   "against": false,
+   "context": "The sentence begins at the foot of the page before: “Thus, whatever was the beginning of this world”.",
+   "english": "the end will be glorious and paradiſaical, beyond what our imaginations can now conceive.",
+   "english_original": true,
+   "book_id": "6a4a3f10f0f4a3b75e91055b",
+   "reader": "/book/an-essay-on-the-first-principles-of-government-joseph-priestley?page=28",
+   "page": 28,
+   "printed": "5",
+   "short": "/q/BlNVOh6OTSaKbDeAny0",
+   "img": {
+    "photo": "https://archive.org/download/essayonfirstprin00prie/page/n27/full/full/0/default.jpg",
+    "archived_photo": "https://images.sourcelibrary.org/pages/6a4a3f10f0f4a3b75e91055b/0028.jpg",
+    "display_photo": "https://images.sourcelibrary.org/pages/6a4a3f10f0f4a3b75e91055b/0028.jpg"
+   },
+   "checked": {
+    "by_eye": true,
+    "date": "2026-12-11",
+    "by": "Claude Opus"
+   },
+   "order": 5,
+   "claim": "The end of this world will be glorious and paradisaical.",
+   "lead": "His next sentence begins “Thus, whatever was the beginning of this world”, and ends over the page."
+  },
+  {
+   "q": 5,
+   "author": "Benjamin Franklin",
+   "work": "Letter to Joseph Priestley",
+   "year": "8 February 1780",
+   "sort": 1780,
+   "edition": "Writings, ed. Smyth, vol. 8",
+   "against": false,
+   "context": "Written from Passy, near Paris, where Franklin was the American envoy to France.",
+   "english": "The rapid Progress true Science now makes, occasions my regretting sometimes that I was born so soon. It is impossible to imagine the Height to which may be carried, in a thousand years, the Power of Man over Matter. We may perhaps learn to deprive large Masses of their Gravity, and give them absolute Levity, for the sake of easy Transport. Agriculture may diminish its Labour and double its Produce; all Diseases may by sure means be prevented or cured, not excepting even that of Old Age, and our Lives lengthened at pleasure even beyond the antediluvian Standard. O that moral Science were in as fair a way of Improvement, that Men would cease to be Wolves to one another, and that human Beings would at length learn what they now improperly call Humanity!",
+   "english_original": true,
+   "book_id": "6a4a1b7afd99a02b936fc894",
+   "reader": "/book/the-writings-of-benjamin-franklin-smyth-ed-vol-8-benjamin-franklin?page=32",
+   "page": 32,
+   "printed": "10",
+   "short": "/q/BlNH4egbnKoFCHOG2ue",
+   "img": {
+    "photo": "https://archive.org/download/writingsofbenjam08franuoft/page/n31/full/full/0/default.jpg",
+    "archived_photo": "https://images.sourcelibrary.org/pages/6a4a1b7afd99a02b936fc894/0032.jpg",
+    "display_photo": "https://images.sourcelibrary.org/pages/6a4a1b7afd99a02b936fc894/0032.jpg"
+   },
+   "checked": {
+    "by_eye": true,
+    "date": "2026-12-11",
+    "by": "Claude Opus"
+   },
+   "order": 6,
+   "claim": "In a thousand years man’s power over matter may be beyond imagining; moral science is not improving as fast.",
+   "lead": "Franklin wrote to Priestley in the same spirit, and added a doubt."
+  },
+  {
+   "q": 5,
+   "author": "Immanuel Kant",
+   "work": "Idea for a Universal History with a Cosmopolitan Purpose",
+   "year": "1784",
+   "sort": 1784,
+   "edition": "Berlinische Monatsschrift, November 1784",
+   "against": false,
+   "context": "The opening of the essay. The subject of the sentence, on the page before, is history, which narrates human actions.",
+   "english": "nevertheless lets us hope of it that, when it considers the play of the freedom of the human will in the large, it may discover a regular course in it; and that in this way what strikes the eye as tangled and irregular in individual subjects may yet, in the whole species, be recognised as a steadily advancing though slow development of its original predispositions.",
+   "original": "läßt dennoch von ſich hoffen: daß, wenn ſie das Spiel der Freiheit des menſchlichen Willens im Großen betrachtet, ſie einen regelmäßigen Gang derſelben entdekken könne; und daß, auf die Art, was an einzelnen Subjekten verwikkelt und regellos in die Augen fällt, an der ganzen Gattung doch als eine ſtetig fortgehende obgleich langſame Entwikkelung der urſprünglichen Anlagen derſelben, werde erkannt werden können.",
+   "book_id": "6af614322a5cc3368badeaeb",
+   "reader": "/book/berlinische-monatsschrift-bd-4-julius-bis-december-1784-friedrich-gedi?page=376",
+   "page": 376,
+   "printed": "386",
+   "short": "/q/Bpz4xMTiBlNUnM7xfiK",
+   "img": {
+    "photo": "https://archive.org/download/berlinischemona00gedigoog/page/n375/full/full/0/default.jpg",
+    "archived_photo": "https://images.sourcelibrary.org/pages/6af614322a5cc3368badeaeb/0376.jpg",
+    "display_photo": "https://images.sourcelibrary.org/pages/6af614322a5cc3368badeaeb/0376.jpg",
+    "image_thumb": "https://images.sourcelibrary.org/pages/6af614322a5cc3368badeaeb/0376-thumb.jpg"
+   },
+   "checked": {
+    "by_eye": true,
+    "date": "2026-12-11",
+    "by": "Claude Opus"
+   },
+   "order": 7,
+   "claim": "History may hope to find, in the species as a whole, a steady though slow development of its original capacities.",
+   "lead": "Kant asked whether history as a whole could be read this way, when individuals act freely and with no common plan. The subject of the sentence, on the page before, is history."
+  },
+  {
+   "q": 5,
+   "author": "Condorcet",
+   "work": "Sketch for a Historical Picture of the Progress of the Human Mind",
+   "year": "1795",
+   "sort": 1794,
+   "edition": "Esquisse, Paris 1798",
+   "against": false,
+   "context": "The introduction states what the book will prove.",
+   "english": "Such is the goal of the work that I have undertaken, and whose result will be to show, by reasoning and by facts, that no limit has been set to the perfection of human faculties; that the perfectibility of man is truly indefinite;",
+   "original": "Tel est le but de l'ouvrage que j'ai entrepris, et dont le résultat sera de montrer, par le raisonnement et par les faits, qu'il n'a été marqué aucun terme au perfectionnement des facultés humaines; que la perfectibilité de l'homme est réellement indéfinie;",
+   "book_id": "69aea703971abe996d21b09f",
+   "reader": "/book/esquisse-d-un-tableau-historique-des-progres-de-l-esprit-condorcet?page=19",
+   "page": 19,
+   "printed": "7",
+   "short": "/q/BhCv3VyqkRezT4E7iEN",
+   "img": {
+    "photo": "https://archive.org/download/esquisseduntabl00unkngoog/page/n18/full/pct:50/0/default.jpg",
+    "archived_photo": "https://images.sourcelibrary.org/pages/69aea703971abe996d21b09f/0019.jpg",
+    "display_photo": "https://images.sourcelibrary.org/pages/69aea703971abe996d21b09f/0019.jpg",
+    "image_thumb": "https://images.sourcelibrary.org/pages/69aea703971abe996d21b09f/0019-thumb.jpg"
+   },
+   "checked": {
+    "by_eye": true,
+    "date": "2026-12-10",
+    "by": "Claude Opus"
+   },
+   "order": 8,
+   "claim": "No limit has been set to the perfection of human faculties.",
+   "lead": "Condorcet wrote his Sketch in hiding during the Terror. It was published in 1795, after his death."
+  },
+  {
+   "q": 5,
+   "author": "Thomas Robert Malthus",
+   "work": "An Essay on the Principle of Population, III.1",
+   "year": "1803",
+   "sort": 1798,
+   "edition": "second edition, London 1803",
+   "against": true,
+   "context": "Book III, chapter 1, on the systems of equality of Wallace and Condorcet.",
+   "english": "it will appear, on the contrary, that the period when the number of men surpass their means of subsistence, has long since arrived;",
+   "english_original": true,
+   "book_id": "6ad82d318ddfc5d0064a2b84",
+   "reader": "/book/an-essay-on-the-principle-of-population-or-a-view-of-its-malthus?page=373",
+   "page": 373,
+   "printed": "357",
+   "short": "/q/BpBNpU6gI4m001JBYLV",
+   "img": {
+    "photo": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb10688073_00373/full/full/0/default.jpg",
+    "display_photo": "https://images.sourcelibrary.org/pages/6ad82d318ddfc5d0064a2b84/0373.jpg",
+    "image_thumb": "https://images.sourcelibrary.org/pages/6ad82d318ddfc5d0064a2b84/0373-thumb.jpg"
+   },
+   "checked": {
+    "by_eye": true,
+    "date": "2026-12-10",
+    "by": "Claude Opus"
+   },
+   "order": 9,
+   "claim": "The number of people passed their means of subsistence long ago.",
+   "lead": "Malthus replied to Condorcet, first in 1798 and again in the second edition of 1803. The limit, he said, was not in the future."
+  }
+ ],
+ "notYet": [
+  {
+   "q": 1,
+   "work": "Opus majus I.6",
+   "author": "Roger Bacon",
+   "year": "1267",
+   "held": true,
+   "line": "The younger see further, because they inherit the labours of those who came before.",
+   "readable": "https://sourcelibrary.org/q/BgOVqLqkAOLlzRQHq7n"
+  },
+  {
+   "q": 1,
+   "work": "On the Disciplines",
+   "author": "Juan Luis Vives",
+   "year": "1531",
+   "held": true,
+   "line": "The ancients were men like us, and left the arts rough and unfinished.",
+   "readable": "https://sourcelibrary.org/q/BhPZhV1CIG2MkG6Jzon"
+  },
+  {
+   "q": 2,
+   "work": "Plus Ultra (a second passage, on printing)",
+   "author": "Joseph Glanvill",
+   "year": "1668",
+   "held": true,
+   "line": "Printing was unknown in elder times on this side of China, “which they say had it more early”.",
+   "readable": "https://sourcelibrary.org/q/BhD5sud0GLnbzrTL3fu"
+  },
+  {
+   "q": 2,
+   "work": "The City of the Sun",
+   "author": "Tommaso Campanella",
+   "year": "1623",
+   "held": true,
+   "line": "Printing, firearms and the magnet among the inventions of the present age.",
+   "readable": "https://sourcelibrary.org/q/BgOa7MeKckz1cprrtWd"
+  },
+  {
+   "q": 3,
+   "work": "History of the Great Kingdom of China",
+   "author": "Juan González de Mendoza",
+   "year": "1585",
+   "held": true,
+   "line": "Argues that printing came to Europe from China, citing Chinese books printed five hundred years before Gutenberg.",
+   "readable": "https://sourcelibrary.org/q/BorRLUTtx6BQjiVvubE"
+  },
+  {
+   "q": 4,
+   "work": "De subtilitate XVII",
+   "author": "Girolamo Cardano",
+   "year": "1550",
+   "held": true,
+   "line": "A wheel that spins many threads at once, suppressed in Venice to protect the livelihood of poor women.",
+   "readable": "https://sourcelibrary.org/q/u05KlQGSAUidxAyKnP3sMLPnO8"
+  },
+  {
+   "q": 4,
+   "work": "An Essay upon Projects",
+   "author": "Daniel Defoe",
+   "year": "1697",
+   "held": true,
+   "line": "Necessity, the mother of invention, has made this “the Projecting Age”.",
+   "readable": "https://sourcelibrary.org/q/BnDZmza0uHTlHkHyTUf"
+  },
+  {
+   "q": 5,
+   "work": "Of Luxury (later titled Of Refinement in the Arts)",
+   "author": "David Hume",
+   "year": "1752",
+   "held": true,
+   "line": "Industry, knowledge and humanity are linked by an indissoluble chain, and belong to the more polished ages.",
+   "readable": "https://sourcelibrary.org/q/BlNV2N4zikrKC3wLKsw"
+  },
+  {
+   "q": 5,
+   "work": "Discourse on Inequality, Part II",
+   "author": "Jean-Jacques Rousseau",
+   "year": "1755",
+   "held": true,
+   "line": "Iron and grain civilised men and ruined the human race.",
+   "readable": "https://sourcelibrary.org/q/BpBQ5JoGuyMffQdeYZI"
+  },
+  {
+   "q": 1,
+   "work": "An Apology of the Power and Providence of God",
+   "author": "George Hakewill",
+   "year": "1627",
+   "held": true,
+   "line": "A long argument against the belief that nature and mankind are decaying."
+  },
+  {
+   "q": 1,
+   "work": "Parallel of the Ancients and the Moderns",
+   "author": "Charles Perrault",
+   "year": "1688–1697",
+   "held": false,
+   "line": "The French case for the moderns, in dialogues, from the arts to the sciences."
+  },
+  {
+   "q": 4,
+   "work": "Venetian Patent Statute",
+   "author": "Senate of Venice",
+   "year": "1474",
+   "held": false,
+   "line": "Ten years' protection for any new and ingenious device: usually called the first general patent law."
+  },
+  {
+   "q": 4,
+   "work": "A Description of the Famous Kingdom of Macaria",
+   "author": "Gabriel Plattes (attributed)",
+   "year": "1641",
+   "held": false,
+   "line": "An imagined kingdom whose government rewards anyone who finds something for the public good."
+  },
+  {
+   "q": 3,
+   "work": "Compendium of Chronicles, history of China",
+   "author": "Rashīd al-Dīn",
+   "year": "c. 1310",
+   "held": false,
+   "line": "A Persian account of Chinese block printing. The library holds a manuscript of the Mongol history, without this passage."
+  },
+  {
+   "q": 3,
+   "work": "Description of the Empire of China",
+   "author": "Jean-Baptiste Du Halde",
+   "year": "1735",
+   "held": true,
+   "line": "The Jesuit compendium on China that most eighteenth-century European readers drew on for Chinese arts and government."
+  },
+  {
+   "q": 4,
+   "work": "Encyclopédie, article Art",
+   "author": "Denis Diderot",
+   "year": "1751",
+   "held": true,
+   "line": "The defence of the mechanical arts against the contempt of the liberal ones."
+  }
+ ]
+}

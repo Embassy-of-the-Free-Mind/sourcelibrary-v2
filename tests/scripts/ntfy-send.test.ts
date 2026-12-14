@@ -71,7 +71,7 @@ describe('ntfyPost', () => {
     const fetchImpl = mkFetch();
     await ntfyPost(null, { headers: { Title: 'T', Priority: 'high', Tags: 'warning' }, body: 'b' }, { src: 's', fetchImpl, logPath: path.join(tmp(), 'a.jsonl') });
     const [url, init] = fetchImpl.mock.calls[0] as [string, any];
-    expect(url).toBe(topic);
+    expect(url).toBe(`${topic}-quiet`); // no wake class: the quiet topic (#1431)
     expect(init.headers).toEqual({ Title: 'T', Priority: 'high', Tags: 'warning', Authorization: 'Bearer tk_test' });
   });
 });
@@ -148,7 +148,7 @@ describe('topic + token resolution (#444)', () => {
     const [u2, i2] = fetchImpl.mock.calls[1] as [string, any];
     expect(u1).toBe(`${topic}/json?poll=1&since=24h`);
     expect(i1.headers).toEqual({ Authorization: 'Bearer tk_test' });
-    expect(u2).toBe(topic);
+    expect(u2).toBe(`${topic}-quiet`); // a post with no wake class: the quiet topic (#1431)
     expect(i2).toMatchObject({ method: 'POST', body: 'raw', headers: { Title: 'T', Authorization: 'Bearer tk_test' } });
   });
 });
@@ -179,8 +179,8 @@ describe('ntfyCurlSync', () => {
     } finally { process.env.PATH = oldPath; }
     const rec = fs.readFileSync(c.rec, 'utf8');
     const argv = rec.split('\n').filter((l) => l.startsWith('ARGV'));
-    expect(argv[0]).toBe(`ARGV [-s] [-m] [20] [-H] [Title: Reader-request lane stalled] [-H] [Priority: high] [-H] [Tags: hourglass] [-H] [@-] [-d] [msg] [${topic}]`);
-    expect(argv[1]).toBe(`ARGV [-s] [-H] [Title: x] [-H] [@-] [-d] [m2] [${topic}]`);
+    expect(argv[0]).toBe(`ARGV [-s] [-m] [20] [-H] [Title: Reader-request lane stalled] [-H] [Priority: high] [-H] [Tags: hourglass] [-H] [@-] [-d] [msg] [${topic}-quiet]`);
+    expect(argv[1]).toBe(`ARGV [-s] [-H] [Title: x] [-H] [@-] [-d] [m2] [${topic}-quiet]`);
     expect(rec).toContain('STDIN Authorization: Bearer tk_secret');
     expect(argv.join('\n')).not.toContain('tk_secret');
   });
@@ -206,7 +206,7 @@ describe('scripts/lib/ntfy.sh', () => {
     const r = run(['-s', '-H', 'Title: T', '--data-binary', '@-'], { ...c.env, NTFY_URL: topic, NTFY_TOKEN: 'tk_secret', NTFY_ENV_FILE: process.env.NTFY_ENV_FILE });
     expect(r.status).toBe(0);
     const rec = fs.readFileSync(c.rec, 'utf8');
-    expect(rec).toMatch(/^ARGV \[-H\] \[@\/dev\/fd\/\d+\] \[-s\] \[-H\] \[Title: T\] \[--data-binary\] \[@-\] \[http:\/\/127\.0\.0\.1:9\/fake-topic\]$/m);
+    expect(rec).toMatch(/^ARGV \[-H\] \[@\/dev\/fd\/\d+\] \[-s\] \[-H\] \[Title: T\] \[--data-binary\] \[@-\] \[http:\/\/127\.0\.0\.1:9\/fake-topic-quiet\]$/m);
     expect(rec).toContain('HFILE Authorization: Bearer tk_secret');
     expect(rec).toContain('STDIN stdin-body');
     expect(rec.split('\n').filter((l) => l.startsWith('ARGV')).join('\n')).not.toContain('tk_secret');
@@ -231,7 +231,7 @@ describe('scripts/lib/ntfy.sh', () => {
     delete env.NTFY_URL; delete env.NTFY_TOKEN;
     run(['-s', '-d', 'y'], env);
     const rec = fs.readFileSync(c.rec, 'utf8');
-    expect(rec).toContain(`[-d] [y] [${topic}]`);
+    expect(rec).toContain(`[-d] [y] [${topic}-quiet]`);
     expect(rec).toContain('HFILE Authorization: Bearer tk_file');
   });
 
@@ -275,7 +275,7 @@ describe('scripts/lib/ntfy.sh', () => {
     const argv = rec.split('\n').filter((l) => l.startsWith('ARGV'));
     expect(argv).toHaveLength(1);
     expect(argv[0]).toContain('[-H] [Title: Title x] [-H] [Priority: high] [-H] [Tags: warning] [-d] [hello');
-    expect(rec).toContain(`— src: t.sh@${os.hostname()}] [${topic}]`); // the body is two lines, so its argv record is too
+    expect(rec).toContain(`— src: t.sh@${os.hostname()}] [${topic}-quiet]`); // the body is two lines, so its argv record is too
     expect(rec).toContain('HFILE Authorization: Bearer tk_secret');
   });
 });

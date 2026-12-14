@@ -16,7 +16,7 @@ import requests
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import preprocess as pp  # noqa: E402
 
-UA = "SourceLibrary-eval/0.1 (OCR preprocessing experiment #5250; contact: library@sourcelibrary.org)"
+UA = "SourceLibrary-eval/0.1 (OCR preprocessing experiment #5250)"
 
 
 def main():

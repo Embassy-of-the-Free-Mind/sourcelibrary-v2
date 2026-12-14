@@ -40,7 +40,7 @@ MODEL = os.environ.get("MODEL", "/root/ocr-bench/syriac-retest/models/sophro-mhi
 GT_DIRS = {"r1": os.environ.get("GT1", "/root/ocr-bench/syriac-retest"), "r3": os.environ.get("GT3", "/root/ocr-bench/syriac-r3")}
 GT_IMG = [os.environ.get("GTIMG1", "/root/ocr-bench/images/syriac-gt"), os.environ.get("GTIMG3", "/root/ocr-bench/images/syriac-r3")]
 R3_OUT = os.environ.get("R3_OUT", "/root/pp5250r3/syriac/out")
-UA = "sourcelibrary-syriac-preproc-5277/1 (derek@sourcelibrary.org)"
+UA = "sourcelibrary-syriac-preproc-5277/1 (+https://sourcelibrary.org)"
 
 
 def _load(name, path):

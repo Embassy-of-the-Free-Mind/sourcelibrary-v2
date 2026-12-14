@@ -312,7 +312,7 @@ export default function BetaLandingClient({ stats }: { stats: BetaStats }) {
               />
             </a>
             <p className="text-center mt-4 text-white/30 text-sm font-sans">
-              Original manuscript and AI translation, side by side.{' '}
+              Original manuscript and English translation, side by side.{' '}
               <a
                 href="https://sourcelibrary.org/book/6952dac677f38f6761bc683a?page=87"
                 className="text-accent-gold/60 hover:text-accent-gold transition-colors"

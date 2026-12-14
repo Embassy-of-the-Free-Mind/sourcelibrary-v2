@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-09",
+  "kind": "improved",
+  "topic": "reading",
+  "highlight": true,
+  "title": "Fewer security checks for readers",
+  "text": "After about two minutes of reading book pages on a computer, your browser gets a reader pass that skips the \"Performing security verification\" screen for 90 days. The pass works only from the network that earned it, so it cannot be passed around. On a new network you see the check once more and earn a new pass.",
+  "href": "/privacy",
+  "linkLabel": "What the pass records",
+  "pr": 2020
+}

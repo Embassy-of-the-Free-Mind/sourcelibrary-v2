@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-08",
+  "kind": "improved",
+  "topic": "reading",
+  "highlight": false,
+  "title": "Quality page: errors per word, not per page",
+  "text": "The quality page now gives meaning-changing errors in our English as about one per 2,000 words, instead of the share of pages with any such error, which counted one slip the same as a page full of them. Most pages had none.",
+  "href": "/quality",
+  "linkLabel": "Open the quality page",
+  "pr": 2016
+}

@@ -26,7 +26,7 @@ import { createClient } from '@supabase/supabase-js';
 // ── Config ───────────────────────────────────────────────────────────
 
 const MONGODB_URI = process.env.MONGODB_URI;
-const SUPABASE_URL = process.env.SUPABASE_URL || 'https://ykhxaecbbxaaqlujuzde.supabase.co';
+const SUPABASE_URL = process.env.SUPABASE_URL || 'https://pg-api.sourcelibrary.org';
 const SUPABASE_SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
 if (!MONGODB_URI) { console.error('Missing MONGODB_URI'); process.exit(1); }
@@ -293,8 +293,10 @@ console.log('\nRefreshing materialized views...');
 try {
   // Use pg directly for REFRESH since Supabase JS client can't run arbitrary SQL
   const pg = await import('pg');
+  // No default host: the old one was the Supabase project, left on 2026-11-28 (#943).
+  if (!process.env.PGHOST) throw new Error('PGHOST is not set');
   const pgClient = new pg.default.Client({
-    host: 'db.ykhxaecbbxaaqlujuzde.supabase.co',
+    host: process.env.PGHOST,
     port: 5432,
     user: process.env.PGUSER || 'cli_login_postgres',
     password: process.env.PGPASSWORD,

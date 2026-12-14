@@ -20,7 +20,7 @@ vi.mock('@/lib/dataset/api-keys', () => ({
 vi.mock('@/lib/api-usage', () => ({ getPagesServedLast24h: vi.fn(async () => 0), logApiUsage: vi.fn() }));
 
 import { NextRequest } from 'next/server';
-import { createHash } from 'crypto';
+import { createHash, createHmac } from 'crypto';
 import {
   mintMcpAccountToken,
   verifyMcpAccountToken,
@@ -374,15 +374,60 @@ describe('OAuth connect, switch on', () => {
     const { signCode } = await import('@/app/oauth/authorize/route');
     const base = { code_challenge: CHALLENGE, redirect_uri: REDIRECT, nonce: 'n', exp: String(Date.now() + 60000) };
     for (const extra of [{ uid: 'admin' }, { acct: 'AAAA', acct_sig: 'x' }]) {
-      const tok = await exchange(signCode({ ...base, ...extra }), full);
+      const tok = await exchange(signCode({ ...base, ...extra })!, full);
       expect(tok.status).toBe(400);
       expect(tok.body.access_token).toBeUndefined();
     }
     // Fields copied from a real account code onto another code (new nonce) do not verify.
     SESSION.userId = 'user-42';
     const real = codePayload(await accountCode());
-    const tok = await exchange(signCode({ ...base, acct: real.acct, acct_sig: real.acct_sig }), full);
+    const tok = await exchange(signCode({ ...base, acct: real.acct, acct_sig: real.acct_sig })!, full);
     expect(tok.status).toBe(400);
+  });
+});
+
+/**
+ * The anonymous code's signature (ops #31). The two routes used to sign with
+ * `OAUTH_SECRET || NEXTAUTH_SECRET || <a literal in the source>`, so with
+ * neither name set the literal was the key. Negative control, run by
+ * hand when this was written: with the routes at their previous version three
+ * of the four cases go red (the literal-signed code is exchanged; a code is
+ * issued with no secret at all; OAUTH_SECRET set after load is not read).
+ */
+describe('the anonymous OAuth code is signed with a real secret or not at all', () => {
+  const OLD_LITERAL = 'source-library-mcp-oauth-2026';
+  const signedWith = (key: string | Buffer) => {
+    const b64 = Buffer.from(JSON.stringify({ code_challenge: CHALLENGE, redirect_uri: REDIRECT, nonce: 'n', exp: String(Date.now() + 60000) })).toString('base64url');
+    return `${b64}.${createHmac('sha256', key).update(b64).digest('base64url')}`;
+  };
+
+  it('a code signed with the old literal, or with AUTH_SECRET itself, is refused', async () => {
+    for (const key of [OLD_LITERAL, 'test-auth-secret']) {
+      const tok = await exchange(signedWith(key), full);
+      expect(tok.status).toBe(400);
+      expect(tok.body.error).toBe('invalid_grant');
+      expect(tok.body.access_token).toBeUndefined();
+    }
+  });
+
+  it('with no secret configured, no code is issued and none is exchanged', async () => {
+    delete process.env.AUTH_SECRET;
+    const res = await authorizeGet();
+    expect(res.status).toBe(503);
+    expect(res.headers.get('location')).toBeNull();
+    expect((await exchange(signedWith(OLD_LITERAL), full)).status).toBe(400);
+  });
+
+  it('the ordinary connect still works: a code from authorize is exchanged for a token', async () => {
+    const tok = await exchange(await authorize(), full);
+    expect(tok.status).toBe(200);
+    expect(tok.body.access_token).toMatch(/^sl_[0-9a-f]{32}$/);
+  });
+
+  it('OAUTH_SECRET, when set, is the key', async () => {
+    process.env.OAUTH_SECRET = 'its-own-secret';
+    expect((await exchange(signedWith('its-own-secret'), full)).status).toBe(200);
+    expect((await exchange(await authorize(), full)).status).toBe(200);
   });
 });
 

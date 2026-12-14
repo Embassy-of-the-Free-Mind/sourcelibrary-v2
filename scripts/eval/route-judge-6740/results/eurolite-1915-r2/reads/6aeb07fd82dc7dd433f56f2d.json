@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb07fd82dc7dd433f56f2d",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 15869,
+ "image_bytes": 1646043,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>printed</script>\n<page-type>text</page-type>\n<header>EMPEREVRS ET ROYS</header>\n\nveufue, s'en alla en Hieruſalem, auec ſon pere & ſe rendit religieuſe.\n\n187 Sibille fille de la premiere femme de Fouques Comte d'Aniou, Roy de Hieruſalem, veufue de Theodoric Comte de Flandres, ſe tranſporta auſſi en Hieruſalem & ſe rendit religieuſe.\n\n188 Yuere fille de Baudouin deuxieſme du nom, Roy de Hieruſalem, meſpriſa le monde & ſe fit religieuſe, & puis fut Abbeſſe de ſaïcte Anne de Hieruſalem.\n\n189 Maiette, ou Mariette, ſœur de ladicte Yuere, & fille dudict Roy Baudouin, ſe rendit religieuſe, & puis fut Abbeſſe de ſainct Lazare de Hieruſalem.\n\n190 La fille de Demetrie Paleologue, Deſpota, ou Roy de la Morée, frere du dernier Empereur Conſtantin, voyant ſon Pere priué de ſa Principauté & royaume, par l'Empereur des Turcs, Mahommet ſecond du nom, ſe rendit religieuſe, en Conſtantinople, de l'ordre de S. Baſile.\n\n191 Elizabeth fille d'André 2. Roy d'Hongrie, eſtāt veufue de Louys Langraue d'Alſatie, laiſſa le monde, pour aller ſeruir à l'hoſpital. Les religieux de S. François tiennēt & diſent qu'elle a eſté religieuſe de leur ordre; mais il n'en eſt faicte aucune mention, en ſa legende & vie, ny meſme aux Hiſtoires d'Alemagne. Elle a faict des miracles, & pour cete cauſe, l'Egliſe l'a canoniſée, & miſe au Catalogue des Saincts.\n\n<vocab>Sibille, Fouques, Baudouin, Yuere, Mariette, Demetrie Paleologue, Mahommet, Elizabeth, André 2, Louys Langraue d'Alſatie, S. François, Hieruſalem, Conſtantinople, Hongrie, Alemagne, religieuſe, Abbeſſe, Empereur, Roy, Saincts</vocab>\n<<<END>>>",
+   "input_tokens": 5169,
+   "output_tokens": 591,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00217875,
+   "secs": 5.079,
+   "unwrap_problem": null
+  }
+ ]
+}

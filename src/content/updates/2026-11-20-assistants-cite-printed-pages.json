@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-20",
+  "kind": "improved",
+  "topic": "assistants",
+  "highlight": false,
+  "title": "AI assistants cite the printed page number",
+  "text": "When Claude, ChatGPT or another assistant searches the library, each result now gives the page number printed on the leaf, where one is recorded, beside its place in the scan. Quotations come as running words, without line numbers or running heads, and the pages before and after a quote skip repeated scans.",
+  "href": "/connect",
+  "linkLabel": "Connect an assistant",
+  "pr": 595
+}

@@ -14,14 +14,17 @@ export const maxDuration = 300;
  * Query params:
  *   ?limit=100       - Max books to scan (default: all)
  *   ?provider=bph    - Filter by image source provider
- *   ?backfill=true   - Backfill prompt_version on pages that have it missing
+ *   ?backfill=true   - Backfill prompt_version on pages that have it missing (POST only)
  */
-export const GET = withAdminAuth(async (request, session) => {
+// A GET never writes here: a signed-in admin's browser sends a GET for any
+// link or image it is given, so a write behind a query flag can be triggered
+// by a page the admin merely opens. The flag is honoured on POST only.
+const handle = (canWrite: boolean) => withAdminAuth(async (request, session) => {
   try {
     const { searchParams } = new URL(request.url);
     const limit = searchParams.get('limit') ? parseInt(searchParams.get('limit')!) : 0;
     const provider = searchParams.get('provider');
-    const backfill = searchParams.get('backfill') === 'true';
+    const backfill = canWrite && searchParams.get('backfill') === 'true';
 
     const db = await getDb();
 
@@ -163,3 +166,6 @@ export const GET = withAdminAuth(async (request, session) => {
     );
   }
 });
+
+export const GET = handle(false);
+export const POST = handle(true);

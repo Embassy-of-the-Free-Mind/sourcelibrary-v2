@@ -1,0 +1,10 @@
+{
+  "date": "2026-04-10",
+  "kind": "improved",
+  "topic": "assistants",
+  "highlight": true,
+  "title": "Use the library in Claude with nothing to install",
+  "text": "The connector now runs on our server, so adding the library to a Claude chat takes a web address and a few clicks instead of an install.",
+  "href": "/connect",
+  "linkLabel": "See how to connect"
+}

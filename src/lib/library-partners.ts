@@ -108,7 +108,7 @@ export const LIBRARY_PARTNERS: Record<string, LibraryPartner> = {
     url: 'https://embassyofthefreemind.com',
     description: 'The Embassy of the Free Mind in Amsterdam houses the Bibliotheca Philosophica Hermetica, one of the world\'s foremost collections of Hermetic, alchemical, mystical, and esoteric texts from the Renaissance to the present day.',
     color: 'gold',
-    heroImageOverride: 'https://images.sourcelibrary.org/archived/6867c580aadfee9e955eca92/200.jpg',
+    heroImageOverride: 'https://images.sourcelibrary.org/pages/6867c580aadfee9e955eca92/0200.jpg',
     logo: BPH_LOGO,
   },
   'e-rara': {
@@ -297,7 +297,7 @@ export const LIBRARY_PARTNERS: Record<string, LibraryPartner> = {
     url: 'https://www.bl.uk',
     description: 'The British Library is the national library of the United Kingdom, holding over 150 million items. Its digitized collections include the Harley, Sloane, Cotton, and Royal manuscript collections spanning Greek, Latin, Arabic, and Hebrew traditions.',
     color: 'violet',
-    heroImageOverride: 'https://images.sourcelibrary.org/archived/6991bf67734f402cad489bb9/24.jpg',
+    heroImageOverride: 'https://images.sourcelibrary.org/pages/6991bf67734f402cad489bb9/0024.jpg',
   },
   'imslp': {
     slug: 'imslp',
@@ -308,7 +308,7 @@ export const LIBRARY_PARTNERS: Record<string, LibraryPartner> = {
     url: 'https://imslp.org',
     description: 'The International Music Score Library Project (IMSLP), also known as the Petrucci Music Library, is a volunteer-run free library of public-domain musical scores and printed music. As a re-hosting digital library it preserves scans contributed from collections worldwide. The works held here come from the British Library copy of "The Apollonian Harmony" (ca. 1790), digitized through IMSLP.',
     color: 'gold',
-    heroImageOverride: 'https://images.sourcelibrary.org/books/6a3cef9ba907e2ce38470f7a/pages/0000.jpg',
+    heroImageOverride: 'https://images.sourcelibrary.org/pages/6a3cef9ba907e2ce38470f7a/0001.jpg',
   },
   'sbb-berlin': {
     slug: 'sbb-berlin',
@@ -318,7 +318,7 @@ export const LIBRARY_PARTNERS: Record<string, LibraryPartner> = {
     url: 'https://digital.staatsbibliothek-berlin.de',
     description: 'The Staatsbibliothek zu Berlin is one of the largest academic libraries in the German-speaking world. Its digital collections include VD16/VD17 early printed books, the Diez collection (Arabic, Persian, Turkish), and Hamilton manuscripts.',
     color: 'sage',
-    heroImageOverride: 'https://images.sourcelibrary.org/archived/6a243d100f0e4f405e62fa43/7.jpg',
+    heroImageOverride: 'https://images.sourcelibrary.org/pages/6a243d100f0e4f405e62fa43/0007.jpg',
   },
   'austrian-national-library': {
     slug: 'austrian-national-library',
@@ -659,6 +659,65 @@ export function resolveHoldingLibrary(
   // as the provider name, not as contributing_library: 19,856 books.
   if (imageSource.provider === 'museumsofindia' && imageSource.provider_name?.trim()) return imageSource.provider_name.trim();
   return undefined;
+}
+
+/** Websites of libraries that hold many of our books but reach us through a platform
+ *  (Internet Archive, e-rara), so they have no partner entry. Keyed by the stored
+ *  `contributing_library`. Each was opened on 2026-12-13. */
+const HOLDER_HOMEPAGES: Record<string, string> = {
+  '浙江大学图书馆': 'https://libweb.zju.edu.cn',
+  'Zentralbibliothek Zürich': 'https://www.zb.uzh.ch',
+  'Universitätsbibliothek Basel': 'https://ub.unibas.ch',
+  'ETH-Bibliothek Zürich': 'https://library.ethz.ch',
+  'Bibliothèque de Genève': 'https://www.bge-geneve.ch',
+  'Universitätsbibliothek Bern': 'https://www.ub.unibe.ch',
+  'Bibliothèque Cantonale et Universitaire Lausanne': 'https://www.bcu-lausanne.ch',
+  'Stiftung der Werke von C.G. Jung (Zürich)': 'https://www.cgjung-werke.org',
+  'Stiftung der Werke von C.G.Jung': 'https://www.cgjung-werke.org',
+  'National Central Library of Rome': 'https://bncr.cultura.gov.it',
+  'Biblioteca Nazionale Centrale di Firenze': 'https://bncf.cultura.gov.it',
+  'National Library of Naples': 'https://bnn.cultura.gov.it',
+  'Robarts - University of Toronto': 'https://library.utoronto.ca',
+  'Fisher - University of Toronto': 'https://library.utoronto.ca/library/fisher-library',
+  'PIMS - University of Toronto': 'https://pims.ca',
+  'University of California Libraries': 'https://libraries.universityofcalifornia.edu',
+  '北京大學圖書館': 'https://www.lib.pku.edu.cn',
+  'John Carter Brown Library': 'https://jcblibrary.org',
+  'University of Michigan': 'https://www.lib.umich.edu',
+  'Princeton Theological Seminary Library': 'https://ptsem.edu/library/',
+  'Koninklijke Bibliotheek, Nationale bibliotheek van Nederland': 'https://www.kb.nl',
+  'Oxford University': 'https://www.bodleian.ox.ac.uk',
+  'New York Public Library': 'https://www.nypl.org',
+  'Cornell University Library': 'https://www.library.cornell.edu',
+  'University of Illinois Urbana-Champaign': 'https://www.library.illinois.edu',
+  'Harvard University': 'https://library.harvard.edu',
+  'Francis A. Countway Library of Medicine': 'https://countway.harvard.edu',
+  'Duke University Libraries': 'https://library.duke.edu',
+  'Columbia University Libraries': 'https://library.columbia.edu',
+  'Harold B. Lee Library': 'https://lib.byu.edu',
+  'Biblioteca de la Universidad de Sevilla': 'https://bib.us.es',
+  'Complutense University of Madrid': 'https://biblioteca.ucm.es',
+  'Det Kongelige Bibliotek / The Royal Library (Copenhagen)': 'https://www.kb.dk',
+  // Partners, under the name another route recorded.
+  'Bayerische Staatsbibliothek': 'https://www.digitale-sammlungen.de',
+  'Bavarian State Library': 'https://www.digitale-sammlungen.de',
+  'Wellcome Library': 'https://wellcomecollection.org',
+  'The Library of Congress': 'https://www.loc.gov',
+  'Bibliothèque nationale de France': 'https://gallica.bnf.fr',
+  'Getty Research Institute': 'https://www.getty.edu/research',
+};
+
+/** The website of the library resolveHoldingLibrary names, when we know it. The provider's own
+ *  site counts only where the provider IS that library: a book at the British Library that
+ *  reached us through another library's site must not link there. */
+export function holdingLibraryUrl(
+  imageSource: { provider?: string | null; provider_name?: string | null; contributing_library?: string | null } | null | undefined,
+): string | undefined {
+  const holder = resolveHoldingLibrary(imageSource);
+  if (!holder) return undefined;
+  if (HOLDER_HOMEPAGES[holder]) return HOLDER_HOMEPAGES[holder];
+  const named = Object.values(LIBRARY_PARTNERS).find(p => p.kind !== 'platform' && p.name === holder);
+  return named?.url;
 }
 
 /** Every provider key whose books belong to this partner. Use this — not

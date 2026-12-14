@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb0cf7f54281d970c5c2a2",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 17599,
+ "image_bytes": 1499387,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Latin</language>\n<script>printed</script>\n<page-type>text</page-type>\n<columns>2</columns>\n\ncrimen heresis imponendo. sic vo=\nluit ei auferre vitam vellet auferre fa=\nmam quare tales inimici capitales a\ntestimonio legitime exponunt. Alie\nvero inimicicie presertim graues put\netiam faciliter mulieres ad inimiciti=\nas commouentur. si non repellunt tota=\nliter tamen dictum eorum debilitant ali=\nqualiter vt non sit plena fides eorum\nattestationibus adhibenda. sed cum alijs\nadminiculis et aliorum testium dictis\npossunt plenam facere probationem pre=\nsertim vbi iudex delatum interrogat\nAn ne putet se habere inimicum. qui\ntale crimen ad mortem sibi ex inimici=\ntia imponere auderet. si dicet ita in=\nterrogabit que illa sit persona. et tunc\niudex aduertet si illam personam de qua\nsuspicio est quod ex inimicitia deposue=\nrit denotauit. In tali enim casu vbi iu=\ndex etiam de causa inimicitie per alios ho=\nnestos informat. et alia adminicula\nnon occurrunt et aliorum testium dicta po=\nterit secure talem testem repellere. Si\nvero delata persona dicet. Non spero\naliquem talem habere inimicum licet inter=\ndum brigas cum mulieribus habuerim\nvel si dicet habeo inimicum. et non ex=\npressit debite sed quendam alium quod for=\ntassis non deposuit. tunc dicta talis\ntestis etiamsi alij dicerent quod ex inimici=\ntie deposuisset. iudex tamen non debet\nrepellere sed ad plenam probationem\ncum alijs adminiculis conseruare. Rept=\nuntur et plures minus prouidi et cir=\ncumspecti qui huiusmodi depositiones mu=\nlierum refutare et annihilare querunt di=\ncentes illis standum non esse eo quod sepis=\nsime cum rixose sint ex inuidia depo=\nnere solent. Hi qui ignorant asturias et\ncautelas iudicum loquuntur et iudicant\nvt ceci de coloribus. de quibus astu=\ntijs in. xl. c. xij. questione parebit.\n\n<column-break/>\n\nSecunda pars qualiter processus\ncontinuatur questio sexta. Et qua=\nliter sunt testes examinandi in presen=\ntia quatuor aliarum personarum. et qua=\nliter delata est interroganda duplici.\n\nAm nunc fe=\nxto querti qualiter proces=\nsus huiusmodi aduersus male=\nficas in causa fidei sit continuandus. Con=\nsiderandum est primo quod quoniam in causa fidei\nprocedit summarie simpliciter et de pla=\nno et absque aduocatorum et iudiciorum\nstrepitu et figura vt patet. c. statuta. li.\nvj. qualiter etiam ista verba intelligan=\ntur patet extra de ver. sig. c. sepe con=\ntingit in cle. vbi dicit. Sepe contin=\ngit quod causas committimus in eorum ali=\nquibus simpliciter et de plano ac sine stre=\npitu et figura iudicii procedi mandamus\nde quorum significatione verborum a mul=\ntis contenditur et qualiter procedi debe=\nat dubitatur. Nos autem dubitationem\nhuiusmodi quantum est nobis possibile de=\ncidere cupientes hac in perpetuum vali=\ntura constitutione sancimus. vt iudex\ncui taliter causam committimus necessa=\nrio libellum non exigat. litis contestatio=\nnem non postulet tempore feriarum ob ne=\ncessitates hominum indultarum a iure pro=\ncedere valeat. amputet dilationem\nmateria litis quantum poterit faciat bre=\nuiorem exceptiones appellationes et ob=\nlationes frustratorias repellendo. par=\ntium aduocatorum et procuratorum con=\ntentiones et iurgia. testium superflua\nmultitudine refrenando. non sic tamen\niudex litem obruat. quin probationes ne=\ncessarie admittent. citatione vero ac\nprotestatione iuramenti de calum=\nnia siue de dicenda veritate ne veri=\ntas occulte per commissionem huius\nintelligimus non excludi. hec ibi. Et\n\n<vocab>heresis, inimici, testimonium, probationem, iudex, processus, maleficas, causa fidei, libellum, litis contestatio, iuramentum de calumnia</vocab>\n<<<END>>>",
+   "input_tokens": 5959,
+   "output_tokens": 1135,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00319225,
+   "secs": 6.326,
+   "unwrap_problem": null
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "page_id": "69ac5f687f20875486da4e5e",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 17470,
+ "image_bytes": 738362,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>printed</script>\n<page-type>text</page-type>\n<header>CORRESPONDANCE. 1693. 571</header>\n\ndiametralement opposé et qui auroit l’oreille aussi toute proche, ce qu’on dit arriver dans des tours rondes de mesme que dans quelques voutes de l’Observatoire.\n\nJe veux adjouter icy au sujet de la reflexion du son une observation assez singuliere, que j’ay fait autrefois estant a la belle maison de Chantilly de la Cour ou est la statue Equestre on descend avec un degré large de.... marches dans le parterre ou il y a une fontaine de celles qu’on appelle gerbe d’eau, qui fait un bruit continuel. Quand on est descendu en bas et qu’on se tient entre le degre et la fontaine on entend du costé du degré une resonance qui a un certain ton de musique qui dure continuellement, tant que la gerbe jette de l’eau. On ne scavoit pas d’ou venoit ce son ou en disoit des causes peu vraisemblables ce qui me donna envie d’en chercher une meilleure. je trouvay bientost qu’il procedoit de la reflexion du bruit de la fontaine contre les pierres du degré. Car comme tout son, ou plustost bruit, reiteré par des intervalles egaux et tres petits fait un ton de musique, et que la longueur d’un tuyau d’orgue determine le ton qu’il a par sa longueur par ce que les battemens de l’air arrivent egalement dans les petits intervalles de temps que ses ondoiements emploient a faire deux fois la longueur du tuyau scavoir quand il est fermé par le bout, ainsi je concevois que chaque bruit tant soit peu distingué qui venoit de la fontaine, estant reflechi contre les marches du degré, devoit arriver a l’oreille de chacune d’autant plus tard qu’elle estoit plus eloignée, et cela par des differences de temps justement egales a celuy que les ondoiements de l’air emploient a aller et venir autant qu’estoit la largeur d’une marche. Ayant mesuré cette largeur qui estoit de 17 pouces, je fis un rouleau de papier qui avoit cette longueur, et je trouvai qu’il avoit le mesme ton qu’on entendoit au bas du degré.\n\nJe trouvay comme j’ay dit que la gerbe n’allant point l’on cessoit d’entendre ce ton. Et aiant eu occasion d’aller a Chantilly pendant l’hyver, qu’il estoit tombé beaucoup de neige qui ostoit la forme aux marches, je remarquay que on n’entendoit rien quoyque la gerbe allaist et fit du bruit a l’ordinaire.\n\n<image-desc size=\"medium\" type=\"diagram\" significance=\"high\">A geometric diagram showing a circle with intersecting lines and points labeled Q, H, R, D, D', h, P, C, A, B, h*.</image-desc>\n\ndu 2 septembre 1673, en y omettant quelques lignes inutiles pour le moment et en empruntant les notations à celles de la pièce N°. 1891 qui contient (Tome VII, p. 189) la construction préférée par Huygens à toutes les autres, dans laquelle, pour le cas présent, il y a à remplacer AD par AD’. On s’aperçoit que la situation des points B, C, H, h, h et h* dans cette figure correspond très bien avec les données du texte et il nous semble même probable qu’elle est l’original de la figure même que Huygens venait de tracer, d’autant plus que de petites piqûres d’épingle indiquent qu’elle a, en effet, été copiée.\n\n<vocab>Chantilly, Huygens, reflexion du son, acoustique, Observatoire</vocab>\n<<<END>>>",
+   "input_tokens": 5504,
+   "output_tokens": 901,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.0027275,
+   "secs": 5.214,
+   "unwrap_problem": null
+  }
+ ]
+}

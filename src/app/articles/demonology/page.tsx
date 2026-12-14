@@ -10,11 +10,11 @@ export const metadata: Metadata = withArticleMeta('demonology', {
   openGraph: {
     title: 'What Are Demons? Five Answers from the Primary Sources',
     description: 'The Hermetic daemon is your cosmic guardian; the Christian demon is a fallen angel. Source Library holds the texts that document this extraordinary reversal.',
-    images: [{ url: 'https://images.sourcelibrary.org/archived/6953b56577f38f6761bd979d/62.jpg', width: 1200, height: 630 }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/6953b56577f38f6761bd979d/0062.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
-    images: [{ url: 'https://images.sourcelibrary.org/archived/6953b56577f38f6761bd979d/62.jpg' }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/6953b56577f38f6761bd979d/0062.jpg' }],
   },
   alternates: {
     canonical: '/articles/demonology',
@@ -28,7 +28,7 @@ export default function DemonologyPage() {
         <ContentHeader feature headerVariant="dark"
           title="What Are Demons? Five Answers from the Primary Sources"
           subtitle="The word &ldquo;demon&rdquo; names two almost opposite things, and the history of how it acquired its current meaning is one of the stranger reversals in intellectual history"
-          image="https://images.sourcelibrary.org/archived/6953b56577f38f6761bd979d/62.jpg"
+          image="https://images.sourcelibrary.org/pages/6953b56577f38f6761bd979d/0062.jpg"
           imageAlt="Illustration of a jinn from the Book of Wonders, 14th century"
         >
           <p className="text-stone-400 text-sm mt-4">21 February 2026 &middot; 18 min read</p>

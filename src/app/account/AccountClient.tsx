@@ -1,7 +1,7 @@
 'use client';
 
 import { signOut, useSession } from 'next-auth/react';
-import { useState, useEffect } from 'react';
+import { Suspense, lazy, useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ArrowRight, BookOpen, Bookmark, Crown, Heart, LogOut, Users } from 'lucide-react';
 import { toast } from 'sonner';
@@ -9,6 +9,9 @@ import SiteHeader from '@/components/layout/SiteHeader';
 import ProfilePhotoEditor from '@/components/account/ProfilePhotoEditor';
 import { likes } from '@/lib/api-client';
 import { useIdentity } from '@/hooks/useIdentity';
+
+// Passkeys (#1763): loaded only when the page says this account may use them.
+const PasskeysSection = lazy(() => import('@/components/account/PasskeysSection'));
 
 interface AccountClientProps {
   user: {
@@ -18,6 +21,8 @@ interface AccountClientProps {
   };
   /** users.email_prefs.digest as read on the server; null when it could not be read. */
   emailDigest: boolean | null;
+  /** True when PASSKEY_MODE lets this account use passkeys; absent otherwise (#1763). */
+  passkeys?: boolean;
 }
 
 // The account page. Layout mirrors the site's content pages exactly —
@@ -46,7 +51,7 @@ function toRelative(url: string): string {
 interface LikedImageItem { croppedUrl?: string }
 interface LikedBookItem { thumbnail?: string }
 
-export default function AccountClient({ user, emailDigest }: AccountClientProps) {
+export default function AccountClient({ user, emailDigest, passkeys }: AccountClientProps) {
   const { data: session, update } = useSession();
   const identity = useIdentity();
   const isMember = (session?.user as any)?.membership != null;
@@ -585,6 +590,12 @@ export default function AccountClient({ user, emailDigest }: AccountClientProps)
                   </span>
                 </label>
               </div>
+            )}
+
+            {passkeys && (
+              <Suspense fallback={null}>
+                <PasskeysSection />
+              </Suspense>
             )}
 
             {/* Sign out */}

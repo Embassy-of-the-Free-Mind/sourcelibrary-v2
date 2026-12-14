@@ -30,6 +30,12 @@ export interface OutboundClickInput {
    * click on a payment link can be tied to the message that came before it.
    */
   variant?: string | null;
+  /**
+   * The letter or post this visit came from (visitCampaign in email-utm.ts), and which
+   * version of it. On give clicks only, like `variant`.
+   */
+  campaign?: string;
+  content?: string;
 }
 
 export interface OutboundClickPayload {
@@ -45,6 +51,8 @@ export function outboundClickPayload({
   amount,
   frequency,
   variant,
+  campaign,
+  content,
 }: OutboundClickInput): OutboundClickPayload {
   const props: Record<string, string | number> = { surface, channel };
   // Omit rather than send undefined: trackEvent strips undefined anyway, but an
@@ -58,6 +66,10 @@ export function outboundClickPayload({
   if (frequency) props.frequency = frequency;
   // The banner asks for gifts, not partnerships: an inquiry click never carries it.
   if (variant && intent === 'donate') props.variant = variant;
+  if (campaign && intent === 'donate') {
+    props.campaign = campaign;
+    if (content) props.content = content;
+  }
 
   return {
     event: intent === 'donate' ? 'donate_click' : 'inquiry_click',

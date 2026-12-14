@@ -1,0 +1,27 @@
+{
+ "@id": "https://digi.vatlib.it/iiif/Inc.IV.369%287%29/manifest.json",
+ "metadata": [
+  {
+   "label": "Shelfmark",
+   "value": "Inc.IV.369(7)"
+  },
+  {
+   "label": "Author",
+   "value": [
+    "Hugo de Sancto Charo, card.,c. 1200-1263"
+   ]
+  },
+  {
+   "label": "Title",
+   "value": [
+    "Expositio missae, seu Speculum ecclesiae"
+   ]
+  },
+  {
+   "label": "Date",
+   "value": [
+    "[c. 1485]"
+   ]
+  }
+ ]
+}

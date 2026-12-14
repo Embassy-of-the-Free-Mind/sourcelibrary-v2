@@ -6,7 +6,7 @@ import ContentPageLayout, { ContentHeader } from '@/components/layout/ContentPag
 export const metadata: Metadata = {
   title: 'For Libraries & Cultural Institutions | Source Library',
   description:
-    'Put your archive online in a day. Source Library offers libraries, museums, and cultural institutions a turnkey platform for searchable, AI-translated, citable, embeddable digital collections, used by the Embassy of the Free Mind for the Bibliotheca Philosophica Hermetica.',
+    'Put your archive online in a day. Source Library offers libraries, museums, and cultural institutions a turnkey platform for searchable, translated, citable, embeddable digital collections, used by the Embassy of the Free Mind for the Bibliotheca Philosophica Hermetica.',
   alternates: {
     canonical: '/for-libraries',
   },
@@ -20,7 +20,7 @@ export default function ForLibrariesPage() {
       header={
         <ContentHeader
           title="For Libraries & Cultural Institutions"
-          subtitle="Put your archive online in a day. Searchable, AI-translated, citable, and embeddable, under your brand, on your domain. Trusted by the Embassy of the Free Mind."
+          subtitle="Put your archive online in a day. Searchable, translated, citable, and embeddable, under your brand, on your domain. Trusted by the Embassy of the Free Mind."
         />
       }
     >
@@ -203,8 +203,8 @@ export default function ForLibrariesPage() {
             description="Lexical and semantic search over OCR and translations. Results link to exact pages with snippet previews."
           />
           <FeatureCard
-            title="AI translation pipeline"
-            description="Every book OCR'd and translated by AI, with quality signals and warnings inline. Translation prompt and model version recorded on every page for auditability."
+            title="Translation pipeline"
+            description="Every book OCR'd and translated, with quality signals and warnings inline. Translation prompt and model version recorded on every page for auditability."
           />
           <FeatureCard
             title="Citation-ready URLs"

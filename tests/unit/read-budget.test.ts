@@ -9,6 +9,7 @@ import { NextRequest } from 'next/server';
 const state = vi.hoisted(() => ({
   identity: { kind: 'anon' } as Record<string, unknown>,
   allowed: true,
+  ceilingReached: false,
   throws: false,
   logged: [] as Record<string, unknown>[],
 }));
@@ -19,7 +20,10 @@ vi.mock('@/lib/api-auth', () => ({
     return { allowed: false, status: 401, identity: state.identity };
   },
 }));
-vi.mock('@/lib/api-budget', () => ({ checkPageBudget: async () => ({ allowed: state.allowed }) }));
+vi.mock('@/lib/api-budget', () => ({
+  checkPageBudget: async () => ({ allowed: state.allowed }),
+  anonFulltextCeilingReached: async (identity: { kind: string }) => state.ceilingReached && identity.kind === 'anon',
+}));
 vi.mock('@/lib/api-usage', () => ({ logApiUsage: (row: Record<string, unknown>) => state.logged.push(row) }));
 
 import { checkReadBudget, chargeRead } from '@/lib/read-budget';
@@ -29,12 +33,20 @@ const req = (headers: Record<string, string> = {}) => new NextRequest('https://s
 beforeEach(() => {
   state.identity = { kind: 'anon' };
   state.allowed = true;
+  state.ceilingReached = false;
   state.throws = false;
   state.logged = [];
 });
 afterEach(() => { delete process.env.READ_PAGE_BUDGET; });
 
 describe('checkReadBudget', () => {
+  it('holds an anonymous reader to the free sample once the day\'s shared anonymous allowance is spent, and nobody else', async () => {
+    state.ceilingReached = true;
+    expect((await checkReadBudget(req()))?.overBudget).toBe(true);
+    state.identity = { kind: 'session', userId: 'u1' };
+    expect((await checkReadBudget(req()))?.overBudget).toBe(false);
+  });
+
   it('leaves a caller inside the budget alone, whatever the hourly API limit said', async () => {
     expect((await checkReadBudget(req()))?.overBudget).toBe(false);
   });

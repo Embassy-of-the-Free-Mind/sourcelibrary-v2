@@ -124,7 +124,7 @@ const capped = new Set();
 async function fetchManifest(url) {
   const host = hostOf(url);
   if (!capped.has(host)) { capDomainLimit(host, isIa(host) ? Math.max(HOST_RPS, 2) : HOST_RPS); capped.add(host); }
-  const buf = await rateLimitedFetch(url, { timeout: 60_000, maxMs: 180_000, retries: 2, userAgent: 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org)' });
+  const buf = await rateLimitedFetch(url, { timeout: 60_000, maxMs: 180_000, retries: 2, userAgent: 'SourceLibrary/1.0 (+https://sourcelibrary.org)' });
   return JSON.parse(buf.toString('utf8'));
 }
 

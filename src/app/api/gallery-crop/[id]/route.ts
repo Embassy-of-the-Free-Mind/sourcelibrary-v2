@@ -3,6 +3,7 @@ import sharp from 'sharp';
 import { getReadDb } from '@/lib/mongodb';
 import { getPageImageUrl } from '@/lib/page-image-url';
 import { withMasterFence } from '@/lib/master-fence';
+import { isHiddenBook } from '@/lib/book-access';
 
 // Returns ONLY the extracted illustration of a gallery image (pageId-idx),
 // cropped from the full page via the detection bbox — so a plate can be used as
@@ -19,7 +20,7 @@ export const revalidate = 86400;
 /** Reading size: the most any anonymous route serves of a page image (#1464). */
 const GALLERY_CROP_MAX_PX = 1600;
 
-const PROJ = { detected_images: 1, cropped_photo: 1, split_from_spread: 1, photo: 1, enhanced_photo: 1, archived_photo: 1, photo_original: 1 };
+const PROJ = { book_id: 1, detected_images: 1, cropped_photo: 1, split_from_spread: 1, photo: 1, enhanced_photo: 1, archived_photo: 1, photo_original: 1 };
 
 type Bbox = { x: number; y: number; width: number; height: number };
 
@@ -38,6 +39,13 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
     // the fetch so a guessed index costs no master read.
     const bbox = (page.detected_images as { bbox?: Bbox }[] | undefined)?.[idx]?.bbox;
     if (!bbox) return new Response('not found', { status: 404 });
+
+    // A hidden book's plates are not served, to anyone: this answer is cached
+    // for everyone under the bare URL, so there is no editor exception (ops #31).
+    if (typeof page.book_id === 'string' && page.book_id) {
+      const book = await db.collection('books').findOne({ id: page.book_id }, { projection: { _id: 0, visible: 1 }, maxTimeMS: 3000 });
+      if (isHiddenBook(book)) return new Response('not found', { status: 404 });
+    }
 
     let src = getPageImageUrl(page as unknown as Parameters<typeof getPageImageUrl>[0], 'original')
       || getPageImageUrl(page as unknown as Parameters<typeof getPageImageUrl>[0], 'display');

@@ -37,7 +37,7 @@
 const args = process.argv.slice(2);
 const APPLY = args.includes('--apply');
 const SINCE = (args.find(a => a.startsWith('--since=')) || '').split('=')[1] || '2026-08-01';
-const SUPABASE_URL = process.env.SUPABASE_URL || 'https://ykhxaecbbxaaqlujuzde.supabase.co';
+const SUPABASE_URL = process.env.SUPABASE_URL || 'https://pg-api.sourcelibrary.org';
 const KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 if (!KEY) { console.error('SUPABASE_SERVICE_ROLE_KEY not set'); process.exit(1); }
 const PLACEHOLDER = new Set(['submitted', 'pending', 'duplicate', 'unknown']);

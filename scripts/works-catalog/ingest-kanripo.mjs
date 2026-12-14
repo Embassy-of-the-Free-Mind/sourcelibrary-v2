@@ -16,7 +16,7 @@ import { pgClient, normalizeCjk, fetchRetry, upsertWorks, upsertSources } from '
 
 const SECTION_TAG = { KR1: 'jing-classics', KR2: 'shi-histories', KR3: 'zi-masters', KR4: 'ji-belles-lettres', KR5: 'daozang', KR6: 'buddhist-canon' };
 
-const idx = await (await fetchRetry('https://api.github.com/repos/kanripo/KR-Catalog/contents/KR', { headers: { 'User-Agent': 'SourceLibrary-WorksCatalog/1.0 (derek@sourcelibrary.org)' } })).json();
+const idx = await (await fetchRetry('https://api.github.com/repos/kanripo/KR-Catalog/contents/KR', { headers: { 'User-Agent': 'SourceLibrary-WorksCatalog/1.0 (+https://sourcelibrary.org)' } })).json();
 if (!Array.isArray(idx)) { console.error('GitHub API error:', idx.message); process.exit(1); }
 
 const works = [];

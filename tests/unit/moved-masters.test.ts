@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { PutObjectCommand, CopyObjectCommand, HeadObjectCommand, GetObjectCommand, CreateMultipartUploadCommand } from '@aws-sdk/client-s3';
 import {
   unitOfKey, markerKeyFor, unitOfMarkerKey, validateMovedRecord, readMovedRecord, writeMovedRecord,
-  movedRecordCache, MovedRecordCache, isMovedMaster, NEGATIVE_TTL_MS, MOVE_SETTLE_MS,
+  movedRecordCache, MovedRecordCache, isMovedMaster, NEGATIVE_TTL_MS, MOVE_SETTLE_MS, STORES,
 } from '../../scripts/lib/moved-masters.mjs';
 import { installMasterGuard, freezeExisting, freezeLog } from '../../scripts/lib/master-freeze.mjs';
 
@@ -46,7 +46,7 @@ const B = 'b', BOOK = '6a4d624d90e0adc9f14b2eb9', OTHER = '6a4d624d90e0adc9f14b2
 const FP = 'a'.repeat(64);
 const record = (unit: string, over: Record<string, unknown> = {}) => ({
   unit, fingerprint: FP, objects: 3, bytes: 1234, moved_at: '2027-01-01T00:00:00Z', tool: 'delete-r2-masters (test)',
-  stores: { 'sl-masters-1': { fingerprint: FP, verified_at: '2026-12-20T00:00:00Z' }, e2: { fingerprint: FP, verified_at: '2026-11-20T00:00:00Z' } },
+  stores: { 'sl-masters-1': { fingerprint: FP, verified_at: '2026-12-20T00:00:00Z' } },
   ...over,
 });
 /** Put a marker straight into the fake store, as the delete tool would (bypassing the writer's checks on purpose). */
@@ -77,14 +77,27 @@ describe('moved-masters: units and marker keys', () => {
   });
 });
 
-describe('moved-masters: a record names both other stores at the same fingerprint', () => {
+describe('moved-masters: a record names the Storage Box(es) that hold it, at the same fingerprint (#1832)', () => {
   const U = `archived/${BOOK}/`;
-  it('accepts a complete record', () => { expect(validateMovedRecord(record(U))).toBeTruthy(); });
-  it('refuses a record missing a store, or one whose store verified other bytes', () => {
-    const noE2 = record(U, { stores: { 'sl-masters-1': { fingerprint: FP, verified_at: '2026-12-20T00:00:00Z' } } });
-    expect(() => validateMovedRecord(noE2)).toThrow(/store e2 is missing/);
-    const drift = record(U); (drift.stores as any).e2.fingerprint = 'b'.repeat(64);
-    expect(() => validateMovedRecord(drift)).toThrow(/store e2 verified fingerprint/);
+  const at = '2026-12-20T00:00:00Z';
+  it('the stores are the two Storage Boxes; e2 is not one (cancelled, #1832)', () => {
+    expect(STORES).toEqual(['sl-masters-1', 'sl-masters-2']);
+  });
+  it('accepts a record held on either box, or on both', () => {
+    expect(validateMovedRecord(record(U))).toBeTruthy();
+    expect(validateMovedRecord(record(U, { stores: { 'sl-masters-2': { fingerprint: FP, verified_at: at } } }))).toBeTruthy();
+    expect(validateMovedRecord(record(U, { stores: { 'sl-masters-1': { fingerprint: FP, verified_at: at }, 'sl-masters-2': { fingerprint: FP, verified_at: at } } }))).toBeTruthy();
+  });
+  it('refuses a record naming no store, e2, an unknown store, or a store that verified other bytes', () => {
+    expect(() => validateMovedRecord(record(U, { stores: {} }))).toThrow(/names no store/);
+    expect(() => validateMovedRecord(record(U, { stores: undefined }))).toThrow(/stores is missing/);
+    expect(() => validateMovedRecord(record(U, { stores: { e2: { fingerprint: FP, verified_at: at } } }))).toThrow(/unknown store e2/);
+    // e2 next to a box is refused too: a marker may only name stores a reader can ask.
+    expect(() => validateMovedRecord(record(U, { stores: { 'sl-masters-1': { fingerprint: FP, verified_at: at }, e2: { fingerprint: FP, verified_at: at } } }))).toThrow(/unknown store e2/);
+    expect(() => validateMovedRecord(record(U, { stores: { 'sl-masters-3': { fingerprint: FP, verified_at: at } } }))).toThrow(/unknown store sl-masters-3/);
+    const drift = record(U); (drift.stores as any)['sl-masters-1'].fingerprint = 'b'.repeat(64);
+    expect(() => validateMovedRecord(drift)).toThrow(/store sl-masters-1 verified fingerprint/);
+    expect(() => validateMovedRecord(record(U, { stores: { 'sl-masters-1': { fingerprint: FP } } }))).toThrow(/no verified_at/);
     expect(() => validateMovedRecord(record(U), { r2Fingerprint: 'c'.repeat(64) })).toThrow(/R2 now lists/);
     expect(() => validateMovedRecord(record(U, { objects: 0 }))).toThrow(/objects/);
   });
@@ -100,7 +113,7 @@ describe('master-freeze refuses a write into a moved folder (#1637)', () => {
     const K = `archived/${BOOK}/7.jpg`;
     const e = await put(c, K, 'adjusted').catch((x) => x);
     expect(isMovedMaster(e)).toBe(true);
-    expect(e.message).toMatch(/refusing to write .*7\.jpg.*left R2.*sl-masters-1 and e2/);
+    expect(e.message).toMatch(/refusing to write .*7\.jpg.*left R2.*held in sl-masters-1 \(marker/);
     expect(c.store.has(K)).toBe(false);
     expect(c.calls.filter((x) => x.startsWith('PUT'))).toEqual([]);
     expect(await freezeExisting(send(c), B, K)).toMatchObject({ state: 'moved' });
@@ -190,13 +203,13 @@ describe('moved-masters: the cache and the writer', () => {
     await expect(writeMovedRecord(send(c), B, record(U), { r2Fingerprint: FP })).rejects.toThrow(/PreconditionFailed/);
   });
 
-  it('nothing but the future delete tool may write the record: no file outside moved-masters.mjs calls writeMovedRecord', () => {
+  it('nothing but the delete tool may write the record: no other file outside moved-masters.mjs calls writeMovedRecord', () => {
     // --untracked so a new file is caught before it is committed; exit 1 is "no match".
     const r = spawnSync('git', ['grep', '-l', '--untracked', 'writeMovedRecord', '--', 'scripts', 'src', 'workers'], { encoding: 'utf8' });
     expect(r.status === 0 || r.status === 1).toBe(true);
     const hits = r.stdout
       .split('\n').filter(Boolean).filter((f) => f !== 'scripts/lib/moved-masters.mjs');
-    // When the delete tool lands, add its one path here, in the same PR, with the issue that approved it.
-    expect(hits).toEqual([]);
+    // The delete tool is the one writer (#1976; its first batch waits on Derek's yes on #1613).
+    expect(hits).toEqual(['scripts/maintenance/r2-delete-moved-masters.mjs']);
   });
 });

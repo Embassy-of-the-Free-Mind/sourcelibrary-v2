@@ -7,6 +7,7 @@
 
 'use client';
 
+import { fenceSafeImageUrl } from '@/lib/fenced-image-url';
 import { sessionHasMemberBenefits } from '@/lib/membership-status';
 import { useState, useEffect, useCallback, useRef, lazy, Suspense } from 'react';
 import Link from 'next/link';
@@ -238,7 +239,7 @@ export default function ImageDetailPage({
         const thumbs = new Map<string, { thumb: string; desc: string }>();
         items.forEach(item => {
           thumbs.set(item.id, {
-            thumb: item.thumbnailUrl || item.extractedUrl || item.imageUrl || '',
+            thumb: item.thumbnailUrl || item.extractedUrl || fenceSafeImageUrl(item.imageUrl, 400) || '',
             desc: item.description || '',
           });
         });
@@ -264,7 +265,7 @@ export default function ImageDetailPage({
       const thumbs = new Map<string, { thumb: string; desc: string }>();
       items.forEach(item => {
         const id = `${item.pageId}-${item.detectionIndex}`;
-        thumbs.set(id, { thumb: item.thumbnailUrl || item.extractedUrl || item.imageUrl, desc: item.description });
+        thumbs.set(id, { thumb: item.thumbnailUrl || item.extractedUrl || fenceSafeImageUrl(item.imageUrl, 400), desc: item.description });
       });
       return { ids, thumbs };
     }
@@ -312,7 +313,7 @@ export default function ImageDetailPage({
         setPageImageAspect(`${img.naturalWidth}/${img.naturalHeight}`);
       }
     };
-    img.src = data.fullPageUrl;
+    img.src = fenceSafeImageUrl(data.fullPageUrl, 400);
   }, [data?.fullPageUrl]);
 
   // Prefetch next image's API response (delayed to avoid competing with current load)
@@ -829,7 +830,7 @@ export default function ImageDetailPage({
   const detectedDate = data.detectedAt
     ? new Date(data.detectedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long' })
     : null;
-  const aiBadgeTitle = `AI-generated${detectedDate ? ` in ${detectedDate}` : ''}. May contain errors`;
+  const aiBadgeTitle = `AI-generated${detectedDate ? ` in ${detectedDate}` : ''}`;
 
   return (
     <div className="bg-black text-white max-w-[100vw] overflow-x-hidden">
@@ -1230,7 +1231,7 @@ export default function ImageDetailPage({
                 <AiBadge className="mt-0.5 flex-shrink-0" title={aiBadgeTitle} />
                 <span>
                   The image title, description, and details above were AI-generated
-                  {detectedDate ? ` (${detectedDate})` : ''} from the page scan and may contain errors.
+                  {detectedDate ? ` (${detectedDate})` : ''} from the page scan.
                   Book title, author, date, and page number come from the library catalog.
                 </span>
               </p>
@@ -1389,7 +1390,7 @@ export default function ImageDetailPage({
                             onMouseUp={handleBboxMouseUp}
                             onMouseLeave={handleBboxMouseUp}
                           >
-                            <Image src={data.fullPageUrl} alt="Full page" fill sizes="(max-width: 768px) 90vw, 80vw" className="object-contain pointer-events-none" onDragStart={(e) => e.preventDefault()} onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} unoptimized />
+                            <Image src={fenceSafeImageUrl(data.fullPageUrl, 1600)} alt="Full page" fill sizes="(max-width: 768px) 90vw, 80vw" className="object-contain pointer-events-none" onDragStart={(e) => e.preventDefault()} onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} unoptimized />
                             <div className="absolute inset-0 bg-black/60 pointer-events-none" style={{
                               clipPath: `polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 0, ${bboxValues.x * 100}% ${bboxValues.y * 100}%, ${bboxValues.x * 100}% ${(bboxValues.y + bboxValues.height) * 100}%, ${(bboxValues.x + bboxValues.width) * 100}% ${(bboxValues.y + bboxValues.height) * 100}%, ${(bboxValues.x + bboxValues.width) * 100}% ${bboxValues.y * 100}%, ${bboxValues.x * 100}% ${bboxValues.y * 100}%)`
                             }} />

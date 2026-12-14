@@ -5,14 +5,19 @@ import { TranslationEdition } from '@/lib/types';
 import { BookMarked, ChevronDown, ChevronUp, ExternalLink, Copy, Check, Calendar, FileText, Users, Hash, Sparkles, Loader2, Eye } from 'lucide-react';
 import Link from 'next/link';
 import { books } from '@/lib/api-client';
+import type { CitationBook } from '@/lib/citation';
+import { citationHere } from '@/lib/citable-link';
+import { CitationText } from '@/components/ui/CitationForms';
 
 interface EditionsPanelProps {
   bookId: string;
+  /** `citationBook(book)`: what the citation below is written from. */
+  book: CitationBook;
   editions: TranslationEdition[];
   onDoiAdded?: (editionId: string, doi: string) => void;
 }
 
-export default function EditionsPanel({ bookId, editions: initialEditions, onDoiAdded }: EditionsPanelProps) {
+export default function EditionsPanel({ bookId, book, editions: initialEditions, onDoiAdded }: EditionsPanelProps) {
   const [editions, setEditions] = useState(initialEditions);
   const [isExpanded, setIsExpanded] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -35,44 +40,11 @@ export default function EditionsPanel({ bookId, editions: initialEditions, onDoi
     setTimeout(() => setCopiedId(null), 2000);
   };
 
-  const generateCitation = (edition: TranslationEdition, pageNumber?: number) => {
-    const year = edition.published_at ? new Date(edition.published_at).getFullYear() : new Date().getFullYear();
-    const doi = edition.doi ? ` https://doi.org/${edition.doi}` : '';
-    const page = pageNumber ? `, p. ${pageNumber}` : '';
-    const author = edition.citation.original_author || 'Anonymous';
-    // Scholarly convention: original author first, translator credited
-    return `${author}. ${edition.citation.original_title}, trans. Source Library (${year}), v${edition.version}${page}.${doi}`;
-  };
-
-  const generateBibtex = (edition: TranslationEdition) => {
-    const year = edition.published_at ? new Date(edition.published_at).getFullYear() : new Date().getFullYear();
-    const author = edition.citation.original_author || 'Anonymous';
-
-    // `language` is the language we translated FROM, which on a translated
-    // edition is not the language of the work. BibTeX has no field for the chain,
-    // so when the two differ the note states it — otherwise a citation for our
-    // English←French←Arabic Muqaddimah reads as though the work were French.
-    // Absent on editions minted before #3959; those keep reading as minted.
-    const work = edition.citation.work_language;
-    const source = edition.citation.original_language;
-    const note = work && source
-      ? `AI-assisted translation from ${source}; the work was written in ${work}`
-      : 'AI-assisted translation';
-
-    return `@book{sourcelibrary_${year}_${edition.id.slice(0, 8)},
-  author       = {${author}},
-  title        = {${edition.citation.original_title}},
-  translator   = {{Source Library}},
-  year         = ${year},
-  publisher    = {Source Library},
-  edition      = {${edition.version}},
-  note         = {${note}},${edition.doi ? `
-  doi          = {${edition.doi}},
-  url          = {https://doi.org/${edition.doi}},` : ''}
-  language     = {${source || 'unknown'}}${work ? `,
-  origlanguage = {${work}}` : ''}
-}`;
-  };
+  // Same writer as the Cite menu (src/lib/citation.ts). A draft has no DOI and no
+  // publication date, so until it is published the book itself is what can be cited.
+  const citation = isExpanded
+    ? citationHere({ book, edition: currentEdition?.status === 'published' ? currentEdition : undefined })
+    : null;
 
   const handleMintDoi = async (editionId: string) => {
     setIsMintingDoi(true);
@@ -305,19 +277,19 @@ export default function EditionsPanel({ bookId, editions: initialEditions, onDoi
                 {/* Citation */}
                 <div className="pt-2 border-t border-stone-200 mt-3">
                   <div className="text-xs text-stone-500 uppercase tracking-wide mb-2">Cite this translation</div>
-                  <div className="bg-white rounded border border-stone-200 p-3 text-sm text-stone-700 font-mono">
-                    {generateCitation(currentEdition)}
+                  <div className="bg-white rounded border border-stone-200 p-3 font-body text-[15px] leading-relaxed text-stone-700">
+                    {citation && <CitationText text={citation.footnote} title={citation.title} />}
                   </div>
                   <div className="flex gap-2 mt-2">
                     <button
-                      onClick={() => copyToClipboard(generateCitation(currentEdition), 'citation')}
+                      onClick={() => copyToClipboard(citation?.footnote ?? '', 'citation')}
                       className="flex items-center gap-1 px-3 py-1 text-xs text-stone-600 hover:bg-stone-100 rounded transition-colors"
                     >
                       {copiedId === 'citation' ? <Check className="w-3 h-3 text-status-success" /> : <Copy className="w-3 h-3" />}
                       Copy Citation
                     </button>
                     <button
-                      onClick={() => copyToClipboard(generateBibtex(currentEdition), 'bibtex')}
+                      onClick={() => copyToClipboard(citation?.bibtex ?? '', 'bibtex')}
                       className="flex items-center gap-1 px-3 py-1 text-xs text-stone-600 hover:bg-stone-100 rounded transition-colors"
                     >
                       {copiedId === 'bibtex' ? <Check className="w-3 h-3 text-status-success" /> : <Copy className="w-3 h-3" />}

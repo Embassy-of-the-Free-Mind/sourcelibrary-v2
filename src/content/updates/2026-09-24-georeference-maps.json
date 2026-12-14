@@ -1,0 +1,10 @@
+{
+  "date": "2026-09-24",
+  "kind": "new",
+  "topic": "explore",
+  "highlight": true,
+  "title": "Georeference an old map from its gallery page",
+  "text": "On a map in the gallery, a Georeference button opens it in the Allmaps Editor. Once someone has placed it, the page links to a viewer that lays the old map over a modern one.",
+  "href": "/gallery",
+  "linkLabel": "Browse the gallery"
+}

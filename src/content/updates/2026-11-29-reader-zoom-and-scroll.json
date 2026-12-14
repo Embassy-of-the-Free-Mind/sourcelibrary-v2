@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-29",
+  "kind": "improved",
+  "topic": "reading",
+  "highlight": false,
+  "title": "Reader: zoom with the wheel, scroll panes on their own",
+  "text": "On a desktop, the mouse wheel over a scan now zooms around the pointer, and a switch beside the zoom buttons turns it back to scrolling. A Link scrolling setting lets each pane scroll on its own. With one text pane open, scan and text split the screen in half.",
+  "pr": 1338
+}

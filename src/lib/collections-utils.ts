@@ -111,7 +111,7 @@ export const COLLECTION_COVER_OVERRIDES: Record<string, string> = {
     'https://images.sourcelibrary.org/gallery/69aea5c30fefd7831dcdb048/69aea5c30fefd7831dcdb149-3-thumb.jpg',
   // Was an initial plus a library stamp; now an early printed woodcut page.
   'printing-press-revolution':
-    'https://images.sourcelibrary.org/archived/699200a2768b426600239dc3/408.jpg',
+    'https://images.sourcelibrary.org/pages/699200a2768b426600239dc3/0408.jpg',
   // Was a Chinese monk portrait; now rock-cut guardian figures.
   'global-demonology':
     'https://images.sourcelibrary.org/gallery/69907b1c5f855ec553e709bb/69907b1c5f855ec553e70a3e-0-thumb.jpg',
@@ -129,7 +129,7 @@ export const COLLECTION_COVER_OVERRIDES: Record<string, string> = {
     'https://images.sourcelibrary.org/gallery/6953e47777f38f6761bee635/6953e47777f38f6761bee63c-0-thumb.jpg',
   // Was a handwritten page on a dark scan; now the annotated title page of Spinoza's Opera posthuma.
   'index-librorum-prohibitorum':
-    'https://images.sourcelibrary.org/archived/69b17be3938cbe91c8720452/3.jpg',
+    'https://images.sourcelibrary.org/pages/69b17be3938cbe91c8720452/0003.jpg',
   // Was a hard-to-read Sanskrit grid; now a red-ruled Sanskrit manuscript leaf.
   'ayurveda':
     'https://images.sourcelibrary.org/gallery/69907d97aee9f4aa5859304e/69907d97aee9f4aa58593056-0-thumb.jpg',

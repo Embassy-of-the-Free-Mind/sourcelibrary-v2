@@ -8,8 +8,41 @@
  *   route file may export only its handlers).
  */
 
+import { DATASET_TIERS, type DatasetTier } from './types';
+
 /** A hand-made key expires after this many days unless the admin says otherwise. */
 export const DEFAULT_EXPIRY_DAYS = 90;
+
+/**
+ * The tier a key gets when nobody names one (#2223). It was 'full' in three
+ * places (the request route, the approval, the admin route), so approving a
+ * request that named no tier minted a key with no daily cap: 17 such keys were
+ * live on 2026-12-11, none with a subscription. A paid tier is now always
+ * somebody's explicit choice.
+ */
+export const DEFAULT_GRANT_TIER: DatasetTier = 'explorer';
+
+/** True for a tier whose keys have no daily page cap of their own (every paid tier). */
+export function isUncappedTier(tier: string): boolean {
+  return Object.hasOwn(DATASET_TIERS, tier) && DATASET_TIERS[tier as DatasetTier].pagesPerDay === 0;
+}
+
+/** The tier a requester asked for, if it is one of ours; otherwise the free tier. What is asked is shown to the reviewer, never minted on its own. */
+export function requestedTierOf(value: unknown): DatasetTier {
+  return typeof value === 'string' && Object.hasOwn(DATASET_TIERS, value) ? (value as DatasetTier) : DEFAULT_GRANT_TIER;
+}
+
+/**
+ * Why a key with no daily cap cannot be made as asked, or null when it can.
+ * A key that can take the whole library has to say what it is for and who to
+ * write to: without both, a copy traced back to it names an account and nothing else.
+ */
+export function uncappedGrantRefusal(grant: { tier: string; pagesPerDay?: number; purpose?: string; contact?: string }): string | null {
+  if (!isUncappedTier(grant.tier) || (grant.pagesPerDay ?? 0) > 0) return null;
+  const missing = [grant.purpose?.trim() ? null : 'purpose', grant.contact?.trim() ? null : 'contact'].filter(Boolean);
+  if (!missing.length) return null;
+  return `A ${grant.tier} key has no daily page cap, so it needs ${missing.join(' and ')}: what it is for and who to write to. Or give it pages_per_day.`;
+}
 
 /** Ten years. A larger number is a typo, and far past it the date is invalid. */
 const MAX_EXPIRY_DAYS = 3650;

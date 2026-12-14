@@ -66,7 +66,7 @@ const FORCE = has('--force');
 const TILE_SIZE = 256;
 const OVERLAP = 1;
 const JPEG_QUALITY = 85;
-const UA = 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org)';
+const UA = 'SourceLibrary/1.0 (+https://sourcelibrary.org)';
 
 const OWN_LEAF = has('--own-leaf');
 const TENANT = arg('--tenant', null);

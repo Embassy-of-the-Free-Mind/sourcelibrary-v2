@@ -38,10 +38,14 @@ export interface RouteRow {
   /** units per accepted page; null = no new call (the stored text) */
   cost: { unit: string; low: number | null; mid: number | null; high: number | null } | null;
   in_use: boolean; decided: boolean;
+  /** engine ids infrastructure/engines.json marks unavailable among the route's steps (#2182); absent before it */
+  engine_off?: string[];
 }
 export interface RouterCell {
   cell: string; title: string | null; status: CellStatus;
   decision: string; decision_label: string; route: string; table: string; decided_set: string | null;
+  /** engine ids infrastructure/engines.json marks unavailable on the decided route (#2182); absent before it */
+  engine_off?: string[];
   evidence: CellEvidence | null;
   judge: { stratum: string; valid: boolean | null } | null;
   pages_waiting: number;

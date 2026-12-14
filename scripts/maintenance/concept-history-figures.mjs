@@ -23,6 +23,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ObjectId } from 'mongodb';
 import { withMongo } from '../lib/mongo.mjs';
+import { HOST, displayCandidates } from '../lib/master-to-display.mjs';
 
 const REPO = path.resolve(new URL('../..', import.meta.url).pathname);
 const DIR = path.join(REPO, 'src/app/explore/histories/content');
@@ -48,7 +49,8 @@ const NO_FIGURE = /^(what changed|open questions|evidence still missing|how to r
 // The library's English: Latin script, reads as English, long enough to say something and short enough to read.
 const english = (q) => {
   const letters = q.replace(/[^\p{L}]/gu, ''); const latin = q.replace(/[^A-Za-z]/g, '');
-  return letters.length > 0 && latin.length / letters.length > 0.97 && /\b(the|of|and|is|to)\b/.test(q) && q.length >= 50 && q.length <= 420;
+  // a translator's bare cross-reference ("See Gulshan i Raz, l. 140, …") is a footnote pointer, not a passage (#2324)
+  return letters.length > 0 && latin.length / letters.length > 0.97 && /\b(the|of|and|is|to)\b/.test(q) && q.length >= 50 && q.length <= 420 && !/^see\b/i.test(q.trim());
 };
 const norm = (s) => s.toLowerCase().replace(/[^a-z]+/g, ' ').trim();
 /** True when any six running words of the quote are already in the text (the essay quotes it itself). */
@@ -97,6 +99,13 @@ for (const c of index.concepts) {
   if (!qc || qc.p || !qc.src[+qi]?.q || !qc.src[+qi].u?.startsWith('/q/')) throw new Error(`picks.json: ${c.slug} quote ${pick.quote} is not a verified claim with a library quote`);
   const card = { concept: c.slug, claim: qid, src: +qi };
   refs.push(card);
+  // `key` in picks.json: the three key quotes chosen by eye, for a history whose essays after the opening one cannot
+  // supply three (play has one; #2324). Each must be a verified claim with a library quote, like the card's.
+  const chosen = (pick.key || []).map((k) => {
+    const [kid, ki] = k.split('#'); const kc = claimsOf(c.slug).get(kid);
+    if (!kc || kc.p || !kc.src[+ki]?.q || !kc.src[+ki].u?.startsWith('/q/')) throw new Error(`picks.json: ${c.slug} key ${k} is not a verified claim with a library quote`);
+    const f = { concept: c.slug, claim: kid, src: +ki }; refs.push(f); return f;
+  });
   const key = [];
   for (const e of essays) {
     const used = new Set();
@@ -104,11 +113,12 @@ for (const c of index.concepts) {
     const essayText = ` ${norm(e.md)} `;
     for (const sec of sectionsOf(e.md)) { const f = pickForSection(sec, used, essayText); if (f) { figs[sec.i] = f; refs.push(f); } }
     out.essays[`${c.slug}/${e.slug}`] = figs;
-    if (e.slug !== pick.opening.essay && key.length < 3) { const first = Object.values(figs)[0]; if (first) key.push(first); }
+    if (!chosen.length && e.slug !== pick.opening.essay && key.length < 3) { const first = Object.values(figs)[0]; if (first) key.push(first); }
   }
   // a history with one essay (bath) has no other essay to draw from: take three of its own section quotes, spread
   // across it, never the one beside the excerpt the concept page already opens with
-  if (essays.length === 1) {
+  if (chosen.length) key.push(...chosen);
+  else if (essays.length === 1) {
     const own = Object.entries(out.essays[`${c.slug}/${op.slug}`]);
     const openAt = sectionsOf(op.md).find((s) => s.heading === pick.opening.section)?.i;
     const rest = own.filter(([i]) => +i !== openAt).map(([, f]) => f);
@@ -135,7 +145,9 @@ await withMongo(async (db) => {
     if (!b || b.visible !== true || !(b.pages_count > 0)) continue;
     const pg = await db.collection('pages').findOne({ book_id: b.id || book, page_number: page }, { projection: IMG });
     if (!pg) continue;
-    const img = Object.fromEntries(Object.entries(pg).filter(([k]) => k !== 'book_id' && k !== 'page_number'));
+    // A master URL (archived/, books/) answers 403 to a browser once the master fence is on (#1464): store the plain display copy.
+    const display = (v) => { const k = typeof v === 'string' && v.startsWith(HOST) ? v.slice(HOST.length) : null; const c = k ? displayCandidates(k) : []; return c.length ? HOST + c[c.length - 1] : v; };
+    const img = Object.fromEntries(Object.entries(pg).filter(([k]) => k !== 'book_id' && k !== 'page_number').map(([k, v]) => [k, display(v)]));
     if (!Object.keys(img).length) continue;
     pages[code] = { book: b.slug || b.id || book, page, img };
   }

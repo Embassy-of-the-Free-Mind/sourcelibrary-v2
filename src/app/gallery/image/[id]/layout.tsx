@@ -6,6 +6,8 @@
  * Each image becomes a citable, shareable, discoverable unit.
  */
 
+import { getPageImageUrl as getSizedPageImageUrl, type PageImageFields } from '@/lib/page-image-url';
+import { absoluteSiteUrl } from '@/lib/fenced-image-url';
 import { cache } from 'react';
 import { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
@@ -194,8 +196,8 @@ function plateImageUrl(page: PageWithBook, detection: Detection): string | undef
   return detection.extracted_url
     || (page as { enhanced_photo?: string }).enhanced_photo
     || page.cropped_photo
-    || page.archived_photo
-    || page.photo;
+    // The last resort is the page's marked display copy, never the master (#1464); OG tags need an absolute URL.
+    || absoluteSiteUrl(getSizedPageImageUrl(page as PageImageFields, 'display'));
 }
 
 export async function generateMetadata({

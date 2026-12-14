@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb0868f54281d970c504ca",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 15908,
+ "image_bytes": 1436892,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Latin</language>\n<script>mixed</script>\n<page-type>text</page-type>\n<page-num>26</page-num>\n<header>AESTVS MARIS.</header>\n<sig>G 2</sig>\n\n->Quare in Mari de Sur ad Panama ſit æſtus<-\n->Maris. Cap. 17.<-\n\nUltra uero Iſthmum Perù & Braſil prouinciarum,\ncum aquæ faucium Magellanicarum ualido curſu feran-\ntur Molucas inſulas uerſus: Ille curſus per multas leucas\nlatitudine plus quam ducentum milliarium per illud Mare\nde Sur adeò impetuosè progreditur, ut Hiſpanorum Ca-\nſtellanorum aſtutias iterum atq; iterum eluſerit, ut eſt fa-\nma: quum enim illis ad inſulas Molucas nauigatio ſit in-\nterdicta Summi Pont. ſententia à linea ſcilicet Meridio-\nnali ſecus Hiſpanias, ad quoſdam leucas, citra quã omnis\nauthoritas illis ſublata Luſitanis conceſſa fuit, claſſem ad\nPanama bis terue inſtruiſſe feruntur, ut inde Molucas\nfurtiuo itinere adorirentur, ad quas peruenerint necne,\nnon mihi ſatis compertum eſt, nunquam tamen aliquos ex\nipſis ad Panama reuerſos eſſe aiunt, tantus enim illac uer-\nſus curſus aquarum eſt, ut à Molucis eò regredi, uel om-\nnino denegetur, uel ſaltem ſummo cum diſcrimine con-\ncedatur, et pax inter Reges Caſtellanum, et Luſi-\ntanum, quam auaritia infringere ſatagebat, natura ſic\nuolente eſt conſeruata: Nunc uerò mortuo in Aphryca\nin pugna contra Barbaros Sebaſtiano Rege Portogalliæ, cui\nPhilippus Hiſpaniarum Rex armis ſucceſſit, utraq; na-\nuigatio ſub eius ditione regitur, et controuerſiarum\n<meta>sublatus</meta>\n\n<vocab>Aestus Maris, Mare de Sur, Panama, Molucas, Magellanicarum, Hispanorum, Castellanum, Lusitanum, Sebastianus, Philippus</vocab>\n<<<END>>>",
+   "input_tokens": 5206,
+   "output_tokens": 606,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.0022105,
+   "secs": 4.905,
+   "unwrap_problem": null
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "page_id": "6a9f3fc583c3b522416e613f",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16418,
+ "image_bytes": 2027360,
+ "calls": [
+  {
+   "error": "The operation was aborted due to timeout",
+   "usd": 0,
+   "secs": 120.189
+  },
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Spanish</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>129</page-num>\n\nla cabeza ceñida con la honda; por lo cual el vocablo se decia qüa por abreviatura, que quiere decir quaitl que és la cabeza, yta que quiere decir tamatlatl que es la honda, y así quiere decir, quatlatl hombre que trae la honda en la cabeza por guirnalda: tambien se interpreta de otra manera, que quiere decir hombre de cabeza de piedra. Estos dichos Quaquatas, como en su tierra de ellos que es en el valle que llaman Matlatzinco, hace grandísimo frio, suelen ser recios y para mucho trabajo, y como usaban de las hondas conque de lejos hacian mal con ellas, eran muy atrevidos, determinados y mal mirados así en la paz como en la guerra, por lo cual al que es mal mirado y de poco respeto, para injuriale le dicen: bien parece qüata, como quien dice mal criado y atrevido, ni mas ni menos que el vino recio, que luego se les subía á la cabeza por la fuerza, y los emborrachaba y los sacaba de juicio, era llamado quatlatl, como si dijesen que aquel vino hacia al hombre mal mirado y desatinado.\n\nLa razon de llamarse tolucas, cuando son muchos, y tolucatl, cuando es uno es, porque dicen que en el pueblo de Toluca, está una sierra que se llama Tolutzin ó Toloiepetl, de la cual toman el nombre les tolucas y otros, y aun los mismos del pueblo dicen, que se llaman del mismo, que por su nombre se dice Toluco. Tambien se dicen tolucas, del Tulli que es la juncia de que se hacen petates porque en el dicho pueblo se dan mucho á las juncias. (a) Estos tolucas, y por otro nombre Matlatzincas, no hablaban la lengua mexicana, sino otra diferente y obscura; aunque á la verdad tambien entre ellos hay Nahoas y mexicanos, y su lengua propia de ellos, no carece de la letra R, y en la tierra de estos Quaquates, solamente se dá maíz y fri-\n\n<margin>(a) Cerca de Toluca hay todavia un pueblo llamado S. Pedro de los Petates.</margin>\n\n<vocab>Quaquatas, Matlatzinco, hondas, Toluca, Tolutzin, Toloiepetl, Toluco, Tulli, Matlatzincas, Nahoas, lengua mexicana</vocab>\n<<<END>>>",
+   "input_tokens": 5198,
+   "output_tokens": 604,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.0022055,
+   "secs": 3.403,
+   "unwrap_problem": null
+  }
+ ]
+}

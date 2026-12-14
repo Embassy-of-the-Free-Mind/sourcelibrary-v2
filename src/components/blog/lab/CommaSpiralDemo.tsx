@@ -18,14 +18,14 @@ const EQUAL_FIFTH = 700;
  */
 const DESCARTES_PLATES = [
   {
-    src: 'https://images.sourcelibrary.org/archived/69b1cafca282e3475aab4148/23.jpg',
+    src: 'https://images.sourcelibrary.org/pages/69b1cafca282e3475aab4148/0023.jpg',
     href: '/book/musicae-compendium-descartes?page=23',
     label: 'The consonances as nested arcs',
     detail: 'Diapason, diapente, diatessaron: every consonance drawn as an arc of the same circle, so that adding a full turn adds an octave.',
     focus: '50% 52%',
   },
   {
-    src: 'https://images.sourcelibrary.org/archived/69b1cafca282e3475aab4148/33.jpg',
+    src: 'https://images.sourcelibrary.org/pages/69b1cafca282e3475aab4148/0033.jpg',
     href: '/book/musicae-compendium-descartes?page=33',
     label: 'The octave ring, with string numbers',
     detail: 'The solmization syllables around concentric rings, each note pinned to a string number (C.360, D.320/324, A.432…), the same angle-is-pitch convention as the diagram above, three centuries early.',

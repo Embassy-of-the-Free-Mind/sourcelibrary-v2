@@ -107,6 +107,7 @@ import { recordLaneBooks, laneJob } from '../lib/lane-book-list.mjs';
 import { keepRead, findRead, reuseInto, translationReuseKey, wantsFresh } from '../lib/candidate-reads.mjs';
 import { seamStage, SEAM_PASS_MODEL } from '../lib/seam-pass.mjs';
 import { claudeEnv } from '../lib/claude-cli-env.mjs';  // allowlist, not a strip (#636)
+import { effortArgs, effortOf } from '../lib/claude-effort.mjs';  // effort pinned and recorded (#2151)
 import { loadPlainPrompt, translationPromptsFor, isPlainRef, plainSeed, plainWrapper } from '../lib/plain-translation.mjs';
 import { AGY_BULK_MODEL } from '../lib/agy-bulk-model.mjs';
 
@@ -213,14 +214,17 @@ async function agyBlockCall(prompt, model, cwd) {
 }
 
 /** One sealed text-only `claude -p` call, the prompt on stdin. Resolves {text, model, usage, code, cls, err, secs}. */
-export function claudeCall(prompt, model, cwd, { readImages = false } = {}) {
+export function claudeCall(prompt, model, cwd, { readImages = false, extraArgs = [] } = {}) {
   // A spent account is not called (model-limits.mjs): the caller gets the usage_limit it would have got, with no call.
   const blocked = claudeBlocked();
   if (blocked) return Promise.resolve({ text: '', model: null, usage: null, code: null, cls: 'usage_limit', err: blocked.reason, secs: 0, not_called: true, until: blocked.until });
   return new Promise((resolve) => {
     const t0 = Date.now();
     const tools = readImages ? ['--tools', 'Read', '--allowedTools', 'Read'] : ['--tools', ''];
-    const child = spawn('claude', ['-p', '--model', model, '--restricted', ...tools, '--strict-mcp-config', '--no-session-persistence', '--output-format', 'json'], { cwd, stdio: ['pipe', 'pipe', 'pipe'], env: claudeEnv() });
+    // Effort pinned (#2151): the CLI's own default comes from a served catalogue and can move under us.
+    const args = ['-p', '--model', model, ...effortArgs(extraArgs), '--restricted', ...tools, '--strict-mcp-config', '--no-session-persistence', '--output-format', 'json', ...extraArgs];
+    const effort = effortOf(args);
+    const child = spawn('claude', args, { cwd, stdio: ['pipe', 'pipe', 'pipe'], env: claudeEnv() });
     let out = '', err = '';
     child.stdout.on('data', (d) => { out += d; });
     child.stderr.on('data', (d) => { err += d; });
@@ -236,7 +240,7 @@ export function claudeCall(prompt, model, cwd, { readImages = false } = {}) {
       const failed = j.is_error || code !== 0;
       const cls = failed && USAGE_LIMIT.test(text + out + err) ? 'usage_limit' : code === null ? 'timeout' : failed ? `exit_${code}${j.subtype ? `_${j.subtype}` : ''}` : !text ? 'empty' : null;
       if (cls === 'usage_limit') noteLimitHit('claude', { reason: (err || text).slice(-200) });
-      resolve({ text, model: resolved, usage: j.usage ? { input: j.usage.input_tokens, output: j.usage.output_tokens, cache_read: j.usage.cache_read_input_tokens, cache_creation: j.usage.cache_creation_input_tokens, turns: j.num_turns, list_cost_usd: j.total_cost_usd } : null, code, cls, err: (err || (failed ? text : '')).slice(-300), secs: (Date.now() - t0) / 1000 });
+      resolve({ text, model: resolved, effort, usage: j.usage ? { input: j.usage.input_tokens, output: j.usage.output_tokens, thinking: j.usage.output_tokens_details?.thinking_tokens ?? null, cache_read: j.usage.cache_read_input_tokens, cache_creation: j.usage.cache_creation_input_tokens, turns: j.num_turns, list_cost_usd: j.total_cost_usd } : null, code, cls, err: (err || (failed ? text : '')).slice(-300), secs: (Date.now() - t0) / 1000 });
     });
   });
 }
@@ -289,7 +293,7 @@ async function main() {
   const PROJ = { id: 1, book_id: 1, page_number: 1, page_type: 1, ocr: 1, translation: 1, staged_split: 1 };
   const ids = readPageIdsFile(arg('page-ids-file'));
   const prompts = await loadTranslationPrompts(db);
-  // #1434: PLAIN (translation only) for the cells v2#7499 passed; its notes come from the notes step at apply.
+  // #1434, #2166: PLAIN (translation only) on every model but promptArmFor's measured opt-outs; its notes come from the notes step at apply.
   const plain = await loadPlainPrompt(db);
   if (!plain) console.log('PLAIN prompt row missing or altered: every page gets the default prompt');
   // Image reads stay on the default: their suffix asks for bracketed leaf notes, which PLAIN forbids (#1434 review).
@@ -419,7 +423,7 @@ async function main() {
     // block: each of its pages is read alone.
     if (markedSplit && !markedSplit.ok) { console.log(`  ${first.book_id} p.${first.page_number}-${lastP.page_number}: marked block not usable (${markedSplit.why}): one page per call`); return [...group]; }
     const common = {
-      model: r.model || MODEL, model_requested: MODEL, call_id: callId, call_pages: group.length, attempts: attempt + 1, started_at: t0.toISOString(), finished_at: new Date().toISOString(),
+      model: r.model || MODEL, model_requested: MODEL, effort: r.effort ?? null, call_id: callId, call_pages: group.length, attempts: attempt + 1, started_at: t0.toISOString(), finished_at: new Date().toISOString(),
       prompt_ref: built.promptRef, is_english_book: built.isEnglish, prompt_sent_chars: sent.length, prompt_sent_hash: sentHash, prompt_sent_file: promptFile, call_usage: r.usage, ...(instruction && { instruction }),
       context: { previous_translation: !!previousTranslation, previous_from: prevRead && previousTranslation !== prev?.translation?.data ? 'cli-read' : previousTranslation ? 'stored' : null, prev_ocr: !!prev?.ocr?.data, next_ocr: !!next?.ocr?.data, page_break: pageBreakVariant(PAGE_BREAK_SCOPED), prompt_variant: PROMPT_VARIANT, block: group.map((p) => p.page_number), ...(marked && { folio_markers: true }) },
       ...(marked && { folio_block: { pages: group.map((p) => p.page_number), page_ids: group.map((p) => p.id), reading: markedSplit.reading } }),

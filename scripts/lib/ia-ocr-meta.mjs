@@ -9,7 +9,7 @@
 // still names the engine family, and the `_djvu.xml` file's mtime is the date the text was
 // (re)generated — often 2023–24 even for 2008 scans, because the Archive re-ran OCR fleet-wide.
 
-const UA = 'SourceLibrary ia-ocr (team@sourcelibrary.org)';
+const UA = 'SourceLibrary ia-ocr (+https://sourcelibrary.org)';
 
 // ---------- rate-limited fetch, abort on repeated refusal (a guard travels with the file) ----------
 // A refusal is a 429/503 response OR a thrown network error ("fetch failed", "other side

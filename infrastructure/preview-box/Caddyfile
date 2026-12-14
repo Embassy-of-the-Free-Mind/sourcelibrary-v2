@@ -1,0 +1,76 @@
+# The preview proxy (#1988): its own Caddy process (sl-preview-proxy.service), separate from the reader box's Caddy,
+# on loopback only. cloudflared (cloudflared-sl-preview.service) is the only thing that talks to it.
+#
+# Who reaches it: a person Cloudflare Access let in (staff emails, edge.sh). Two locks: the tunnel's ingress has
+# `access.required`, so cloudflared itself refuses a request without a valid Access token for this application; and
+# this file refuses a request with no Cf-Access-Jwt-Assertion header at all, in case the ingress is ever changed.
+# What a preview sees of the request: no Cookie, Authorization or Access header (routes.caddy strips them).
+#
+# Which preview: one name, preview.sourcelibrary.org, covered by the zone's free certificate (*.sourcelibrary.org;
+# a two-level name like pr-12.preview.sourcelibrary.org needs a paid certificate, README "One name"). The preview is
+# picked with /_preview/<slug>[/path], which sets the sl_preview cookie and redirects to the path; every later request
+# goes to that preview. The per-preview routes are written by sl-preview-build (routes.caddy); a Host of
+# <slug>.preview.sourcelibrary.org is matched there too, for the day the zone has that certificate.
+{
+	admin unix//run/sl-preview-proxy/admin.sock
+	auto_https off
+	persist_config off
+	log default {
+		output stderr
+		format filter {
+			request>headers>Cf-Access-Jwt-Assertion delete
+			request>headers>Cookie delete
+			wrap json
+		}
+	}
+}
+
+http://:8450 {
+	bind 127.0.0.1 ::1
+
+	header {
+		X-Robots-Tag "noindex, nofollow"
+		Cache-Control "private, no-store"
+		-Server
+		# Added beside the app's own policy (a browser enforces both): a preview's scripts run on a sourcelibrary.org
+		# name, the same site as production, so they may not fetch, post a form to, or frame anything but the preview
+		# itself. That keeps unreviewed browser code from acting on sourcelibrary.org with a staff member's cookies.
+		+Content-Security-Policy "connect-src 'self'; form-action 'self'; frame-src 'self'; frame-ancestors 'none'"
+	}
+
+	# `route` keeps the order below as written (Caddy would otherwise sort the directives).
+	route {
+		@noaccess not header Cf-Access-Jwt-Assertion *
+		respond @noaccess "Cloudflare Access required" 403
+
+		# Pick a preview: /_preview/<slug> -> /, /_preview/<slug>/some/path -> /some/path. The cookie lasts 7 days,
+		# as long as a preview at most.
+		# The path must start with one slash and an ordinary character (not a slash, backslash, space or control
+		# character, which a browser may drop or fold into //host), and hold no backslash or control character:
+		# never a redirect to another host.
+		@pickpath path_regexp pick ^/_preview/([a-z0-9-]{1,40})(/[A-Za-z0-9_.~%-][^\\\x00-\x1f\x7f]*)$
+		header @pickpath Set-Cookie "sl_preview={re.pick.1}; Path=/; Max-Age=604800; Secure; HttpOnly; SameSite=Lax"
+		redir @pickpath {re.pick.2}{?query} 302
+		@pickroot path_regexp pickroot ^/_preview/([a-z0-9-]{1,40})/?$
+		header @pickroot Set-Cookie "sl_preview={re.pickroot.1}; Path=/; Max-Age=604800; Secure; HttpOnly; SameSite=Lax"
+		redir @pickroot / 302
+
+		# The list of previews (/_preview/), whatever the cookie says.
+		@list path /_preview /_preview/
+		handle @list {
+			rewrite * /index.html
+			file_server {
+				root /srv/sl-preview/www
+			}
+		}
+
+		# One block per preview, written by sl-preview-build: Host first, then the cookie.
+		import /etc/sl-preview/routes.caddy
+
+		# No cookie, or a preview that has been reaped: the list.
+		rewrite * /index.html
+		file_server {
+			root /srv/sl-preview/www
+		}
+	}
+}

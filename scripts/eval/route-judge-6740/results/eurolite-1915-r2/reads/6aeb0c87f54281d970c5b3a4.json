@@ -1,0 +1,25 @@
+{
+ "page_id": "6aeb0c87f54281d970c5b3a4",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 15931,
+ "image_bytes": 1480151,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>06919</page-num>\n\naffin de pecher sans scrupule, & que la crainte ne luy oſtaſt le plaisir du peché, & par l'opinion d'eſtre predeſtiné à bien ou mal, ſans faire diſcretion des œuures il voluptuauſt en plus grand plaisir d'ordure. Pour ce que i'ay eſperance d'eſtre bien toſt en voſtre preſence auec l'aduocat des beliſtres, ie n'entreray point plus auant en matiere : Mais ſ'il n'oſe compa- roiſtre pour craincte que la ſeulle congnoiſſance de ſa qualité deſroge à la foy & opinion de luy & de ſes eſcrits, affin que le peuple ne ſ'endorme en la lecture d'iceux, lon y reſpõdra point pour point, par ou vous congnoiſtrez, ma Dame, que ces gens tendent ſoubz pretexte de religion, à la ſubuersion de ceſte police, & conſequemment de la couronne de voſtre fils, laquelle il retiendra & conſeruera fermement, tandis qu'il obſeruera les ſerments par luy faicts, & le tiltre de treſchreſtien à luy laiſſé en heritage auec le Royaume de ceulx, qui deſpuis douze cens ans ont eſté l'exemple & la colonne de la religion Chreſtienne, à nous delaiſſee par les Apoſtres. En ceſt endroict, ma Dame, ie ſuppliray le Createur vous donner en tresheureuſe & longue vie, l'accompliſſement de voz treſhaults & nobles deſirs. De Paris le 10. May. 1561.\n\n<image-desc size=\"small\" type=\"symbol\" significance=\"low\">John Carter Brown Library stamp</image-desc>\n->Voſtre treſhumble, treſobeiſſant,<-\n->treſfidele ſeruiteur, ſubiect<-\n->VILLEGAIGNON.<-\n\n<vocab>Villegaignon, religion, couronne, France, Chreſtienne, Apoſtres</vocab>\n<<<END>>>",
+   "input_tokens": 5172,
+   "output_tokens": 560,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.002133,
+   "secs": 7.045,
+   "unwrap_problem": null
+  }
+ ]
+}

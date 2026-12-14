@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import OutboundLink from '@/components/analytics/OutboundLink';
 import { trackEvent } from '@/lib/track-event';
+import { currentVisitCampaign } from '@/lib/email-utm';
 import { visitBannerMessage } from '@/lib/giving-banner-gate';
 import FeedbackWidget from '@/components/feedback/FeedbackWidget';
 import {
@@ -98,7 +99,7 @@ export default function PledgeForm({ defaultRoute }: { defaultRoute: GiveRoute }
         setState('idle');
         return;
       }
-      trackEvent('pledge_submit', { amount, frequency, ...(variant ? { variant } : {}) });
+      trackEvent('pledge_submit', { amount, frequency, ...(variant ? { variant } : {}), ...currentVisitCampaign() });
       try { window.localStorage.setItem(PLEDGED_KEY, String(Date.now())); } catch { /* ignore */ }
       setState('done');
     } catch {

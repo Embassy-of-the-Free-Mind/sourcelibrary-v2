@@ -113,6 +113,7 @@ import { ntfyPost } from '../lib/ntfy-send.mjs';
 import { FIRST_READ_CELL } from '../lib/ocr-routing.mjs';
 import { translateLaneForBook } from '../lib/translation-routing.mjs';
 import { AGY_BULK_HISTORY, routeForModel } from '../lib/agy-bulk-model.mjs';
+import { answeredIds } from '../lib/model-ids.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '../..');
@@ -479,7 +480,7 @@ export function exportScore(records, { generatedAt = new Date().toISOString() } 
   const ok = records.filter(validRecord), bad = records.length - ok.length;
   const judged = ok.filter(opusJudged);
   const report = { generated_at: generatedAt, source: 'lane-judge-sampler (#7611)', file: EVIDENCE_PATH,
-    judge: 'claude-opus-5-5 (claude -p), route-judge-6740 judgePrompt, against the page image', prompt_template_sha: [...new Set(judged.map((r) => r.judge.prompt_template_sha))],
+    judge: `${answeredIds(judged.map((r) => r.judge.model_reported || r.judge.model)) ?? 'model not recorded'} (claude -p), route-judge-6740 judgePrompt, against the page image`, prompt_template_sha: [...new Set(judged.map((r) => r.judge.prompt_template_sha))],
     frame: "pages a live lane WROTE, by its own stamps; one page per book per run, at most two per book; books weighted by 1 + ln(1 + human_read_count); every book until a route has 60 books judged in its cell, then 5%. The lane writes only pages its corrector CHANGED (an UNCHANGED answer leaves no stamp), so a route's rate is over changed pages: the router tests' unchanged share was 0/30 German, 3/29 French.",
     calls: { records: records.length, malformed_not_counted: bad, judged: judged.length, unparsed: ok.filter((r) => !r.verdict).length,
       list_usd_equiv: +ok.reduce((a, r) => a + (r.list_usd || 0), 0).toFixed(2) },

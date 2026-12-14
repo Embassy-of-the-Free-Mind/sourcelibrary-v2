@@ -8,14 +8,14 @@ export const metadata: Metadata = withArticleMeta('the-giants-werent-translated'
   description:
     'The most-read book on Source Library, Robert Fludd&rsquo;s Utriusque Cosmi Historia, has never been translated into English in full. Neither have the major works of Kircher, and Ficino only reached English this century. Why "first full translation" is still meaningful.',
   openGraph: {
-    images: [{ url: 'https://images.sourcelibrary.org/archived/6952dac677f38f6761bc683a/13.jpg', alt: 'Robert Fludd&rsquo;s Integra Naturae, from Utriusque Cosmi Historia, 1617' }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/6952dac677f38f6761bc683a/0013.jpg', alt: 'Robert Fludd&rsquo;s Integra Naturae, from Utriusque Cosmi Historia, 1617' }],
     title: 'The Giants Were Never Fully Translated',
     description:
       'The most-read book on Source Library has no complete English translation. Neither do the works of the men who made the canon.',
   },
   twitter: {
     card: 'summary_large_image',
-    images: [{ url: 'https://images.sourcelibrary.org/archived/6952dac677f38f6761bc683a/13.jpg', alt: 'Robert Fludd&rsquo;s Integra Naturae, from Utriusque Cosmi Historia, 1617' }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/6952dac677f38f6761bc683a/0013.jpg', alt: 'Robert Fludd&rsquo;s Integra Naturae, from Utriusque Cosmi Historia, 1617' }],
   },
   alternates: {
     canonical: '/articles/the-giants-werent-translated',
@@ -29,7 +29,7 @@ export default function GiantsPage() {
         <ContentHeader feature headerVariant="dark"
           title="The Giants Were Never Fully Translated"
           subtitle="The most-read book here has no English translation. Neither do the works of the men who made the canon."
-          image="https://images.sourcelibrary.org/archived/6952dac677f38f6761bc683a/13.jpg"
+          image="https://images.sourcelibrary.org/pages/6952dac677f38f6761bc683a/0013.jpg"
           imageAlt="Robert Fludd&rsquo;s Integra Naturae, from Utriusque Cosmi Historia, 1617"
         >
           <p className="text-stone-400 text-sm mt-4">21 June 2026, revised 25 November 2026 &middot; 6 min read</p>
@@ -168,7 +168,7 @@ export default function GiantsPage() {
 
         <p>
           It does not replace the scholars. The I Tatti volumes are masterpieces, and a careful human edition of
-          Fludd will always be worth more than a machine draft. But 7,500 years is 7,500 years.
+          Fludd will always be worth more than ours. But 7,500 years is 7,500 years.
           The choice is not between a perfect translation and a quick one. It is between a quick one and{' '}
           <em>nothing at all, for centuries.</em>
         </p>

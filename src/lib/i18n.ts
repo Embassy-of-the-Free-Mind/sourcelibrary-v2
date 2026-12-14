@@ -659,6 +659,8 @@ export interface ChromeStrings {
   signIn: string;
   cite: string;
   citeTitle: string;
+  copyCitation: string;
+  copied: string;
   download: string;
   close: string;
   cookieText: string;
@@ -669,27 +671,27 @@ export interface ChromeStrings {
 
 export const CHROME_STRINGS: Record<Locale, ChromeStrings> = {
   en: {
-    signIn: 'Sign in', cite: 'Cite', citeTitle: 'Cite this book', download: 'Download', close: 'Close',
+    signIn: 'Sign in', cite: 'Cite', citeTitle: 'Cite this book', copyCitation: 'Copy citation', copied: 'Copied', download: 'Download', close: 'Close',
     cookieText: 'We use cookies for analytics to understand how the library is used.',
     privacyPolicy: 'Privacy policy', decline: 'Decline', accept: 'Accept',
   },
   es: {
-    signIn: 'Iniciar sesión', cite: 'Citar', citeTitle: 'Citar este libro', download: 'Descargar', close: 'Cerrar',
+    signIn: 'Iniciar sesión', cite: 'Citar', citeTitle: 'Citar este libro', copyCitation: 'Copiar la cita', copied: 'Copiado', download: 'Descargar', close: 'Cerrar',
     cookieText: 'Usamos cookies de analítica para entender cómo se usa la biblioteca.',
     privacyPolicy: 'Política de privacidad', decline: 'Rechazar', accept: 'Aceptar',
   },
   la: {
-    signIn: 'Intra', cite: 'Cita', citeTitle: 'Hunc librum cita', download: 'Deprome', close: 'Claude',
+    signIn: 'Intra', cite: 'Cita', citeTitle: 'Hunc librum cita', copyCitation: 'Citationem exscribe', copied: 'Exscriptum', download: 'Deprome', close: 'Claude',
     cookieText: 'Crustulis (cookies) utimur ut cognoscamus quomodo bibliotheca adhibeatur.',
     privacyPolicy: 'De secreto servando', decline: 'Recusa', accept: 'Accipe',
   },
   nl: {
-    signIn: 'Inloggen', cite: 'Citeren', citeTitle: 'Dit boek citeren', download: 'Downloaden', close: 'Sluiten',
+    signIn: 'Inloggen', cite: 'Citeren', citeTitle: 'Dit boek citeren', copyCitation: 'Bronvermelding kopiëren', copied: 'Gekopieerd', download: 'Downloaden', close: 'Sluiten',
     cookieText: 'We gebruiken analytische cookies om te begrijpen hoe de bibliotheek wordt gebruikt.',
     privacyPolicy: 'Privacybeleid', decline: 'Weigeren', accept: 'Accepteren',
   },
   zh: {
-    signIn: '登录', cite: '引用', citeTitle: '引用本书', download: '下载', close: '关闭',
+    signIn: '登录', cite: '引用', citeTitle: '引用本书', copyCitation: '复制引用', copied: '已复制', download: '下载', close: '关闭',
     cookieText: '我们使用分析类 Cookie，以了解图书馆的使用情况。',
     privacyPolicy: '隐私政策', decline: '拒绝', accept: '接受',
   },

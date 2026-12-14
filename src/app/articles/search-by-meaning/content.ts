@@ -35,7 +35,7 @@ export const PICTURE_EXAMPLE = {
     href: '/book/atalanta-fleeing-new-chemical-emblems-of-the-secrets-of-maier/page/69520c46ab34727b1f0441a4',
   },
   page: {
-    src: sized('https://images.sourcelibrary.org/archived/86fe639a-5f3d-4e9e-9d99-128742a10809/84.jpg', 800),
+    src: sized('https://images.sourcelibrary.org/pages/86fe639a-5f3d-4e9e-9d99-128742a10809/0084.jpg', 800),
     width: 3831,
     height: 5561,
     alt: 'A page of seventeenth-century English handwriting in brown ink, headed "Discourse 21" and numbered 70. There is no picture on it.',

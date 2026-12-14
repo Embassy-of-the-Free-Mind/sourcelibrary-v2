@@ -1,0 +1,41 @@
+{
+ "@id": "https://digi.ub.uni-heidelberg.de/diglit/iiif/uah_XII-2_96/manifest",
+ "metadata": [
+  {
+   "label": "Location",
+   "value": [
+    "Heidelberg"
+   ]
+  },
+  {
+   "label": "Date",
+   "value": [
+    "1560 August 10"
+   ]
+  },
+  {
+   "label": "Published",
+   "value": [
+    "Heidelberg, 1560 August 10"
+   ]
+  },
+  {
+   "label": "Identifier (URN)",
+   "value": [
+    "http://nbn-resolving.de/urn:nbn:de:bsz:16-diglit-432971"
+   ]
+  },
+  {
+   "label": "Identifier (DOI)",
+   "value": [
+    "https://doi.org/10.11588/diglit.43297"
+   ]
+  },
+  {
+   "label": "Shelfmark",
+   "value": [
+    "Universitätsarchiv Heidelberg, XII,2 Nr. 96"
+   ]
+  }
+ ]
+}

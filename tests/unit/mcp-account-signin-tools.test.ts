@@ -86,10 +86,12 @@ async function callTool(name: string, args: Record<string, unknown>): Promise<st
 const textUrl = () => new URL(routed.filter((r) => r.route === 'text').at(-1)!.url);
 
 describe('switch off: byte for byte as before', () => {
-  it('get_book_text asks for no sample and reads the range', async () => {
+  it('get_book_text holds an anonymous caller to the sample, but leaves the answer unreshaped', async () => {
     const out = JSON.parse(await callTool('get_book_text', { book_id: 'b1', from: 1, to: 50 }));
-    expect(textUrl().searchParams.get('sample')).toBeNull();
-    expect(out.pages_returned).toBe(50);
+    // The wall no longer waits for the switch (the trusted self-call served whole books);
+    // the sign-in wording and `access: "sample"` still do.
+    expect(textUrl().searchParams.get('sample')).toBe('1');
+    expect(out.pages_returned).toBe(10);
     expect(out.access).toBeUndefined();
   });
 

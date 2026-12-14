@@ -17,6 +17,7 @@
  */
 import { GPU_DRAFT_LANE_RE } from './hand-off-stalls.mjs';
 import { completeSeries, readerStateLines, READER_STATE_LABELS, changeText } from './reader-state.mjs';
+import { formatWhatRan } from './what-ran-format.mjs';
 
 export const AVG_DAYS = 7;
 export const SLOW_SHARE = 0.5;
@@ -244,8 +245,14 @@ export function subjectOf({ day, facets, stale, critical = [] }) {
 
 const STALE_SHOW = 5;
 
+/** The snapshot's what-ran blocks (#2182) for the mail: only when they count the mail's own day, else one line saying so. */
+export function whatRanLines(whatRan, day) {
+  if (!whatRan || whatRan.error || whatRan.day !== day) return [`Page work by engine, quality stages fired: not in the snapshot for ${day}${whatRan?.error ? ` (${whatRan.error.slice(0, 80)})` : ''}`];
+  return formatWhatRan(whatRan, { maxRows: 5 }).map((l) => l.replace(/^== /, ''));
+}
+
 /** Plain text: the sample posted on the issue, and the mail's text part. */
-export function formatText({ day, facets, states = null, enrich = null, queue, stale, staleLabel, boardAge = null, alerts = [], retired = [] }) {
+export function formatText({ day, facets, states = null, enrich = null, whatRan = null, engines = null, queue, stale, staleLabel, boardAge = null, alerts = [], retired = [] }) {
   const L = [`Pipeline, ${day} (UTC day), by facet`, ''];
   for (const f of facets) {
     L.push(`${f.label}: ${f.state.toUpperCase()}`);
@@ -257,6 +264,8 @@ export function formatText({ day, facets, states = null, enrich = null, queue, s
   L.push('');
   L.push(...readerStateLines(states), '');
   L.push(...enrichStepLines(enrich), '');
+  L.push(...whatRanLines(whatRan, day), '');
+  if (engines?.length) L.push(...engines.map((l) => l.replace(/^== /, '')), '');
   if (queue) {
     L.push(`Next in the queue (live books, ${queue.day}): ${queue.steps.map((s) => `${s.step} ${kilo(s.books)} books / ${kilo(s.pages)} pages`).join('; ')}`);
   } else L.push('Next in the queue: not measured (no pipeline_next_daily report)');
@@ -295,7 +304,7 @@ function statesHtml(st) {
 }
 
 /** HTML for a phone: one block per facet, no wide tables. */
-export function formatHtml({ day, facets, states = null, enrich = null, queue, stale, staleLabel, boardAge = null, alerts = [], retired = [] }) {
+export function formatHtml({ day, facets, states = null, enrich = null, whatRan = null, engines = null, queue, stale, staleLabel, boardAge = null, alerts = [], retired = [] }) {
   const H = ['<div style="font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.4;color:#1c1917;max-width:640px">'];
   H.push(`<h2 style="font-size:18px;margin:0 0 12px">Pipeline, ${esc(day)} (UTC day)</h2>`);
   for (const f of facets) {
@@ -309,6 +318,13 @@ export function formatHtml({ day, facets, states = null, enrich = null, queue, s
   H.push(statesHtml(states));
   const [eh, ...erows] = enrichStepLines(enrich, { indent: '' });
   H.push(`<h3 style="font-size:16px;margin:16px 0 6px">${esc(eh.replace(/:$/, ''))}</h3><p style="margin:0">${erows.map(esc).join('<br>') || ''}</p>`);
+  H.push('<h3 style="font-size:16px;margin:16px 0 6px">What ran, and which quality stages fired</h3>');
+  H.push(`<pre style="font-size:11px;margin:0;white-space:pre-wrap">${esc(whatRanLines(whatRan, day).join('\n'))}</pre>`);
+  // Which engines cannot run today (#2182 step 2): engines.mjs formatEngines lines, built by the sender from the checkout.
+  if (engines?.length) {
+    H.push('<h3 style="font-size:16px;margin:16px 0 6px">Engines that cannot run today</h3>');
+    H.push(`<pre style="font-size:11px;margin:0;white-space:pre-wrap">${esc(engines.join('\n'))}</pre>`);
+  }
   H.push('<h3 style="font-size:16px;margin:16px 0 6px">Next in the queue</h3>');
   H.push(queue
     ? `<p style="margin:0">Live books by next step (${esc(queue.day)}):<br>${queue.steps.map((s) => `${esc(s.step)}: ${kilo(s.books)} books, ${kilo(s.pages)} pages`).join('<br>')}</p>`

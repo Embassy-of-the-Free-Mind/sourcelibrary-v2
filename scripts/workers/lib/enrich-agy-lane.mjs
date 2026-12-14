@@ -73,6 +73,7 @@ import { buildPageIndex, groundQuotes } from './quote-grounding.mjs';
 import { refreshStalenessReport } from '../../lib/enrichment-staleness.mjs';
 import { gapFilter, enrichmentSkip, admissionClause, stillEligible, enrichPauseMode, countSkip, formatSkips, BOOKS_COLL, MIN_CHAPTER_PAGES } from './enrich-batch-lane.mjs';
 import { AGY_BULK_MODEL } from '../../lib/agy-bulk-model.mjs';
+import { loadEngines, engineSkipLine } from '../../lib/engines.mjs';
 
 export const JOB = 'enrich-agy';
 export const CALL_SITE = 'scripts/workers/lib/enrich-agy-lane.mjs';
@@ -285,6 +286,10 @@ export async function runEnrichAgyLane(o) {
   const report = { written: 0, chaptersWritten: 0, calls: 0, failed: 0, dropped: 0, released: 0, considered: 0, skipped: {}, admittedWithWithheld: 0, admittedHeld: 0, requestsAnswered: 0, stop: null, pool: null, errors: [], books: [] };
   const pause = enrichPauseMode(o.control, { batchMode: false });
   if (pause.mode !== 'run') { report.stop = pause.reason; console.log(`[ENRICH-AGY] ${pause.reason}: nothing called`); return report; }
+  // #2182: an engine infrastructure/engines.json marks unavailable is not called, probed or metered; the worker goes on
+  let off = null;
+  try { off = engineSkipLine(o.engines ?? loadEngines(), 'agy', '[ENRICH-AGY] enrich-agy-lane'); } catch (e) { console.log(`[ENRICH-AGY] infrastructure/engines.json could not be read (${e.message}); going on, the box flags still apply`); }
+  if (off) { report.stop = 'engine unavailable (infrastructure/engines.json)'; console.log(off.replace(/ Exit 0\.$/, '')); return report; }
 
   const limit = Number(argOf(args, 'limit', 20));
   const capDay = Number(argOf(args, 'max-calls-day', 600));

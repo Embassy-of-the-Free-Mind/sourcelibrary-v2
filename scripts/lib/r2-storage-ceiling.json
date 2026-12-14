@@ -17,6 +17,7 @@
     { "usd_per_month": 5, "by": "Derek", "on": "2026-10-29", "issue": "v2#6223", "what": "job-host scratch archived to R2 cold/" },
     { "usd_per_month": 26, "by": "Derek", "on": "2026-11-12", "issue": "v2#3186", "what": "Siku full-resolution re-fetch, ~1.7 TB net (asked 2026-11-07)" },
     { "usd_per_month": 10, "by": "Derek", "on": "2026-11-13", "issue": "#225", "what": "Tamil print and Indian translation series, ~530K pages, ~0.58 TB measured at 1.03 and 1.93 MB/page (\"do it. archive images r2\")" },
-    { "usd_per_month": 40, "by": "Derek", "on": "2026-11-13", "issue": "#95", "what": "Sanskrit named series (~1.0 TB) + eGangotri manuscripts and pre-1929 prints (3,713 items, ~1.6 TB), measured 1.8-1.9 MB/page (\"yes, that's fine, approve. pull it all in\")" }
+    { "usd_per_month": 40, "by": "Derek", "on": "2026-11-13", "issue": "#95", "what": "Sanskrit named series (~1.0 TB) + eGangotri manuscripts and pre-1929 prints (3,713 items, ~1.6 TB), measured 1.8-1.9 MB/page (\"yes, that's fine, approve. pull it all in\")" },
+    { "usd_per_month": 803.5, "by": "Derek", "on": "2026-12-03", "issue": "#1613", "what": "reopen archiving after the bucket reached 48.2 TB against 46.43 TB; ceiling to 100 TB, ~52 TB (~$777/month) of room over today's size (\"open the ceiling. I guess we need it all\", then \"Open it to 100TB\")" }
   ]
 }

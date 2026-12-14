@@ -35,6 +35,7 @@ import { findPageLinks } from '@/lib/embassy/citation-pages';
 import { loadSupportPages, resolveBookIds } from '@/lib/embassy/librarian';
 import { judgePacket, tallyLabels } from '../eval/librarian-citations-6946/packet';
 import { ntfyFetch, ntfyUrl } from '../lib/ntfy-send.mjs';
+import { answeredIds, cliReply } from '../lib/model-ids.mjs';
 
 const arg = (name: string, def?: string) => process.argv.find(a => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? def;
 const DRY = process.argv.includes('--dry-run');
@@ -48,7 +49,8 @@ const NTFY = ntfyUrl();
 const ISSUE = '6946';
 const RISE = 0.10;
 const TRAILING = 4;
-const JUDGE_MODEL = 'opus (claude -p, subscription)';
+const JUDGE_REQUESTED = 'opus';
+const answered: string[] = []; // the ids the judge's replies carried (#1965)
 const HERE = path.dirname(new URL(import.meta.url).pathname);
 const PROMPT = fs.readFileSync(path.join(HERE, '../eval/librarian-citations-6946/JUDGE-PROMPT.md'), 'utf8');
 const CLAUDE = process.env.CLAUDE_BIN || path.join(os.homedir(), '.local/bin/claude');
@@ -119,8 +121,10 @@ function judge(packet: string): Promise<Array<{ id: string; label: string }> | n
       opusCalls++;
       const env = { ...process.env };
       delete env.ANTHROPIC_API_KEY; // the subscription, never the API
-      const child = execFile(CLAUDE, ['-p', '--model', 'opus', '--restricted', '--tools', '', '--strict-mcp-config', '--no-session-persistence'], { cwd: os.tmpdir(), env, timeout: 15 * 60e3, maxBuffer: 8 << 20 }, (err, stdout) => {
-        const m = String(stdout ?? '').match(/\{"links".*\}/g);
+      const child = execFile(CLAUDE, ['-p', '--model', 'opus', '--restricted', '--tools', '', '--strict-mcp-config', '--no-session-persistence', '--output-format', 'json'], { cwd: os.tmpdir(), env, timeout: 15 * 60e3, maxBuffer: 8 << 20 }, (err, stdout) => {
+        const reply = cliReply(stdout);
+        if (reply.model) answered.push(reply.model);
+        const m = reply.text.match(/\{"links".*\}/g);
         try { if (m) return resolve(JSON.parse(m[m.length - 1]).links ?? null); } catch { /* retry */ }
         if (/usage limit|hit your limit|limit reached/i.test(String(stdout) + String(err ?? ''))) return resolve(null);
         if (left > 0) return setTimeout(() => attempt(left - 1), 20e3);
@@ -172,7 +176,7 @@ async function main() {
     n_turns: judged.length, n_unjudged: results.length - judged.length, n_links: tally.judged, counts: tally.counts,
     wrong_page_rate: rate === null ? null : +rate.toFixed(4), wrong_fact_rate: tally.wrongFactRate === null ? null : +tally.wrongFactRate.toFixed(4),
     answers_with_wrong_page: tally.answersWrongPage, trailing_median: base === null ? null : +base.toFixed(4), state,
-    judge_model: JUDGE_MODEL, opus_calls: opusCalls, ms: Date.now() - t0, sample: results.map(r => r.threadId),
+    judge_model: answeredIds(answered), judge_model_requested: JUDGE_REQUESTED, opus_calls: opusCalls, ms: Date.now() - t0, sample: results.map(r => r.threadId),
   };
   console.log(JSON.stringify(line));
   if (DRY) return;

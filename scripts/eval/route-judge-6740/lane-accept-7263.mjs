@@ -37,6 +37,7 @@ import { fileURLToPath } from 'node:url';
 import { judgePrompt, opusCall, parseVerdict } from './judge.mjs';
 import { makeRng } from '../lib/paired-stats.mjs';
 import { contentHash } from '../../lib/write-provenance.mjs';
+import { answeredIds } from '../../lib/model-ids.mjs';
 
 const arg = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split('=').slice(1).join('=');
 const STAGE = process.argv[2], OUT = arg('out') && path.resolve(arg('out'));
@@ -140,6 +141,8 @@ function items(withDrafts) {
   }
   return it.sort((a, b) => h(`order:${a.id}`).localeCompare(h(`order:${b.id}`)));
 }
+// The judge named in score.json is the id(s) the verdict rows' answers carried (#1965).
+const judgedBy = () => `${answeredIds(jsonl(VERDICTS).map((r) => r.model)) ?? 'model not recorded'} (claude -p)`;
 const verdicts = () => new Map(jsonl(VERDICTS).filter((r) => r.verdict).map((r) => [r.id, r.verdict]));
 
 async function judge(withDrafts) {
@@ -195,7 +198,7 @@ function score() {
       fidelity_mean: n ? +(rs.reduce((a, r) => a + Number(r.v.fidelity), 0) / n).toFixed(2) : null, wrong_text_classes: srt(wcls), classes_k_of_n: srt(cls),
       outcomes: rs.reduce((o, r) => ({ ...o, [r.outcome]: (o[r.outcome] || 0) + 1 }), {}) };
   };
-  const out = { generated_at: new Date().toISOString(), judge: 'claude-opus-5-5 (claude -p), judge.mjs judgePrompt, one output per call against the page image', ledger: s.ledger, cells: {} };
+  const out = { generated_at: new Date().toISOString(), judge: judgedBy() + ', judge.mjs judgePrompt, one output per call against the page image', ledger: s.ledger, cells: {} };
   let seed = 7263;
   for (const l of Object.keys(LANGS)) {
     const R = rows.filter((r) => r.lang === l); if (!R.length) continue;
@@ -248,7 +251,7 @@ function evidence() {
   const f = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../estimator/router-table/evidence/lane-accept-7263.score.json');
   fs.writeFileSync(f, JSON.stringify({ generated_by: 'scripts/eval/route-judge-6740/lane-accept-7263.mjs evidence (2026-10-28, #7263, job german-agy-paired-7263)',
     provenance: `the gex45 #7558 correction-lane ledger (${s.ledger}, ${s.ledger_rows} rows at ${s.drawn_at}), 2 pages a book from every ledgered outcome, the page's CURRENT ocr.data; the German top-up from this job's agy reads on #7568 wave 1 pages`,
-    judge: 'claude-opus-5-5 (claude -p), judge.mjs judgePrompt (the route-judge prompt), one output per call against the page image; two wrong-page controls per language, both passed',
+    judge: judgedBy() + ', judge.mjs judgePrompt (the route-judge prompt), one output per call against the page image; two wrong-page controls per language, both passed',
     mapping: 'accept = the judge accepts; wrong_text = any wrong_text defect. Print pages only (pages.script_type / <script> tag / book majority); manuscript pages are in the experiment file, not here', cells }, null, 1) + '\n');
   console.log(f); for (const [c, x] of Object.entries(cells)) for (const [r, y] of Object.entries(x.routes)) console.log(c, r, y.accept, y.wrong_text_pages, y.books);
 }

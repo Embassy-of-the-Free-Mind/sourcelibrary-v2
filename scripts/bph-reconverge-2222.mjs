@@ -35,7 +35,10 @@
 import { MongoClient } from 'mongodb';
 import fs from 'fs';
 
-const SUPABASE_URL = 'https://ykhxaecbbxaaqlujuzde.supabase.co';
+// No default address: this script once had Supabase's built in and could only fail after the
+// 2026-11-28 switch; now it must be told which database to use (#943).
+const SUPABASE_URL = process.env.SUPABASE_URL;
+if (!SUPABASE_URL) throw new Error('SUPABASE_URL is not set: run with node --env-file=<env file>');
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_KEY;
 const MONGODB_URI = process.env.MONGODB_URI;
 const APPLY = process.argv.includes('--apply');

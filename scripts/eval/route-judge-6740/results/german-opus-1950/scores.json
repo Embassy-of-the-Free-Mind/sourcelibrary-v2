@@ -1,0 +1,382 @@
+{
+ "rule": "scripts/eval/experiments/2026-12-08-haiku-translation-1958.md §2",
+ "weights": {
+  "cosmetic": 0,
+  "misleads": 1,
+  "wrong_text": 3
+ },
+ "judged": 60,
+ "items": 60,
+ "by_language": {
+  "German": {
+   "opus_vs_live": {
+    "n": 30,
+    "books": 30,
+    "words": 8719.5,
+    "rate": {
+     "arm": 0.57,
+     "comp": 1.26
+    },
+    "diff": -0.69,
+    "diff_ci90": [
+     -1.87,
+     0.38
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 0.23,
+     "comp": 0.92
+    },
+    "wrong_text_per_1000": {
+     "arm": 0.11,
+     "comp": 0.11
+    },
+    "serious_pages": {
+     "arm": 1,
+     "comp": 1
+    },
+    "accepted": {
+     "arm": 27,
+     "comp": 28
+    },
+    "accept_only": {
+     "arm": 2,
+     "comp": 3
+    },
+    "fidelity": {
+     "arm": 4.67,
+     "comp": 4.57
+    },
+    "verdict": "MEETS",
+    "vs_comp": "not shown different",
+    "comp_engines": {
+     "hydrogen-low": 30
+    }
+   }
+  }
+ },
+ "pooled": {
+  "haiku_vs_live": null,
+  "haiku_vs_lite": null,
+  "lite_vs_live": null,
+  "sonnet_vs_live": null,
+  "sonnet_vs_lite": null,
+  "haiku_vs_sonnet": null,
+  "opus_vs_live": {
+   "n": 30,
+   "books": 30,
+   "words": 8719.5,
+   "rate": {
+    "arm": 0.57,
+    "comp": 1.26
+   },
+   "diff": -0.69,
+   "diff_ci90": [
+    -1.87,
+    0.38
+   ],
+   "margin": 1,
+   "misleads_per_1000": {
+    "arm": 0.23,
+    "comp": 0.92
+   },
+   "wrong_text_per_1000": {
+    "arm": 0.11,
+    "comp": 0.11
+   },
+   "serious_pages": {
+    "arm": 1,
+    "comp": 1
+   },
+   "accepted": {
+    "arm": 27,
+    "comp": 28
+   },
+   "accept_only": {
+    "arm": 2,
+    "comp": 3
+   },
+   "fidelity": {
+    "arm": 4.67,
+    "comp": 4.57
+   },
+   "verdict": "MEETS",
+   "vs_comp": "not shown different",
+   "comp_engines": {
+    "hydrogen-low": 30
+   }
+  },
+  "haiku_vs_opus": null,
+  "sonnet_vs_opus": null
+ },
+ "by_cell": {
+  "panel": {},
+  "new": {
+   "opus_vs_live": {
+    "n": 30,
+    "books": 30,
+    "words": 8719.5,
+    "rate": {
+     "arm": 0.57,
+     "comp": 1.26
+    },
+    "diff": -0.69,
+    "diff_ci90": [
+     -1.87,
+     0.38
+    ],
+    "margin": 1,
+    "misleads_per_1000": {
+     "arm": 0.23,
+     "comp": 0.92
+    },
+    "wrong_text_per_1000": {
+     "arm": 0.11,
+     "comp": 0.11
+    },
+    "serious_pages": {
+     "arm": 1,
+     "comp": 1
+    },
+    "accepted": {
+     "arm": 27,
+     "comp": 28
+    },
+    "accept_only": {
+     "arm": 2,
+     "comp": 3
+    },
+    "fidelity": {
+     "arm": 4.67,
+     "comp": 4.57
+    },
+    "verdict": "MEETS",
+    "vs_comp": "not shown different",
+    "comp_engines": {
+     "hydrogen-low": 30
+    }
+   }
+  },
+  "rr": {}
+ },
+ "arm_rates": {
+  "panel": {},
+  "new": {
+   "German": {
+    "hydrogen-low": {
+     "n": 30,
+     "rate": 1.26,
+     "ci90": [
+      0.46,
+      2.35
+     ],
+     "serious": 1,
+     "accepted": 28,
+     "engines": {
+      "hydrogen-low": 30
+     }
+    },
+    "opus": {
+     "n": 30,
+     "rate": 0.57,
+     "ci90": [
+      0.1,
+      1.31
+     ],
+     "serious": 1,
+     "accepted": 27,
+     "engines": {
+      "opus": 30
+     }
+    }
+   },
+   "POOLED": {
+    "hydrogen-low": {
+     "n": 30,
+     "rate": 1.26,
+     "ci90": [
+      0.46,
+      2.35
+     ],
+     "serious": 1,
+     "accepted": 28,
+     "engines": {
+      "hydrogen-low": 30
+     }
+    },
+    "opus": {
+     "n": 30,
+     "rate": 0.57,
+     "ci90": [
+      0.1,
+      1.31
+     ],
+     "serious": 1,
+     "accepted": 27,
+     "engines": {
+      "opus": 30
+     }
+    }
+   }
+  },
+  "rr": {},
+  "all": {
+   "German": {
+    "hydrogen-low": {
+     "n": 30,
+     "rate": 1.26,
+     "ci90": [
+      0.46,
+      2.35
+     ],
+     "serious": 1,
+     "accepted": 28,
+     "engines": {
+      "hydrogen-low": 30
+     }
+    },
+    "opus": {
+     "n": 30,
+     "rate": 0.57,
+     "ci90": [
+      0.1,
+      1.31
+     ],
+     "serious": 1,
+     "accepted": 27,
+     "engines": {
+      "opus": 30
+     }
+    }
+   },
+   "POOLED": {
+    "hydrogen-low": {
+     "n": 30,
+     "rate": 1.26,
+     "ci90": [
+      0.46,
+      2.35
+     ],
+     "serious": 1,
+     "accepted": 28,
+     "engines": {
+      "hydrogen-low": 30
+     }
+    },
+    "opus": {
+     "n": 30,
+     "rate": 0.57,
+     "ci90": [
+      0.1,
+      1.31
+     ],
+     "serious": 1,
+     "accepted": 27,
+     "engines": {
+      "opus": 30
+     }
+    }
+   }
+  }
+ },
+ "incumbent_by_engine": {},
+ "kinds": {
+  "hydrogen-low": {
+   "pages": 30,
+   "words": 8719.5,
+   "per_1000": {
+    "meaning changed": {
+     "misleads": 0.34,
+     "wrong_text": 0,
+     "count": 3
+    },
+    "invented or added": {
+     "misleads": 0.46,
+     "wrong_text": 0.11,
+     "count": 5
+    },
+    "omitted": {
+     "misleads": 0.11,
+     "wrong_text": 0,
+     "count": 1
+    }
+   },
+   "loaded_term_defects": 2
+  },
+  "opus": {
+   "pages": 30,
+   "words": 8719.5,
+   "per_1000": {
+    "meaning changed": {
+     "misleads": 0.11,
+     "wrong_text": 0,
+     "count": 1
+    },
+    "omitted": {
+     "misleads": 0.11,
+     "wrong_text": 0.11,
+     "count": 2
+    }
+   },
+   "loaded_term_defects": 2
+  }
+ },
+ "controls": {
+  "wrong_page": {
+   "caught": 6,
+   "n": 6,
+   "by_route": {
+    "opus": "3/3",
+    "hydrogen-low": "3/3"
+   }
+  },
+  "planted": {
+   "caught": 8,
+   "rejected": 8,
+   "n": 8,
+   "by_kind": {
+    "invent": "2/2",
+    "number": "2/2",
+    "negate": "2/2",
+    "drop": "2/2"
+   }
+  },
+  "repeats": {
+   "n": 12,
+   "accept_agree": 11,
+   "serious_agree": 12,
+   "mean_abs_weighted_diff_per_1000": 0.71
+  },
+  "passes_rule": true
+ },
+ "second_judge": {
+  "n": 31,
+  "pages": 16,
+  "accept_agree": 26,
+  "serious_agree": 31,
+  "by_route": {
+   "opus": {
+    "n": 16,
+    "opus_rate": 1.1,
+    "sonnet_rate": 1.32,
+    "opus_accepted": 13,
+    "sonnet_accepted": 14
+   },
+   "hydrogen-low": {
+    "n": 15,
+    "opus_rate": 1.38,
+    "sonnet_rate": 3.22,
+    "opus_accepted": 14,
+    "sonnet_accepted": 12
+   }
+  },
+  "rank_by_opus_judge": [
+   "opus",
+   "hydrogen-low"
+  ],
+  "rank_by_sonnet_judge": [
+   "opus",
+   "hydrogen-low"
+  ]
+ }
+}

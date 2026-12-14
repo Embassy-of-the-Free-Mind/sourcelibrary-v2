@@ -9,7 +9,7 @@
  *   3. Recreate indexes
  *
  * Usage:
- *   PGPASSWORD=... node scripts/migration/load-pages-copy.mjs /tmp/pages-dump.jsonl
+ *   PGHOST=... PGPASSWORD=... node scripts/migration/load-pages-copy.mjs /tmp/pages-dump.jsonl
  *   --skip=N         Skip first N lines
  *   --limit=N        Stop after N rows
  *   --no-drop-index  Don't drop/recreate indexes
@@ -21,6 +21,10 @@ import pg from 'pg';
 
 const PGPASSWORD = process.env.PGPASSWORD;
 if (!PGPASSWORD) { console.error('PGPASSWORD is not set'); process.exit(2); }
+// No default host: the old one was the Supabase project, left on 2026-11-28 (#943). This script
+// drops and rebuilds indexes on `pages`; name the target on purpose.
+const PGHOST = process.env.PGHOST;
+if (!PGHOST) { console.error('PGHOST is not set'); process.exit(2); }
 const args = process.argv.slice(2);
 const inputFile = args.find(a => !a.startsWith('--')) || '/tmp/pages-dump.jsonl';
 const SKIP = parseInt(args.find(a => a.startsWith('--skip='))?.split('=')[1] || '0', 10);
@@ -57,7 +61,7 @@ const INDEX_NAMES = [
 
 async function main() {
   const client = new pg.Client({
-    host: 'db.ykhxaecbbxaaqlujuzde.supabase.co',
+    host: PGHOST,
     port: 5432, user: 'postgres', password: PGPASSWORD,
     database: 'postgres', ssl: { rejectUnauthorized: false },
   });

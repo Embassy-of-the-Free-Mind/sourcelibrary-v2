@@ -9,11 +9,11 @@ export const metadata: Metadata = withArticleMeta('ocr-consistency', {
   openGraph: {
     title: 'How Consistent Is AI OCR?',
     description: '1,448 duplicate scans of the same physical pages, OCR\'d independently. The results quantify something nobody has measured before.',
-    images: [{ url: 'https://images.sourcelibrary.org/uploads/697b079ac66889d6835b576a/697b09f386b3d3c458a4c04c.jpg', width: 1200, height: 630 }],
+    images: [{ url: 'https://sourcelibrary.org/api/image?url=https%3A%2F%2Fimages.sourcelibrary.org%2Fuploads%2F697b079ac66889d6835b576a%2F697b09f386b3d3c458a4c04c.jpg&w=1200&q=85', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
-    images: [{ url: 'https://images.sourcelibrary.org/uploads/697b079ac66889d6835b576a/697b09f386b3d3c458a4c04c.jpg' }],
+    images: [{ url: 'https://sourcelibrary.org/api/image?url=https%3A%2F%2Fimages.sourcelibrary.org%2Fuploads%2F697b079ac66889d6835b576a%2F697b09f386b3d3c458a4c04c.jpg&w=1200&q=85' }],
   },
   alternates: {
     canonical: '/articles/ocr-consistency',
@@ -27,7 +27,7 @@ export default function OcrConsistencyPage() {
         <ContentHeader feature headerVariant="dark"
           title="How Consistent Is AI OCR?"
           subtitle="1,448 duplicate scans reveal what happens when the same page is read twice"
-          image="https://images.sourcelibrary.org/archived/695591547bd6d2cd1d618a62/154.jpg"
+          image="https://images.sourcelibrary.org/pages/695591547bd6d2cd1d618a62/0154.jpg"
           imageAlt="Alchemist in laboratory with lion and furnace from Basilius Valentinus, Twelve Keys, 1618"
         >
           <p className="text-stone-400 text-sm mt-4">7 March 2026 &middot; 12 min read</p>

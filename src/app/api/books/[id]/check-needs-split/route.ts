@@ -1,9 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getDb } from '@/lib/mongodb';
 import sharp from 'sharp';
-import { images } from '@/lib/api-client';import { withAuth } from '@/lib/auth-helpers';
+import { images } from '@/lib/api-client';
+import { withAuth } from '@/lib/auth-helpers';
 /**
- * GET /api/books/[id]/check-needs-split
+ * GET /api/books/[id]/check-needs-split   report only
+ * POST /api/books/[id]/check-needs-split  report and store the result
  *
  * Checks if a book contains two-page spreads that need splitting.
  * Samples pages 10 and 15 (or available pages for smaller books).
@@ -60,12 +62,15 @@ function classifyAspectRatio(ratio: number): 'single' | 'spread' | 'ambiguous' {
   return 'ambiguous';
 }
 
-export const GET = withAuth(async (request, session, context) => {
+// A GET never writes here: a signed-in editor's browser sends a GET for any
+// link or image it is given, so a write behind a query flag can be triggered
+// by a page the editor merely opens. GET reports; POST stores the result on the book.
+const handle = (canWrite: boolean) => withAuth(async (request, session, context) => {
   try {
     const { id: bookId } = await context.params;
     const { searchParams } = new URL(request.url);
     const useAI = searchParams.get('useAI') === 'true';
-    const dryRun = searchParams.get('dryRun') === 'true';
+    const dryRun = !canWrite || searchParams.get('dryRun') === 'true';
 
     const db = await getDb();
 
@@ -246,3 +251,6 @@ export const GET = withAuth(async (request, session, context) => {
     );
   }
 }, { minRole: 'editor' });
+
+export const GET = handle(false);
+export const POST = handle(true);

@@ -18,16 +18,26 @@
  * --prompt=v2 (the reworded criterion), controls copied from run 1, score --rule=v2 (the rule fixed in advance:
  * counted only on books where the pick differs from the opening).
  *
+ * The #1949 test (prompt v2 against v3, both on Claude, two questions):
+ *   draw   --seed=1949 --books=<sitemap-900 ids file> --exclude-picked --total=100   (no stratum quota; picked books out)
+ *   pick   --prompt=v2 --backend=claude --file=picks-v2.jsonl ; pick --prompt=v3 --backend=claude --file=picks-v3.jsonl
+ *   packet --a-picks=picks-v2.jsonl --b-picks=picks-v3.jsonl                     (A = v2's pick #1, B = v3's pick #1)
+ *   judge  --question=open ; judge --question=search                             (separate calls, separate files)
+ *   score  --rule=v3                                                             (the rule in scoreV3, fixed before the draw)
+ *
  * Run with node --env-file=<main>/.env.production.local node_modules/.bin/tsx. Reads Mongo; writes nothing to it.
  */
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawn } from 'node:child_process';
+// @ts-expect-error untyped .mjs
+import { claudeCall } from '../../lib/claude-cli.mjs';
+// @ts-expect-error untyped .mjs
+import { claudeSubscriptionEnv } from '../../lib/claude-cli-env.mjs';
 import { MongoClient } from 'mongodb';
 import {
   loadBookPickState, BOOK_PROJECTION, shownCandidates, passageText, pickForBook, PICK_MODEL, MAX_SHOWN, type PickBook,
-  type PickPromptVersion,
+  type PickPromptVersion, type PickBackend, CLAUDE_LIMIT_RE,
 } from '../../lib/model-pick-passages';
 import { passageTextHash, pageCandidatePassages, pageEndsSentence, OPENING_PASSAGE_PAGE_PROJECTION, type BookPassage } from '@/lib/book-opening-passage';
 import type { Page } from '@/lib/types';
@@ -75,12 +85,20 @@ async function draw() {
     for (const f of (arg('exclude') || '').split(',').filter(Boolean)) {
       for (const row of (JSON.parse(fs.readFileSync(f, 'utf8')).rows as { id: string }[])) excluded.add(row.id);
     }
-    if (excluded.size) console.error(`excluding ${excluded.size} books drawn by an earlier test`);
+    // --exclude-picked: books that already carry a model_pick stay out (#1949).
+    if (process.argv.includes('--exclude-picked')) {
+      for (const id of await db.collection('book_highlights').distinct('book_id', { 'evidence.type': 'model_pick' })) excluded.add(String(id));
+    }
+    if (excluded.size) console.error(`excluding ${excluded.size} books drawn by an earlier test or already picked`);
+    // --books=<file of ids>: draw only from these (#1949: the sitemap-900 books), in the seeded order above.
+    const only = arg('books') ? new Set(fs.readFileSync(arg('books')!, 'utf8').split('\n').map(x => x.trim()).filter(Boolean)) : null;
+    // --total=N: N books whatever their stratum (no per-stratum quota).
+    const total = arg('total') ? Number(arg('total')) : null;
     const kept = { en: 0, tr: 0 };
     const census: unknown[] = [];
     for (const id of ids) {
-      if (kept.en >= per && kept.tr >= per) break;
-      if (excluded.has(id)) continue;
+      if (total !== null ? kept.en + kept.tr >= total : kept.en >= per && kept.tr >= per) break;
+      if (excluded.has(id) || (only && !only.has(id))) continue;
       const b = await db.collection('books').findOne({ id }, { projection: BOOK_PROJECTION }) as unknown as PickBook | null;
       if (!b) continue;
       const stratum = isEnglishOriginalBook(b) ? 'en' : 'tr';
@@ -88,7 +106,7 @@ async function draw() {
       const A = s.card[0];
       const row = { id, stratum, n_candidates: s.candidates.length, card: s.card.length, a_evidenced: !!A?.evidence, flagged: s.flaggedPages.length, held: s.held };
       census.push(row);
-      if (kept[stratum] >= per) continue;
+      if (total === null && kept[stratum] >= per) continue;
       // The test population: at least 3 candidates, and a card today whose opening is positional (not evidenced).
       if (s.candidates.length < 3 || !A || A.evidence) continue;
       const shown = shownCandidates(s.candidates, MAX_SHOWN);
@@ -113,16 +131,18 @@ async function pool<T>(items: T[], n: number, fn: (x: T) => Promise<void>) {
 
 async function pick() {
   const rows = readJsonl<DrawRow>('draw.jsonl');
-  const done = new Set(readJsonl<{ id: string }>('picks.jsonl').map(r => r.id));
+  const file = arg('file', 'picks.jsonl')!;
+  const done = new Set(readJsonl<{ id: string }>(file).map(r => r.id));
   const version = arg('prompt', 'v1') as PickPromptVersion;
+  const backend = arg('backend', 'agy') as PickBackend;
   let stop = false;
   await pool(rows.filter(r => !done.has(r.id)), Number(arg('concurrency', '3')), async (r) => {
     if (stop) return;
     const shown = r.shown_paragraphs.map(paragraphs => ({ paragraphs }) as BookPassage);
     const t0 = Date.now();
-    const res = await pickForBook(r.book, shown, { tmp: process.env.TMPDIR, version });
+    const res = await pickForBook(r.book, shown, { tmp: process.env.TMPDIR, version, backend });
     if (res.quota) { stop = true; console.error('quota: stopping'); return; }
-    appendJsonl('picks.jsonl', { id: r.id, model: PICK_MODEL, prompt: version, picks: res.picks, problem: res.problem, calls: res.calls, secs: (Date.now() - t0) / 1000, raw: res.raw });
+    appendJsonl(file, { id: r.id, model: res.model, backend, prompt: version, picks: res.picks, problem: res.problem, calls: res.calls, usage: res.usage, secs: (Date.now() - t0) / 1000, raw: res.raw });
     console.error(r.id, res.picks, res.problem, `${((Date.now() - t0) / 1000).toFixed(0)}s`);
   });
 }
@@ -133,7 +153,11 @@ interface KeyRow { id: string; book_id: string; stratum: string; kind: 'item' | 
 
 function packet() {
   const rows = readJsonl<DrawRow>('draw.jsonl');
-  const picks = new Map(readJsonl<{ id: string; picks: number[] | null }>('picks.jsonl').map(r => [r.id, r.picks]));
+  // --a-picks / --b-picks (#1949): both arms are picks (A = pick #1 of the first file, B of the second), not the opening.
+  const aFile = arg('a-picks'), bFile = arg('b-picks');
+  const pickMap = (f: string) => new Map(readJsonl<{ id: string; picks: number[] | null }>(f).map(r => [r.id, r.picks]));
+  const aPicks = aFile ? pickMap(aFile) : null;
+  const picks = pickMap(bFile || 'picks.jsonl');
   const pairs: Pair[] = [];
   const key: KeyRow[] = [];
   const same: string[] = [];
@@ -146,18 +170,24 @@ function packet() {
       key.push({ id, book_id: r.id, stratum: r.stratum, kind, first: an, second: bn, order });
     }
   };
+  const armA = (r: DrawRow): Cand | null => {
+    if (!aPicks) return r.A;
+    const a = aPicks.get(r.id);
+    return a ? r.shown[a[0] - 1] : null;
+  };
   for (const r of rows) {
     const p = picks.get(r.id);
-    if (!p) continue;
+    const A = armA(r);
+    if (!p || !A) continue;
     const B = r.shown[p[0] - 1];
-    if (B.hash === r.A.hash) { same.push(r.id); continue; } // the pick IS the opening: no change, counted as a tie
-    add(r, 'item', r.A, B, 'A', 'B');
+    if (B.hash === A.hash) { same.push(r.id); continue; } // B IS A: no change, counted as a tie
+    add(r, 'item', A, B, 'A', 'B');
   }
   // Noise floor: the same arm against itself, byte-identical, on 25 books drawn by a fixed seed.
   const rr = rng(4242);
-  const withPick = rows.filter(r => picks.get(r.id));
+  const withPick = rows.filter(r => picks.get(r.id) && armA(r));
   const noise = [...withPick].sort(() => rr() - 0.5).slice(0, 25);
-  for (const r of noise) add(r, 'repeat', r.A, { ...r.A }, 'A', 'A2');
+  for (const r of noise) { const A = armA(r)!; add(r, 'repeat', A, { ...A }, 'A', 'A2'); }
   // Positive controls: controls.json rows { book_id, title, author, famous: Cand, dull: Cand } (built by `controls`).
   const controls = fs.existsSync(F('controls.json')) ? JSON.parse(fs.readFileSync(F('controls.json'), 'utf8')) : [];
   for (const c of controls) add({ id: c.book_id, title: c.title, author: c.author, stratum: 'control' }, 'positive', c.famous, c.dull, 'famous', 'dull');
@@ -201,10 +231,16 @@ async function controls() {
 }
 
 // ---- judge --------------------------------------------------------------------------------------------------
-const CLAUDE = fs.existsSync('/root/.local/bin/claude') ? '/root/.local/bin/claude' : 'claude';
-function claudeEnv() { const e = { ...process.env }; for (const k of Object.keys(e)) if (/^ANTHROPIC_|^CLAUDE_CODE_USE_|^OPENROUTER/.test(k)) delete e[k]; return e; }
+/** The question each judge call asks (#1949 asks both, in separate calls, to separate files). */
+const QUESTIONS = {
+  open: 'Which passage would make a reader want to open this book?',
+  search: 'Which passage better matches what someone might type into a search engine to find this book?',
+} as const;
+type Question = keyof typeof QUESTIONS;
+/** open keeps the #1196/#1228 file name, so their stored results still score. */
+const verdictFile = (q: Question) => (q === 'open' ? 'verdicts-opus.jsonl' : `verdicts-opus-${q}.jsonl`);
 
-export function judgePrompt(p: Pair): string {
+export function judgePrompt(p: Pair, q: Question = 'open'): string {
   return [
     'Below are two passages from the same book in a library of historical primary sources. One of them will be set on the book\'s front page, where a reader decides whether to open the book.',
     '',
@@ -216,25 +252,16 @@ export function judgePrompt(p: Pair): string {
     'Passage 2:',
     p.p2,
     '',
-    'Which passage would make a reader want to open this book?',
+    QUESTIONS[q],
     'Answer with one line of JSON and nothing else: {"choice": 1, "why": "<one short sentence>"} or {"choice": 2, "why": "..."}, or {"choice": "same", "why": "..."} only when the two passages are identical or neither is any better.',
   ].join('\n');
 }
 
-function opusCall(prompt: string, cwd: string): Promise<{ text: string; err: string; code: number | null }> {
-  return new Promise((resolve) => {
-    const child = spawn(CLAUDE, ['-p', '--model', 'claude-opus-5-5', '--setting-sources', 'local', '--disable-slash-commands', '--tools', 'Read', '--allowedTools', 'Read', '--strict-mcp-config', '--no-session-persistence', '--output-format', 'json'], { cwd, stdio: ['pipe', 'pipe', 'pipe'], env: claudeEnv() });
-    let out = '', err = '';
-    const timer = setTimeout(() => child.kill('SIGKILL'), 300e3);
-    child.stdout.on('data', d => { out += d; }); child.stderr.on('data', d => { err += d; });
-    child.on('close', (code) => {
-      clearTimeout(timer);
-      let text = '';
-      try { const j = JSON.parse(out); text = String(j.result ?? ''); if (j.is_error) err += ` is_error ${text.slice(0, 200)}`; } catch { text = out; }
-      resolve({ text, err: err.slice(-300), code });
-    });
-    child.stdin.end(prompt);
-  });
+// The judge call: claudeCall (scripts/lib/claude-cli.mjs), the clean subscription call, no tools (#1949; the #1196 and
+// #1228 runs spawned `claude -p` with the full session preamble and Read allowed, unused: the passages are inline).
+async function opusCall(prompt: string, label: string): Promise<{ text: string; err: string }> {
+  const r = await claudeCall(prompt, { model: 'claude-opus-5-5', env: claudeSubscriptionEnv(), label, timeoutMs: 300_000 });
+  return { text: r.text || '', err: r.ok ? '' : String(r.error || '').slice(-300) };
 }
 
 const parseVerdict = (t: string): 1 | 2 | 'same' | null => {
@@ -244,19 +271,21 @@ const parseVerdict = (t: string): 1 | 2 | 'same' | null => {
 };
 
 async function judge() {
+  const q = arg('question', 'open') as Question;
+  if (!QUESTIONS[q]) throw new Error(`--question must be one of ${Object.keys(QUESTIONS).join(', ')}`);
+  const vf = verdictFile(q);
   const pairs = readJsonl<Pair>('pairs.jsonl');
-  const done = new Set(readJsonl<{ id: string; choice: unknown }>('verdicts-opus.jsonl').filter(v => v.choice !== null).map(v => v.id));
+  const done = new Set(readJsonl<{ id: string; choice: unknown }>(vf).filter(v => v.choice !== null).map(v => v.id));
   const todo = pairs.filter(p => !done.has(p.id)).slice(0, Number(arg('limit', '100000')));
-  const ws = fs.mkdtempSync(path.join(process.env.TMPDIR || os.tmpdir(), 'gq-judge-'));
   let n = 0;
   await pool(todo, Number(arg('concurrency', '4')), async (p) => {
     let choice: 1 | 2 | 'same' | null = null; let text = ''; let err = '';
     for (let attempt = 0; attempt < 2 && choice === null; attempt++) {
-      const r = await opusCall(judgePrompt(p), ws);
+      const r = await opusCall(judgePrompt(p, q), `goodquotes judge ${q} ${p.id}`);
       text = r.text; err = r.err; choice = parseVerdict(r.text);
-      if (/usage limit|rate limit|hit your limit/i.test(r.text + r.err)) { console.error('claude limit:', (r.text + r.err).slice(0, 200)); process.exit(3); }
+      if (CLAUDE_LIMIT_RE.test(r.text + r.err)) { console.error('claude limit:', (r.text + r.err).slice(0, 200)); process.exit(3); }
     }
-    appendJsonl('verdicts-opus.jsonl', { id: p.id, h1: p.h1, h2: p.h2, choice, why: (text.match(/"why"\s*:\s*"([^"]*)"/)?.[1] ?? text).slice(0, 400), err: choice === null ? err : undefined, at: new Date().toISOString() });
+    appendJsonl(vf, { id: p.id, h1: p.h1, h2: p.h2, choice, why: (text.match(/"why"\s*:\s*"([^"]*)"/)?.[1] ?? text).slice(0, 400), err: choice === null ? err : undefined, at: new Date().toISOString() });
     if (++n % 10 === 0) console.error(`${n}/${todo.length}`);
   });
 }
@@ -337,6 +366,76 @@ function score() {
   console.log(JSON.stringify({ ...res, differs_only: v2, rule_version: rule, ships: decision }, null, 1));
 }
 
-const cmds: Record<string, () => unknown> = { draw, pick, packet, controls, judge, score };
+/**
+ * The #1949 rule, fixed before the draw (commit it, then draw). A = v2's pick #1, B = v3's pick #1, both on Claude.
+ * Counted only on books where B differs from A; a book's verdict needs both orders (verdictOf), ties count against B.
+ *   - search: B wins on at least 60% of differing books;
+ *   - open: B does not lose beyond the noise floor: (A wins - B wins) / n is at most the upper 95% bound of the
+ *     same-arm spurious win rate measured on the open question in this run;
+ *   - the open question's positive control passes (the confirmed famous passage wins at least 70%), else the test
+ *     measured nothing and v2 ships.
+ * v3 is used if all three hold; otherwise v2 rolls out on Claude.
+ */
+function scoreV3() {
+  const { rows: key, same_as_opening: same } = JSON.parse(fs.readFileSync(F('key.json'), 'utf8')) as { rows: KeyRow[]; same_as_opening: string[] };
+  const pairs = new Map(readJsonl<Pair>('pairs.jsonl').map(p => [p.id, p]));
+  const draw = new Map(readJsonl<DrawRow>('draw.jsonl').map(r => [r.id, r]));
+  const perQ = (q: Question) => {
+    const verdicts = new Map(readJsonl<{ id: string; choice: 1 | 2 | 'same' | null; h1: string; h2: string }>(verdictFile(q)).map(v => [v.id, v]));
+    for (const [id, v] of verdicts) { const p = pairs.get(id); if (p && (p.h1 !== v.h1 || p.h2 !== v.h2)) throw new Error(`hash mismatch on ${id}`); }
+    const books = new Map<string, { book_id: string; stratum: string; kind: string; prefs: string[]; missing: number }>();
+    for (const k of key) {
+      const b = books.get(`${k.kind}|${k.book_id}`) ?? { book_id: k.book_id, stratum: k.stratum, kind: k.kind, prefs: [], missing: 0 };
+      const v = verdicts.get(k.id);
+      if (!v || v.choice === null) b.missing++;
+      else b.prefs.push(v.choice === 'same' ? 'same' : v.choice === 1 ? k.first : k.second);
+      books.set(`${k.kind}|${k.book_id}`, b);
+    }
+    const verdictOf = (prefs: string[], missing: number, x: string, y: string) => {
+      const nx = prefs.filter(p => p === x).length, ny = prefs.filter(p => p === y).length;
+      return missing ? 'missing' : nx > ny && ny === 0 ? x : ny > nx && nx === 0 ? y : 'tie';
+    };
+    const tally = (kind: string, x: string, y: string, stratum?: string) => {
+      const list = [...books.values()].filter(b => b.kind === kind && (!stratum || b.stratum === stratum));
+      const t = { books: list.length, [x]: 0, [y]: 0, tie: 0, missing: 0, split_orders: 0 } as Record<string, number>;
+      for (const b of list) { t[verdictOf(b.prefs, b.missing, x, y)]++; if (new Set(b.prefs).size > 1) t.split_orders++; }
+      const n = t.books - t.missing;
+      return { ...t, n, [`${x}_rate`]: n ? t[x] / n : 0, [`${y}_rate`]: n ? t[y] / n : 0, [`${y}_ci`]: wilson(t[y], n) };
+    };
+    const repeat = tally('repeat', 'A', 'A2');
+    const noiseWins = (repeat.A as number) + (repeat.A2 as number);
+    const itemV = key.filter(k => k.kind === 'item').map(k => verdicts.get(k.id)?.choice).filter(Boolean);
+    const perBook = [...books.values()].filter(b => b.kind === 'item').map(b => ({ book_id: b.book_id, stratum: b.stratum, verdict: verdictOf(b.prefs, b.missing, 'A', 'B') }));
+    return {
+      all: tally('item', 'A', 'B'), en: tally('item', 'A', 'B', 'en'), tr: tally('item', 'A', 'B', 'tr'),
+      noise_floor: { ...repeat, spurious_win_rate: repeat.n ? noiseWins / (repeat.n as number) : null, spurious_win_ci: wilson(noiseWins, repeat.n as number) },
+      positive_control: tally('positive', 'famous', 'dull'),
+      position_bias: { judged: itemV.length, first_chosen: itemV.filter(c => c === 1).length, second_chosen: itemV.filter(c => c === 2).length, same: itemV.filter(c => c === 'same').length },
+      per_book: perBook,
+    };
+  };
+  const open = perQ('open'), search = perQ('search');
+  const n = search.all.n as number;
+  const searchWin = n ? (search.all.B as number) / n : 0;
+  const openN = open.all.n as number;
+  const openLoss = openN ? ((open.all.A as number) - (open.all.B as number)) / openN : 0;
+  const openNoiseHi = open.noise_floor.spurious_win_ci[1];
+  const control = (open.positive_control.famous_rate as number) >= 0.7;
+  const checks = { search_b_wins_60: searchWin >= 0.6, open_not_lost_beyond_noise: openLoss <= openNoiseHi, open_positive_control: control };
+  const ships = Object.values(checks).every(Boolean);
+  const sameByStratum = { en: same.filter(id => draw.get(id)?.stratum === 'en').length, tr: same.filter(id => draw.get(id)?.stratum === 'tr').length };
+  const res = {
+    arms: { A: 'prompt v2 pick #1', B: 'prompt v3 pick #1' }, pick_model: PICK_MODEL, judge: 'claude-opus-5-5 (claudeCall), blind, both orders, one question a call',
+    books: draw.size, same_pick: same.length, same_by_stratum: sameByStratum,
+    search_b_win_rate: searchWin, open_net_loss: openLoss, open_noise_hi: openNoiseHi, checks, ships_v3: ships,
+    rule: 'Among books where the v3 pick differs from v2: v3 wins the search question on >= 60%; on the open question (v2 wins - v3 wins)/n <= the upper 95% bound of the same-arm spurious win rate; the open positive control passes (famous >= 70%).',
+    open, search,
+  };
+  fs.writeFileSync(F('score.json'), JSON.stringify(res, null, 1));
+  const { open: _o, search: _s, ...head } = res;
+  console.log(JSON.stringify({ ...head, open_all: open.all, search_all: search.all, open_noise: open.noise_floor, search_noise: search.noise_floor, open_control: open.positive_control, search_control: search.positive_control }, null, 1));
+}
+
+const cmds: Record<string, () => unknown> = { draw, pick, packet, controls, judge, score: () => (arg('rule') === 'v3' ? scoreV3() : score()) };
 if (!cmds[cmd]) { console.error(`usage: run.mts ${Object.keys(cmds).join('|')} --out=DIR`); process.exit(2); }
 await cmds[cmd]();

@@ -169,7 +169,12 @@ async function main() {
     return;
   }
 
+  const before = new Set(JSON.parse(readFileSync(OUT, 'utf8')).groups.flatMap((g) => g.prefixes));
+  const added = all.filter((c) => !before.has(c));
   writeFileSync(OUT, json);
+  if (added.length) {
+    console.log(`\n${added.length} new prefixes. If any of them read the site in the last day, the traffic alarm will page about reads from before the block unless REFUSED_SINCE in scripts/workers/traffic-anomaly-alert.mjs says when the release carrying them goes live:\n  ${added.join(' ')}`);
+  }
   console.log(`\nwrote ${OUT}: ${all.length} prefixes across ${groups.length} operators`);
 }
 

@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { TRIPWIRE_PATH } from '@/lib/tripwire';
 import GivingSeasonBanner from '@/components/donate/GivingSeasonBanner';
+import ReaderPass from '@/components/reader/ReaderPass';
 
 export default function BookLayout({
   children,
@@ -25,6 +26,8 @@ export default function BookLayout({
     <>
       {children}
       <GivingSeasonBanner />
+      {/* Earns the signed pass that skips the door check next visit (v3 #1935 C3). */}
+      <ReaderPass />
       {/* Tripwire (#5995, src/lib/tripwire.ts): invisible, untabbable, and
           robots-disallowed, so only a scraper ignoring robots.txt follows it.
           A plain <a>, not next/link — Link would prefetch it for real readers. */}

@@ -243,7 +243,7 @@ export default function TibetanOcrPage() {
           <p className="font-tibetan text-lg leading-relaxed">༄༅། །ཟབ་ཆོས་ཞི་ཁྲོ་དགོངས་པ་རང་གྲོལ། སྔོན་འགྲོ་རང་རྒྱུད་སྦྱོང་བའི་ཞལ་ཤེས་ནི།</p>
         </blockquote>
 
-        <p className="text-secondary leading-relaxed mb-4">Our AI translation:</p>
+        <p className="text-secondary leading-relaxed mb-4">Our translation:</p>
         <blockquote className="border-l-4 border-stone-300 pl-6 my-4 text-secondary italic">
           &ldquo;Profound Dharma of the Peaceful and Wrathful Ones, Self-Liberated Wisdom. The oral instructions for purifying one&rsquo;s own continuum through the preliminary practices.&rdquo;
         </blockquote>

@@ -1,0 +1,25 @@
+{
+ "page_id": "6a9f3f9383c3b522416e3e3b",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16068,
+ "image_bytes": 271607,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Spanish</language>\n<script>printed</script>\n<page-type>text</page-type>\n<header>RELACIONES DE YUCATÁN. 349</header>\n\nadelantado de las provincias de yucathan y el año de setenta e uno las naos magdalena e la maria e catalina de que venian por señores e maestres agustin despindola alonso rrodriguez noruega e andres de paz la jente delas quales sin las de otros muchos barcos que se an perdido an acudido a esta villa ansi para el reparo e beneficio de las haziendas como para el acogimiento dela jente e bastimentos e abyo nescesario y si esta villa no estubiera poblada todos perescerian ansi de los escesivos trabajos dela mar como de la costa e hanbres por ser como es todo despoblado que solo ay en toda la costa ganado vacuno como adelante se dira lo rrestante del año rreynan lestes y suestes e algunos sures los quales vientos son enfermos e dan grandes dolores de cabeças en esta villa a causa de sequedad e venir como vienen por encima de munchos pantanos e cienegas e lagunas que de aquellaparte do vienen ay como adelante se dira.\n\nIIII—En el circuytu de esta villa no se pueden hazer sementeras de mahiz ni frisoles ni de otros bastimentos a causa de la esterilidad que en ella ay de jente para el cultibar e labrar las tierras y ansi se abastecido e bastece del mahiz que unos pueblos de la corona rreal dan detributo e de otros pueblos a ellos comarcanos de vezinos particulares e granjerias que dello los naturales tienen el qual mahiz traen e bajan a esta villa el rrio abajo con muncha facilidad—es toda la tierra llana sin ningun genero\n\n<vocab>Yucatán, naos, bastimentos, sementeras, mahiz, tributo, granjerias</vocab>\n<<<END>>>",
+   "input_tokens": 5076,
+   "output_tokens": 462,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.001962,
+   "secs": 2.299,
+   "unwrap_problem": null
+  }
+ ]
+}

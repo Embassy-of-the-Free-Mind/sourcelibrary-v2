@@ -8,13 +8,13 @@ export const metadata: Metadata = withArticleMeta('what-makes-a-good-scan', {
   title: 'What Makes a Good Scan? - Articles - Source Library',
   description: 'Pixel statistics, AI judgment, and the moment a model rated a blank page 95/100. Designing a per-illustration quality system for 100,000 rare-book images.',
   openGraph: {
-    images: [{ url: 'https://images.sourcelibrary.org/archived/695592c47bd6d2cd1d61b10b/209.jpg', alt: 'Woodcut of Ramon Llull and disciples, with the alphabetum operis consequentis table beneath. Ars Inventiva Veritatis, 1515.' }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/695592c47bd6d2cd1d61b10b/0209.jpg', alt: 'Woodcut of Ramon Llull and disciples, with the alphabetum operis consequentis table beneath. Ars Inventiva Veritatis, 1515.' }],
     title: 'What Makes a Good Scan?',
     description: 'Pixel statistics, AI judgment, and the moment a model rated a blank page 95/100. Designing a per-illustration quality system for 100,000 rare-book images.',
   },
   twitter: {
     card: 'summary_large_image',
-    images: [{ url: 'https://images.sourcelibrary.org/archived/695592c47bd6d2cd1d61b10b/209.jpg', alt: 'Woodcut of Ramon Llull and disciples, with the alphabetum operis consequentis table beneath. Ars Inventiva Veritatis, 1515.' }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/695592c47bd6d2cd1d61b10b/0209.jpg', alt: 'Woodcut of Ramon Llull and disciples, with the alphabetum operis consequentis table beneath. Ars Inventiva Veritatis, 1515.' }],
   },
   alternates: {
     canonical: '/articles/what-makes-a-good-scan',
@@ -28,7 +28,7 @@ export default function WhatMakesAGoodScanPage() {
         <ContentHeader feature headerVariant="dark"
           title="What Makes a Good Scan?"
           subtitle="Pixel statistics, AI judgment, and the moment a model rated a blank page 95/100"
-          image="https://images.sourcelibrary.org/archived/695592c47bd6d2cd1d61b10b/209.jpg"
+          image="https://images.sourcelibrary.org/pages/695592c47bd6d2cd1d61b10b/0209.jpg"
           imageAlt="Woodcut of Ramon Llull and disciples, with the alphabetum operis consequentis table beneath. Ars Inventiva Veritatis, 1515."
         >
           <p className="text-stone-400 text-sm mt-4">17 May 2026 &middot; 9 min read</p>
@@ -123,7 +123,7 @@ export default function WhatMakesAGoodScanPage() {
           <figure className="text-center">
             <div className="bg-warm border border-light p-4 rounded">
               <img
-                src={optimisedSrc('https://images.sourcelibrary.org/archived/69906a961cf6ed5fbc8f7135/157.jpg', 1200)}
+                src={optimisedSrc('https://images.sourcelibrary.org/pages/69906a961cf6ed5fbc8f7135/0157.jpg', 1200)}
                 alt="A completely blank white page"
                 className="w-full h-auto"
                 style={{ maxHeight: '400px', objectFit: 'contain' }}
@@ -137,7 +137,7 @@ export default function WhatMakesAGoodScanPage() {
           <figure className="text-center">
             <div className="bg-warm border border-light p-4 rounded">
               <img
-                src={optimisedSrc('https://images.sourcelibrary.org/archived/694bf8d2343422769f237558/212.jpg', 1200)}
+                src={optimisedSrc('https://images.sourcelibrary.org/pages/694bf8d2343422769f237558/0212.jpg', 1200)}
                 alt="A scan that is almost entirely blank with only a tiny fragment of text"
                 className="w-full h-auto"
                 style={{ maxHeight: '400px', objectFit: 'contain' }}
@@ -162,7 +162,7 @@ export default function WhatMakesAGoodScanPage() {
         <figure className="text-center my-8">
           <div className="bg-warm border border-light p-4 rounded inline-block">
             <img
-              src={optimisedSrc('https://images.sourcelibrary.org/archived/6968d9624fa3b04c6de86ecd/125.jpg', 1200)}
+              src={optimisedSrc('https://images.sourcelibrary.org/pages/6968d9624fa3b04c6de86ecd/0125.jpg', 1200)}
               alt="A 19th-century color topographic map of the area around Austerlitz showing rivers, villages, and terrain"
               className="w-full h-auto mx-auto"
               style={{ maxHeight: '500px', objectFit: 'contain' }}
@@ -290,7 +290,7 @@ export default function WhatMakesAGoodScanPage() {
           <figure className="text-center">
             <div className="bg-warm border border-light p-4 rounded">
               <img
-                src={optimisedSrc('https://images.sourcelibrary.org/archived/695592c47bd6d2cd1d61b10b/209.jpg', 1200)}
+                src={optimisedSrc('https://images.sourcelibrary.org/pages/695592c47bd6d2cd1d61b10b/0209.jpg', 1200)}
                 alt="Crisp woodcut of Ramon Llull with disciples and a city in the background. From Ars Inventiva Veritatis, 1515."
                 className="w-full h-auto"
                 style={{ maxHeight: '500px', objectFit: 'contain' }}
@@ -304,7 +304,7 @@ export default function WhatMakesAGoodScanPage() {
           <figure className="text-center">
             <div className="bg-warm border border-light p-4 rounded">
               <img
-                src={optimisedSrc('https://images.sourcelibrary.org/archived/69520773ab34727b1f043c4d/14.jpg', 1200)}
+                src={optimisedSrc('https://images.sourcelibrary.org/pages/69520773ab34727b1f043c4d/0014.jpg', 1200)}
                 alt="Microfilm scan of a printed page with visible pepper noise and jagged character edges. From Steganographia."
                 className="w-full h-auto"
                 style={{ maxHeight: '500px', objectFit: 'contain' }}

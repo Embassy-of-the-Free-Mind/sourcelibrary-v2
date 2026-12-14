@@ -143,6 +143,30 @@ export function dirsOf(keys) {
 }
 
 /**
+ * A directory with more files than this is not checked with one `dir/*` glob: the
+ * box's shell refuses it ("Argument list too long", measured at 14,374 files on
+ * 2026-12-08, #1613). Seven folders of 14K to 84K masters failed six passes on both
+ * boxes that way, every object reported "not on the box" while all were there.
+ */
+export const GLOB_MAX_FILES = 2000;
+const SAFE_PATH = /^[A-Za-z0-9._\-/]+$/;
+
+/**
+ * The argument lists for the `stat` / `md5sum` calls that cover one box directory.
+ * `dirPath` ends in `/`; `names` are the file names in it (no slash). A small folder
+ * of safe names is one glob; anything else is the quoted paths, `chunkSize` per call.
+ * A name that cannot be quoted safely is left out, so that object fails as missing.
+ */
+export function boxCheckTargets(dirPath, names, { chunkSize = 500, globMax = GLOB_MAX_FILES } = {}) {
+  const globbable = SAFE_PATH.test(dirPath) && names.length <= globMax && names.every((f) => SAFE_PATH.test(f) && !f.startsWith('.'));
+  if (globbable) return [[`${dirPath}*`]];
+  const quoted = names.map((f) => `${dirPath}${f}`).filter((p) => !p.includes("'")).map((p) => `'${p}'`);
+  const out = [];
+  for (let i = 0; i < quoted.length; i += chunkSize) out.push(quoted.slice(i, i + chunkSize));
+  return out;
+}
+
+/**
  * `md5sum` / `sha256sum` output → Map(path → lowercase hex). A line GNU coreutils
  * escapes (it starts with a backslash: the name holds a backslash or newline) is
  * not trusted and left out, so that object reads as missing and fails loudly.
@@ -162,6 +186,16 @@ export function parseStatOutput(stdout) {
   for (const line of String(stdout ?? '').split('\n')) {
     const r = line.match(/^(\d+)\|(.+)$/);
     if (r) m.set(r[2], Number(r[1]));
+  }
+  return m;
+}
+
+/** `stat -c '%s|%Y|%n'` output → Map(path → { size, mtime }) (mtime in epoch seconds; #2282). */
+export function parseStatMtimeOutput(stdout) {
+  const m = new Map();
+  for (const line of String(stdout ?? '').split('\n')) {
+    const r = line.match(/^(\d+)\|(\d+)\|(.+)$/);
+    if (r) m.set(r[3], { size: Number(r[1]), mtime: Number(r[2]) });
   }
   return m;
 }

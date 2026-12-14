@@ -11,6 +11,7 @@ import { describe, expect, it } from 'vitest';
 import { parseUnitLedger, unitAlreadyCopied } from '../../scripts/lib/e2-copy-plan.mjs';
 import {
   BOX_NAME,
+  boxCheckTargets,
   boxPathFor,
   checkUnit,
   dirsOf,
@@ -82,6 +83,20 @@ describe('reading the box', () => {
   });
   it('parses stat %s|%n lines, keeping names with spaces', () => {
     expect(parseStatOutput('584456|r2/a/b 1.jp2\n/usr/bin/stat: cannot statx …\n12|r2/a/c.jpg')).toEqual(new Map([['r2/a/b 1.jp2', 584456], ['r2/a/c.jpg', 12]]));
+  });
+  it('checks a small folder with one glob', () => {
+    expect(boxCheckTargets('r2/archived/b/', ['1.jpg', '2.jpg'])).toEqual([['r2/archived/b/*']]);
+  });
+  it('never globs a folder the box shell refuses (Argument list too long at 14,374 files, #1613)', () => {
+    const names = Array.from({ length: 14374 }, (_, i) => `${i + 1}.jpg`);
+    const t = boxCheckTargets('r2/archived/b/', names);
+    expect(t.length).toBe(29);
+    expect(t.every((a) => a.length <= 500 && a.every((p) => !p.includes('*')))).toBe(true);
+    expect(t.flat().length).toBe(14374);
+    expect(t[0][0]).toBe("'r2/archived/b/1.jpg'");
+  });
+  it('quotes unsafe names and leaves out one it cannot quote (it then fails as missing)', () => {
+    expect(boxCheckTargets('r2/archived/b/', ['a b.jpg', "it's.jpg"])).toEqual([["'r2/archived/b/a b.jpg'"]]);
   });
   it('knows a plain MD5 ETag from a multipart one', () => {
     expect(isPlainMd5Etag('"15e0a23bf2a595a93d532246ba32adf7"')).toBe(true);

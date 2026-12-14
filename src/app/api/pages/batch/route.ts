@@ -1,10 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { primeHuntPayloads } from '@/lib/hunt-payloads';
 import { getDb } from '@/lib/mongodb';
-import { getTenantContextFromRequest } from '@/lib/tenant-context';
+import { withoutHiddenBookPages } from '@/lib/book-access';
+import { getTenantContextFromRequest, tenantExemptsReaderGate } from '@/lib/tenant-context';
 import { findUntaggedPagesOfTenantBooks } from '@/lib/tenant-page-scope';
 import { serveEnglishOriginalPages } from '@/lib/english-original-text';
 import { markPageForReader } from '@/lib/provenance';
+import { isInternalPageCaller, forCaller } from '@/lib/page-master-fields'; // #1470: no masters to outsiders
 import { gatePagesForRequest } from '@/lib/metered-gate';
 import { checkPagesApiBudget, recordPagesApi, pagesWithText, pagesApiOverBudgetBody } from '@/lib/pages-api-meter';
 import { isScriptOnPartnerPages, SURFACE_REFUSED_RESPONSE } from '@/lib/partner-access';
@@ -29,7 +31,8 @@ export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     const ids: string[] = body.ids;
-    const { id: tenantId } = getTenantContextFromRequest(request);
+    const tenantCtx = getTenantContextFromRequest(request);
+    const tenantId = tenantCtx.id;
 
     if (!Array.isArray(ids) || ids.length === 0) {
       return NextResponse.json({ error: 'ids array is required' }, { status: 400 });
@@ -58,13 +61,16 @@ export async function POST(request: NextRequest) {
       pages = pages.concat(await findUntaggedPagesOfTenantBooks(db, missing, tenantId, PAGE_API_LAYER_PROJECTION));
     }
 
+    // Pages of a hidden book are left out, as if not found (ops #31).
+    pages = await withoutHiddenBookPages(db, pages, request);
+
     if (await isScriptOnPartnerPages(request, db, pages)) {
       return new NextResponse(SURFACE_REFUSED_RESPONSE, { status: 403, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } });
     }
 
     // Reader-page budget and usage row (pages-api-meter.ts): every call is logged; a signed-in
     // account past its daily reader budget gets a 429. Tenant reading rooms are logged, never capped.
-    const meter = await checkPagesApiBudget(request, { exempt: !!tenantId });
+    const meter = await checkPagesApiBudget(request, { exempt: tenantExemptsReaderGate(tenantCtx) });
     if (meter?.overBudget) {
       recordPagesApi(request, meter, { status: 429, pagesServed: 0 });
       return NextResponse.json(pagesApiOverBudgetBody(meter), { status: 429, headers: { 'Retry-After': '3600', 'Cache-Control': 'no-store' } });
@@ -77,7 +83,7 @@ export async function POST(request: NextRequest) {
     // Metered reader (#4357): strip gated text for anonymous callers beyond
     // each book's free sample. Tenant-scoped requests are exempt. No-op
     // unless METERED_READER=1.
-    pages = await gatePagesForRequest(db, request, pages, { exempt: !!tenantId });
+    pages = await gatePagesForRequest(db, request, pages, { exempt: tenantExemptsReaderGate(tenantCtx) });
 
     // English edition, English leaf: serve the transcription, never the stored
     // English-to-English rewording (#7100).
@@ -91,7 +97,8 @@ export async function POST(request: NextRequest) {
     // private, no-store response.
     const ref = await poolRefFor(request);
     await primeHuntPayloads(); // #8150: riddle colophons, chosen by book
-    const cleaned = pages.map(({ _id, ...rest }) => markPageForReader(applyReaderTextLayer(rest, taken.layers), undefined, { ref }));
+    const internal = await isInternalPageCaller(request);
+    const cleaned = pages.map(({ _id, ...rest }) => forCaller(markPageForReader(applyReaderTextLayer(rest, taken.layers), undefined, { ref }), internal));
 
     // With metering on, the body depends on who asked (session vs anon) —
     // never let a shared cache serve one caller's variant to another. POSTs

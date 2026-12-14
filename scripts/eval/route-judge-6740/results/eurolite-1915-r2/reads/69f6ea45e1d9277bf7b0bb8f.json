@@ -1,0 +1,25 @@
+{
+ "page_id": "69f6ea45e1d9277bf7b0bb8f",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16047,
+ "image_bytes": 982779,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>printed</script>\n<page-type>text</page-type>\n<header>DE L'HOMME.</header>\n<page-num>291</page-num>\n<sig>19..</sig>\n\n25. Tout tient à la volonté, la volonté extérieure doit entrer dans l'intérieur, elle doit se renoncer elle-même comme si elle étoit dans la mort extérieure, et n'eût aucune vie dans l'extérieur où cependant elle vit. De même que Dieu vit et est dans l'extérieur, et l'extérieur est mort pour lui, puisque (cet extérieur) ne peut pas le saisir, de même de toi, homme, tu es par ton ame dans l'intérieur, mais la volonté de ton ame s'est détournée avec Adam dans l'extérieur.\n\n26. C'est pourquoi si tu veux contempler Dieu et l'éternité, retourne-toi avec ta volonté dans l'intérieur, alors tu es comme Dieu même. Car alors tu es ainsi créé dans le commencement, et ainsi tu vis selon ta volonté intérieure pour Dieu et dans Dieu, et selon la volonté extérieure, dans ce monde, et tu as les deux règnes en propriété, et tu es véritablement une image et une ressemblance de Dieu; tu recherches toutes les choses qui sont dans le caché, et tu les trouves, parce que tu cherches dans l'éternité, et tu les vois exister en arrière dans la génération externe, dans la figure.\n\n27. Le fondement de la création de ce monde est plus aisé à connoître à l'homme interne dans la volonté de Dieu, que ce monde visible ne l'est à l'homme externe. L'externe connoît le peu qu'il voit avec les yeux, et qu'il saisit avec les mains, qu'il entend avec les oreilles, qu'il sent avec le nez, qu'il goûte avec la bouche, tandis que l'intérieur\n\n<vocab>volonté, intérieur, extérieur, Dieu, éternité, Adam, création, homme</vocab>\n<<<END>>>",
+   "input_tokens": 5103,
+   "output_tokens": 473,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00198525,
+   "secs": 4.086,
+   "unwrap_problem": null
+  }
+ ]
+}

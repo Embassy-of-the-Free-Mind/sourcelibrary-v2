@@ -65,7 +65,7 @@ const r2 = DRY_RUN ? null : new S3Client({
   },
 });
 
-const UA = 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org)';
+const UA = 'SourceLibrary/1.0 (+https://sourcelibrary.org)';
 
 // ── Hardcoded image mappings for key texts ──
 const HARDCODED_IMAGES = {

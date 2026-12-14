@@ -1,0 +1,25 @@
+{
+ "page_id": "69e3ff85b142e5dd9d6b0713",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16315,
+ "image_bytes": 474711,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>49</page-num>\n\nJe consentis joyeusement à être initiée aux mystères des 49\nsaturnales monastiques. Mon admission ayant été adoptée au\nchapitre, je fus présentée deux jours après. J'arrivai nue\nselon la règle. Je fis le serment exigé et, pour achever la céré-\nmonie, je me prostituai courageusement à un énorme Priape\nde bois disposé à cet effet. J'achevais à peine une douloureuse\nlibation que la bande des sœurs se rua sur moi plus pressée\nqu'une troupe de cannibales. Je me prêtai à tous les\ncaprices, je pris les poses les plus lubriquement énergiques,\nenfin je terminai par une danse obscène où je fus proclamée\nvictorieuse. J'étais exténuée. Une petite nonne, bien vive,\nbien éveillée, plus raffinée que la supérieure, m'entraîna\ndans son lit; c'était bien la plus damnée tribade que l'enfer eût\npu créer. Je conçus pour elle une vrai passion de chair et\nnous fûmes presque toujours ensemble pendant les grandes\norgies nocturnes.\n\n->**FANNY**<-\n\nDans quels lieux se tenaient vos lupercales?\n\n->**GAMIANI**<-\n\nDans une vaste salle que l'art et l'esprit de la débauche\ns'étaient plu à embellir. On y arrivait par deux grandes\nportes fermées à la façon des orientaux avec de riches draperies\nbordées de franges d'or, ornées de mille dessins bizarres. Les\nmurs étaient tendus en velours bleu foncé, qu'encadrait une\nlarge plaque en bois de citronnier habilement ciselée. A\ndistances égales, de grandes glaces partaient du plafond\net touchaient au parquet. Dans les scènes d'orgie, les groupes\nnus des nonnes, en délire se reflétaient sous mille formes, ou\nbien se détachaient vifs et brillants sous les panneaux tapissés.\nDes coussins, des divans tenaient lieu de sièges et servaient\nmieux encore les ébats de la volupté, les poses de la lubricité.\n\n<vocab>saturnales, monastiques, Priape, libation, cannibales, tribade, orgies, lupercales, débauche, volupté, lubricité</vocab>\n<<<END>>>",
+   "input_tokens": 5178,
+   "output_tokens": 595,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.002187,
+   "secs": 4.28,
+   "unwrap_problem": null
+  }
+ ]
+}

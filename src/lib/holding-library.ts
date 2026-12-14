@@ -77,6 +77,24 @@ export interface HoldingCopy {
   statement: string;
 }
 
+/**
+ * A shelfmark that finds one object: "PH441", "Clm 4570", "Cotton MS Vitellius A XII".
+ * Not printed (v3#2181): a section letter or class with no number ("M", "H folio",
+ * "RozM S", 1,700+ BPH books), a place or "online" ("Zürich, online", 169 Jung
+ * Foundation books), "non coté", a viewer's object id ("bsb00025305"), or a note that
+ * cites a catalogue instead ("Boeren 1975 = P.C. Boeren, Codices…"). A citation
+ * that prints "shelfmark H." sends the reader to a shelf, not a book.
+ */
+export function citableShelfmark(shelfmark?: string | null): string | undefined {
+  const mark = (shelfmark || '').replace(/\s+/g, ' ').trim();
+  if (!mark) return undefined;
+  if (/\b(online|digital|digitali[sz]ed|non cot[ée])\b/i.test(mark)) return undefined;
+  if (/^bsb\d+$/i.test(mark)) return undefined;
+  if (mark.includes('=')) return undefined;
+  const numbered = /\d/.test(mark) || /\bMSS?\b.*\b[IVXLC]{2,}\b/.test(mark);
+  return numbered ? mark : undefined;
+}
+
 /** `Copy: Bibliotheca Philosophica Hermetica, Amsterdam, PH441` — or null when
  * there is no genuine holder to name. A shelfmark without a library is not
  * emitted either: "Copy: PH441" locates nothing. */
@@ -86,7 +104,7 @@ export function copyClause(contributingLibrary?: string | null, shelfmark?: stri
   const key = raw.toLowerCase();
   if (AGGREGATORS.has(key)) return null;
   const holding_library = CANONICAL[key] || raw;
-  const mark = (shelfmark || '').trim() || undefined;
+  const mark = citableShelfmark(shelfmark);
   return {
     holding_library,
     ...(mark ? { shelfmark: mark } : {}),

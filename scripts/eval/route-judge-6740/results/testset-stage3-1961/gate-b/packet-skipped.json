@@ -1,0 +1,93 @@
+[
+ {
+  "page_id": "69b631541c1c21a373806b54",
+  "row": "ts264-4c8477eb0cab",
+  "frame_cell": "latin-lite/print",
+  "arm": "sonnet",
+  "why": "no usable read"
+ },
+ {
+  "page_id": "6a3ceff94701a906f10f37ee",
+  "row": "ts264-219b1ec40032",
+  "frame_cell": "zh-paddle-dice-lt090/manuscript",
+  "arm": "sonnet",
+  "why": "no usable read"
+ },
+ {
+  "page_id": "69bd9fb2f6d63c9197481d22",
+  "row": "ts264-164c13718bdb",
+  "frame_cell": "german-lite/print",
+  "arm": "lite",
+  "why": "no usable read"
+ },
+ {
+  "page_id": "6ac50e844ba7223afe02b5ad",
+  "row": "ts264-a57f23600001",
+  "frame_cell": "german-blank/print",
+  "arm": "lite",
+  "why": "no image"
+ },
+ {
+  "page_id": "6ac50e844ba7223afe02b5ad",
+  "row": "ts264-a57f23600001",
+  "frame_cell": "german-blank/print",
+  "arm": "haiku",
+  "why": "no image"
+ },
+ {
+  "page_id": "6ac50e844ba7223afe02b5ad",
+  "row": "ts264-a57f23600001",
+  "frame_cell": "german-blank/print",
+  "arm": "sonnet",
+  "why": "no image"
+ },
+ {
+  "page_id": "6ac533daed10b8de50a2af0b",
+  "row": "ts264-9b3b3c07ab3f",
+  "frame_cell": "german-blank/print",
+  "arm": "sonnet",
+  "why": "no usable read"
+ },
+ {
+  "page_id": "69e788424a6785cfd60d0116",
+  "row": "ts264-0cfd8d696513",
+  "frame_cell": "tibetan-yigdzin/manuscript",
+  "arm": "lite",
+  "why": "no usable read"
+ },
+ {
+  "page_id": "69e7ab9e5f1a22ab19a9b148",
+  "row": "ts264-11ac170b87ca",
+  "frame_cell": "tibetan-yigdzin/manuscript",
+  "arm": "lite",
+  "why": "no usable read"
+ },
+ {
+  "page_id": "69e7aaba80b52390feb19afc",
+  "row": "ts264-17b03f5dbd5c",
+  "frame_cell": "tibetan-yigdzin/manuscript",
+  "arm": "lite",
+  "why": "no usable read"
+ },
+ {
+  "page_id": "69e7aaba80b52390feb19afc",
+  "row": "ts264-17b03f5dbd5c",
+  "frame_cell": "tibetan-yigdzin/manuscript",
+  "arm": "sonnet",
+  "why": "no usable read"
+ },
+ {
+  "page_id": "69938db3d5a98fd66f42e6e1",
+  "row": "ts264-01839fe229d6",
+  "frame_cell": "greek-flash3/unknown",
+  "arm": "sonnet",
+  "why": "no usable read"
+ },
+ {
+  "page_id": "69af5946522dc3dfdf725a77",
+  "row": "ts264-15311116ce3c",
+  "frame_cell": "french-lite/print",
+  "arm": "lite",
+  "why": "no usable read"
+ }
+]

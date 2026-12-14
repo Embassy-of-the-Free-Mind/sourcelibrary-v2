@@ -177,8 +177,8 @@ export default function NgramViewerPage() {
             <em>circulating in print</em>), but it means the curves measure publishing, not first thoughts.
           </li>
           <li>
-            <strong>The English corpus counts a translator's choices.</strong> Our translations are AI-generated
-            (reviewed and corrected over time, but machine-made at scale), so the English curve for a term partly
+            <strong>The English corpus counts a translator's choices.</strong> Our translations are made by language models
+            at scale (reviewed and corrected over time), so the English curve for a term partly
             reflects how the translator renders concepts, not only how authors used them. That is exactly why the
             original-language overlays exist: when a conclusion matters, check it against <em>mercurius</em> and{' '}
             <em>Quecksilber</em>, where the words are the authors' own. OCR of early print has errors too, and an

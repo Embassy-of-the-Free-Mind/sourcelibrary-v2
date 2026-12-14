@@ -17,6 +17,8 @@
  *     words and fidelity per route) or "none — <why>" (#6740);
  *     and, dated 2026-11-05 or later, `feeds:` (what the result should change), and when `status: adopted` and it
  *     feeds something, `landed:` — a repo path that exists or a PR that is MERGED (#6553);
+ *     and, dated 2026-12-10 or later with stage ocr|translation, `models:` — the exact id of every model that wrote
+ *     or judged text, or "none — <why>" (v3#1948);
  *   - every dated entry: it has a header (--strict; once the backfill has landed).
  * Files without a header that were already on main are grandfathered and listed
  * as a count, until backfilled; the weekly garden (scripts/audit/experiments-garden.mjs)
@@ -31,7 +33,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { readExperiment, canonIds, routerCellIds, needsRouterEvidence, needsDefectRates, needsFeeds, needsLanded, landedPrs, FEEDS } from './lib/experiment-header.mjs';
+import { readExperiment, canonIds, routerCellIds, needsRouterEvidence, needsDefectRates, needsFeeds, needsLanded, needsModels, landedPrs, FEEDS } from './lib/experiment-header.mjs';
 
 const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'experiments');
 const REL = 'scripts/eval/experiments/';
@@ -51,6 +53,9 @@ export function lintExperiments(dir = DIR, { added = [], strict = false, canons 
     }
     if (header && added.includes(n) && needsDefectRates(header, n) && header.defect_rates == null) {
       errors.push(`${n}: an ${header.stage} result from 2026-10-30 on needs defect_rates: <repo path> — the misleads and wrong_text per 1,000 words and fidelity per route (scripts/eval/route-judge-6740/defect-rate.py), decided against the live route (eval-design.md §10.3; text in scripts/eval/route-judge-6740/results/defect-rate-2026-10-30/eval-design-10.3.md) — or defect_rates: "none — <why>"`);
+    }
+    if (header && added.includes(n) && needsModels(header, n) && header.models == null) {
+      errors.push(`${n}: an ${header.stage} result from 2026-12-10 on needs models: [<exact ids>] — every model that wrote or judged text, as the provider returned it (claude-haiku-5-5, not haiku; claudeCall() returns it as r.model, an OpenRouter reply as its model and provider) — or models: "none — <why>" (v3#1948)`);
     }
     if (header && added.includes(n) && needsFeeds(n)) {
       if (header.feeds == null) errors.push(`${n}: a new entry needs feeds: one of ${FEEDS.join(' | ')} — what the result should change if taken (#6553)`);

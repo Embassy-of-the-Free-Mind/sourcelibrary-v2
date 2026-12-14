@@ -63,7 +63,16 @@ export interface LogApiUsageInput {
   reason?: string;
   /** Number of "billable" pages this call returned. Used by the bulk-page budget. */
   pagesServed?: number;
+  /**
+   * The book this call served, as the caller named it (id or slug), for a door
+   * whose path does not name it: the MCP connector, where every row's path is
+   * /api/mcp (#2223). Written as `book_ref`; absent on every other row.
+   */
+  bookRef?: string | null;
 }
+
+/** An unsettled reservation older than this is a dead call's, and no longer counts. Route maxDuration is 30s. */
+export const RESERVATION_TTL_MS = 120_000;
 
 /** Routes whose rows form their own budget pool and never count toward /text. */
 export const SEPARATE_BUDGET_ROUTES = ['image', 'pages_api'];
@@ -82,12 +91,12 @@ export function logApiUsage(input: LogApiUsageInput): void {
   void writeLogEntry(input).catch(() => {});
 }
 
-async function writeLogEntry(input: LogApiUsageInput) {
+async function writeLogEntry(input: LogApiUsageInput, extra?: Record<string, unknown>) {
   await ensureIndexes();
   const db = await getDb();
   const ip = getClientIp(input.request);
 
-  await db.collection(COLLECTION).insertOne({
+  return db.collection(COLLECTION).insertOne({
     ts: new Date(),
     identity_kind: input.identity.kind,
     user_id: input.identity.userId || null,
@@ -116,8 +125,31 @@ async function writeLogEntry(input: LogApiUsageInput) {
     blocked: input.blocked,
     reason: input.reason || null,
     pages_served: input.pagesServed || 0,
+    ...(input.bookRef ? { book_ref: input.bookRef } : {}),
+    ...extra,
   });
 }
+
+/**
+ * One row of a page reservation (#855, src/lib/api-budget.ts reservePageBudget).
+ * `pagesServed` may be negative (a hold given back). Every row of one
+ * reservation carries the reservation's own `ts`, so they leave the budget sum
+ * together after RESERVATION_TTL_MS. Insert-only: the web boxes may not update.
+ */
+export async function writeReservationRow(input: LogApiUsageInput, holdTs: Date): Promise<void> {
+  await writeLogEntry(input, { reservation: true, ts: holdTs });
+}
+
+/**
+ * Requests whose pages a reservation row already records. withApiAuth logs a
+ * row per call and takes its pages from X-Pages-Served; for these it must not,
+ * or the call is counted twice. Keyed by the Request object, like
+ * inProcessCaller, so nothing a client sends can set it.
+ */
+const pagesRecordedFor = new WeakSet<Request>();
+export function markPagesRecorded(request: Request): void { pagesRecordedFor.add(request); }
+export function pagesRecorded(request: Request): boolean { return pagesRecordedFor.has(request); }
+
 
 /**
  * Read pages-served-today for the budget gate. Sums `pages_served` over the
@@ -139,12 +171,20 @@ export async function getPagesServedLast24h(input: {
    * original /text behaviour — existing callers are unchanged).
    */
   route?: string;
+  /** Sum only unsettled reservations: other calls of this caller in flight right now. */
+  pendingOnly?: boolean;
 }): Promise<number> {
   await ensureIndexes();
   const db = await getDb();
   const since = new Date(Date.now() - 24 * 3600 * 1000);
 
-  const filter: Record<string, unknown> = { ts: { $gte: since }, pages_served: { $gt: 0 } };
+  // $ne, not $gt: a reservation gives pages back with a negative row (#855).
+  const filter: Record<string, unknown> = { ts: { $gte: since }, pages_served: { $ne: 0 } };
+  // A reservation (#855) that was never settled belongs to a call that died
+  // (timeout, frozen instance). It stops counting after RESERVATION_TTL_MS, or a
+  // reader whose call timed out would have spent the day's pages on nothing.
+  filter.$or = [{ reservation: { $ne: true } }, { ts: { $gte: new Date(Date.now() - RESERVATION_TTL_MS) } }];
+  if (input.pendingOnly) filter.reservation = true;
   // Image-proxy rows are a separate budget pool: an omitted route means "all
   // TEXT surfaces" (the pre-image-gate behaviour), never text + images —
   // otherwise 500 image loads would silently zero the same caller's /text
@@ -181,10 +221,55 @@ export async function getPagesServedLast24h(input: {
   // text pool includes it, so one cap covers both doors, over the same rolling
   // 24 hours (#828). Only the text pool: `route` names a separate pool (images,
   // the reader). For a free key, every key in the holder's pool.
-  if (input.identity.apiKeyId && input.route === undefined) {
+  if (input.identity.apiKeyId && input.route === undefined && !input.pendingOnly) {
     return total + await getBulkPagesLast24h(pool ?? [input.identity.apiKeyId]);
   }
   return total;
+}
+
+const ANON_TODAY_CACHE_MS = 45_000;
+let anonToday: { day: string; at: number; total: number } | null = null;
+let anonTodayInFlight: Promise<number> | null = null;
+
+/** Test seam. */
+export function resetAnonPagesCache(): void {
+  anonToday = null;
+  anonTodayInFlight = null;
+}
+
+/**
+ * Pages of text served or reserved today (UTC) to callers with no account and no key, over all
+ * addresses: the count behind the global anonymous ceiling (api-budget.ts). Same rows, same pool
+ * and same reservation rule as getPagesServedLast24h. It scans the day's rows through the
+ * { ts: 1 } index, which is too much per request, so the total is kept 45 s per instance and one
+ * query at a time is in flight; being over the ceiling by a minute of traffic is accepted.
+ */
+export async function getAnonPagesServedToday(): Promise<number> {
+  const day = new Date().toISOString().slice(0, 10);
+  if (anonToday && anonToday.day === day && Date.now() - anonToday.at < ANON_TODAY_CACHE_MS) return anonToday.total;
+  if (anonTodayInFlight) return anonTodayInFlight;
+  anonTodayInFlight = (async () => {
+    try {
+      await ensureIndexes();
+      const db = await getDb();
+      const result = await db.collection(COLLECTION).aggregate([
+        { $match: {
+          ts: { $gte: new Date(`${day}T00:00:00.000Z`) },
+          identity_kind: 'anon',
+          pages_served: { $ne: 0 },
+          route: { $nin: SEPARATE_BUDGET_ROUTES },
+          $or: [{ reservation: { $ne: true } }, { ts: { $gte: new Date(Date.now() - RESERVATION_TTL_MS) } }],
+        } },
+        { $group: { _id: null, total: { $sum: '$pages_served' } } },
+      ], { maxTimeMS: 8000 }).toArray();
+      const total = Math.max(0, result[0]?.total || 0);
+      anonToday = { day, at: Date.now(), total };
+      return total;
+    } finally {
+      anonTodayInFlight = null;
+    }
+  })();
+  return anonTodayInFlight;
 }
 
 /**

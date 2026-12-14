@@ -3,7 +3,7 @@ import { withAdminAuth } from '@/lib/auth-helpers';
 import { generateApiKey, keyIdFilter } from '@/lib/dataset/api-keys';
 import { DatasetTier, DATASET_TIERS } from '@/lib/dataset/types';
 import { getDb } from '@/lib/mongodb';
-import { DEFAULT_EXPIRY_DAYS, parseGrantFields } from '@/lib/dataset/key-grant';
+import { DEFAULT_EXPIRY_DAYS, parseGrantFields, uncappedGrantRefusal } from '@/lib/dataset/key-grant';
 
 /**
  * GET /api/admin/api-keys — List all API keys (admin view)
@@ -65,13 +65,20 @@ export const POST = withAdminAuth(async (request: NextRequest) => {
     );
   }
 
-  const selectedTier: DatasetTier = tier || 'full';
-  if (!DATASET_TIERS[selectedTier]) {
+  // No default: a paid tier has no daily cap, so it is never what an omitted field means (#2223).
+  if (typeof tier !== 'string' || !Object.hasOwn(DATASET_TIERS, tier)) {
     return NextResponse.json(
-      { error: `Invalid tier. Valid: ${Object.keys(DATASET_TIERS).join(', ')}` },
+      { error: `tier is required. Valid: ${Object.keys(DATASET_TIERS).join(', ')}` },
       { status: 400 }
     );
   }
+  const selectedTier = tier as DatasetTier;
+  const refusal = uncappedGrantRefusal({
+    tier: selectedTier, pagesPerDay: grant.pagesPerDay,
+    purpose: typeof purpose === 'string' ? purpose : undefined,
+    contact: typeof contact === 'string' ? contact : undefined,
+  });
+  if (refusal) return NextResponse.json({ error: refusal }, { status: 400 });
 
   const { key, doc } = await generateApiKey(user_id, selectedTier, name, {
     languages,

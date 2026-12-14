@@ -75,6 +75,10 @@ export const API_LIMITS = {
     dtsPerMinute: 120,
     iiifPerMinute: 300,
     datasetStatsPerMinute: 30,
+    // The catalogue lookup behind the book editor's "search USTC" button. A
+    // query that matches nothing scans the whole enrichments table until the
+    // statement timeout, so this is far lower than the other reads.
+    ustcSearchPerMinute: 20,
   },
 } as const;
 

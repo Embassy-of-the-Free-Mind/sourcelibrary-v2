@@ -11,7 +11,7 @@
  */
 
 /** The one identity Source Library presents to other servers. Contact decided by Derek, 2026-10-29. */
-export const SOURCE_LIBRARY_USER_AGENT = 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org)';
+export const SOURCE_LIBRARY_USER_AGENT = 'SourceLibrary/1.0 (+https://sourcelibrary.org)';
 
 /**
  * `fetch` for a URL on someone else's server. It always sends SOURCE_LIBRARY_USER_AGENT,

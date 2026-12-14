@@ -330,7 +330,7 @@ export default function QualitySummaryPage() {
           <dl className="grid grid-cols-1 md:grid-cols-2 print:grid-cols-2 gap-x-6 gap-y-2 print:gap-y-1 text-xs print:text-[10.5px] m-0">
             <div>
               <dt className="text-primary font-semibold">Unit</dt>
-              <dd className="text-secondary m-0">One text page per book, drawn at random from the book&rsquo;s middle (15–95% of its pages) among machine-translated, unedited pages with at least 200 transcribed characters. Title pages, indexes, plates and blanks are excluded. A book counts once across audits (its earliest verdict), so n is books.</dd>
+              <dd className="text-secondary m-0">One text page per book, drawn at random from the book&rsquo;s middle (15–95% of its pages) among model-translated, unedited pages with at least 200 transcribed characters. Title pages, indexes, plates and blanks are excluded. A book counts once across audits (its earliest verdict), so n is books.</dd>
             </div>
             <div>
               <dt className="text-primary font-semibold">Sampling</dt>

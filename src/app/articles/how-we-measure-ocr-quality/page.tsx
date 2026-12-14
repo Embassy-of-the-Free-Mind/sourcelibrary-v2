@@ -10,14 +10,14 @@ import PairedChart from './PairedChart';
 // scripts/eval/benchmark/chinese.json and chinese-ext.json, by-eye classes in
 // scripts/eval/benchmark/script-class/), checked by eye on 2026-10-18. The chart data is in
 // paired-pages.ts, which says which result files it is copied from.
-const IMG = 'https://images.sourcelibrary.org/archived';
+const IMG = 'https://images.sourcelibrary.org/pages';
 const YUHAI = '/book/vol-64-24?page=118'; // 玉海 vol. 64, Siku Quanshu fair copy, benchmark page chinese-0db3cb-p118
 const WOODBLOCK = '/book/golden-mirror-of-medicine-vol-2-ed?page=109'; // 御纂醫宗金鑑, by-eye class woodblock, chinese-ext-d9f7a0-p109
 const TYPESET = '/book/records-of-miraculous-retribution?page=24'; // 冥報記, by-eye class typeset, chinese-ext-1b5581-p24
 const CATASTROPHE = '/book/vol-81-19?page=21'; // 御定淵鑑類函 vol. 81, chinese-ext-0e588a-p21
 const EVAL_TREE = 'https://github.com/Embassy-of-the-Free-Mind/sourcelibrary-v2/tree/main/scripts/eval';
 
-const HERO = 'https://images.sourcelibrary.org/archived/6a3ceccb4701a906f10db3cb/118.jpg';
+const HERO = 'https://images.sourcelibrary.org/pages/6a3ceccb4701a906f10db3cb/0118.jpg';
 
 export const metadata: Metadata = withArticleMeta('how-we-measure-ocr-quality', {
   title: 'How We Measure OCR Quality - Articles - Source Library',
@@ -117,7 +117,7 @@ export default function HowWeMeasureOcrQualityPage() {
               Manuscript.
             </PageFigure>
             <PageFigure
-              src={`${IMG}/69e80681fdad300064d9f7a0/109.jpg`}
+              src={`${IMG}/69e80681fdad300064d9f7a0/0109.jpg`}
               alt="A woodblock-printed page of the Yuzuan Yizong jinjian on yellowed paper, carved characters in ruled columns with smaller double-line commentary"
               href={WOODBLOCK}
               source={<em>Yizong jinjian</em>}
@@ -125,7 +125,7 @@ export default function HowWeMeasureOcrQualityPage() {
               Woodblock.
             </PageFigure>
             <PageFigure
-              src={`${IMG}/6a3c6cd301fe4f593c1b5581/24.jpg`}
+              src={`${IMG}/6a3c6cd301fe4f593c1b5581/0024.jpg`}
               alt="A page of the Mingbao ji set in modern movable type, even characters in ruled columns under the chapter heading"
               href={TYPESET}
               source={<em>Mingbao ji</em>}
@@ -326,7 +326,7 @@ export default function HowWeMeasureOcrQualityPage() {
 
         <div className="max-w-md mx-auto">
           <PageFigure
-            src={`${IMG}/6a3cee074701a906f10e588a/21.jpg`}
+            src={`${IMG}/6a3cee074701a906f10e588a/0021.jpg`}
             alt="A Siku Quanshu manuscript leaf of the Yuanjian leihan: brush-written columns read from right to left, large headwords with smaller double-line notes"
             href={CATASTROPHE}
             source={<em>Yuanjian leihan</em>}

@@ -73,9 +73,10 @@ async function main() {
     // Use direct port 5432 instead of pooler port 6543 for long-running scripts
     const connStr = process.env.SUPABASE_DB_URL.replace(':6543/', ':5432/');
     pgClient = new PgClient({ connectionString: connStr, ssl: { rejectUnauthorized: false } });
-  } else if (process.env.PGPASSWORD) {
+  } else if (process.env.PGPASSWORD && process.env.PGHOST) {
+    // No default host: the old default was the Supabase project, left on 2026-11-28 (#943).
     pgClient = new PgClient({
-      host: process.env.PGHOST || 'db.ykhxaecbbxaaqlujuzde.supabase.co',
+      host: process.env.PGHOST,
       port: parseInt(process.env.PGPORT || '5432'),
       user: process.env.PGUSER || 'postgres',
       password: process.env.PGPASSWORD,
@@ -83,7 +84,7 @@ async function main() {
       ssl: { rejectUnauthorized: false },
     });
   } else {
-    console.error('Missing SUPABASE_DB_URL or PGPASSWORD');
+    console.error('Missing SUPABASE_DB_URL, or PGHOST + PGPASSWORD');
     process.exit(1);
   }
 

@@ -50,11 +50,12 @@ const shelfMatchers = SHELVES.shelves.map((s) => ({
   authorRe: s.author_pattern ? new RegExp(s.author_pattern, 'i') : null,
   cats: new Set(s.categories || []),
   cols: new Set(s.collections || []),
+  bookIds: new Set(s.book_ids || []),
 }));
 
 /** The book fields the score reads (besides the page counters each caller brings). */
 export const SCORE_PROJECTION = Object.freeze({
-  author: 1, author_id: 1, human_read_count: 1, categories: 1, collections: 1, collection_slugs: 1,
+  id: 1, author: 1, author_id: 1, human_read_count: 1, categories: 1, collections: 1, collection_slugs: 1,
   first_translation_status: 1, is_first_translation: 1, work_id: 1, 'scan_quality.score': 1,
 });
 
@@ -63,7 +64,8 @@ export function shelvesOf(b) {
   return shelfMatchers.filter((m) => m.authorIds.has(b.author_id)
     || (m.authorRe && m.authorRe.test(String(b.author || '')))
     || cats.some((c) => m.cats.has(c))
-    || (b.collections || []).some((c) => m.cols.has(c))).map((m) => m.id);
+    || (b.collections || []).some((c) => m.cols.has(c))
+    || m.bookIds.has(String(b.id ?? b._id ?? ''))).map((m) => m.id);
 }
 
 export const subjectOf = (raw = []) => {

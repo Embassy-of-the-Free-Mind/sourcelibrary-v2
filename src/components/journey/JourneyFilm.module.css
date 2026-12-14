@@ -152,7 +152,6 @@
 .colBody { position: absolute; left: 0; right: 0; top: 28px; padding: 10px 14px 40px; white-space: pre-wrap; font-size: 13.5px; line-height: 1.6; }
 .colScan { background: #f5f0e8; display: flex; align-items: flex-start; justify-content: center; }
 .colScan img { width: 100%; height: auto; display: block; margin-top: 28px; }
-.draft { font: 500 11.5px/1.4 var(--f-label); color: #8d6f35; margin-bottom: 8px; white-space: normal; }
 .hl { border-radius: 2px; transition: none; box-shadow: 0 0 0 2px rgba(154, 47, 31, var(--hl, 0)); background: rgba(154, 47, 31, calc(var(--hl, 0) * .1)); }
 
 .overview { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: 28px; padding: 28px; align-items: start; }

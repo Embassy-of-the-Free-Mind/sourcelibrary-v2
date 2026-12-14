@@ -21,7 +21,7 @@ import { MongoClient } from 'mongodb';
 const DRY_RUN = process.argv.includes('--dry-run');
 const LIMIT = parseInt(process.argv.find(a => a.startsWith('--limit='))?.split('=')[1] || '0') || 0;
 const DELAY_MS = 200;
-const UA = 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org) wikidata-crossref';
+const UA = 'SourceLibrary/1.0 (+https://sourcelibrary.org) wikidata-crossref';
 
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 

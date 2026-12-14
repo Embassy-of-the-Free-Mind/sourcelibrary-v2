@@ -121,7 +121,7 @@ async function verifyFromPages(db, ids) {
 // and an embeddings envelope silently buying translation read as a healthy $1.07 → $1.76.
 // Counts EVERY endpoint on the envelope's books, metered or not, so a laned envelope also
 // shows what other writers are spending on its books. Read-only; the gate never calls this.
-const SUPABASE_URL = process.env.SUPABASE_URL || 'https://ykhxaecbbxaaqlujuzde.supabase.co';
+const SUPABASE_URL = process.env.SUPABASE_URL || 'https://pg-api.sourcelibrary.org';
 const SUPABASE_SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 async function spendByEndpoint(db, ids, since) {
   const by = new Map();

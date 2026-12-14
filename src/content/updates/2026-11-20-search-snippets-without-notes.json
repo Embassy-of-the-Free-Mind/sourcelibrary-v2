@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-20",
+  "kind": "fixed",
+  "topic": "explore",
+  "highlight": false,
+  "title": "Search results quote the author, not our notes",
+  "text": "Snippets in search results sometimes ran a translator's explanatory note into the author's sentence, so the note read as if the author had written it. Snippets from a search for exact words now leave those notes out and quote only the page's own words.",
+  "pr": 638
+}

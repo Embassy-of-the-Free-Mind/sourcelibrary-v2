@@ -1,0 +1,25 @@
+{
+ "page_id": "69c27141b82ba5d5beda2cf2",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 15558,
+ "image_bytes": 174043,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>French</language>\n<script>handwritten</script>\n<page-type>text</page-type>\n<columns>2</columns>\n<warning>Handwritten French cursive</warning>\n\n196.\nR. à l'imitation des anciens, qui\ncherchoient par là à justiffier\nleur innocence quand on les\naccusoit de quelque crime.\nD. Pourquoi lui sacre-t-on\nl'œil gauche, les lèvres\net le cœur?\nR. Pour nous montrer que nous\nne devons point porter des\nregards curieux sur nos frères,\nque nous devons bannir de notre\nbouche toute indécence et\nmensonge, et veiller aux replis les\nplus cachés de notre cœur.\nD. Pourquoi le S. P. fait-il\nprésent d'un anneau\nd'or?\n\n<column-break/>\n\n197.\nR. C'est le signe de l'alliance que\nnous contractons avec la vertu et\nles vertueux.\nD. Que veut dire Gabalon?\nR. C'est le nom d'un bourg situé\nau bas d'une montagne qui porte\nce nom. Salomon fit don de ce petit\nbourg à la mère d'Hiram Abiff\naprès la mort d'Hiram son fils.\nTous les Maîtres Maçons la\nreconnaissent pour leur mère,\net quand on donne le signe de\nralliement ou qu'on veut demander\ndu secours, on croise les mains\nrenversées sur la tête en disant:\nô moi les Enfans ou fils de\nla veuve.\n\n<vocab>Maçons, Hiram Abiff, Gabalon, Salomon, signe de ralliement, fils de la veuve</vocab>\n<<<END>>>",
+   "input_tokens": 5005,
+   "output_tokens": 414,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00187225,
+   "secs": 6.287,
+   "unwrap_problem": null
+  }
+ ]
+}

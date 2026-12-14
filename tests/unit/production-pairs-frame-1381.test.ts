@@ -12,10 +12,17 @@ import { describe, it, expect, vi } from 'vitest';
 vi.mock('../../scripts/lib/model-limits.mjs', () => ({ claudeBlocked: () => null }));
 
 import { loadPairsConfig, pairChunk, pairStampFor } from '../../scripts/lib/production-pairs.mjs';
+import { loadEngines } from '../../scripts/lib/engines.mjs';
 
 const committed = loadPairsConfig();
 // Every book drawn (weight 1, OCR uncapped), so the test is about the frame, not the coin.
 const cfg = { ...committed, enabled: true, weight: { ...committed.weight, max: 1, max_by_function: {}, by_cell: {} } };
+// The cell's challenger is agy (agy-h4-low-read); these tests are about the frame, so they run with agy available. The
+// with agy unavailable pairChunk reads no challenger: the last test pins that, on a fixture.
+// Both states are fixtures, so turning agy back on in the committed file turns no test here red (#2182).
+const agyAs = (status: string) => { const t = loadEngines(); t.engines = t.engines.map((e: { id: string; status: string }) => (e.id === 'agy' ? { ...e, status, since: '2026-12-05', issue: 182, review_by: '2026-12-18' } : e)); return t; };
+const ENGINES_AGY_ON = agyAs('available');
+const ENGINES_AGY_OFF = agyAs('unavailable');
 const CELL = 'french-blank/print';   // an OCR cell Haiku is still admitted to (#1570 withdrew it from Latin and German print)
 const pagesOf = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => ({ id: `p${from + i}`, page_number: from + i }));
 
@@ -38,7 +45,7 @@ function fakeDb(n: number) {
 }
 
 /** The lane, in small: chunks of the unread pages; the challenger's env and the live apply's env per page. */
-async function runLane({ db, frame, chunk, withFrame }: { db: ReturnType<typeof fakeDb>; frame: { id: string; page_number: number }[]; chunk: number; withFrame: boolean }) {
+async function runLane({ db, frame, chunk, withFrame, engines = ENGINES_AGY_ON }: { db: ReturnType<typeof fakeDb>; frame: { id: string; page_number: number }[]; chunk: number; withFrame: boolean; engines?: unknown }) {
   const challenger = new Set<string>(), live = new Set<string>();
   const book = { id: 'b1381frame', language: 'Latin' };
   for (let i = 0; i < frame.length; i += chunk) {
@@ -48,6 +55,7 @@ async function runLane({ db, frame, chunk, withFrame }: { db: ReturnType<typeof 
       root: '/repo', dir: fs.mkdtempSync(path.join(process.env.TMPDIR || '/tmp', 'pp-1381-')), job: 't', apply: true, env: {},
       spawn: async (_argv: string[], env: Record<string, string>) => { for (const id of take) if (pairStampFor(id, env)?.arm === 'challenger') challenger.add(id); return 0; },
       log: () => {},
+      engines,
       ...(withFrame ? { pagesOf: async () => frame } : {}),
     });
     for (const id of take) if (pairStampFor(id, r.env)?.arm === 'live') live.add(id);
@@ -78,6 +86,13 @@ describe('OCR pairs are drawn from the pages the lane reads (#1381)', () => {
     expect(a!.pages).toEqual(['p48']);
     expect([...challenger]).toEqual(['p48']);
     expect([...live]).toEqual(['p48']);
+  });
+
+  it('#2182: with agy unavailable in infrastructure/engines.json (the committed file) no challenger is read and no page is stamped', async () => {
+    const db = fakeDb(60);
+    const { challenger, live } = await runLane({ db, frame: pagesOf(48, 48), chunk: 6, withFrame: true, engines: ENGINES_AGY_OFF });
+    expect([...challenger]).toEqual([]);
+    expect([...live]).toEqual([]);
   });
 
   it('the draw is seeded: the same frame gives the same pages', async () => {

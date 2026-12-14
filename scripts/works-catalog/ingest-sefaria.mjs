@@ -22,7 +22,7 @@ import { pgClient, sleep, fetchRetry, upsertWorks, upsertSources } from './lib.m
 
 const CACHE = (process.env.CENSUS_CACHE_DIR || '/root/works-catalog-cache') + '/sefaria';
 mkdirSync(CACHE, { recursive: true });
-const UA = { 'User-Agent': 'SourceLibrary-WorksCatalog/1.0 (derek@sourcelibrary.org)' };
+const UA = { 'User-Agent': 'SourceLibrary-WorksCatalog/1.0 (+https://sourcelibrary.org)' };
 
 // 1. bulk index tree -> leaf titles with their category path
 const tree = await (await fetchRetry('https://www.sefaria.org/api/index/', { headers: UA })).json();

@@ -2,6 +2,7 @@ import { after, type NextRequest } from 'next/server';
 import { getDb } from '@/lib/mongodb';
 import { classifyRequest, verdictFields } from '@/lib/analytics-ingest';
 import { clientCountry } from '@/lib/client-ip';
+import { READER_TERMS_COOKIE } from '@/lib/reader-terms';
 
 /**
  * The single writer for `analytics_events` `shortlink_visit` documents (#2047).
@@ -28,6 +29,14 @@ import { clientCountry } from '@/lib/client-ip';
  *    "gets clicks" that were never people. Read paths filter on
  *    `traffic_class: 'human'`. See CLAUDE.md, "The measurement layer fails
  *    silently, and always toward good news", and #3405.
+ *
+ * The visit is logged BEFORE the reader-terms step (src/lib/reader-terms.ts):
+ * `/q/` forwards to a deep book page, and Cloudflare asks a browser without the
+ * `sl_terms` cookie to agree first. So a row here says a link was opened, not
+ * that a page was read. `had_terms` records whether the browser already held
+ * the cookie. On 2026-12-06/07 about 29,000 "human" visits came from a scraper
+ * on residential addresses that never agreed and read no page, so a count of
+ * readers should take `had_terms: true` or a later agreement, not every row.
  */
 
 const DEDUP_WINDOW_MS = 60_000;
@@ -64,6 +73,12 @@ function referrerDomain(request: NextRequest): string {
   } catch {
     return (raw.split('/')[2] || 'unknown').slice(0, 200);
   }
+}
+
+/** Whether a Cookie header carries a cookie of this name (any value). */
+export function hasCookie(header: string | null, name: string): boolean {
+  if (!header) return false;
+  return header.split(';').some((part) => part.trim().startsWith(`${name}=`));
 }
 
 export interface ShortlinkVisitInput {
@@ -112,6 +127,7 @@ export function logShortlinkVisit(input: ShortlinkVisitInput): void {
       user_agent: userAgent,
       traffic_class: cls,
       host,
+      had_terms: hasCookie(headers.get('cookie'), READER_TERMS_COOKIE),
       timestamp: now,
       created_at: now,
     };

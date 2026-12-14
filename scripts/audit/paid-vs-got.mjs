@@ -595,7 +595,7 @@ const clean = (v) => (v || '').replace(/\\n/g, '').trim();
 
 /** Row-level read of the Supabase store. Throws (→ exit 2) rather than return a partial day. */
 async function supabaseRows(qs) {
-  const url = clean(process.env.SUPABASE_URL) || 'https://ykhxaecbbxaaqlujuzde.supabase.co';
+  const url = clean(process.env.SUPABASE_URL) || 'https://pg-api.sourcelibrary.org';
   const key = clean(process.env.SUPABASE_SERVICE_ROLE_KEY);
   if (!key) throw new Error('SUPABASE_SERVICE_ROLE_KEY not set — the primary usage store is unreadable');
   const select = 'id,timestamp,type,mode,model,book_id,page_count,input_tokens,output_tokens,cost_usd,status,batch_job_id,endpoint,completed_at';
@@ -793,7 +793,7 @@ async function geminiSection(db, { now, windowH, log, prevFindings = [] }) {
   const sinceMs = windowH == null ? null : now.getTime() - windowH * HOUR;
   const listing = await listAllBatches(clients, { keys, sinceMs, log });
   const supabaseUsage = makeSupabaseUsageReader({
-    url: clean(process.env.SUPABASE_URL) || 'https://ykhxaecbbxaaqlujuzde.supabase.co',
+    url: clean(process.env.SUPABASE_URL) || 'https://pg-api.sourcelibrary.org',
     key: clean(process.env.SUPABASE_SERVICE_ROLE_KEY),
   });
   const unknown = [...listing.unknown];

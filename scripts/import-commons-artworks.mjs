@@ -33,7 +33,7 @@ import { commonsCreationDate } from './lib/artwork-date.mjs';
 
 const SCRIPT = 'scripts/import-commons-artworks.mjs';
 
-const UA = 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org)';
+const UA = 'SourceLibrary/1.0 (+https://sourcelibrary.org)';
 const COMMONS_API = 'https://commons.wikimedia.org/w/api.php';
 const R2_PREFIX = 'artwork';
 const DELAY_MS = 100; // Polite rate limit for Commons

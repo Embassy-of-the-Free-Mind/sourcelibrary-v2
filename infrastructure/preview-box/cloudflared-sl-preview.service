@@ -1,0 +1,23 @@
+# The previews' Cloudflare Tunnel (#1988): dials out, opens no port. Its ingress (set by edge.sh, remotely managed)
+# sends preview.sourcelibrary.org to the proxy on 127.0.0.1:8450 with `access.required`: cloudflared itself refuses a
+# request that does not carry a valid Cloudflare Access token for the preview application. The token is the only
+# secret (/etc/cloudflared/sl-preview.token, root 0600, never in this repository), passed as a systemd credential.
+# Installed and enabled by edge.sh, only after the Access application exists.
+[Unit]
+Description=Source Library previews: Cloudflare Tunnel (dials out, opens no port)
+After=network-online.target sl-preview-proxy.service
+Wants=network-online.target
+
+[Service]
+DynamicUser=yes
+LoadCredential=token:/etc/cloudflared/sl-preview.token
+ExecStart=/usr/bin/cloudflared tunnel --no-autoupdate run --token-file %d/token
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

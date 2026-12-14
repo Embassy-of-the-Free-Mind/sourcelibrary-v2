@@ -77,7 +77,7 @@ export const GET = withAdminAuth(async (request: NextRequest) => {
 
     // Raw check results, most recent first
     const checks = await col
-      .find(filter, { projection: { _id: 0, alerted: 0, recovery_sent: 0 } })
+      .find(filter, { projection: { _id: 0, alerted: 0, recovery_sent: 0, paged: 0 } })
       .sort({ checked_at: -1 })
       .limit(500)
       .toArray();

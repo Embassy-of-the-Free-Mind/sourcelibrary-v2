@@ -1,0 +1,619 @@
+{
+  "_about": "Every backup and critical job, one row each, proven by its PRODUCT, not by its exit code or an 'ok' in a state file (v3 #1934; the monthly database copy reported ok on 2026-12-01 and saved nothing, #1933). Read by scripts/audit/critical-activity-watch.mjs every 15 min on main and on l7a. `from`: the boxes that can read the row's evidence (main holds the ssh route to the database boxes, the backup files and the restic key; l7a reads what needs only Mongo, ntfy and GitHub). `max_age_h`: how old the product may be before the row reads stale. `severity`: page (high) or warn (default priority). `evidence.kind`: s3 (newest object under a prefix in a backup bucket, listed on the box that holds the bucket's key, over ssh from main), s3-month (an object under monthly/<month>/), s3-json (a small result file in the bucket: its `at` and `ok`), ssh-json (a result file on a box), file (a file's mtime on the box running the watcher), restic (newest snapshot of a tag; with `host`, of that box alone), mongo (newest value of an indexed time field), release (the commit production serves against main), ntfy (newest message on the alarm topic), heartbeat (the other watcher's ops_reports row), fixed (the positive control). Every location below was read from the job's own script or unit; the PR that adds a row quotes the value it read.",
+  "rows": [
+    {
+      "name": "mongo-pbm-daily",
+      "what": "daily PBM backup of the MongoDB set (PITR base)",
+      "box": "sl-db-1",
+      "owner_issue": "v3#346",
+      "cadence": "daily 01:00 UTC (sl-backup-daily.timer)",
+      "max_age_h": 26,
+      "severity": "page",
+      "from": [
+        "main"
+      ],
+      "source": "infrastructure/mongo-selfhost/backup/backup-daily.sh; pbm-config.tmpl.yaml (prefix pbm)",
+      "evidence": {
+        "kind": "s3",
+        "box": "sl-db-1",
+        "prefix": "pbm/",
+        "delimiter": "/",
+        "match": "\\.pbm\\.json$"
+      }
+    },
+    {
+      "name": "mongo-fallback-dump",
+      "what": "nightly mongodump --oplog fallback (the backup the restore test restores)",
+      "box": "sl-db-1",
+      "owner_issue": "v3#346",
+      "cadence": "daily 22:30 UTC (sl-backup-fallback.timer)",
+      "max_age_h": 26,
+      "severity": "page",
+      "from": [
+        "main"
+      ],
+      "source": "infrastructure/mongo-selfhost/backup/fallback-dump.sh (fallback/<name>.archive.gz)",
+      "evidence": {
+        "kind": "s3",
+        "box": "sl-db-1",
+        "prefix": "fallback/",
+        "match": "^fallback/\\d{4}-\\d\\d-\\d\\dT\\d{6}Z\\.archive\\.gz$",
+        "min_bytes": 5000000000
+      }
+    },
+    {
+      "name": "mongo-monthly-copy",
+      "what": "monthly cold copy of the fallback dump, kept 13 months",
+      "box": "sl-db-1",
+      "owner_issue": "v3#942",
+      "cadence": "the 1st, 23:00 UTC (sl-monthly-copy.timer)",
+      "max_age_h": 840,
+      "severity": "page",
+      "from": [
+        "main"
+      ],
+      "source": "infrastructure/mongo-selfhost/backup/monthly-copy.sh (monthly/YYYY-MM/<name>.archive.gz); the newest object, not last-monthly.json",
+      "evidence": {
+        "kind": "s3-month",
+        "box": "sl-db-1",
+        "prefix": "monthly/",
+        "match": "\\.archive\\.gz$",
+        "from_day": 3,
+        "min_bytes": 5000000000
+      }
+    },
+    {
+      "name": "mongo-restore-test",
+      "what": "restore test of the newest backup (Wed, Sun on sl-web-4)",
+      "box": "sl-web-4",
+      "owner_issue": "v3#346",
+      "cadence": "Wed, Sun 03:30 UTC (sl-restore-test.timer)",
+      "max_age_h": 108,
+      "severity": "page",
+      "from": [
+        "main"
+      ],
+      "source": "infrastructure/mongo-selfhost/backup/restore-test.sh (restore-tests/latest.json); 108 h as alarms/check.sh",
+      "evidence": {
+        "kind": "s3-json",
+        "box": "sl-db-1",
+        "key": "restore-tests/latest.json"
+      }
+    },
+    {
+      "name": "mongo-pitr-drill",
+      "what": "point-in-time restore drill, quarterly",
+      "box": "sl-web-4",
+      "owner_issue": "v3#942",
+      "cadence": "first Tuesday of Jan, Apr, Jul, Oct, 09:00 UTC (sl-pitr-drill.timer)",
+      "max_age_h": 2400,
+      "severity": "warn",
+      "from": [
+        "main"
+      ],
+      "source": "infrastructure/mongo-selfhost/backup/pitr-drill.sh (pitr-drills/latest.json)",
+      "evidence": {
+        "kind": "s3-json",
+        "box": "sl-db-1",
+        "key": "pitr-drills/latest.json"
+      }
+    },
+    {
+      "name": "pg-backup",
+      "what": "daily pgBackRest backup of the Postgres primary",
+      "box": "sl-pg-1",
+      "owner_issue": "v3#632",
+      "cadence": "daily 02:40 UTC (sl-pg-backup.timer)",
+      "max_age_h": 26,
+      "severity": "page",
+      "from": [
+        "main"
+      ],
+      "source": "infrastructure/postgres-selfhost/backup/backup.sh, conf/pgbackrest.conf (repo1-path=/sl, stanza sl): backup labels under sl/backup/sl/",
+      "evidence": {
+        "kind": "s3",
+        "box": "sl-pg-1",
+        "prefix": "sl/backup/sl/",
+        "delimiter": "/",
+        "labels": true
+      }
+    },
+    {
+      "name": "pg-restore-drill",
+      "what": "pgBackRest restore drill on the replica",
+      "box": "sl-pg-2",
+      "owner_issue": "v3#632",
+      "cadence": "monthly (alarms/check.sh allows 35 days)",
+      "max_age_h": 840,
+      "severity": "warn",
+      "from": [
+        "main"
+      ],
+      "source": "infrastructure/postgres-selfhost/backup/restore-drill.sh (/var/lib/sl-postgres/restore-drill.json)",
+      "evidence": {
+        "kind": "ssh-json",
+        "box": "sl-pg-2",
+        "path": "/var/lib/sl-postgres/restore-drill.json"
+      }
+    },
+    {
+      "name": "books-backup",
+      "what": "daily mongodump of books (main, /root/backups/books-latest)",
+      "box": "main",
+      "owner_issue": "v2#8225",
+      "cadence": "daily 04:00 UTC (crontab.production)",
+      "max_age_h": 26,
+      "severity": "page",
+      "from": [
+        "main"
+      ],
+      "source": "scripts/workers/backup-books.sh (its own size floor: books 400 MB)",
+      "evidence": {
+        "kind": "file",
+        "path": "/root/backups/books-latest/bookstore/books.bson.gz",
+        "min_bytes": 400000000
+      }
+    },
+    {
+      "name": "bph-catalog-backup",
+      "what": "daily BPH catalogue snapshot (main, /root/backups/bph-catalog-latest)",
+      "box": "main",
+      "owner_issue": "v3#1934",
+      "cadence": "daily 04:00 UTC (crontab.production)",
+      "max_age_h": 26,
+      "severity": "page",
+      "from": [
+        "main"
+      ],
+      "source": "scripts/workers/backup-bph-catalog.sh (manifest.json beside bph_works.json.gz; a refused snapshot leaves the old one, which then reads stale)",
+      "evidence": {
+        "kind": "file",
+        "path": "/root/backups/bph-catalog-latest/manifest.json"
+      }
+    },
+    {
+      "name": "corpus-text-backup",
+      "what": "weekly offsite restic copy of the corpus text (pages, revisions, entities)",
+      "box": "main",
+      "owner_issue": "v3#1934",
+      "cadence": "Sundays 06:00 UTC (crontab.production)",
+      "max_age_h": 200,
+      "severity": "page",
+      "from": [
+        "main"
+      ],
+      "source": "scripts/workers/backup-corpus-text.sh (restic --tag corpus-text, /root/.config/restic-hetzner.env)",
+      "evidence": {
+        "kind": "restic",
+        "tag": "corpus-text",
+        "env_file": "/root/.config/restic-hetzner.env",
+        "every_min": 60
+      }
+    },
+    {
+      "name": "mongo-rest-backup",
+      "what": "weekly restic copy of every other bookstore collection (gex45)",
+      "box": "gex45",
+      "owner_issue": "v2#7708",
+      "cadence": "Mondays 03:00 UTC (gex45-crontab)",
+      "max_age_h": 200,
+      "severity": "page",
+      "from": [
+        "main"
+      ],
+      "source": "scripts/workers/backup-mongo-rest.sh (restic --tag mongo-rest, same env file name)",
+      "evidence": {
+        "kind": "restic",
+        "tag": "mongo-rest",
+        "env_file": "/root/.config/restic-hetzner.env",
+        "every_min": 60
+      }
+    },
+    {
+      "name": "mongodump-offsite",
+      "what": "nightly restic copy of main's local Mongo dumps (books, deleted_books) to Hetzner Object Storage",
+      "box": "main",
+      "owner_issue": "v2#8225",
+      "cadence": "daily 05:00 UTC (crontab.production, /root/restic-backup.sh)",
+      "max_age_h": 26,
+      "severity": "page",
+      "from": [
+        "main"
+      ],
+      "source": "/root/restic-backup.sh on main (not in the repo; read 2026-12-08): restic --tag mongodump --host clawdbot",
+      "evidence": {
+        "kind": "restic",
+        "tag": "mongodump",
+        "env_file": "/root/.config/restic-hetzner.env",
+        "every_min": 60
+      }
+    },
+    {
+      "name": "transcripts-backup-main",
+      "what": "nightly offsite restic copy of main's Claude Code transcripts (the second copy disk-steward.sh needs before it archives a finished job)",
+      "box": "main",
+      "owner_issue": "v3#367",
+      "cadence": "daily 03:30 UTC (the box crontab)",
+      "max_age_h": 50,
+      "severity": "page",
+      "from": [
+        "main"
+      ],
+      "source": "scripts/workers/restic-transcripts.sh (restic --tag transcripts, host clawdbot; one shared repository, read from main). 50 h: one missed night warns nobody, two pages. Read 2026-12-08: snapshot 57f819ea 2026-12-08 03:30Z",
+      "evidence": {
+        "kind": "restic",
+        "tag": "transcripts",
+        "host": "clawdbot",
+        "env_file": "/root/.config/restic-hetzner.env",
+        "every_min": 60
+      }
+    },
+    {
+      "name": "transcripts-backup-gex45",
+      "what": "nightly offsite restic copy of gex45's Claude Code transcripts (the second copy disk-steward.sh needs before it archives a finished job)",
+      "box": "gex45",
+      "owner_issue": "v3#367",
+      "cadence": "daily 02:30 UTC (the box crontab)",
+      "max_age_h": 50,
+      "severity": "page",
+      "from": [
+        "main"
+      ],
+      "source": "scripts/workers/restic-transcripts.sh (restic --tag transcripts, host gex45-1; one shared repository, read from main). 50 h: one missed night warns nobody, two pages. Read 2026-12-08: snapshot 120b9126 2026-12-08 02:30Z",
+      "evidence": {
+        "kind": "restic",
+        "tag": "transcripts",
+        "host": "gex45-1",
+        "env_file": "/root/.config/restic-hetzner.env",
+        "every_min": 60
+      }
+    },
+    {
+      "name": "transcripts-backup-cloudlayer",
+      "what": "nightly offsite restic copy of cloudlayer's Claude Code transcripts (the second copy disk-steward.sh needs before it archives a finished job)",
+      "box": "cloudlayer",
+      "owner_issue": "v3#367",
+      "cadence": "daily 02:45 UTC (the box crontab)",
+      "max_age_h": 50,
+      "severity": "page",
+      "from": [
+        "main"
+      ],
+      "source": "scripts/workers/restic-transcripts.sh (restic --tag transcripts, host earthai-live; one shared repository, read from main). 50 h: one missed night warns nobody, two pages. Read 2026-12-08: snapshot 195e87d8 2026-12-08 02:45Z",
+      "evidence": {
+        "kind": "restic",
+        "tag": "transcripts",
+        "host": "earthai-live",
+        "env_file": "/root/.config/restic-hetzner.env",
+        "every_min": 60
+      }
+    },
+    {
+      "name": "transcripts-backup-l7a",
+      "what": "nightly offsite restic copy of l7a's Claude Code transcripts (the second copy disk-steward.sh needs before it archives a finished job)",
+      "box": "l7a",
+      "owner_issue": "v3#367",
+      "cadence": "daily 03:00 UTC (the box crontab)",
+      "max_age_h": 50,
+      "severity": "page",
+      "from": [
+        "main"
+      ],
+      "source": "scripts/workers/restic-transcripts.sh (restic --tag transcripts, host earthai-l7a; one shared repository, read from main). 50 h: one missed night warns nobody, two pages. Read 2026-12-08: snapshot 3dea457d 2026-12-08 03:00Z",
+      "evidence": {
+        "kind": "restic",
+        "tag": "transcripts",
+        "host": "earthai-l7a",
+        "env_file": "/root/.config/restic-hetzner.env",
+        "every_min": 60
+      }
+    },
+    {
+      "name": "release",
+      "what": "production serves main as of the last release window",
+      "box": "github",
+      "owner_issue": "v2#7008",
+      "cadence": "07:00, 13:00, 19:00 UTC (release.yml)",
+      "max_age_h": 13,
+      "severity": "page",
+      "from": [
+        "main",
+        "l7a"
+      ],
+      "source": ".github/workflows/release.yml; age = how long main has held a commit production does not serve (13 h as scripts/audit/vercel-prod-watch.mjs)",
+      "evidence": {
+        "kind": "release",
+        "status_url": "https://sourcelibrary.org/api/status",
+        "repo": "Embassy-of-the-Free-Mind/sourcelibrary-v3"
+      }
+    },
+    {
+      "name": "web-origin-stop",
+      "what": "the web-origin Worker's automatic stop (judges the Worker every 5 min)",
+      "box": "main",
+      "owner_issue": "v3#834",
+      "cadence": "every 5 min (crontab.production)",
+      "max_age_h": 0.5,
+      "severity": "page",
+      "from": [
+        "main"
+      ],
+      "source": "scripts/audit/web-origin-fallbacks.mjs, log /var/log/sourcelibrary/web-origin-fallbacks.log",
+      "evidence": {
+        "kind": "file",
+        "path": "/var/log/sourcelibrary/web-origin-fallbacks.log"
+      }
+    },
+    {
+      "name": "uptime-monitor",
+      "what": "uptime probes of the public sites",
+      "box": "main",
+      "owner_issue": "v3#1934",
+      "cadence": "every 5 min (crontab.production)",
+      "max_age_h": 0.5,
+      "severity": "page",
+      "from": [
+        "main"
+      ],
+      "source": "scripts/uptime-monitor.mjs, log /var/log/sourcelibrary/uptime-monitor.log",
+      "evidence": {
+        "kind": "file",
+        "path": "/var/log/sourcelibrary/uptime-monitor.log"
+      }
+    },
+    {
+      "name": "alarm-triage",
+      "what": "the morning check of which high alarms are still true",
+      "box": "main",
+      "owner_issue": "v3#2150",
+      "cadence": "daily 06:31 UTC (crontab.production)",
+      "max_age_h": 26,
+      "severity": "page",
+      "from": [
+        "main"
+      ],
+      "source": "scripts/maintenance/alarm-triage.mjs, log /var/log/sourcelibrary/alarm-triage.log",
+      "evidence": {
+        "kind": "file",
+        "path": "/var/log/sourcelibrary/alarm-triage/latest.json"
+      }
+    },
+    {
+      "name": "moved-masters-agree",
+      "what": "daily audit: every page-image master folder that left R2 is whole on its Storage Box (count, bytes, no file changed after its hash)",
+      "box": "main",
+      "owner_issue": "v3#2282",
+      "cadence": "daily 10:40 UTC (crontab.production)",
+      "max_age_h": 26,
+      "severity": "page",
+      "from": [
+        "main"
+      ],
+      "source": "scripts/audit/moved-masters-agree.mjs; latest.json is written only by a run that measured (exit 0 or 1), so a blind run reads stale too",
+      "evidence": {
+        "kind": "file",
+        "path": "/var/lib/sourcelibrary/moved-masters-agree/latest.json"
+      }
+    },
+    {
+      "name": "db-alarm-watch",
+      "what": "watch-members.sh: every database member's own alarms (sl-alarms) are running",
+      "box": "main",
+      "owner_issue": "v3#346",
+      "cadence": "hourly at :07 (crontab.production)",
+      "max_age_h": 2,
+      "severity": "page",
+      "from": [
+        "main"
+      ],
+      "source": "infrastructure/mongo-selfhost/alarms/watch-members.sh, log /var/log/sourcelibrary/db-alarm-watch.log (one line a run)",
+      "evidence": {
+        "kind": "file",
+        "path": "/var/log/sourcelibrary/db-alarm-watch.log"
+      }
+    },
+    {
+      "name": "storage-box-rehash",
+      "what": "nightly content check of the page-image masters on the Storage Boxes: md5sum of a slice of each box against the MD5 recorded at copy time, sole copies (folders gone from R2) first",
+      "box": "main",
+      "owner_issue": "v3#2282",
+      "cadence": "daily 19:20 UTC, up to 7 h per box (crontab.production); latest.json is written when a run ENDS, anywhere from 19:25 to about 03:20, so two runs can end up to ~32 h apart",
+      "max_age_h": 34,
+      "severity": "page",
+      "from": [
+        "main"
+      ],
+      "source": "scripts/audit/storage-box-rehash.mjs; latest.json is written only by a run that checked both boxes (not blind, not yielded); ledger /mnt/HC_Volume_105839809/jobs/box-rehash/ledger.jsonl",
+      "evidence": {
+        "kind": "file",
+        "path": "/var/lib/sourcelibrary/storage-box-rehash/latest.json"
+      }
+    },
+    {
+      "name": "ntfy-alarm-topic",
+      "what": "the alarm topic is receiving (the sender every alarm depends on)",
+      "box": "ntfy",
+      "owner_issue": "v3#444",
+      "cadence": "dozens of messages a day",
+      "max_age_h": 12,
+      "severity": "page",
+      "from": [
+        "main",
+        "l7a"
+      ],
+      "source": "scripts/lib/ntfy-send.mjs (NTFY_URL); read with /json?poll=1",
+      "evidence": {
+        "kind": "ntfy",
+        "since": "13h"
+      }
+    },
+    {
+      "name": "pipeline-ocr",
+      "what": "newest OCR write on any page (warn, not page: set by hand while agy is unavailable; the watcher does not read infrastructure/engines.json, so the PR that marks agy available revisits this severity, #2182)",
+      "box": "gex45",
+      "owner_issue": "v3#1934",
+      "cadence": "continuous",
+      "max_age_h": 6,
+      "severity": "warn",
+      "from": [
+        "main",
+        "l7a"
+      ],
+      "source": "pages.ocr.updated_at (index ocr.updated_at -1)",
+      "evidence": {
+        "kind": "mongo",
+        "collection": "pages",
+        "field": "ocr.updated_at"
+      }
+    },
+    {
+      "name": "pipeline-translation",
+      "what": "newest translation write on any page (warn, not page: set by hand while agy is unavailable; the watcher does not read infrastructure/engines.json, so the PR that marks agy available revisits this severity, #2182)",
+      "box": "gex45",
+      "owner_issue": "v3#1934",
+      "cadence": "continuous",
+      "max_age_h": 12,
+      "severity": "warn",
+      "from": [
+        "main",
+        "l7a"
+      ],
+      "source": "pages.translation.updated_at (index translation.updated_at -1)",
+      "evidence": {
+        "kind": "mongo",
+        "collection": "pages",
+        "field": "translation.updated_at"
+      }
+    },
+    {
+      "name": "eval-judgments-build",
+      "what": "daily build of the evaluation store eval_judgments and its check (gex45)",
+      "box": "gex45",
+      "owner_issue": "#2182",
+      "cadence": "daily 04:20 UTC (infrastructure/gex45-crontab, installed 2026-12-10 per #2151)",
+      "max_age_h": 26,
+      "severity": "warn",
+      "from": [
+        "main",
+        "l7a"
+      ],
+      "source": "scripts/eval/store/check-judgments.mjs --record inserts one eval_judgments_checks row { at: Date } after each build (3 rows on 2026-12-11, all hand runs of 2026-12-10; the first scheduled run is 2026-12-11 04:20)",
+      "evidence": {
+        "kind": "mongo",
+        "collection": "eval_judgments_checks",
+        "field": "at"
+      }
+    },
+    {
+      "name": "watcher-main",
+      "what": "this watcher on main has run (read from l7a, so a dead main does not go quiet)",
+      "box": "main",
+      "owner_issue": "v3#1934",
+      "cadence": "every 15 min",
+      "max_age_h": 0.75,
+      "severity": "page",
+      "from": [
+        "l7a"
+      ],
+      "source": "ops_reports critical-activity:main, written by scripts/audit/critical-activity-watch.mjs",
+      "evidence": {
+        "kind": "heartbeat",
+        "box": "main"
+      }
+    },
+    {
+      "name": "watcher-l7a",
+      "what": "this watcher's second copy on l7a has run",
+      "box": "l7a",
+      "owner_issue": "v3#1934",
+      "cadence": "every 15 min",
+      "max_age_h": 0.75,
+      "severity": "warn",
+      "from": [
+        "main"
+      ],
+      "source": "ops_reports critical-activity:l7a",
+      "evidence": {
+        "kind": "heartbeat",
+        "box": "l7a"
+      }
+    },
+    {
+      "name": "positive-control",
+      "what": "a row 1 s past its limit: must read stale on every run, or the watcher pages that it is blind",
+      "box": "any",
+      "owner_issue": "v3#1934",
+      "cadence": "every run",
+      "max_age_h": 1,
+      "severity": "page",
+      "from": [
+        "main",
+        "l7a"
+      ],
+      "control": true,
+      "source": "scripts/audit/critical-activity-watch.mjs",
+      "evidence": {
+        "kind": "fixed",
+        "over_s": 1
+      }
+    },
+    {
+      "name": "holder-coverage",
+      "what": "weekly count of books taken per API key holder (main); its quiet report names who is newly over the line",
+      "box": "main",
+      "owner_issue": "v3#2223",
+      "cadence": "weekly, Monday 05:20 UTC (crontab.production, installed 2026-12-13)",
+      "max_age_h": 180,
+      "severity": "warn",
+      "from": [
+        "main"
+      ],
+      "source": "scripts/audit/holder-coverage.mjs --alert (writes its state only after the report is sent, on every run, so a run that could not measure or could not send leaves the file old)",
+      "evidence": {
+        "kind": "file",
+        "path": "/var/lib/sourcelibrary/holder-coverage.json"
+      }
+    }
+  ],
+  "not_yet_watchable": [
+    {
+      "name": "page-image masters copies (R2 -> Storage Box sl-masters-1/2, e2)",
+      "issues": [
+        "v3#1832",
+        "v3#1818"
+      ],
+      "why": "copy-r2-to-storage-box.mjs and copy-r2-to-e2.mjs are campaigns run by hand with ledgers, not scheduled jobs; there is no cadence to be fresh against until a standing copy job exists"
+    },
+    {
+      "name": "Postgres alarms (sl-pg-alarms) on sl-pg-1/2",
+      "issues": [
+        "v3#1155"
+      ],
+      "why": "their liveness is a beat on a separate control topic; no off-pair reader yet (DECISION open on #1155)"
+    },
+    {
+      "name": "paired-fifths daily (cloudlayer, 05:20 / 17:20)",
+      "issues": [
+        "v3#381",
+        "#2182"
+      ],
+      "why": "paused: its last pf-daily book_checks row is 2026-11-27 (the spare-pf/STOP pause, cloudlayer-crontab 'the paused 05:20 QA round'); a row now would read stale at once. Add it, judged by the newest pf-daily-* book_checks.checked_at, when the round restarts"
+    },
+    {
+      "name": "production-pairs judge round (cloudlayer, 05:45)",
+      "issues": [
+        "v3#1570",
+        "#2182"
+      ],
+      "why": "not running on schedule: situation (2026-12-11) shows its pp-round.log never written since the 2026-12-02 install, and the production-pairs verdicts of 12-02 and 12-10 came from other runs; the standing 'Production pairs: ocr unjudged' alarm already covers the waiting pairs. Add it when a scheduled round has written verdicts"
+    },
+    {
+      "name": "nightly seam repair (main, 01:30, lean.mjs night)",
+      "issues": [
+        "#2195",
+        "#2182"
+      ],
+      "why": "it runs every night (seam-lean.log has a file for each night 11-27..12-10) but writes its run record (runs.jsonl) only when the night ends cleanly: 25 rows in all, one since 2026-11-18, and the nights that stop at the write door (neighbour-leak, absorbs-neighbour) leave none. A row judged by runs.jsonl would read 'did not run' when it did. Add it once lean.mjs records a stopped night too (#2195: seam-repair.mjs:441 exits on the first refused page, before lean.mjs writes the tally)"
+    }
+  ]
+}

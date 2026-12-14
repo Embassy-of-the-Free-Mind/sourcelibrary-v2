@@ -10,11 +10,11 @@ export const metadata: Metadata = withArticleMeta('progress-studies', {
   openGraph: {
     title: 'The Deeper Roots: Progress Studies and the Pre-Industrial Evidence Base',
     description: 'Mokyr\'s "useful knowledge," Howes\'s "improving mentality," and Crawford\'s techno-humanism all predicted what 2,500 newly translated pre-industrial books confirm: innovation has deeper roots than anyone could read.',
-    images: [{ url: 'https://images.sourcelibrary.org/archived/695230c6ab34727b1f044784/9.jpg', width: 1200, height: 630 }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/695230c6ab34727b1f044784/0009.jpg', width: 1200, height: 630 }],
   },
   twitter: {
     card: 'summary_large_image',
-    images: [{ url: 'https://images.sourcelibrary.org/archived/695230c6ab34727b1f044784/9.jpg' }],
+    images: [{ url: 'https://images.sourcelibrary.org/pages/695230c6ab34727b1f044784/0009.jpg' }],
   },
   alternates: {
     canonical: '/articles/progress-studies',
@@ -28,7 +28,7 @@ export default function ProgressStudiesPage() {
         <ContentHeader feature headerVariant="dark"
           title="The Deeper Roots"
           subtitle="How 2,500 newly translated books confirm what progress studies predicted: innovation didn&rsquo;t begin with the Industrial Revolution"
-          image="https://images.sourcelibrary.org/archived/695230c6ab34727b1f044784/9.jpg"
+          image="https://images.sourcelibrary.org/pages/695230c6ab34727b1f044784/0009.jpg"
           imageAlt="The opening of Hero of Alexandria's Pneumatica in a 16th-century Greek manuscript: a red interlace headpiece and initial over Greek minuscule"
         >
           <p className="text-stone-400 text-sm mt-4">8 March 2026 &middot; 15 min read</p>

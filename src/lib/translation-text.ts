@@ -46,6 +46,9 @@ export function translationTextIsCurrent(translation: TranslationWithText | null
   return typeof h === 'string' && h === contentHash(translation.data);
 }
 
+/** The Mongo projection `getTranslationText` needs, for callers that read pages themselves. */
+export const TRANSLATION_TEXT_PROJECTION = { 'translation.data': 1, 'translation.text': 1, 'translation.text_from': 1 } as const;
+
 /**
  * Projection a caller needs: `translation.data`, `translation.text`, `translation.text_from`.
  * Returns '' when the page has no translation.

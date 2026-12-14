@@ -39,7 +39,7 @@ const CLAIM_PROPS = {
   P27: 'citizenships',
 };
 
-const UA = 'SourceLibraryBot/1.0 (https://sourcelibrary.org; hello@sourcelibrary.org) wikidata-claims';
+const UA = 'SourceLibraryBot/1.0 (+https://sourcelibrary.org) wikidata-claims';
 const BATCH = 50; // wbgetentities max ids per request
 
 const uri = process.env.MONGODB_URI;

@@ -40,7 +40,7 @@ const FETCH_PROPS = args['fetch-props'] === 'true';
 const TYPE_FILTER = args.type || null;
 const OFFSET = parseInt(args.offset || '0');
 
-const USER_AGENT = 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org)';
+const USER_AGENT = 'SourceLibrary/1.0 (+https://sourcelibrary.org)';
 
 const MONGODB_URI = process.env.MONGODB_URI;
 if (!MONGODB_URI) {

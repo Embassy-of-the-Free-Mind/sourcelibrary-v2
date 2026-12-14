@@ -93,6 +93,56 @@ function DeltaArrow({ delta }: { delta: number | null | undefined }) {
   );
 }
 
+/**
+ * Pages added per day for one stage, between consecutive snapshots where both sides measured ok. A gap of several
+ * days (missed or probe-broken nights) is spread evenly over its days, so a bar is a daily rate, not a lump.
+ */
+function dailyPace(history: Snapshot[], stage: string): { day: string; perDay: number }[] {
+  const ok = history
+    .map((s) => ({ t: new Date(s.timestamp).getTime(), m: s.stages?.find((x) => x.stage === stage) }))
+    .filter((p) => p.m?.status === 'ok' && p.m.covered != null);
+  const out: { day: string; perDay: number }[] = [];
+  for (let i = 1; i < ok.length; i++) {
+    const days = Math.max(1, Math.round((ok[i].t - ok[i - 1].t) / 86_400_000));
+    const perDay = Math.max(0, ((ok[i].m!.covered as number) - (ok[i - 1].m!.covered as number)) / days);
+    for (let d = days - 1; d >= 0; d--) {
+      out.push({ day: new Date(ok[i].t - d * 86_400_000).toISOString().slice(0, 10), perDay });
+    }
+  }
+  return out;
+}
+
+/** Server-rendered bar chart of pages added per day (no client JS). */
+function PaceChart({ title, color, data }: { title: string; color: string; data: { day: string; perDay: number }[] }) {
+  if (data.length < 2) return null;
+  const W = 940, H = 120, pad = 4;
+  const max = Math.max(...data.map((d) => d.perDay), 1);
+  const bw = (W - pad * 2) / data.length;
+  const last7 = data.slice(-7).reduce((a, d) => a + d.perDay, 0) / Math.min(7, data.length);
+  return (
+    <div style={{ ...C.card, marginBottom: 12 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: '#c9d1d9', marginBottom: 6 }}>
+        <span>{title}</span>
+        <span style={{ color: '#8b949e' }}>
+          peak {num(Math.round(max))}/day · last 7 days {num(Math.round(last7))}/day
+        </span>
+      </div>
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} role="img" aria-label={`${title}, pages added per day`}>
+        {data.map((d, i) => {
+          const h = Math.max(d.perDay > 0 ? 1 : 0, ((H - 16) * d.perDay) / max);
+          return (
+            <rect key={d.day} x={pad + i * bw} y={H - 14 - h} width={Math.max(1, bw - 1)} height={h} fill={color}>
+              <title>{`${d.day}: ${num(Math.round(d.perDay))} pages`}</title>
+            </rect>
+          );
+        })}
+        <text x={pad} y={H - 2} fontSize={10} fill="#8b949e">{data[0].day}</text>
+        <text x={W - pad} y={H - 2} fontSize={10} fill="#8b949e" textAnchor="end">{data[data.length - 1].day}</text>
+      </svg>
+    </div>
+  );
+}
+
 /** 7-day covered delta: null unless both sides measured ok. */
 function sevenDayDelta(current: StageMeasurement, weekAgo?: Snapshot | null): number | null {
   if (!weekAgo || current.status !== 'ok' || current.covered == null) return null;
@@ -127,6 +177,16 @@ export default async function LinePage() {
     .limit(1)
     .next();
 
+  // Pace over the last 90 days (one small doc a night). Not an $elemMatch projection: it keeps only the FIRST
+  // matching stage, which would drop the second chart.
+  const history = await snapshots
+    .find(
+      { timestamp: { $gte: new Date(new Date(latest.timestamp).getTime() - 90 * 24 * 3600 * 1000) } },
+      { projection: { timestamp: 1, 'stages.stage': 1, 'stages.status': 1, 'stages.covered': 1 } },
+    )
+    .sort({ timestamp: 1 })
+    .toArray();
+
   const stalledSet = new Set(latest.stalled ?? []);
   const generatedAt = new Date(latest.timestamp).toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
   const collector = latest.collector_last_run;
@@ -141,6 +201,9 @@ export default async function LinePage() {
         Per-stage coverage measured from data (rows and fields), never job counters. Snapshot: {generatedAt}
         {weekAgo ? ` · 7-day deltas vs ${new Date(weekAgo.timestamp).toISOString().slice(0, 10)}` : ' · no 7-day baseline yet'}
       </p>
+
+      <PaceChart title="Pages read (OCR) per day" color="#58a6ff" data={dailyPace(history, 'ocr')} />
+      <PaceChart title="Pages translated per day" color="#3fb950" data={dailyPace(history, 'translated')} />
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 12, marginBottom: 24 }}>
         <div style={C.card}>

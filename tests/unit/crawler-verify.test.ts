@@ -10,6 +10,8 @@ const reverse = vi.fn<(ip: string) => Promise<string[]>>();
 const resolve4 = vi.fn<(h: string) => Promise<string[]>>();
 const resolve6 = vi.fn<(h: string) => Promise<string[]>>();
 vi.mock('node:dns/promises', () => ({ reverse, resolve4, resolve6, default: { reverse, resolve4, resolve6 } }));
+const { recordCrawlerVerdict } = vi.hoisted(() => ({ recordCrawlerVerdict: vi.fn(async (_: unknown) => {}) }));
+vi.mock('@/lib/bot-access-log', () => ({ recordCrawlerVerdict }));
 vi.mock('@/lib/dataset/api-keys', () => ({ validateApiKey: vi.fn(async () => null) }));
 vi.mock('@/lib/rate-limit', () => ({
   getClientIp: (r: Request) => r.headers.get('x-test-ip') || 'unknown',
@@ -27,6 +29,7 @@ beforeEach(() => {
   reverse.mockReset();
   resolve4.mockReset();
   resolve6.mockReset();
+  recordCrawlerVerdict.mockClear();
 });
 
 describe('provableClaimIn', () => {
@@ -84,13 +87,42 @@ describe('verifyCrawlerClaim', () => {
 describe('isTrustedBot', () => {
   const req = (ua: string, ip: string) => new Request('https://sourcelibrary.org/x', { headers: { 'user-agent': ua, 'x-test-ip': ip } });
 
-  it('keeps a real crawler, and one whose lookup failed', async () => {
+  it('keeps a real crawler whose lookup positively verifies', async () => {
     reverse.mockResolvedValue(['crawl.googlebot.com']);
     resolve4.mockResolvedValue(['66.249.66.1']);
     expect(await isTrustedBot(req(GOOGLEBOT, '66.249.66.1'))).toBe(true);
-    reverse.mockReset();
+  });
+
+  it('does not trust the name when the lookup is inconclusive (#1470 finding 7)', async () => {
     reverse.mockRejectedValue(err('ETIMEOUT'));
-    expect(await isTrustedBot(req(GOOGLEBOT, '66.249.66.8'))).toBe(true);
+    expect(await isTrustedBot(req(GOOGLEBOT, '66.249.66.8'))).toBe(false);
+    reverse.mockReset();
+    reverse.mockRejectedValue(err('ESERVFAIL'));
+    expect(await isTrustedBot(req('Mozilla/5.0 (compatible; bingbot/2.0)', '66.249.66.9'))).toBe(false);
+    // A resolver that never answers hits the lookup budget and counts the same.
+    reverse.mockReset();
+    reverse.mockReturnValue(new Promise(() => {}));
+    expect(await isTrustedBot(req(GOOGLEBOT, '66.249.66.10'))).toBe(false);
+  });
+
+  it('does not keep an inconclusive answer as a lasting negative', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    try {
+      reverse.mockRejectedValue(err('ETIMEOUT'));
+      expect(await isTrustedBot(req(GOOGLEBOT, '66.249.66.11'))).toBe(false);
+      // Within the minute the answer is reused, not re-asked.
+      await isTrustedBot(req(GOOGLEBOT, '66.249.66.11'));
+      expect(reverse).toHaveBeenCalledTimes(1);
+      // The resolver recovers; after the minute the real crawler is verified again.
+      reverse.mockReset();
+      reverse.mockResolvedValue(['crawl.googlebot.com']);
+      resolve4.mockResolvedValue(['66.249.66.11']);
+      vi.setSystemTime(Date.now() + 61_000);
+      expect(await isTrustedBot(req(GOOGLEBOT, '66.249.66.11'))).toBe(true);
+      expect(reverse).toHaveBeenCalledTimes(1);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('refuses the name from an address that is not the crawler', async () => {
@@ -137,5 +169,32 @@ describe('isTrustedBot', () => {
       headers: { 'user-agent': 'SourceLibrary-MCP/4.3', [MCP_PROOF_HEADER]: 'a'.repeat(64) },
     });
     expect(await isTrustedBot(wrong)).toBe(false);
+  });
+});
+
+describe('isTrustedBot records the verdict (#1470, measurement only)', () => {
+  const req = (ua: string, ip: string) => new Request('https://sourcelibrary.org/book/abc', { headers: { 'user-agent': ua, 'x-test-ip': ip } });
+
+  it('records verified, forged and unknown, once each', async () => {
+    reverse.mockResolvedValue(['crawl.googlebot.com']);
+    resolve4.mockResolvedValue(['66.249.66.1']);
+    await isTrustedBot(req(GOOGLEBOT, '66.249.66.1'));
+    reverse.mockReset();
+    reverse.mockResolvedValue(['host.example.net']);
+    await isTrustedBot(req(GOOGLEBOT, '198.51.100.7'));
+    reverse.mockReset();
+    reverse.mockRejectedValue(err('ETIMEOUT'));
+    await isTrustedBot(req(GOOGLEBOT, '66.249.66.8'));
+    expect(recordCrawlerVerdict.mock.calls.map((c) => (c[0] as { verdict: string }).verdict)).toEqual(['verified', 'forged', 'unknown']);
+    expect(recordCrawlerVerdict.mock.calls[0][0]).toMatchObject({ claim: 'googlebot', path: '/book/abc' });
+  });
+
+  it('records nothing when no lookup was made (no client address), and a write failure changes nothing', async () => {
+    await isTrustedBot(req(GOOGLEBOT, 'unknown'));
+    expect(recordCrawlerVerdict).not.toHaveBeenCalled();
+    recordCrawlerVerdict.mockRejectedValueOnce(new Error('db down'));
+    reverse.mockResolvedValue(['crawl.googlebot.com']);
+    resolve4.mockResolvedValue(['66.249.66.2']);
+    expect(await isTrustedBot(req(GOOGLEBOT, '66.249.66.2'))).toBe(true);
   });
 });

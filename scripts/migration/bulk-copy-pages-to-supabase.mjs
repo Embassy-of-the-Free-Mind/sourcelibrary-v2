@@ -24,7 +24,7 @@ import { newPgPool } from '../lib/pg-client.mjs';
 const MONGODB_URI = process.env.MONGODB_URI;
 const SUPABASE_DB_URL = process.env.SUPABASE_DB_URL;
 // Fallback to REST if no direct DB URL
-const SUPABASE_URL = process.env.SUPABASE_URL || 'https://ykhxaecbbxaaqlujuzde.supabase.co';
+const SUPABASE_URL = process.env.SUPABASE_URL || 'https://pg-api.sourcelibrary.org';
 const SUPABASE_SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const USE_DIRECT_PG = !!SUPABASE_DB_URL;
 

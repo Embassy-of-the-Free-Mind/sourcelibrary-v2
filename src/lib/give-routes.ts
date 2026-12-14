@@ -88,6 +88,26 @@ export const GIVE_DEFAULT_AMOUNT: Record<GiveFrequency, number> = {
   monthly: 10,
 };
 
+/**
+ * The amount a link asks the form to open on: `/give?amount=50`.
+ *
+ * A letter to people who already use the library can open one rung higher than
+ * the general default without moving that default for a first-time visitor
+ * (the reasoning for 25 is above). Only a rung of the ladder for that frequency
+ * is honoured. Anything else (a typo, an amount off the ladder, a number someone
+ * pasted into a link to make the page say it) falls back to the default, so a
+ * link can never make the button show an amount the reader could not have picked.
+ */
+export function giveAmountFromParam(
+  raw: string | string[] | undefined,
+  frequency: GiveFrequency,
+): number {
+  const fallback = GIVE_DEFAULT_AMOUNT[frequency];
+  if (typeof raw !== 'string' || !/^\d{1,6}$/.test(raw)) return fallback;
+  const amount = Number(raw);
+  return GIVE_PRESETS[frequency].includes(amount) ? amount : fallback;
+}
+
 /** Below this a card fee eats most of the gift; above it, route to a human. */
 export const GIVE_MIN_AMOUNT = 1;
 export const GIVE_MAX_AMOUNT = 50_000;
@@ -166,4 +186,15 @@ export function defaultRouteForCountry(country: string | null | undefined): Give
 /** "$25" / "€25" — no decimals, thousands separator. */
 export function formatGiveAmount(route: GiveRoute, amount: number): string {
   return `${GIVE_CURRENCY[route].symbol}${amount.toLocaleString('en-US')}`;
+}
+
+/**
+ * Which payment page sent a donor to /give/thanks, from `?via=naf` or `?via=embassy`: the
+ * address each is given as its "after payment" page. Anything else is null, and the page
+ * thanks them without naming a charity.
+ */
+export function thanksChannel(via: string | string[] | undefined): GiveDestination['channel'] | null {
+  if (via === 'naf') return 'naf_donorperfect';
+  if (via === 'embassy') return 'efm_stripe';
+  return null;
 }

@@ -267,6 +267,11 @@ export async function browseBooks(opts: {
    *  brackets) — the bucket the A–Z title index otherwise has no home for. */
   titleNonLatin?: boolean;
   authorPrefix?: string;
+  /** Any of these author prefixes, each kept whole: "Kepler, Johannes" keeps its comma (authorPrefix strips it,
+   *  and "Kepler Johannes%" matches no one). The related rail asks with both name orders (#1911). */
+  authorAnyPrefix?: string[];
+  /** Also select work_id, so a caller can show one copy per work. */
+  withWorkId?: boolean;
   search?: string;
   sort?: SortOption;
   offset?: number;
@@ -293,7 +298,7 @@ export async function browseBooks(opts: {
 
   let query = supabase
     .from('books_catalog')
-    .select(await bookSelect(), { count: countMode })
+    .select(`${await bookSelect()}${opts.withWorkId ? ', work_id' : ''}`, { count: countMode })
     .eq('visible', true);
 
   if (opts.hasPages !== false) query = query.gt('pages_count', 0);
@@ -321,6 +326,11 @@ export async function browseBooks(opts: {
       .not('title', 'imatch', '^[a-z]');
   }
   if (opts.authorPrefix) query = query.ilike('author', `${sanitizeFilterValue(opts.authorPrefix)}%`);
+  if (opts.authorAnyPrefix?.length) {
+    // Double quotes let a value inside or() carry a comma; quotes and backslashes inside are dropped.
+    const forms = opts.authorAnyPrefix.map((f) => f.replace(/["\\]/g, '').trim()).filter(Boolean);
+    if (forms.length) query = query.or(forms.map((f) => `author.ilike."${f}%"`).join(','));
+  }
   if (opts.search) { const s = sanitizeFilterValue(opts.search); query = query.or(`title.ilike.%${s}%,display_title.ilike.%${s}%,author.ilike.%${s}%`); }
 
   query = applySort(query, opts.sort || 'popular');

@@ -12,6 +12,11 @@ import { NextRequest, NextResponse } from 'next/server';
 
 import { getDb } from '@/lib/mongodb';
 import { outboundFetch } from '@/lib/outbound-fetch';
+import { withCuratorAuth } from '@/lib/auth-helpers';
+
+// The same shape /ia/[identifier] accepts. The identifier goes into two
+// archive.org URLs, so nothing that could change the path gets through.
+const IA_IDENTIFIER = /^[A-Za-z0-9._-]{1,100}$/;
 
 interface CheckResult {
   identifier: string;
@@ -122,7 +127,10 @@ async function checkIdentifier(identifier: string): Promise<CheckResult> {
   return result;
 }
 
-export async function GET(request: NextRequest) {
+// Curators only (editor and up, or the pipeline's bearer): each identifier
+// costs two archive.org fetches and a books lookup, a batch costs a hundred,
+// and the answer says whether a book, hidden ones included, is held.
+export const GET = withCuratorAuth(async (request: NextRequest) => {
   const id = request.nextUrl.searchParams.get('id');
   if (!id) {
     return NextResponse.json(
@@ -130,20 +138,26 @@ export async function GET(request: NextRequest) {
       { status: 400 }
     );
   }
+  if (!IA_IDENTIFIER.test(id)) {
+    return NextResponse.json({ error: 'Not an Internet Archive identifier' }, { status: 400 });
+  }
 
   const result = await checkIdentifier(id);
   return NextResponse.json(result);
-}
+});
 
-export async function POST(request: NextRequest) {
-  const body = await request.json();
-  const identifiers: string[] = body.identifiers || [];
+export const POST = withCuratorAuth(async (request: NextRequest) => {
+  const body = await request.json().catch(() => ({}));
+  const identifiers: unknown[] = Array.isArray(body?.identifiers) ? body.identifiers : [];
 
   if (!identifiers.length || identifiers.length > 50) {
     return NextResponse.json(
       { error: 'Provide 1-50 identifiers' },
       { status: 400 }
     );
+  }
+  if (!identifiers.every((i): i is string => typeof i === 'string' && IA_IDENTIFIER.test(i))) {
+    return NextResponse.json({ error: 'Not an Internet Archive identifier' }, { status: 400 });
   }
 
   // Process in parallel, 10 at a time
@@ -162,4 +176,4 @@ export async function POST(request: NextRequest) {
   };
 
   return NextResponse.json({ summary, results });
-}
+});

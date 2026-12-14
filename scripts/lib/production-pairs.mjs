@@ -44,6 +44,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { seedOf, mulberry32 } from './paired-fifths.mjs';
 import { VISIBLE_PAGE_MATCH } from './page-counts.mjs';
+import { engineSkipLine, enginesOrNull, challengerEngineName } from './engines.mjs';
 
 export const PAIRS_CONFIG_PATH = path.join(path.dirname(fileURLToPath(import.meta.url)), 'production-pairs.json');
 export const PAIR_FUNCTIONS = Object.freeze(['ocr', 'translation']);
@@ -324,7 +325,7 @@ export async function claudeOpen(cfg) {
  * (default: the book's numbered pages, VISIBLE_PAGE_MATCH, from `db`). `spawn(argv, env)` is the lane's child runner and resolves the exit code. Never throws: pairing is measurement, so any
  * failure here is logged and the chunk goes on exactly as without pairs. Resolves { env, paired, note }.
  */
-export async function pairChunk({ db, cfg = null, fn, book, ctx, chunkIds, root, dir, job, apply, env, spawn, log = console.log, ocrChecked = null, pagesOf = null, bookPagesOf = null }) {
+export async function pairChunk({ db, cfg = null, fn, book, ctx, chunkIds, root, dir, job, apply, env, spawn, log = console.log, ocrChecked = null, pagesOf = null, bookPagesOf = null, engines = undefined }) {
   try {
     cfg ??= loadPairsConfig();
     if (!cfg.enabled) return { env, paired: [], note: null };
@@ -343,6 +344,10 @@ export async function pairChunk({ db, cfg = null, fn, book, ctx, chunkIds, root,
     if (a.deferred) return { env, paired: [], note: `pairs: ${a.cell} book drawn, but none of the ${pages.length} page(s) in its frame is in the book's interior yet: a later chunk draws` };
     const paired = pairedIn(a, chunkIds);
     if (!paired.length) return { env, paired, note: a.drawn ? null : `pairs: ${a.cell} weight ${a.weight}, this book not drawn` };
+    // #2182: a challenger whose engine infrastructure/engines.json marks unavailable is not read, probed or metered; the
+    // lane reads these pages on its live route as when the challenger's CLI is closed
+    const off = engineSkipLine(engines === undefined ? enginesOrNull().table : engines, challengerEngineName(a.challenger), `pairs ${a.cell} challenger ${a.challenger.route}`);
+    if (off) { log(`  ${off.replace(/ Exit 0\.$/, ` ${paired.length} paired page(s) read on the live route only.`)}`); return { env, paired: [], note: 'engine unavailable' }; }
     const open = await claudeOpen(cfg);
     if (a.challenger.cli !== 'agy' && !open.ok) {
       log(`  pairs: ${paired.length} paired page(s); challenger ${a.challenger.route} skipped: ${open.why}`);

@@ -1,0 +1,14 @@
+# One pass of the preview builder (#1988): fetch preview/**, reap, build what changed. Started by the timer.
+[Unit]
+Description=Source Library previews: build what changed in preview/**, reap the old
+
+[Service]
+Type=oneshot
+Slice=sl-preview.slice
+# The repository over ssh with the box's read-only deploy key, the one the release deploy uses (README, "Releases by
+# deploy key" in infrastructure/web-box): GitHub's host key pinned, no prompt. Read by root here; the build user
+# never sees it (the builder unpacks `git archive` output for it).
+Environment=SL_PREVIEW_REPO=git@github.com:Embassy-of-the-Free-Mind/sourcelibrary-v3.git
+Environment="GIT_SSH_COMMAND=ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes -i /srv/sl-web/.ssh/id_ed25519 -o UserKnownHostsFile=/srv/sl-web/.ssh/known_hosts"
+ExecStart=/usr/local/bin/sl-preview-build
+TimeoutStartSec=3h

@@ -16,7 +16,7 @@ import sharp from 'sharp';
 
 const DRY_RUN = process.argv.includes('--dry-run');
 const LIMIT = parseInt(process.argv.find(a => a.startsWith('--limit='))?.split('=')[1] || '0') || 0;
-const UA = 'SourceLibrary/1.0 (https://sourcelibrary.org; derek@sourcelibrary.org) artwork-archive';
+const UA = 'SourceLibrary/1.0 (+https://sourcelibrary.org) artwork-archive';
 const DELAY_MS = 600; // ~1.5 req/s to stay under Wikimedia limits
 
 const r2 = new S3Client({

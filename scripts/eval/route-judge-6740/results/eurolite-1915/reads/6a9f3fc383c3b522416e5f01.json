@@ -1,0 +1,25 @@
+{
+ "page_id": "6a9f3fc383c3b522416e5f01",
+ "model": "gemini-3.1-flash-lite",
+ "prompt_chars": 16047,
+ "image_bytes": 1726042,
+ "calls": [
+  {
+   "raw": "<<<BEGIN>>>\n<scan-quality>good</scan-quality>\n<language>Spanish</language>\n<script>printed</script>\n<page-type>text</page-type>\n<page-num>26</page-num>\n\n26\npollos, si algun amancebado entraba en la casa donde estaban, luego los pollos se caían muertos las patas arriba, y esto llaman *tlacolmiqui*; y si alguno de la casa estaba amancebado, ó la muger ó el varon, lo mismo acontecia á los pollos, y por esto conocian que habia algun amancebado en cualquiera casa.\n\nXXV. *De las piernas de las mantas.*\n\nDecian que cuando se tegía alguna tela, ya fuese para manta, ya para enaguas, ó ya para vipil, si la tela se aflojaba, de una parte mas que de otra, aquel para quien era, era persona de mala vida, y que se parecia, en que la tela se paraba bizcornada.\n\nXXVI. *De el granizo.*\n\nCuando alguno tenia alguna sementera ó de maíz, ó de chile, ó de chian ó de frisoles, si comenzaba á granizar, luego sembraba ceniza por el pátio de su casa.\n\nXXVII. *De los brujos.*\n\nDecian que para que no entrasen los brujos en casa á hacer daño, era bueno una navaja de piedra negra en una escudilla de agua, puesta tras de la puerta, ó en el patio de la casa de noche. Decian que se veían allí los brujos, y en viéndose en la agua con la navaja dentro, luego daban á huír, y no osaban mas volver á aquella casa. [Hoy creen que el modo de ligar á los brujos, es rodearlos de mostaza, ó echarles una raya de carbon.]\n\nXXVIII. *De la comida del raton que sobra.*\n\nDecían que la que comia lo que el raton habia roido, como pan, queso, ú otra cosa, que le levantarian algun falso testimonio, de hurto, de adulterio, ó de otra cosa.\n\n<vocab>tlacolmiqui, amancebado, mantas, granizo, brujos, raton, supersticiones</vocab>\n<<<END>>>",
+   "input_tokens": 5133,
+   "output_tokens": 519,
+   "thinking_tokens": 0,
+   "finish": "STOP",
+   "generation_config": {
+    "temperature": 0,
+    "maxOutputTokens": 16000,
+    "thinkingConfig": {
+     "thinkingBudget": 0
+    }
+   },
+   "usd": 0.00206175,
+   "secs": 5.694,
+   "unwrap_problem": null
+  }
+ ]
+}

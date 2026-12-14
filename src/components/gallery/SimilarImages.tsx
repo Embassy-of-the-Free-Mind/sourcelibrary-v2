@@ -1,5 +1,6 @@
 'use client';
 
+import { fenceSafeImageUrl } from '@/lib/fenced-image-url';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -71,7 +72,7 @@ export default function SimilarImages({ imageId, tenant }: SimilarImagesProps) {
       <div className="grid grid-cols-3 gap-2">
         {items.map((item) => {
           const id = `${item.pageId}-${item.detectionIndex}`;
-          const imgSrc = item.thumbnailUrl || item.extractedUrl || item.imageUrl;
+          const imgSrc = item.thumbnailUrl || item.extractedUrl || fenceSafeImageUrl(item.imageUrl, 400);
 
           return (
             <Link

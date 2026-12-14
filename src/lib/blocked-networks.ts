@@ -13,11 +13,10 @@
  * the block lives here, where every host and every route passes through it.
  *
  * Scope is deliberately narrow: only ranges where sustained automated abuse has
- * been measured and no plausible reader exists. Every prefix below is an
- * allocation the abusive traffic was actually *observed* in, resolved to its
- * announced BGP prefix and then collapsed where allocations are adjacent — not
- * a whole-ASN sweep. AS45090 announces 2,255 prefixes; 102 of them appear here,
- * because those are the ones that read the library.
+ * been measured and no plausible reader exists. Cloud operators whose fleets
+ * ROTATE are refused whole (every prefix they announce; see the 2026-08-06
+ * section and refresh-blocked-asn-prefixes.mjs). A source that stays on one
+ * range is listed as that range only (BLOCKED_CONSUMER_CIDRS).
  *
  * A person on a VPN does not browse from a Tencent Cloud VM at 1,575 pages a
  * day. If that ever stops being true, this list is one line to change.
@@ -52,14 +51,19 @@
 import blockedAsnPrefixes from './blocked-asn-prefixes.json';
 
 /**
- * Individual /24s on CONSUMER ISPs, listed as bare /24s rather than as their
- * announced allocations — these sit in address space where a real reader
- * plausibly lives, so the block is kept as narrow as the measurement.
+ * Individual /24s, listed as bare /24s rather than as their announced
+ * allocations — mostly CONSUMER ISPs, where a real reader plausibly lives, plus
+ * any source that never left one range. The block is kept as narrow as the
+ * measurement.
  *
  * Each read 700–6,000 pages across 600–3,300 distinct books in four days:
  * ~1.4 pages per book, the enumeration signature, not a person. If a reader
  * ever reports a block from one of these, delete that line. The cost of being
  * wrong here is one person, and that is worth reverting for.
+ *
+ * Adding a line? Add it to BLOCKED_CONSUMER_CIDRS and REFUSED_SINCE in
+ * scripts/workers/traffic-anomaly-alert.mjs too, or the alarm pages for a day
+ * about reads made before the block (a test checks both).
  */
 const BLOCKED_CONSUMER_CIDRS: string[] = [
   '180.153.197.0/24', // China Telecom Shanghai (AS4811) — 6,032 reads / 3,331 books
@@ -67,6 +71,11 @@ const BLOCKED_CONSUMER_CIDRS: string[] = [
   '140.206.236.0/24', // China Unicom Shanghai (AS17621) —   898 reads /   718 books
   '112.65.211.0/24', // China Unicom Shanghai (AS17621) — 1,511 reads / 1,098 books
   '112.65.212.0/24', // China Unicom Shanghai (AS17621) —   773 reads /   639 books
+  // Hosting, not consumer, but listed narrowly for the same reason: the scraper
+  // never left this /24 (441,243 events in 30 days to 2026-12-10), while the
+  // operator's other ~36 /24s carried ~150 scattered events that look like
+  // people on proxies. Blocking AS18779 whole would refuse them and buy nothing.
+  '23.230.49.0/24', // EGIHosting (AS18779) — Linux Chrome/145, 833–1,476 books/day at ~1.1 pages each, Dec 4–9 (v3#810)
 ];
 
 /**

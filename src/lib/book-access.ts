@@ -184,6 +184,26 @@ export async function isBookIdReadable(db: Db, bookId: unknown, request: Request
 }
 
 /**
+ * The same gate for a route that holds page rows (the pages API): drops the
+ * pages whose book is hidden, unless the caller may read hidden books. One
+ * indexed lookup for the whole batch; a request that touches no hidden book
+ * never reaches the session lookup. A page with no `book_id`, or whose book is
+ * not found, passes, as in isBookIdReadable.
+ */
+export async function withoutHiddenBookPages<T extends object>(db: Db, pages: T[], request: Request): Promise<T[]> {
+  const bookIdOf = (p: T) => (p as { book_id?: unknown }).book_id;
+  const bookIds = [...new Set(pages.map(bookIdOf).filter((b): b is string => typeof b === 'string' && b !== ''))];
+  if (bookIds.length === 0) return pages;
+  const hidden = await db.collection('books')
+    .find({ id: { $in: bookIds }, visible: false }, { projection: { _id: 0, id: 1 }, maxTimeMS: 3000 })
+    .toArray();
+  if (hidden.length === 0) return pages;
+  if (await canReadHiddenBook(request)) return pages;
+  const hiddenIds = new Set(hidden.map(b => b.id as string));
+  return pages.filter(p => !hiddenIds.has(bookIdOf(p) as string));
+}
+
+/**
  * The catalog card a hidden book presents to unauthorized callers.
  *
  * Policy (Derek, 2026-08-27): bibliographic metadata of hidden books is
